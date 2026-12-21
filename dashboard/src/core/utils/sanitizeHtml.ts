@@ -1,0 +1,6 @@
+import DOMPurify from 'dompurify'
+
+/** Run before every dangerouslySetInnerHTML or editor load. */
+export function sanitizeHtml(html: string): string {
+  return DOMPurify.sanitize(html, { USE_PROFILES: { html: true } })
+}

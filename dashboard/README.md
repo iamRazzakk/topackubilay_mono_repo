@@ -36,7 +36,12 @@ See the [Oxlint rules documentation](https://oxc.rs/docs/guide/usage/linter/rule
 Import the GitHub repo on Vercel; everything else comes from `vercel.json`.
 
 - Build: `npm run build`, output `dist/`. All routes rewrite to `index.html` (client-side routing).
-- Defaults come from `.env.production`: the dashboard runs on **mock data** (any email/password logs in).
-- When the API is live, add in Vercel → Settings → Environment Variables, then redeploy:
-  - `VITE_USE_MOCK=false`
-  - `VITE_API_URL=https://<your-api-domain>/api/v1`
+- `VITE_API_URL` comes from `.env.production` (the VPS API). Override it in Vercel → Settings → Environment Variables and redeploy.
+
+## Deploy (VPS, PM2)
+
+```bash
+git pull && yarn install && yarn build
+pm2 start ecosystem.config.cjs   # first time (name: dashboard, `yarn run preview` on :4173)
+pm2 restart dashboard            # after later builds
+```

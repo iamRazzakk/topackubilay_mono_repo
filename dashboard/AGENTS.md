@@ -36,9 +36,9 @@ npm run lint      # oxlint; must report 0 errors
 
 ## Backend contract
 
-The real API lives in `../backend` (Node + Express). Mock mode mirrors it.
+The real API lives in `../backend` (Node + Express).
 
-- Base URL: `VITE_API_URL` (required in production builds; local default `http://localhost:5000/api/v1`).
+- Base URL: `VITE_API_URL` (baked in at build time; production value in `.env.production`, local default `http://localhost:5000/api/v1`).
 - Responses look like `{ success, message, data }`. Lists return `data: { items, meta: { page, limit, total, totalPages } }` and accept `?page=&limit=&search=`.
 - Login returns `data: { token, refreshToken, user }`. Only `user.role` `'admin'` (platform admin, `/`) and `'company_admin'` (company panel, `/company`) may sign in. Other roles are `customer`, `technician`, `employee` (mobile app).
 - Auth header: `Authorization: Bearer <token>`. On a 401 the client calls `POST /auth/refresh { refreshToken }` once (shared by all failing requests) and retries; if the server refuses it the session is cleared and the browser goes to `/login`. "Log out" calls `POST /auth/logout`.
@@ -46,8 +46,6 @@ The real API lives in `../backend` (Node + Express). Mock mode mirrors it.
 - Company verification: the admin sees `company.verification` (both documents) and decides with `POST /companies/:id/verification/approve` or `/reject { reason }`. Technician applications are rejected with `{ reason? }`.
 - Company panel endpoints live under `/company/*` (stats, work, work/:id/conversation, conversations + read + quotations, employees, verification); payouts under `/connect/*`. See `core/constants/apiEndpoints.ts`. Verification is a multipart upload.
 - Realtime: Socket.IO on the API origin (`auth: { token }`, websocket only). The dashboard listens to `message:new`, `message:read`, `quotation:updated`, `conversation:updated` and emits `conversation:join` / `conversation:leave`.
-
-**Mock mode:** with `VITE_USE_MOCK=true` no backend is needed. `core/api/mock/adapter.ts` answers every request from fake data in `core/api/mock/db.ts`; any email/password signs in (an email starting with "company" signs in as a company admin) and changes last until a reload. Realtime is off in mock mode. **Every new endpoint needs a matching route in the mock adapter.**
 
 If the real backend changes, update the feature api files, `core/api/types.ts` and this section together.
 
