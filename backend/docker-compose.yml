@@ -46,11 +46,12 @@ services:
       FILES_DIR: /app/uploads
     # Scale with: docker compose up -d --scale worker=3
 
+  # mongo, redis and mailpit are reachable only inside the Docker network (no host ports),
+  # so they never clash with a MongoDB/Redis already installed on the server and are not exposed.
   mongo:
     image: mongo:8
     # Single-node replica set: needed for multi-document transactions (escrow ledger).
     command: ["--replSet", "rs0", "--bind_ip_all"]
-    ports: ["${MONGO_HOST_PORT:-27017}:27017"]
     volumes: [mongo-data:/data/db]
     healthcheck:
       test:
@@ -68,7 +69,6 @@ services:
     image: redis:7-alpine
     # AOF persistence so queued jobs survive a restart; noeviction is required by BullMQ.
     command: ["redis-server", "--appendonly", "yes", "--maxmemory-policy", "noeviction"]
-    ports: ["${REDIS_HOST_PORT:-6379}:6379"]
     volumes: [redis-data:/data]
     healthcheck:
       test: ["CMD", "redis-cli", "ping"]
@@ -79,7 +79,6 @@ services:
   mailpit:
     # Dev SMTP inbox: every email sent by the worker shows up at http://localhost:8025
     image: axllent/mailpit:latest
-    ports: ["8025:8025", "1025:1025"]
 
   # Forwards Stripe test-mode webhooks to the API. Start with: docker compose --profile stripe up
   stripe-cli:
