@@ -36,7 +36,7 @@ flowchart LR
 
   API1 & API2 --> MONGO[(MongoDB replica set)]
   API1 & API2 --> REDIS[(Redis<br/>cache · rate limit · sessions<br/>queues · socket pub/sub)]
-  API1 & API2 -->|presigned URLs| S3[(Object storage<br/>S3 / R2 / RustFS locally)]
+  API1 & API2 -->|files| S3[(Local disk on the VPS<br/>backend/uploads)]
   API1 & API2 -->|create intents, accounts| STRIPE
 
   REDIS --> W1[Worker replica 1]
@@ -259,7 +259,7 @@ Operational settings: Redis runs `noeviction` + AOF (already in compose). Failed
 - Object keys start with `<purpose>/<ownerId>/`, so ownership is verified from the key before it is attached to any record.
 - **Private bucket** for KYC (CBE, registration PDF, director ID), job evidence, chat attachments and invoices. These are read through **short-lived signed GET URLs** (5 min; invoice emails 7 days).
 - **Public bucket + CDN** for avatars and logos.
-- Locally: RustFS (S3-compatible, MinIO API) in compose; buckets are created on API boot. Production: S3 or Cloudflare R2 through the same `S3_*` variables.
+- Storage is the **VPS disk** (`FILES_DIR`, `backend/uploads` in compose), no S3. The DB stores only keys. Public files: `<PUBLIC_URL>/files/<key>`. Private files: `<PUBLIC_URL>/files/private/<key>?expires=&sig=` (HMAC-signed, expiring). Presigned uploads point at `PUT <PUBLIC_URL>/files/upload/<token>` on the API. Back up `backend/uploads` together with MongoDB.
 
 ## 12. Security
 
@@ -305,7 +305,7 @@ Levers built in from day one:
 
 | Env | Where | Data |
 |-----|-------|------|
-| local | `docker compose up` (api, worker, mongo rs, redis, RustFS storage, mailpit, optional stripe-cli) | Stripe test mode |
+| local | `docker compose up` (api, worker, mongo rs, redis, mailpit, optional stripe-cli; files on local disk) | Stripe test mode |
 | staging | Same image on the hosting platform; Atlas and Redis on small tiers | Stripe test mode |
 | production | AWS ECS Fargate / DigitalOcean App Platform / Fly.io (EU region) behind an ALB; Atlas (EU); ElastiCache or Upstash Redis; R2/S3 | Stripe live |
 

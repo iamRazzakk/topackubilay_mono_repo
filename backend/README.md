@@ -1,6 +1,6 @@
 # Belwork Backend
 
-Node.js 22 · Express 5 · TypeScript · MongoDB · Redis · BullMQ · Nodemailer · Stripe (Connect + Billing) · Socket.IO · S3 storage · Docker.
+Node.js 22 · Express 5 · TypeScript · MongoDB · Redis · BullMQ · Nodemailer · Stripe (Connect + Billing) · Socket.IO · local disk file storage · Docker.
 
 - Architecture, data model, payments, scaling: [docs/HLD.md](docs/HLD.md)
 - Every endpoint (128) + socket events: [docs/API.md](docs/API.md) (regenerate with `node scripts/generate-api-doc.mjs`)
@@ -8,16 +8,22 @@ Node.js 22 · Express 5 · TypeScript · MongoDB · Redis · BullMQ · Nodemaile
 ## Run everything in Docker
 
 ```bash
-cp .env.example .env          # change host ports at the bottom if 5000/27017/6379/9000 are taken
-docker compose up -d --build  # api, worker, mongo (replica set), redis, storage (RustFS), mailpit
+cp .env.example .env   # set PUBLIC_URL to your server IP/domain; change host ports if 5000/27017/6379 are taken
+yarn install
+yarn build             # compile on the host: `docker compose up` does not build anything
+docker compose up -d   # api, worker, mongo (replica set), redis, mailpit
 ```
+
+After pulling new code: `yarn install && yarn build && docker compose restart api worker`.
+
+Uploaded files are stored on the server disk in `backend/uploads/` (`public/` and `private/`). The database keeps only the file key; public files are served at `<PUBLIC_URL>/files/<key>`, private ones through signed links that expire.
 
 | URL | What |
 |-----|------|
 | http://localhost:5000/api/v1 | API (+ Socket.IO on the same origin) |
 | http://localhost:5000/health/ready | Readiness (Mongo + Redis) |
 | http://localhost:8025 | Mailpit: every email the worker sends |
-| http://localhost:9001 | Storage console |
+| http://localhost:5000/files/&lt;key&gt; | Uploaded public files (avatars, logos) |
 
 On first boot the API seeds a Super Admin from `SEED_ADMIN_EMAIL` / `SEED_ADMIN_PASSWORD` (default `admin@belwork.be` / `ChangeMe123!`, so **change it**), plus default service categories, Free/Premium packages and empty policy pages.
 
@@ -35,7 +41,7 @@ Scale workers: `docker compose up -d --scale worker=3`.
 ## Run on the host (hot reload)
 
 ```bash
-docker compose up -d mongo redis minio mailpit
+docker compose up -d mongo redis mailpit
 npm install
 npm run dev          # API
 npm run dev:worker   # worker, second terminal
@@ -56,7 +62,7 @@ npm run dev:worker   # worker, second terminal
 ```
 src/
   config/      env (zod, fail-fast) · logger
-  infra/       mongo · seed · redis · cache · queues · mail · stripe · storage (S3) · socket + redis emitter
+  infra/       mongo · seed · redis · cache · queues · mail · stripe · storage (local disk) · socket + redis emitter
   models/      all Mongoose schemas (one source of truth)
   modules/     auth · users · technicians · companies · employees · uploads · catalog · settings · assets ·
                chat · quotations · jobs · payments · reviews · notifications · subscriptions · dashboard

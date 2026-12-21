@@ -6,6 +6,7 @@ import helmet from 'helmet';
 import { pinoHttp } from 'pino-http';
 import { env } from './config/env.js';
 import { logger } from './config/logger.js';
+import { filesRouter } from './infra/storage/files.routes.js';
 import { assetsRouter } from './modules/assets/assets.routes.js';
 import { companyWorkRouter } from './modules/assets/companyWork.routes.js';
 import { opportunitiesRouter } from './modules/assets/opportunities.routes.js';
@@ -64,6 +65,9 @@ export function createApp() {
   );
 
   app.use('/health', healthRouter);
+
+  // Files stored on the VPS disk (public files, signed private files, presigned uploads).
+  app.use('/files', filesRouter);
 
   // Raw body required for signature check: must come before express.json().
   app.use(`${env.API_PREFIX}/webhooks/stripe`, stripeWebhookRouter);

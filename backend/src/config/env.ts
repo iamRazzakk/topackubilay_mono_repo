@@ -45,19 +45,10 @@ const envSchema = z.object({
   DASHBOARD_URL: z.string().url().default('http://localhost:5173'),
   APP_DEEP_LINK_URL: z.string().default('belwork://'),
 
-  // S3-compatible object storage (MinIO locally, S3 / R2 in production)
-  S3_ENDPOINT: z.string().url().optional(),
-  S3_PUBLIC_ENDPOINT: z.string().url().optional(),
-  S3_REGION: z.string().default('eu-west-1'),
-  S3_ACCESS_KEY: z.string().min(1),
-  S3_SECRET_KEY: z.string().min(1),
-  S3_PRIVATE_BUCKET: z.string().default('belwork-private'),
-  S3_PUBLIC_BUCKET: z.string().default('belwork-public'),
-  S3_PUBLIC_BASE_URL: z.string().url().optional(),
-  S3_FORCE_PATH_STYLE: z
-    .enum(['true', 'false'])
-    .default('true')
-    .transform((value) => value === 'true'),
+  // File storage on the VPS disk (no S3). The DB stores only keys; URLs are built from PUBLIC_URL.
+  // PUBLIC_URL: how clients reach this API, e.g. http://203.0.113.10:5000 or https://api.example.com
+  PUBLIC_URL: z.string().url().default('http://localhost:5000'),
+  FILES_DIR: z.string().default('uploads'),
 
   // Push notifications (optional: push is skipped when not configured)
   FCM_SERVICE_ACCOUNT_JSON: z.string().optional(),
