@@ -1,0 +1,104 @@
+import { env } from '../../config/env.js';
+import { logger } from '../../config/logger.js';
+import { stripe, stripeConfigured } from '../../infra/payment/stripe.js';
+import { badRequest } from '../../shared/errors.js';
+import { Role, type AuthUser } from '../auth/auth.types.js';
+import { loadPayoutAccount, recipientFor, requeueOnboardingPayouts } from './payout.service.js';
+import { assertStripeConfigured } from './stripeCustomer.js';
+
+function joinUrl(base: string, path: string): string {
+  if (base.endsWith('/') || base.endsWith('://')) return `${base}${path}`;
+  return `${base}/${path}`;
+}
+
+function returnUrls(user: AuthUser): { refresh: string; return: string } {
+  if (user.role === Role.CompanyAdmin) {
+    const base = joinUrl(env.DASHBOARD_URL, 'company/payments');
+    return { refresh: `${base}?onboarding=refresh`, return: `${base}?onboarding=done` };
+  }
+  const base = joinUrl(env.APP_DEEP_LINK_URL, 'connect');
+  return { refresh: `${base}?onboarding=refresh`, return: `${base}?onboarding=done` };
+}
+
+/** Creates the Connect account when missing and returns a Stripe-hosted onboarding link. */
+export async function createOnboardingLink(user: AuthUser): Promise<{ url: string }> {
+  assertStripeConfigured();
+  const recipient = recipientFor(user);
+  const { doc, email, name } = await loadPayoutAccount(recipient);
+  if (!doc.stripeAccountId) {
+    const account = await stripe.accounts.create(
+      {
+        country: 'BE',
+        email,
+        business_profile: { name },
+        controller: {
+          fees: { payer: 'application' },
+          losses: { payments: 'application' },
+          stripe_dashboard: { type: 'express' },
+          requirement_collection: 'stripe',
+        },
+        capabilities: { transfers: { requested: true } },
+        metadata: { recipientType: recipient.type, recipientId: recipient.id },
+      },
+      { idempotencyKey: `connect:${recipient.type}:${recipient.id}` },
+    );
+    doc.stripeAccountId = account.id;
+    doc.payoutsEnabled = Boolean(account.payouts_enabled);
+    await doc.save();
+  }
+  const urls = returnUrls(user);
+  const link = await stripe.accountLinks.create({
+    account: doc.stripeAccountId,
+    refresh_url: urls.refresh,
+    return_url: urls.return,
+    type: 'account_onboarding',
+  });
+  return { url: link.url };
+}
+
+/** Connect status (see App/test/fixtures/connect_status.json); refreshed from Stripe when an account exists. */
+export async function connectStatus(user: AuthUser) {
+  const recipient = recipientFor(user);
+  const { doc } = await loadPayoutAccount(recipient);
+  if (!doc.stripeAccountId) {
+    return { hasAccount: false, payoutsEnabled: false, chargesEnabled: false, detailsSubmitted: false, requirementsDue: [] as string[] };
+  }
+  if (!stripeConfigured) {
+    return {
+      hasAccount: true,
+      accountId: doc.stripeAccountId,
+      payoutsEnabled: Boolean(doc.payoutsEnabled),
+      chargesEnabled: false,
+      detailsSubmitted: false,
+      requirementsDue: [] as string[],
+    };
+  }
+  const account = await stripe.accounts.retrieve(doc.stripeAccountId);
+  const payoutsEnabled = Boolean(account.payouts_enabled);
+  if (payoutsEnabled !== Boolean(doc.payoutsEnabled)) {
+    doc.payoutsEnabled = payoutsEnabled;
+    await doc.save();
+    if (payoutsEnabled) {
+      await requeueOnboardingPayouts(recipient.type, recipient.id).catch((error: unknown) =>
+        logger.warn({ err: error }, 'Re-queueing payouts after onboarding failed'),
+      );
+    }
+  }
+  return {
+    hasAccount: true,
+    accountId: account.id,
+    payoutsEnabled,
+    chargesEnabled: Boolean(account.charges_enabled),
+    detailsSubmitted: Boolean(account.details_submitted),
+    requirementsDue: account.requirements?.currently_due ?? [],
+  };
+}
+
+/** Login link to the Express dashboard of the connected account. */
+export async function createDashboardLink(user: AuthUser): Promise<{ url: string }> {
+  assertStripeConfigured();
+  const { doc } = await loadPayoutAccount(recipientFor(user));
+  if (!doc.stripeAccountId) throw badRequest('Set up your payout account first');
+  const link = await stripe.accounts.createLoginLink(doc.stripeAccountId);
+  return { url: link.url };
+}

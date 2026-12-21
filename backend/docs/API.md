@@ -3,7 +3,7 @@
 > Generated from the route files by `node scripts/generate-api-doc.mjs`. Do not edit by hand.
 > Conventions (envelope, pagination, auth, errors, idempotency): see [HLD.md §4](HLD.md#4-api-conventions-the-contract-with-both-clients).
 
-Base URL: `http://localhost:5000/api/v1` · Auth: `Authorization: Bearer <token>` · Money in euros · 128 endpoints
+Base URL: `http://localhost:5000/api/v1` · Auth: `Authorization: Bearer <token>` · Money in euros · 141 endpoints
 
 "Access" is the router-level guard; services add ownership / tenant checks on top (a customer only sees their own jobs, a company admin only their company).
 
@@ -37,6 +37,24 @@ Base URL: `http://localhost:5000/api/v1` · Auth: `Authorization: Bearer <token>
 | GET | `/api/v1/users/:id` | admin | users/users.routes.ts |
 | PATCH | `/api/v1/users/:id/status` | admin | users/users.routes.ts |
 | DELETE | `/api/v1/users/:id` | admin | users/users.routes.ts |
+
+## technicians
+
+| Method | Path | Access | Source |
+|---|---|---|---|
+| GET | `/api/v1/technicians/me` | signed in | technicians/technicians.routes.ts |
+| PATCH | `/api/v1/technicians/me/operations` | signed in | technicians/technicians.routes.ts |
+| PUT | `/api/v1/technicians/me/categories` | signed in | technicians/technicians.routes.ts |
+| PATCH | `/api/v1/technicians/me/categories` | signed in | technicians/technicians.routes.ts |
+| POST | `/api/v1/technicians/me/services` | signed in | technicians/technicians.routes.ts |
+| PATCH | `/api/v1/technicians/me/services/:serviceId` | signed in | technicians/technicians.routes.ts |
+| DELETE | `/api/v1/technicians/me/services/:serviceId` | signed in | technicians/technicians.routes.ts |
+| PATCH | `/api/v1/technicians/me/verification` | signed in | technicians/technicians.routes.ts |
+| GET | `/api/v1/technicians/applications` | signed in | technicians/technicians.routes.ts |
+| POST | `/api/v1/technicians/applications/:id/approve` | signed in | technicians/technicians.routes.ts |
+| POST | `/api/v1/technicians/applications/:id/reject` | signed in | technicians/technicians.routes.ts |
+| GET | `/api/v1/technicians` | signed in | technicians/technicians.routes.ts |
+| GET | `/api/v1/technicians/:id` | signed in | technicians/technicians.routes.ts |
 
 ## artisans
 
