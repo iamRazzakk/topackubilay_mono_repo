@@ -6,4 +6,4 @@ dist/
 *.log
 
 # Uploaded files (stored on the server disk)
-uploads/
+/uploads/
