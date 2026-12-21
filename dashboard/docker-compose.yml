@@ -1,0 +1,19 @@
+# Dashboard on the VPS with `vite preview` (no image build at `docker compose up`).
+# Build on the host first:  yarn install && yarn build   → then: docker compose up -d
+# Open: http://<server-ip>:4173   (API URL comes from VITE_API_URL in .env.production at build time)
+name: belwork-dashboard
+
+services:
+  dashboard:
+    image: node:22-slim
+    working_dir: /app
+    volumes:
+      - ./:/app
+    command: ["npx", "vite", "preview"]
+    ports: ["${DASHBOARD_HOST_PORT:-4173}:4173"]
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://localhost:4173').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"]
+      interval: 30s
+      timeout: 5s
+      retries: 3

@@ -40,4 +40,11 @@ export default defineConfig({
   server: {
     port: 5173,
   },
+  // `npm run start` (vite preview) serves the built dist/ on the VPS: http://<server-ip>:4173
+  preview: {
+    host: '0.0.0.0',
+    port: 4173,
+    strictPort: true,
+    allowedHosts: true,
+  },
 })
