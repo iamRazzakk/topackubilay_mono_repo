@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="794" height="1123" viewBox="0 0 794 1123" font-family="Arial, Helvetica, sans-serif">
+  <rect width="794" height="1123" fill="#ffffff"/>
+  <rect width="794" height="150" fill="#1e3a8a"/>
+  <text x="60" y="70" font-size="30" font-weight="700" fill="#ffffff">Crossroads Bank for Enterprises</text>
+  <text x="60" y="110" font-size="18" fill="#c7d2fe">Extract — Registered enterprise (SAMPLE)</text>
+  <g font-size="18" fill="#0f172a">
+    <text x="60" y="220" font-weight="700">Enterprise number</text><text x="360" y="220">0876.543.210</text>
+    <text x="60" y="265" font-weight="700">Status</text><text x="360" y="265">Active</text>
+    <text x="60" y="310" font-weight="700">Legal form</text><text x="360" y="310">Private limited company (BV)</text>
+    <text x="60" y="355" font-weight="700">Start date</text><text x="360" y="355">04-03-2019</text>
+    <text x="60" y="400" font-weight="700">Registered address</text><text x="360" y="400">Rue de la Loi 16, 1000 Brussels</text>
+    <text x="60" y="445" font-weight="700">VAT</text><text x="360" y="445">BE 0876.543.210 — subject to VAT</text>
+  </g>
+  <line x1="60" y1="490" x2="734" y2="490" stroke="#e2e8f0" stroke-width="2"/>
+  <text x="60" y="540" font-size="20" font-weight="700" fill="#0f172a">Activities (NACE-BEL 2008)</text>
+  <g font-size="17" fill="#334155">
+    <text x="60" y="580">43.221 — Plumbing, heating and air-conditioning installation</text>
+    <text x="60" y="615">43.210 — Electrical installation</text>
+    <text x="60" y="650">43.290 — Other construction installation</text>
+  </g>
+  <rect x="60" y="960" width="674" height="90" fill="#f1f5f9" rx="8"/>
+  <text x="80" y="1000" font-size="16" fill="#64748b">Sample document for the dashboard's mock mode. Not a real record.</text>
+  <text x="80" y="1028" font-size="16" fill="#64748b">Generated for demo purposes only.</text>
+</svg>

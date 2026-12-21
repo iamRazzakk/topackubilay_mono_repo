@@ -1,0 +1,52 @@
+<svg width="340" height="220" viewBox="0 0 340 220" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <!-- Wavy Cable Line across bottom -->
+  <path d="M10 160 C70 160, 80 175, 100 175 C120 175, 125 100, 130 90 L140 85" stroke="#94A3B8" stroke-width="2.5" stroke-linecap="round" fill="none"/>
+  <path d="M330 160 C270 160, 260 175, 240 175 C220 175, 215 100, 210 90 L200 85" stroke="#94A3B8" stroke-width="2.5" stroke-linecap="round" fill="none"/>
+
+  <!-- Ground Shadow -->
+  <ellipse cx="170" cy="200" rx="30" ry="3" fill="#E2E8F0"/>
+
+  <!-- Character -->
+  <!-- Legs & Pants -->
+  <path d="M162 130 L158 198 L166 198 L170 145 L174 198 L182 198 L178 130 Z" fill="#475569"/>
+  <!-- Shoes -->
+  <path d="M152 196 C152 196, 154 200, 166 200 L166 196 Z" fill="#0F172A"/>
+  <path d="M174 196 L174 200 C186 200, 188 196, 188 196 Z" fill="#0F172A"/>
+
+  <!-- Torso & Shirt (Blue) -->
+  <path d="M156 80 L184 80 L188 132 L152 132 Z" fill="#3B82F6"/>
+
+  <!-- Tie (Green/Yellow accent) -->
+  <path d="M168 80 L172 80 L174 110 L170 116 L166 110 Z" fill="#84CC16"/>
+  <!-- Belt -->
+  <rect x="152" y="128" width="36" height="4" fill="#1E293B"/>
+
+  <!-- Head & Hair -->
+  <circle cx="170" cy="62" r="10" fill="#FDBA74"/>
+  <path d="M162 60 C162 52, 178 52, 178 60 C174 54, 166 54, 162 60 Z" fill="#0F172A"/>
+
+  <!-- Arms (Raised up holding plugs) -->
+  <!-- Left Arm -->
+  <path d="M156 82 L132 90 L126 65" stroke="#3B82F6" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+  <circle cx="126" cy="63" r="5" fill="#FDBA74"/>
+
+  <!-- Right Arm -->
+  <path d="M184 82 L208 90 L214 65" stroke="#3B82F6" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+  <circle cx="214" cy="63" r="5" fill="#FDBA74"/>
+
+  <!-- Left Plug (Male) -->
+  <g transform="translate(100, 40) rotate(-20)">
+    <rect x="10" y="15" width="28" height="20" rx="4" fill="#64748B"/>
+    <rect x="0" y="18" width="10" height="4" rx="1" fill="#94A3B8"/>
+    <rect x="0" y="28" width="10" height="4" rx="1" fill="#94A3B8"/>
+    <path d="M38 25 L50 25" stroke="#94A3B8" stroke-width="3"/>
+  </g>
+
+  <!-- Right Plug (Female) -->
+  <g transform="translate(200, 35) rotate(25)">
+    <path d="M10 10 L30 15 C35 15, 38 20, 38 25 C38 30, 35 35, 30 35 L10 40 Z" fill="#64748B"/>
+    <circle cx="16" cy="20" r="2.5" fill="#1E293B"/>
+    <circle cx="16" cy="30" r="2.5" fill="#1E293B"/>
+    <path d="M36 25 L48 25" stroke="#94A3B8" stroke-width="3"/>
+  </g>
+</svg>

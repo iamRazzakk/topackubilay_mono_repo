@@ -1,0 +1,21 @@
+{
+  "items": [
+    {
+      "id": "6b1d088757e4163d36abd1ac",
+      "title": "Water tank inspection & seal",
+      "description": "Inspection and resealing",
+      "startedAt": "2026-12-12T08:40:40.817Z",
+      "completedAt": "2026-12-12T08:40:40.890Z",
+      "status": "COMPLETED",
+      "photos": [],
+      "rating": 5,
+      "review": "Fast and professional"
+    }
+  ],
+  "meta": {
+    "page": 1,
+    "limit": 10,
+    "total": 1,
+    "totalPages": 1
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "items": [
+    {
+      "id": "6b1d088857e4163d36abd1b6",
+      "recipientName": "Tom Technician",
+      "recipientType": "technician",
+      "transactionId": "",
+      "accountId": "",
+      "method": "Stripe",
+      "amount": 438.84,
+      "currency": "EUR",
+      "status": "pending",
+      "jobId": "6b1d088757e4163d36abd1ac",
+      "createdAt": "2026-12-12T08:40:40.987Z"
+    }
+  ],
+  "meta": {
+    "page": 1,
+    "limit": 10,
+    "total": 1,
+    "totalPages": 1
+  }
+}

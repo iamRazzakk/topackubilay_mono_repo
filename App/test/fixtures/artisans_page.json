@@ -1,0 +1,61 @@
+{
+  "items": [
+    {
+      "id": "6b1ce64957e4163d36abd15d",
+      "type": "technician",
+      "name": "Tom Technician",
+      "categories": [],
+      "rating": {
+        "average": 5,
+        "count": 1
+      },
+      "priceFrom": 65,
+      "email": "tech.mxk0s9n1@example.com",
+      "isVerified": true,
+      "completedJobs": 1,
+      "distanceKm": 0.4
+    },
+    {
+      "id": "6b1d088657e4163d36abd199",
+      "type": "technician",
+      "name": "Tom Technician",
+      "category": "Certified plumbers",
+      "categories": [
+        {
+          "id": "6b1ce60fc082ac8fe161fe58",
+          "name": "Certified plumbers"
+        }
+      ],
+      "rating": {
+        "average": 0,
+        "count": 0
+      },
+      "priceFrom": 65,
+      "email": "fx.tech.mxk605wf@example.com",
+      "isVerified": true,
+      "completedJobs": 0,
+      "distanceKm": 0.4
+    },
+    {
+      "id": "6b1ce64657e4163d36abd158",
+      "type": "company",
+      "name": "BELPRO mxk0s9n1",
+      "categories": [],
+      "rating": {
+        "average": 0,
+        "count": 0
+      },
+      "phone": "+32 470 12 34 56",
+      "email": "company.mxk0s9n1@example.com",
+      "isVerified": true,
+      "completedJobs": 0,
+      "distanceKm": 0.4
+    }
+  ],
+  "meta": {
+    "page": 1,
+    "limit": 5,
+    "total": 3,
+    "totalPages": 1
+  }
+}

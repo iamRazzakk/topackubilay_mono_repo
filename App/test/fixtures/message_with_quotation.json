@@ -1,0 +1,35 @@
+{
+  "id": "6b1d088757e4163d36abd1aa",
+  "conversationId": "6b1d088757e4163d36abd1a4",
+  "sender": "provider",
+  "senderId": "6b1d088657e4163d36abd199",
+  "senderName": "Tom Technician",
+  "text": "Quotation: Water tank inspection & seal",
+  "quotation": {
+    "id": "6b1d088757e4163d36abd1a9",
+    "title": "Water tank inspection & seal",
+    "laborHours": 4,
+    "hourlyRate": 65,
+    "partsPrice": 80,
+    "materialCost": 120,
+    "vatRate": 6,
+    "subtotal": 460,
+    "vatAmount": 27.6,
+    "total": 487.6,
+    "currency": "EUR",
+    "status": "sent",
+    "createdAt": "2026-12-12T08:40:39.522Z",
+    "description": "Inspection and resealing",
+    "laborTotal": 260,
+    "conversationId": "6b1d088757e4163d36abd1a4",
+    "assetId": "6b1d088757e4163d36abd1a3",
+    "customerId": "6b1d088557e4163d36abd198",
+    "provider": {
+      "type": "technician",
+      "id": "6b1d088657e4163d36abd199"
+    }
+  },
+  "attachments": [],
+  "isRead": false,
+  "createdAt": "2026-12-12T08:40:39.530Z"
+}

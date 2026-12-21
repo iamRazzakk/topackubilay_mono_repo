@@ -1,0 +1,48 @@
+{
+  "items": [
+    {
+      "id": "6b1ce64a57e4163d36abd162",
+      "kind": "annual_recurring",
+      "urgency": "high",
+      "title": "Water tank mxk0s9n1",
+      "category": "Certified plumbers",
+      "description": "Annual inspection",
+      "targetInspectionDate": "2028-06-15T00:00:00.000Z",
+      "distanceKm": 0.4,
+      "customer": {
+        "id": "6b1ce64a57e4163d36abd161",
+        "name": "Claire Customer",
+        "isOnline": false
+      },
+      "conversationId": null,
+      "images": [],
+      "createdAt": "2026-12-12T06:14:34.370Z"
+    },
+    {
+      "id": "6b1d088757e4163d36abd1a3",
+      "kind": "annual_recurring",
+      "urgency": "high",
+      "title": "Water tank",
+      "category": "Certified plumbers",
+      "description": "Annual inspection of the attic water tank",
+      "targetInspectionDate": "2027-06-15T00:00:00.000Z",
+      "distanceKm": 0.4,
+      "customer": {
+        "id": "6b1d088557e4163d36abd198",
+        "name": "Claire Customer",
+        "isOnline": false
+      },
+      "conversationId": null,
+      "images": [
+        "http://localhost:9000/belwork-private/asset_image/6b1d088557e4163d36abd198/24eb3d51-3bdc-4063-a229-aae2d6182021.png?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Content-Sha256=UNSIGNED-PAYLOAD&X-Amz-Credential=belwork%2F20261212%2Fus-east-1%2Fs3%2Faws4_request&X-Amz-Date=20261212T084039Z&X-Amz-Expires=300&X-Amz-Signature=1cdb500a72031bd84c9f0b95e6fd3a483d4e3edba25ca652b76d9ec689706ef0&X-Amz-SignedHeaders=host&x-amz-checksum-mode=ENABLED&x-id=GetObject"
+      ],
+      "createdAt": "2026-12-12T08:40:39.302Z"
+    }
+  ],
+  "meta": {
+    "page": 1,
+    "limit": 10,
+    "total": 2,
+    "totalPages": 1
+  }
+}

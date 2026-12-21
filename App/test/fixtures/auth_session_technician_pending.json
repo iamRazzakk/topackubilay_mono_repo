@@ -1,0 +1,19 @@
+{
+  "token": "test-access-token",
+  "refreshToken": "test-refresh-token",
+  "user": {
+    "id": "6b1d088657e4163d36abd199",
+    "name": "Tom Technician",
+    "email": "fx.tech.mxk605wf@example.com",
+    "role": "technician",
+    "status": "pending",
+    "language": "en",
+    "rating": {
+      "average": 0,
+      "count": 0
+    },
+    "biometricEnabled": false,
+    "mustChangePassword": false,
+    "createdAt": "2026-12-12T08:40:38.164Z"
+  }
+}

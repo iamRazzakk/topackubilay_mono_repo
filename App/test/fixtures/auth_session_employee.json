@@ -1,0 +1,23 @@
+{
+  "token": "test-access-token",
+  "refreshToken": "test-refresh-token",
+  "user": {
+    "id": "6b1d088b57e4163d36abd1cb",
+    "name": "Jan Peeters",
+    "email": "fx.employee.mxk605wf@example.com",
+    "phone": "+32 470 00 00 01",
+    "role": "employee",
+    "status": "active",
+    "companyId": "6b1d088957e4163d36abd1c9",
+    "skill": "Electrician",
+    "note": "",
+    "language": "en",
+    "rating": {
+      "average": 0,
+      "count": 0
+    },
+    "biometricEnabled": false,
+    "mustChangePassword": true,
+    "createdAt": "2026-12-12T08:40:43.037Z"
+  }
+}

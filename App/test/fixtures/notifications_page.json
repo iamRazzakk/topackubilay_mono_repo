@@ -1,0 +1,94 @@
+{
+  "items": [
+    {
+      "id": "6b1d088957e4163d36abd1c0",
+      "type": "review.received",
+      "title": "You received a new review",
+      "body": "3-star review for \"Water tank inspection & seal\"",
+      "data": {
+        "reviewId": "6b1d088957e4163d36abd1bf",
+        "jobId": "6b1d088757e4163d36abd1ac"
+      },
+      "isRead": false,
+      "createdAt": "2026-12-12T08:40:41.346Z"
+    },
+    {
+      "id": "6b1d088857e4163d36abd1b4",
+      "type": "job.completed",
+      "title": "Job completed",
+      "body": "Water tank inspection & seal: The payment has been released. Take a moment to leave a review.",
+      "data": {
+        "jobId": "6b1d088757e4163d36abd1ac",
+        "status": "COMPLETED"
+      },
+      "isRead": false,
+      "createdAt": "2026-12-12T08:40:40.951Z"
+    },
+    {
+      "id": "6b1d088857e4163d36abd1b0",
+      "type": "job.evidence_submitted",
+      "title": "Work completed",
+      "body": "Water tank inspection & seal: The technician submitted evidence of the finished work. Review it and release the payment.",
+      "data": {
+        "jobId": "6b1d088757e4163d36abd1ac",
+        "status": "EVIDENCE_SUBMITTED"
+      },
+      "isRead": false,
+      "createdAt": "2026-12-12T08:40:40.856Z"
+    },
+    {
+      "id": "6b1d088857e4163d36abd1ae",
+      "type": "job.in_progress",
+      "title": "Work in progress",
+      "body": "Water tank inspection & seal: Your technician is working on the job.",
+      "data": {
+        "jobId": "6b1d088757e4163d36abd1ac",
+        "status": "IN_PROGRESS"
+      },
+      "isRead": false,
+      "createdAt": "2026-12-12T08:40:40.831Z"
+    },
+    {
+      "id": "6b1d0888218b80707e033f2b",
+      "type": "job.payment_succeeded",
+      "title": "Payment received",
+      "body": "Your payment for \"Water tank inspection & seal\" is safely held in escrow until you approve the work.",
+      "data": {
+        "jobId": "6b1d088757e4163d36abd1ac"
+      },
+      "isRead": false,
+      "createdAt": "2026-12-12T08:40:40.679Z"
+    },
+    {
+      "id": "6b1d088757e4163d36abd1ab",
+      "type": "quotation.received",
+      "title": "New quotation received",
+      "body": "Water tank inspection & seal · €487.60",
+      "data": {
+        "conversationId": "6b1d088757e4163d36abd1a4",
+        "messageId": "6b1d088757e4163d36abd1aa"
+      },
+      "isRead": false,
+      "createdAt": "2026-12-12T08:40:39.544Z"
+    },
+    {
+      "id": "6b1d088757e4163d36abd1a8",
+      "type": "chat.message",
+      "title": "Tom Technician",
+      "body": "Sure, I will send you a quotation.",
+      "data": {
+        "conversationId": "6b1d088757e4163d36abd1a4",
+        "messageId": "6b1d088757e4163d36abd1a7"
+      },
+      "isRead": false,
+      "createdAt": "2026-12-12T08:40:39.493Z"
+    }
+  ],
+  "meta": {
+    "page": 1,
+    "limit": 10,
+    "total": 7,
+    "totalPages": 1
+  },
+  "unreadCount": 7
+}

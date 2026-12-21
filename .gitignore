@@ -1,0 +1,29 @@
+# ---------- Dependencies / build ----------
+node_modules/
+dist/
+build/
+coverage/
+
+# ---------- Secrets & environment ----------
+.env
+.env.*
+!.env.example
+!dashboard/.env.production
+*.jks
+*.keystore
+*.p12
+*.pem
+
+# ---------- IDE ----------
+.idea/
+.vscode/*
+!.vscode/extensions.json
+!.vscode/settings.json
+
+# ---------- OS / logs ----------
+.DS_Store
+Thumbs.db
+*.log
+
+# ---------- Claude Code (personal settings) ----------
+.claude/settings.local.json

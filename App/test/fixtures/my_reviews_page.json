@@ -1,0 +1,28 @@
+{
+  "items": [
+    {
+      "id": "6b1d088957e4163d36abd1bf",
+      "code": "RV-00004",
+      "rating": 3,
+      "text": "Slow to reply",
+      "author": {
+        "id": "6b1d088657e4163d36abd199",
+        "name": "Tom Technician"
+      },
+      "createdAt": "2026-12-12T08:40:41.325Z",
+      "status": "visible",
+      "appeal": {
+        "id": "6b1d088957e4163d36abd1c1",
+        "code": "APP-00002",
+        "status": "open",
+        "category": "false_review"
+      }
+    }
+  ],
+  "meta": {
+    "page": 1,
+    "limit": 10,
+    "total": 1,
+    "totalPages": 1
+  }
+}

@@ -1,0 +1,26 @@
+<svg width="300" height="90" viewBox="0 0 300 90" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <g transform="translate(0, 0)">
+    <!-- Outer Hexagon Frame -->
+    <path d="M45 5 L82 25 L82 65 L45 85 L8 65 L8 25 Z" stroke="#981A24" stroke-width="7.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+
+    <!-- House Roof inside top -->
+    <path d="M45 18 L67 31 L67 37 L23 37 L23 31 Z" stroke="#981A24" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+    <rect x="39" y="24" width="4" height="4" rx="0.5" fill="#981A24"/>
+    <rect x="47" y="24" width="4" height="4" rx="0.5" fill="#981A24"/>
+    <rect x="39" y="30" width="4" height="4" rx="0.5" fill="#981A24"/>
+    <rect x="47" y="30" width="4" height="4" rx="0.5" fill="#981A24"/>
+
+    <!-- Handshake in bottom half -->
+    <path d="M64 45 L46 63 C43.5 65.5 39.5 65.5 37 63 L30 56" stroke="#981A24" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+    <path d="M25 55 L43 73 C45.5 75.5 49.5 75.5 52 73 L62 63" stroke="#981A24" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+    <path d="M38 52 L49 63" stroke="#981A24" stroke-width="3" stroke-linecap="round"/>
+    <path d="M43 47 L54 58" stroke="#981A24" stroke-width="3" stroke-linecap="round"/>
+    <path d="M48 42 L59 53" stroke="#981A24" stroke-width="3" stroke-linecap="round"/>
+  </g>
+
+  <!-- Belwork Text -->
+  <text x="96" y="52" font-family="Arial, sans-serif" font-size="44" font-weight="bold" fill="#981A24">Belwork</text>
+
+  <!-- Tagline Text -->
+  <text x="98" y="68" font-family="Arial, sans-serif" font-size="8.5" font-weight="600" fill="#981A24" letter-spacing="1.5">CONNECTING SKILLS. BUILDING TRUST.</text>
+</svg>

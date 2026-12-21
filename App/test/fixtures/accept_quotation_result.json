@@ -1,0 +1,65 @@
+{
+  "job": {
+    "id": "6b1d088757e4163d36abd1ac",
+    "code": "JOB-2026-000002",
+    "title": "Water tank inspection & seal",
+    "category": "Certified plumbers",
+    "description": "Inspection and resealing",
+    "address": "Grand-Place 1, Brussels",
+    "status": "AWAITING_PAYMENT",
+    "contractor": {
+      "type": "technician",
+      "id": "6b1d088657e4163d36abd199",
+      "name": "Tom Technician"
+    },
+    "customer": {
+      "id": "6b1d088557e4163d36abd198",
+      "name": "Claire Customer"
+    },
+    "amount": 487.6,
+    "amounts": {
+      "subtotal": 460,
+      "vat": 27.6,
+      "total": 487.6,
+      "currency": "EUR"
+    },
+    "tracker": [
+      {
+        "key": "quotation_approved",
+        "title": "Quotation Approved & Signed",
+        "isCompleted": true
+      },
+      {
+        "key": "deposit_paid",
+        "title": "Deposit Paid to Mobile Escrow",
+        "isCompleted": false
+      },
+      {
+        "key": "task_done",
+        "title": "Task done",
+        "isCompleted": false
+      },
+      {
+        "key": "evidence",
+        "title": "Evidence",
+        "isCompleted": false
+      },
+      {
+        "key": "release_validation",
+        "title": "Customer Release Validation",
+        "isCompleted": false
+      }
+    ],
+    "evidence": [],
+    "revisions": [],
+    "quotationId": "6b1d088757e4163d36abd1a9",
+    "conversationId": "6b1d088757e4163d36abd1a4",
+    "assetId": "6b1d088757e4163d36abd1a3",
+    "invoiceAvailable": false,
+    "canReview": false,
+    "createdAt": "2026-12-12T08:40:39.664Z",
+    "updatedAt": "2026-12-12T08:40:39.664Z"
+  },
+  "payment": null,
+  "paymentError": "Payment could not be started. Try again from the job."
+}

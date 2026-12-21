@@ -1,0 +1,62 @@
+// ignore: deprecated_member_use
+import 'package:flutter/material.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:get/get.dart';
+import 'package:get_storage/get_storage.dart';
+import 'package:google_fonts/google_fonts.dart';
+
+import 'app/bindings/initial_binding.dart';
+import 'app/routes/app_pages.dart';
+import 'app/routes/app_routes.dart';
+import 'core/constants/app_strings.dart';
+import 'core/constants/storage_keys.dart';
+import 'core/services/storage_service.dart';
+import 'core/theme/app_theme.dart';
+
+Future<void> main() async {
+  WidgetsFlutterBinding.ensureInitialized();
+  // Optimize ImageCache size for smooth 60+ FPS scrolling without memory spikes
+  PaintingBinding.instance.imageCache.maximumSizeBytes = 100 * 1024 * 1024;
+  PaintingBinding.instance.imageCache.maximumSize = 100;
+  // Poppins ships in assets/google_fonts/, so never download fonts at runtime
+  // (a late font swap re-lays out every visible Text and causes jank).
+  GoogleFonts.config.allowRuntimeFetching = false;
+  await GetStorage.init();
+  await Get.putAsync<StorageService>(() => StorageService().init(), permanent: true);
+  runApp(const App());
+}
+
+class App extends StatelessWidget {
+  const App({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return ScreenUtilInit(
+      designSize: const Size(375, 812),
+      minTextAdapt: true,
+      builder: (_, _) => GestureDetector(
+        onTap: () {
+          FocusManager.instance.primaryFocus?.unfocus();
+        },
+        child: GetMaterialApp(
+          title: AppStrings.appName,
+          debugShowCheckedModeBanner: false,
+          theme: AppTheme.light,
+          darkTheme: AppTheme.dark,
+          themeMode: _savedThemeMode(),
+          initialBinding: InitialBinding(),
+          initialRoute: Routes.SPLASH,
+          getPages: AppPages.pages,
+          unknownRoute: AppPages.notFoundPage,
+          defaultTransition: Transition.cupertino,
+        ),
+      ),
+    );
+  }
+
+  ThemeMode _savedThemeMode() {
+    final isDark = GetStorage().read<bool>(StorageKeys.themeMode);
+    if (isDark == null) return ThemeMode.light;
+    return isDark ? ThemeMode.dark : ThemeMode.light;
+  }
+}

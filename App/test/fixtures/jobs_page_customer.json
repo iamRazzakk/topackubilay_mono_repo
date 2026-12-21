@@ -1,0 +1,82 @@
+{
+  "items": [
+    {
+      "id": "6b1d088757e4163d36abd1ac",
+      "code": "JOB-2026-000002",
+      "title": "Water tank inspection & seal",
+      "category": "Certified plumbers",
+      "description": "Inspection and resealing",
+      "address": "Grand-Place 1, Brussels",
+      "status": "COMPLETED",
+      "contractor": {
+        "type": "technician",
+        "id": "6b1d088657e4163d36abd199",
+        "name": "Tom Technician"
+      },
+      "customer": {
+        "id": "6b1d088557e4163d36abd198",
+        "name": "Claire Customer"
+      },
+      "amount": 487.6,
+      "amounts": {
+        "subtotal": 460,
+        "vat": 27.6,
+        "total": 487.6,
+        "currency": "EUR"
+      },
+      "tracker": [
+        {
+          "key": "quotation_approved",
+          "title": "Quotation Approved & Signed",
+          "isCompleted": true
+        },
+        {
+          "key": "deposit_paid",
+          "title": "Deposit Paid to Mobile Escrow",
+          "isCompleted": true
+        },
+        {
+          "key": "task_done",
+          "title": "Task done",
+          "isCompleted": true
+        },
+        {
+          "key": "evidence",
+          "title": "Evidence",
+          "isCompleted": true
+        },
+        {
+          "key": "release_validation",
+          "title": "Customer Release Validation",
+          "isCompleted": true
+        }
+      ],
+      "evidence": [
+        {
+          "id": "6b1d088857e4163d36abd1af",
+          "note": "Seal replaced",
+          "summary": "Tank inspected, inlet seal replaced",
+          "photos": [],
+          "submittedAt": "2026-12-12T08:40:40.845Z"
+        }
+      ],
+      "revisions": [],
+      "quotationId": "6b1d088757e4163d36abd1a9",
+      "conversationId": "6b1d088757e4163d36abd1a4",
+      "assetId": "6b1d088757e4163d36abd1a3",
+      "startedAt": "2026-12-12T08:40:40.817Z",
+      "evidenceSubmittedAt": "2026-12-12T08:40:40.846Z",
+      "completedAt": "2026-12-12T08:40:40.890Z",
+      "invoiceAvailable": true,
+      "canReview": true,
+      "createdAt": "2026-12-12T08:40:39.664Z",
+      "updatedAt": "2026-12-12T08:40:41.009Z"
+    }
+  ],
+  "meta": {
+    "page": 1,
+    "limit": 10,
+    "total": 1,
+    "totalPages": 1
+  }
+}

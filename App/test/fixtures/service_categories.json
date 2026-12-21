@@ -1,0 +1,50 @@
+[
+  {
+    "id": "6b1ce60fc082ac8fe161fe58",
+    "name": "Certified plumbers",
+    "startingRate": 65,
+    "sortOrder": 0,
+    "isActive": true
+  },
+  {
+    "id": "6b1ce64557e4163d36abd156",
+    "name": "E2E Category mxk0s9n1",
+    "sortOrder": 0,
+    "isActive": true
+  },
+  {
+    "id": "6b1ce60fc082ac8fe161fe59",
+    "name": "Electricians",
+    "startingRate": 65,
+    "sortOrder": 1,
+    "isActive": true
+  },
+  {
+    "id": "6b1ce60fc082ac8fe161fe5a",
+    "name": "Boiler & heating",
+    "startingRate": 70,
+    "sortOrder": 2,
+    "isActive": true
+  },
+  {
+    "id": "6b1ce60fc082ac8fe161fe5b",
+    "name": "Roof & masonry",
+    "startingRate": 75,
+    "sortOrder": 3,
+    "isActive": true
+  },
+  {
+    "id": "6b1ce60fc082ac8fe161fe5c",
+    "name": "Air conditioning",
+    "startingRate": 70,
+    "sortOrder": 4,
+    "isActive": true
+  },
+  {
+    "id": "6b1ce60fc082ac8fe161fe5d",
+    "name": "Carpentry",
+    "startingRate": 60,
+    "sortOrder": 5,
+    "isActive": true
+  }
+]

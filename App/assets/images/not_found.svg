@@ -1,0 +1,17 @@
+<svg width="340" height="180" viewBox="0 0 340 180" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <filter id="shadow" x="-10%" y="-10%" width="130%" height="130%">
+      <feDropShadow dx="3" dy="8" stdDeviation="4" flood-color="#981A24" flood-opacity="0.3"/>
+    </filter>
+  </defs>
+
+  <!-- 404 Text -->
+  <g filter="url(#shadow)">
+    <!-- First 4 -->
+    <text x="30" y="140" font-family="'Poppins', 'Arial Black', sans-serif" font-size="130" font-weight="900" fill="#E53855">4</text>
+    <!-- 0 -->
+    <text x="125" y="140" font-family="'Poppins', 'Arial Black', sans-serif" font-size="130" font-weight="900" fill="#E53855">0</text>
+    <!-- Second 4 -->
+    <text x="225" y="140" font-family="'Poppins', 'Arial Black', sans-serif" font-size="130" font-weight="900" fill="#E53855">4</text>
+  </g>
+</svg>

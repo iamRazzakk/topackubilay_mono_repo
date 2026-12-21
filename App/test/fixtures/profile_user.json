@@ -1,0 +1,17 @@
+{
+  "id": "6b1d088557e4163d36abd198",
+  "name": "Claire Customer",
+  "email": "fx.customer.mxk605wf@example.com",
+  "phone": "+32 470 11 22 33",
+  "address": "Grand-Place 1, Brussels",
+  "role": "customer",
+  "status": "active",
+  "language": "en",
+  "rating": {
+    "average": 0,
+    "count": 0
+  },
+  "biometricEnabled": false,
+  "mustChangePassword": false,
+  "createdAt": "2026-12-12T08:40:37.616Z"
+}

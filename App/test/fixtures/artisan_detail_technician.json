@@ -1,0 +1,38 @@
+{
+  "id": "6b1d088657e4163d36abd199",
+  "type": "technician",
+  "name": "Tom Technician",
+  "email": "fx.tech.mxk605wf@example.com",
+  "category": "Certified plumbers",
+  "categories": [
+    {
+      "id": "6b1ce60fc082ac8fe161fe58",
+      "name": "Certified plumbers"
+    }
+  ],
+  "rating": {
+    "average": 0,
+    "count": 0
+  },
+  "priceFrom": 65,
+  "isVerified": true,
+  "openHour": "08:00",
+  "closeHour": "18:00",
+  "dispatchZoneKm": 30,
+  "inQueue": 0,
+  "projectsCompleted": 0,
+  "services": [
+    {
+      "id": "6b1d088657e4163d36abd19c",
+      "name": "Plumbing",
+      "price": 65,
+      "level": "regular"
+    },
+    {
+      "id": "6b1d088657e4163d36abd19e",
+      "name": "Plumbing",
+      "price": 165,
+      "level": "emergency"
+    }
+  ]
+}

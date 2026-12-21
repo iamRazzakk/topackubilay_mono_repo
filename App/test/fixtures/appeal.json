@@ -1,0 +1,13 @@
+{
+  "id": "6b1d088957e4163d36abd1c1",
+  "code": "APP-00002",
+  "category": "false_review",
+  "description": "I replied within the hour",
+  "status": "open",
+  "review": {
+    "code": "RV-00004",
+    "rating": 3,
+    "text": "Slow to reply"
+  },
+  "createdAt": "2026-12-12T08:40:41.375Z"
+}

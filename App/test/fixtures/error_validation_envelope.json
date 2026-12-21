@@ -1,0 +1,15 @@
+{
+  "success": false,
+  "message": "Enter a valid email address",
+  "data": null,
+  "errors": [
+    {
+      "field": "email",
+      "message": "Enter a valid email address"
+    },
+    {
+      "field": "password",
+      "message": "Password is required"
+    }
+  ]
+}

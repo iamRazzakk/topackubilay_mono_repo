@@ -1,0 +1,13 @@
+{
+  "id": "6b1d088757e4163d36abd1a4",
+  "title": "Water tank",
+  "category": "Certified plumbers",
+  "assetId": "6b1d088757e4163d36abd1a3",
+  "unreadCount": 0,
+  "updatedAt": "2026-12-12T08:40:39.406Z",
+  "counterpart": {
+    "type": "customer",
+    "id": "6b1d088557e4163d36abd198",
+    "name": "Claire Customer"
+  }
+}

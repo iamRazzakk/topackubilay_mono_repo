@@ -1,0 +1,58 @@
+{
+  "user": {
+    "id": "6b1d088657e4163d36abd199",
+    "name": "Tom Technician",
+    "email": "fx.tech.mxk605wf@example.com",
+    "role": "technician",
+    "status": "active",
+    "language": "en",
+    "rating": {
+      "average": 0,
+      "count": 0
+    },
+    "biometricEnabled": false,
+    "mustChangePassword": false,
+    "createdAt": "2026-12-12T08:40:38.164Z"
+  },
+  "profile": {
+    "vatNumber": "BE 0123.456.789",
+    "cbeDocument": null,
+    "verificationStatus": "active",
+    "categories": [
+      {
+        "id": "6b1ce60fc082ac8fe161fe58",
+        "name": "Certified plumbers"
+      }
+    ],
+    "services": [
+      {
+        "id": "6b1d088657e4163d36abd19c",
+        "name": "Plumbing",
+        "categoryId": "6b1ce60fc082ac8fe161fe58",
+        "price": 65,
+        "level": "regular"
+      },
+      {
+        "id": "6b1d088657e4163d36abd19e",
+        "name": "Plumbing",
+        "categoryId": "6b1ce60fc082ac8fe161fe58",
+        "price": 165,
+        "level": "emergency"
+      }
+    ],
+    "openHour": "08:00",
+    "closeHour": "18:00",
+    "dispatchZoneKm": 30,
+    "routeOpportunitiesEnabled": true,
+    "location": {
+      "latitude": 50.8503,
+      "longitude": 4.3517
+    },
+    "payoutsEnabled": false,
+    "rating": {
+      "average": 0,
+      "count": 0
+    },
+    "completedJobs": 0
+  }
+}

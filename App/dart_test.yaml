@@ -1,0 +1,3 @@
+tags:
+  # Contract tests against a running backend; skipped unless LIVE_API is set.
+  live:

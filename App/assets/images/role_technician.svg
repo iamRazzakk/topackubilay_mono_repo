@@ -1,0 +1,16 @@
+<svg width="120" height="120" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <!-- Uniform/Apron -->
+  <path d="M25 105 C25 80, 40 70, 60 70 C80 70, 95 80, 95 105 Z" fill="#1D4ED8"/>
+  <!-- Inner shirt -->
+  <path d="M48 70 L72 70 L68 95 L52 95 Z" fill="#2563EB"/>
+  <!-- Badge -->
+  <rect x="70" y="80" width="12" height="8" rx="1.5" fill="#FACC15"/>
+  <!-- Neck -->
+  <rect x="52" y="58" width="16" height="18" rx="4" fill="#FED7AA"/>
+  <!-- Head -->
+  <circle cx="60" cy="45" r="22" fill="#FED7AA"/>
+  <!-- Cap (Red) -->
+  <path d="M36 38 C36 24, 84 24, 84 38 Z" fill="#DC2626"/>
+  <!-- Cap Visor -->
+  <path d="M30 38 C30 38, 45 32, 70 38 Z" stroke="#DC2626" stroke-width="4" stroke-linecap="round" fill="#DC2626"/>
+</svg>

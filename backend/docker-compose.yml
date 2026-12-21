@@ -1,0 +1,110 @@
+# Local / staging stack. Production runs the same image on an orchestrator
+# with managed MongoDB (Atlas) and Redis; see docs/HLD.md §9.
+name: belwork
+
+x-app: &app
+  build: .
+  image: belwork-backend:local
+  env_file: .env
+  depends_on:
+    mongo: { condition: service_healthy }
+    redis: { condition: service_healthy }
+    minio: { condition: service_healthy }
+  restart: unless-stopped
+
+services:
+  api:
+    <<: *app
+    environment:
+      SERVICE_NAME: belwork-api
+      MONGODB_URI: mongodb://mongo:27017/belwork?replicaSet=rs0
+      REDIS_URL: redis://redis:6379
+      SMTP_HOST: mailpit
+      SMTP_PORT: "1025"
+      S3_ENDPOINT: http://minio:9000
+    ports: ["${API_HOST_PORT:-5000}:5000"]
+    healthcheck:
+      test: ["CMD", "wget", "-qO-", "http://localhost:5000/health/ready"]
+      interval: 15s
+      timeout: 5s
+      retries: 5
+
+  worker:
+    <<: *app
+    command: ["node", "dist/worker.js"]
+    environment:
+      SERVICE_NAME: belwork-worker
+      MONGODB_URI: mongodb://mongo:27017/belwork?replicaSet=rs0
+      REDIS_URL: redis://redis:6379
+      SMTP_HOST: mailpit
+      SMTP_PORT: "1025"
+      S3_ENDPOINT: http://minio:9000
+    # Scale with: docker compose up -d --scale worker=3
+
+  mongo:
+    image: mongo:8
+    # Single-node replica set: needed for multi-document transactions (escrow ledger).
+    command: ["--replSet", "rs0", "--bind_ip_all"]
+    ports: ["${MONGO_HOST_PORT:-27017}:27017"]
+    volumes: [mongo-data:/data/db]
+    healthcheck:
+      test:
+        - CMD
+        - mongosh
+        - --quiet
+        - --eval
+        - "try { rs.status().ok } catch (e) { rs.initiate({ _id: 'rs0', members: [{ _id: 0, host: 'mongo:27017' }] }).ok }"
+      interval: 10s
+      timeout: 10s
+      retries: 10
+      start_period: 20s
+
+  redis:
+    image: redis:7-alpine
+    # AOF persistence so queued jobs survive a restart; noeviction is required by BullMQ.
+    command: ["redis-server", "--appendonly", "yes", "--maxmemory-policy", "noeviction"]
+    ports: ["${REDIS_HOST_PORT:-6379}:6379"]
+    volumes: [redis-data:/data]
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  minio:
+    # S3-compatible object storage for local dev (RustFS, MinIO-compatible API).
+    # Production uses S3 / Cloudflare R2 through the same S3_* variables.
+    image: rustfs/rustfs:latest
+    command: ["server", "/data"]
+    environment:
+      RUSTFS_ACCESS_KEY: ${S3_ACCESS_KEY:-belwork}
+      RUSTFS_SECRET_KEY: ${S3_SECRET_KEY:-belwork-secret}
+      RUSTFS_ADDRESS: ":9000"
+      RUSTFS_CONSOLE_ENABLE: "true"
+    ports: ["${MINIO_HOST_PORT:-9000}:9000", "9001:9001"]
+    volumes: [minio-data:/data]
+    healthcheck:
+      test: ["CMD", "curl", "-fsS", "http://localhost:9000/health"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+      start_period: 10s
+
+  mailpit:
+    # Dev SMTP inbox: every email sent by the worker shows up at http://localhost:8025
+    image: axllent/mailpit:latest
+    ports: ["8025:8025", "1025:1025"]
+
+  # Forwards Stripe test-mode webhooks to the API. Start with: docker compose --profile stripe up
+  stripe-cli:
+    image: stripe/stripe-cli:latest
+    profiles: [stripe]
+    command: ["listen", "--forward-to", "api:5000/api/v1/webhooks/stripe"]
+    environment:
+      STRIPE_API_KEY: ${STRIPE_SECRET_KEY}
+    depends_on: [api]
+
+volumes:
+  minio-data:
+  mongo-data:
+  redis-data:

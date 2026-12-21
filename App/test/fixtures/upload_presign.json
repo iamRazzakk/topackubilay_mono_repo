@@ -1,0 +1,11 @@
+{
+  "url": "http://localhost:9000/belwork-private/asset_image/6b1d088557e4163d36abd198/24eb3d51-3bdc-4063-a229-aae2d6182021.png?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Content-Sha256=UNSIGNED-PAYLOAD&X-Amz-Credential=belwork%2F20261212%2Fus-east-1%2Fs3%2Faws4_request&X-Amz-Date=20261212T084039Z&X-Amz-Expires=300&X-Amz-Signature=f82873ee1384cc040614f5344ffd565b9ffbe411e3ecf216d5aca38e9e0f8088&X-Amz-SignedHeaders=host&x-amz-checksum-crc32=AAAAAA%3D%3D&x-amz-sdk-checksum-algorithm=CRC32&x-id=PutObject",
+  "key": "asset_image/6b1d088557e4163d36abd198/24eb3d51-3bdc-4063-a229-aae2d6182021.png",
+  "expiresIn": 300,
+  "method": "PUT",
+  "headers": {
+    "Content-Type": "image/png"
+  },
+  "fileName": "tank.png",
+  "visibility": "private"
+}

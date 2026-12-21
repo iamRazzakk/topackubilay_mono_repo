@@ -1,0 +1,39 @@
+[
+  {
+    "id": "6b1ce60fc082ac8fe161fe5e",
+    "packageId": "free-customer",
+    "name": "Free Tier",
+    "price": 0,
+    "currency": "EUR",
+    "audience": "customer",
+    "interval": "monthly",
+    "durationMonths": 1,
+    "features": [
+      "1 message per 24 hours",
+      "1 call per 24 hours",
+      "Register up to 3 assets"
+    ],
+    "isActive": true,
+    "activeUsers": 0,
+    "activeUserAvatars": []
+  },
+  {
+    "id": "6b1ce60fc082ac8fe161fe5f",
+    "packageId": "premium-customer",
+    "name": "Premium Tier",
+    "price": 4.99,
+    "currency": "EUR",
+    "audience": "customer",
+    "interval": "monthly",
+    "durationMonths": 1,
+    "features": [
+      "Unlimited messages",
+      "Unlimited assets",
+      "Priority support",
+      "Annual inspection reminders"
+    ],
+    "isActive": true,
+    "activeUsers": 0,
+    "activeUserAvatars": []
+  }
+]
