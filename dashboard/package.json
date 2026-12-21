@@ -11,7 +11,8 @@
     "build": "tsc -b && vite build",
     "lint": "oxlint",
     "preview": "vite preview",
-    "start": "vite preview"
+    "start": "vite preview",
+    "deploy": "npm run build && pm2 startOrReload ecosystem.config.cjs && pm2 save"
   },
   "dependencies": {
     "@hookform/resolvers": "^7.0.9",
