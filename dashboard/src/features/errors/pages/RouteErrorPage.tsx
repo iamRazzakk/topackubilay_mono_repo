@@ -16,6 +16,12 @@ export default function RouteErrorPage() {
       <div className="max-w-md">
         <h1 className="text-2xl font-semibold">{isStaleChunk ? 'Update available' : 'Unexpected error'}</h1>
         <p className="mt-2 text-slate-500 dark:text-slate-400">{message}</p>
+        {error instanceof Error && !isStaleChunk && (
+          <details className="mt-4 text-left text-xs text-slate-500">
+            <summary className="cursor-pointer text-center">Technical details</summary>
+            <pre className="mt-2 overflow-x-auto rounded-lg bg-slate-100 p-3 whitespace-pre-wrap dark:bg-slate-900">{error.message}</pre>
+          </details>
+        )}
         <div className="mt-6 flex justify-center gap-3">
           <button
             type="button"
