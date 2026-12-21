@@ -42,7 +42,8 @@ class EditProfileController extends GetxController {
   String? validateFullName(String? value) => Validators.fullName(value);
   String? validatePhone(String? value) => Validators.phone(value);
 
-  String? validateBio(String? value) => (value ?? '').length > 500 ? 'Use at most 500 characters' : null;
+  String? validateBio(String? value) =>
+      (value ?? '').length > 500 ? 'Use at most 500 characters' : null;
 
   Future<void> changeAvatar({required bool fromCamera}) async {
     final file = await _picker.pick(fromCamera: fromCamera);
@@ -81,7 +82,11 @@ class EditProfileController extends GetxController {
       Get.back();
       Helpers.showSuccess('Profile updated');
     } on ApiException catch (error) {
-      if (error.fieldErrors.isNotEmpty) fieldErrors.assignAll(error.fieldErrors);
+      if (error.fieldErrors.isNotEmpty) {
+        fieldErrors
+          ..clear()
+          ..addAll(error.fieldErrors);
+      }
       Helpers.showApiError(error);
     } finally {
       isSaving.value = false;

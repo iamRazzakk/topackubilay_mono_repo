@@ -22,8 +22,12 @@ class ArtisanDetailsController extends GetxController {
   final Rxn<ArtisanDetail> detail = Rxn<ArtisanDetail>();
   final RxBool isStartingChat = false.obs;
 
-  late final PagedList<ReviewModel> reviews = PagedList((page) => _reviews.forTarget(type, id, page: page));
-  late final PagedList<ArtisanProject> projects = PagedList((page) => _artisans.projects(type, id, page: page));
+  late final PagedList<ReviewModel> reviews = PagedList(
+    (page) => _reviews.forTarget(type, id, page: page),
+  );
+  late final PagedList<ArtisanProject> projects = PagedList(
+    (page) => _artisans.projects(type, id, page: page),
+  );
 
   bool get isCompany => type == 'company';
 
@@ -51,7 +55,8 @@ class ArtisanDetailsController extends GetxController {
     }, silent: refresh);
   }
 
-  void openProject(ArtisanProject project) => Get.toNamed(Routes.OLD_PROJECT_DETAILS, arguments: {'project': project});
+  void openProject(ArtisanProject project) =>
+      Get.toNamed(Routes.OLD_PROJECT_DETAILS, arguments: {'project': project});
 
   Future<void> startChat() async {
     if (isStartingChat.value || id.isEmpty) return;

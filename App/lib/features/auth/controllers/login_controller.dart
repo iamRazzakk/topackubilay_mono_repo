@@ -36,13 +36,18 @@ class LoginController extends GetxController {
     isLoading.value = true;
     try {
       final email = emailController.text.trim();
-      final session = await _auth.login(email: email, password: passwordController.text);
+      final session = await _auth.login(
+        email: email,
+        password: passwordController.text,
+      );
       await _storage.saveRememberedEmail(rememberMe.value ? email : null);
       await _session.start(session);
       passwordController.clear();
       AuthFlow.goHome(session.user);
     } on ApiException catch (error) {
-      fieldErrors.assignAll(error.fieldErrors);
+      fieldErrors
+        ..clear()
+        ..addAll(error.fieldErrors);
       if (error.fieldErrors.isEmpty) Helpers.showApiError(error);
     } finally {
       isLoading.value = false;

@@ -29,9 +29,9 @@ class SubsidyController extends GetxController {
   }
 
   Future<void> load({bool refresh = false}) => state.run(() async {
-        grants.assignAll(await _catalog.grants(region: region.value));
-        return grants.isEmpty;
-      }, silent: refresh);
+    grants.assignAll(await _catalog.grants(region: region.value));
+    return grants.isEmpty;
+  }, silent: refresh);
 
   void selectRegion(String? value) {
     if (region.value == value) return;

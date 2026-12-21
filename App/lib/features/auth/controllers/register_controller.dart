@@ -15,7 +15,13 @@ import '../../../data/repositories/upload_repository.dart';
 
 /// Choose role + sign up (technicians add VAT and the CBE document).
 class RegisterController extends GetxController {
-  RegisterController(this._auth, this._session, this._storage, this._uploads, this._technicians);
+  RegisterController(
+    this._auth,
+    this._session,
+    this._storage,
+    this._uploads,
+    this._technicians,
+  );
 
   final AuthRepository _auth;
   final SessionService _session;
@@ -30,6 +36,7 @@ class RegisterController extends GetxController {
   final vatController = TextEditingController();
   final passwordController = TextEditingController();
   final confirmController = TextEditingController();
+
   /// Picked CBE document (name + bytes).
   final RxnString cbeFileName = RxnString();
   List<int>? _cbeBytes;
@@ -44,7 +51,10 @@ class RegisterController extends GetxController {
   void continueWithRole() => Get.toNamed(Routes.REGISTER);
 
   Future<void> pickCbe() async {
-    final files = await FilePicker.pickFiles(type: FileType.custom, allowedExtensions: const ['pdf', 'jpg', 'jpeg', 'png']);
+    final files = await FilePicker.pickFiles(
+      type: FileType.custom,
+      allowedExtensions: const ['pdf', 'jpg', 'jpeg', 'png'],
+    );
     if (files.isEmpty) return;
     final file = files.first;
     final List<int> bytes;
@@ -83,7 +93,9 @@ class RegisterController extends GetxController {
       if (isTechnician) await _uploadCbe();
       AuthFlow.goHome(session.user);
     } on ApiException catch (error) {
-      fieldErrors.assignAll(error.fieldErrors);
+      fieldErrors
+        ..clear()
+        ..addAll(error.fieldErrors);
       if (error.fieldErrors.isEmpty) Helpers.showApiError(error);
     } finally {
       isLoading.value = false;
@@ -94,10 +106,19 @@ class RegisterController extends GetxController {
   Future<void> _uploadCbe() async {
     final name = cbeFileName.value!;
     try {
-      final uploaded = await _uploads.upload(purpose: UploadPurpose.cbeDocument, bytes: _cbeBytes!, fileName: name);
-      await _technicians.updateVerification(cbeDocumentKey: uploaded.key, cbeDocumentName: name);
+      final uploaded = await _uploads.upload(
+        purpose: UploadPurpose.cbeDocument,
+        bytes: _cbeBytes!,
+        fileName: name,
+      );
+      await _technicians.updateVerification(
+        cbeDocumentKey: uploaded.key,
+        cbeDocumentName: name,
+      );
     } on ApiException catch (error) {
-      Helpers.showError('Account created, but the CBE document could not be uploaded: ${error.message}');
+      Helpers.showError(
+        'Account created, but the CBE document could not be uploaded: ${error.message}',
+      );
     }
   }
 

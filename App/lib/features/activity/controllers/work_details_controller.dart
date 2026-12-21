@@ -44,7 +44,9 @@ class WorkDetailsController extends GetxController {
     load();
     _jobSub = _socket.onJobUpdated.listen((payload) {
       final updated = asMapOrNull(payload['job']);
-      final id = updated != null ? asString(updated['id']) : asString(payload['jobId']);
+      final id = updated != null
+          ? asString(updated['id'])
+          : asString(payload['jobId']);
       if (id == jobId) load(refresh: true);
     });
   }
@@ -56,9 +58,9 @@ class WorkDetailsController extends GetxController {
   }
 
   Future<void> load({bool refresh = false}) => state.run(() async {
-        job.value = await _jobs.get(jobId);
-        return false;
-      }, silent: refresh);
+    job.value = await _jobs.get(jobId);
+    return false;
+  }, silent: refresh);
 
   Future<void> pay() async {
     final current = job.value;
@@ -76,7 +78,8 @@ class WorkDetailsController extends GetxController {
   Future<void> cancel() async {
     final confirmed = await showConfirmDialog(
       title: 'Cancel this job?',
-      message: 'The job will be cancelled and the provider notified. This cannot be undone.',
+      message:
+          'The job will be cancelled and the provider notified. This cannot be undone.',
       confirmLabel: 'Cancel job',
       cancelLabel: 'Keep',
       destructive: true,
@@ -120,7 +123,10 @@ class WorkDetailsController extends GetxController {
   }
 
   Future<void> reviewEvidence() async {
-    final result = await Get.toNamed(Routes.TASK_EVIDENCE, arguments: {'jobId': jobId});
+    final result = await Get.toNamed(
+      Routes.TASK_EVIDENCE,
+      arguments: {'jobId': jobId},
+    );
     if (result == true) await load(refresh: true);
   }
 
@@ -128,9 +134,12 @@ class WorkDetailsController extends GetxController {
     final current = job.value;
     final conversationId = current?.conversationId;
     if (current == null || conversationId == null) return;
-    Get.toNamed(Routes.CHAT_CONVERSATION, arguments: {
-      'conversationId': conversationId,
-      'title': current.contractor?.name ?? current.title,
-    });
+    Get.toNamed(
+      Routes.CHAT_CONVERSATION,
+      arguments: {
+        'conversationId': conversationId,
+        'title': current.contractor?.name ?? current.title,
+      },
+    );
   }
 }

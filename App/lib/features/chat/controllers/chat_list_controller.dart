@@ -16,7 +16,9 @@ class ChatListController extends GetxController {
   final SocketService _socket = Get.find<SocketService>();
   final SessionService _session = Get.find<SessionService>();
 
-  late final PagedList<ConversationModel> conversations = PagedList((page) => _chat.conversations(page: page));
+  late final PagedList<ConversationModel> conversations = PagedList(
+    (page) => _chat.conversations(page: page),
+  );
 
   StreamSubscription<JsonMap>? _messageSub;
   Worker? _itemsWorker;
@@ -29,7 +31,10 @@ class ChatListController extends GetxController {
   void onInit() {
     super.onInit();
     // `message:new` is only sent to conversation rooms, so the list joins every loaded conversation.
-    _itemsWorker = ever<List<ConversationModel>>(conversations.items, (_) => _joinLoaded());
+    _itemsWorker = ever<List<ConversationModel>>(
+      conversations.items,
+      (_) => _joinLoaded(),
+    );
     _messageSub = _socket.onMessageNew.listen(_onMessageNew);
     conversations.refresh();
   }
@@ -38,7 +43,9 @@ class ChatListController extends GetxController {
 
   void _joinLoaded() {
     for (final conversation in conversations.items) {
-      if (_joined.add(conversation.id)) _socket.joinConversation(conversation.id);
+      if (_joined.add(conversation.id)) {
+        _socket.joinConversation(conversation.id);
+      }
     }
   }
 
@@ -46,19 +53,27 @@ class ChatListController extends GetxController {
     final messageJson = asMapOrNull(payload['message']);
     if (messageJson == null) return;
     final message = MessageModel.fromJson(messageJson);
-    final conversationId = asString(payload['conversationId'], message.conversationId);
+    final conversationId = asString(
+      payload['conversationId'],
+      message.conversationId,
+    );
     final items = conversations.items;
-    final index = items.indexWhere((conversation) => conversation.id == conversationId);
+    final index = items.indexWhere(
+      (conversation) => conversation.id == conversationId,
+    );
     if (index == -1) {
       conversations.refresh(silent: true);
       return;
     }
     final current = items[index];
-    final countsAsUnread = message.senderId != _myId && _openConversationId != conversationId;
+    final countsAsUnread =
+        message.senderId != _myId && _openConversationId != conversationId;
     final updated = current.copyWith(
       lastMessageText: previewOf(message),
       lastMessageAt: message.createdAt ?? DateTime.now(),
-      unreadCount: countsAsUnread ? current.unreadCount + 1 : current.unreadCount,
+      unreadCount: countsAsUnread
+          ? current.unreadCount + 1
+          : current.unreadCount,
     );
     items
       ..removeAt(index)
@@ -68,21 +83,35 @@ class ChatListController extends GetxController {
   static String previewOf(MessageModel message) {
     final text = message.text?.trim() ?? '';
     if (text.isNotEmpty) return text;
-    if (message.quotation != null) return 'Quotation: ${message.quotation!.title}';
-    if (message.attachments.isNotEmpty) return message.attachments.first.isImage ? 'Photo' : 'Attachment';
+    if (message.quotation != null) {
+      return 'Quotation: ${message.quotation!.title}';
+    }
+    if (message.attachments.isNotEmpty) {
+      return message.attachments.first.isImage ? 'Photo' : 'Attachment';
+    }
     return '';
   }
 
   void _clearUnread(String conversationId) {
-    final index = conversations.items.indexWhere((conversation) => conversation.id == conversationId);
+    final index = conversations.items.indexWhere(
+      (conversation) => conversation.id == conversationId,
+    );
     if (index == -1 || conversations.items[index].unreadCount == 0) return;
-    conversations.items[index] = conversations.items[index].copyWith(unreadCount: 0);
+    conversations.items[index] = conversations.items[index].copyWith(
+      unreadCount: 0,
+    );
   }
 
   Future<void> open(ConversationModel conversation) async {
     _openConversationId = conversation.id;
     _clearUnread(conversation.id);
-    await Get.toNamed(Routes.CHAT_CONVERSATION, arguments: {'conversationId': conversation.id, 'title': conversation.counterpart.name});
+    await Get.toNamed(
+      Routes.CHAT_CONVERSATION,
+      arguments: {
+        'conversationId': conversation.id,
+        'title': conversation.counterpart.name,
+      },
+    );
     _openConversationId = null;
     _clearUnread(conversation.id);
     // The conversation screen leaves the room on close; keep listening for the list.

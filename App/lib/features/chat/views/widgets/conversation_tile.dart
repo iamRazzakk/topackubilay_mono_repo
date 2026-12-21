@@ -7,7 +7,11 @@ import '../../../../core/widgets/app_network_image.dart';
 import '../../../../data/models/chat_models.dart';
 
 class ConversationTile extends StatelessWidget {
-  const ConversationTile({super.key, required this.conversation, required this.onTap});
+  const ConversationTile({
+    super.key,
+    required this.conversation,
+    required this.onTap,
+  });
 
   final ConversationModel conversation;
   final VoidCallback onTap;
@@ -18,9 +22,13 @@ class ConversationTile extends StatelessWidget {
     final hasUnread = unread > 0;
     final subtitle = [
       if (conversation.title.isNotEmpty) conversation.title,
-      if ((conversation.category ?? '').isNotEmpty && conversation.category != conversation.title) conversation.category!,
+      if ((conversation.category ?? '').isNotEmpty &&
+          conversation.category != conversation.title)
+        conversation.category!,
     ].join(' · ');
-    final last = (conversation.lastMessageText ?? '').isEmpty ? 'No messages yet' : conversation.lastMessageText!;
+    final last = (conversation.lastMessageText ?? '').isEmpty
+        ? 'No messages yet'
+        : conversation.lastMessageText!;
 
     return Material(
       color: AppColors.surface,
@@ -38,7 +46,11 @@ class ConversationTile extends StatelessWidget {
             children: [
               Stack(
                 children: [
-                  AppAvatar(url: conversation.counterpart.avatar, name: conversation.counterpart.name, size: 48.r),
+                  AppAvatar(
+                    url: conversation.counterpart.avatar,
+                    name: conversation.counterpart.name,
+                    size: 48.r,
+                  ),
                   if (conversation.counterpart.isOnline)
                     Positioned(
                       right: 1,
@@ -49,7 +61,10 @@ class ConversationTile extends StatelessWidget {
                         decoration: BoxDecoration(
                           color: AppColors.success,
                           shape: BoxShape.circle,
-                          border: Border.all(color: AppColors.surface, width: 2),
+                          border: Border.all(
+                            color: AppColors.surface,
+                            width: 2,
+                          ),
                         ),
                       ),
                     ),
@@ -67,16 +82,27 @@ class ConversationTile extends StatelessWidget {
                             conversation.counterpart.name,
                             maxLines: 1,
                             overflow: TextOverflow.ellipsis,
-                            style: TextStyle(fontSize: 15.sp, fontWeight: FontWeight.w600, color: AppColors.textPrimary),
+                            style: TextStyle(
+                              fontSize: 15.sp,
+                              fontWeight: FontWeight.w600,
+                              color: AppColors.textPrimary,
+                            ),
                           ),
                         ),
                         SizedBox(width: 8.w),
                         Text(
-                          Formatters.chatTime(conversation.lastMessageAt ?? conversation.updatedAt),
+                          Formatters.chatTime(
+                            conversation.lastMessageAt ??
+                                conversation.updatedAt,
+                          ),
                           style: TextStyle(
                             fontSize: 11.sp,
-                            color: hasUnread ? AppColors.primary : AppColors.textMuted,
-                            fontWeight: hasUnread ? FontWeight.w600 : FontWeight.w400,
+                            color: hasUnread
+                                ? AppColors.primary
+                                : AppColors.textMuted,
+                            fontWeight: hasUnread
+                                ? FontWeight.w600
+                                : FontWeight.w400,
                           ),
                         ),
                       ],
@@ -87,7 +113,11 @@ class ConversationTile extends StatelessWidget {
                         subtitle,
                         maxLines: 1,
                         overflow: TextOverflow.ellipsis,
-                        style: TextStyle(fontSize: 12.sp, color: AppColors.primary, fontWeight: FontWeight.w500),
+                        style: TextStyle(
+                          fontSize: 12.sp,
+                          color: AppColors.primary,
+                          fontWeight: FontWeight.w500,
+                        ),
                       ),
                     ],
                     SizedBox(height: 4.h),
@@ -100,8 +130,12 @@ class ConversationTile extends StatelessWidget {
                             overflow: TextOverflow.ellipsis,
                             style: TextStyle(
                               fontSize: 13.sp,
-                              color: hasUnread ? AppColors.textPrimary : AppColors.textSecondary,
-                              fontWeight: hasUnread ? FontWeight.w600 : FontWeight.w400,
+                              color: hasUnread
+                                  ? AppColors.textPrimary
+                                  : AppColors.textSecondary,
+                              fontWeight: hasUnread
+                                  ? FontWeight.w600
+                                  : FontWeight.w400,
                             ),
                           ),
                         ),
@@ -109,12 +143,22 @@ class ConversationTile extends StatelessWidget {
                           SizedBox(width: 8.w),
                           Container(
                             constraints: BoxConstraints(minWidth: 20.r),
-                            padding: EdgeInsets.symmetric(horizontal: 6.w, vertical: 2.h),
-                            decoration: BoxDecoration(color: AppColors.primary, borderRadius: BorderRadius.circular(10.r)),
+                            padding: EdgeInsets.symmetric(
+                              horizontal: 6.w,
+                              vertical: 2.h,
+                            ),
+                            decoration: BoxDecoration(
+                              color: AppColors.primary,
+                              borderRadius: BorderRadius.circular(10.r),
+                            ),
                             child: Text(
                               unread > 99 ? '99+' : '$unread',
                               textAlign: TextAlign.center,
-                              style: TextStyle(fontSize: 11.sp, color: Colors.white, fontWeight: FontWeight.w600),
+                              style: TextStyle(
+                                fontSize: 11.sp,
+                                color: Colors.white,
+                                fontWeight: FontWeight.w600,
+                              ),
                             ),
                           ),
                         ],

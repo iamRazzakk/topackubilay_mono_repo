@@ -32,16 +32,20 @@ class PasswordController extends GetxController {
     forced = args is Map && args['forced'] == true;
   }
 
-  String? validateCurrentPassword(String? value) => Validators.required(value, 'Current password');
+  String? validateCurrentPassword(String? value) =>
+      Validators.required(value, 'Current password');
 
   String? validatePassword(String? value) {
     final error = Validators.password(value);
     if (error != null) return error;
-    if (value == currentController.text) return 'Choose a password different from the current one';
+    if (value == currentController.text) {
+      return 'Choose a password different from the current one';
+    }
     return null;
   }
 
-  String? validateConfirmPassword(String? value) => Validators.confirmPassword(value, newController.text);
+  String? validateConfirmPassword(String? value) =>
+      Validators.confirmPassword(value, newController.text);
 
   Future<void> submit() async {
     Helpers.hideKeyboard();
@@ -53,12 +57,19 @@ class PasswordController extends GetxController {
         currentPassword: currentController.text,
         newPassword: newController.text,
       );
-      await _storage.saveTokens(accessToken: session.token, refreshToken: session.refreshToken);
+      await _storage.saveTokens(
+        accessToken: session.token,
+        refreshToken: session.refreshToken,
+      );
       await _session.updateUser(session.user);
       Get.back();
       Helpers.showSuccess('Your password has been changed');
     } on ApiException catch (error) {
-      if (error.fieldErrors.isNotEmpty) fieldErrors.assignAll(error.fieldErrors);
+      if (error.fieldErrors.isNotEmpty) {
+        fieldErrors
+          ..clear()
+          ..addAll(error.fieldErrors);
+      }
       Helpers.showApiError(error);
     } finally {
       isSaving.value = false;

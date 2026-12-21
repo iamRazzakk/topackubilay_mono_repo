@@ -16,25 +16,32 @@ class ChatListView extends GetView<ChatListController> {
 
   @override
   Widget build(BuildContext context) => Scaffold(
-        backgroundColor: AppColors.background,
-        appBar: AppBar(
-          title: Text('Messages', style: TextStyle(fontSize: 18.sp, fontWeight: FontWeight.w600)),
-          centerTitle: false,
-          automaticallyImplyLeading: false,
-        ),
-        body: PagedListView<ConversationModel>(
-          list: controller.conversations,
-          padding: EdgeInsets.fromLTRB(16.w, 8.h, 16.w, 24.h),
-          separator: SizedBox(height: 10.h),
-          skeleton: ListSkeleton(count: 7, itemHeight: 76, padding: EdgeInsets.fromLTRB(16.w, 8.h, 16.w, 24.h)),
-          empty: const EmptyState(
-            title: 'No conversations yet',
-            message: 'Your chats with customers and technicians will appear here.',
-          ),
-          itemBuilder: (_, conversation, _) => ConversationTile(
-            conversation: conversation,
-            onTap: () => controller.open(conversation),
-          ),
-        ),
-      );
+    backgroundColor: AppColors.background,
+    appBar: AppBar(
+      title: Text(
+        'Messages',
+        style: TextStyle(fontSize: 18.sp, fontWeight: FontWeight.w600),
+      ),
+      centerTitle: false,
+      automaticallyImplyLeading: false,
+    ),
+    body: PagedListView<ConversationModel>(
+      list: controller.conversations,
+      padding: EdgeInsets.fromLTRB(16.w, 8.h, 16.w, 24.h),
+      separator: SizedBox(height: 10.h),
+      skeleton: ListSkeleton(
+        count: 7,
+        itemHeight: 76,
+        padding: EdgeInsets.fromLTRB(16.w, 8.h, 16.w, 24.h),
+      ),
+      empty: const EmptyState(
+        title: 'No conversations yet',
+        message: 'Your chats with customers and technicians will appear here.',
+      ),
+      itemBuilder: (_, conversation, _) => ConversationTile(
+        conversation: conversation,
+        onTap: () => controller.open(conversation),
+      ),
+    ),
+  );
 }

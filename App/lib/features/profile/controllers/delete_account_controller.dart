@@ -19,14 +19,16 @@ class DeleteAccountController extends GetxController {
   final RxBool isConfirmed = false.obs;
   final RxBool isDeleting = false.obs;
 
-  void onConfirmChanged(String value) => isConfirmed.value = value.trim() == confirmWord;
+  void onConfirmChanged(String value) =>
+      isConfirmed.value = value.trim() == confirmWord;
 
   Future<void> deleteAccount() async {
     if (!isConfirmed.value) return;
     Helpers.hideKeyboard();
     final confirmed = await showConfirmDialog(
       title: 'Delete account?',
-      message: 'This cannot be undone. Your account and personal data will be permanently removed.',
+      message:
+          'This cannot be undone. Your account and personal data will be permanently removed.',
       confirmLabel: 'Delete',
       destructive: true,
     );

@@ -46,52 +46,72 @@ class _ReviewDialogState extends State<ReviewDialog> {
 
   @override
   Widget build(BuildContext context) => AlertDialog(
-        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16.r)),
-        title: Text('Rate the work', style: TextStyle(fontSize: 17.sp, fontWeight: FontWeight.w600)),
-        content: Form(
-          key: _formKey,
-          autovalidateMode: AutovalidateMode.onUserInteraction,
-          child: Column(
-            mainAxisSize: MainAxisSize.min,
+    shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16.r)),
+    title: Text(
+      'Rate the work',
+      style: TextStyle(fontSize: 17.sp, fontWeight: FontWeight.w600),
+    ),
+    content: Form(
+      key: _formKey,
+      autovalidateMode: AutovalidateMode.onUserInteraction,
+      child: Column(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          Row(
+            mainAxisAlignment: MainAxisAlignment.center,
             children: [
-              Row(
-                mainAxisAlignment: MainAxisAlignment.center,
-                children: [
-                  for (var star = 1; star <= 5; star++)
-                    IconButton(
-                      onPressed: _saving ? null : () => setState(() {
-                            _rating = star;
-                            _showRatingError = false;
-                          }),
-                      icon: Icon(
-                        star <= _rating ? Icons.star_rounded : Icons.star_outline_rounded,
-                        color: AppColors.star,
-                        size: 32.sp,
-                      ),
-                    ),
-                ],
-              ),
-              if (_showRatingError)
-                Text('Choose a rating', style: TextStyle(fontSize: 12.sp, color: AppColors.danger)),
-              SizedBox(height: 8.h),
-              TextFormField(
-                controller: _text,
-                maxLines: 4,
-                maxLength: 1000,
-                enabled: !_saving,
-                decoration: const InputDecoration(hintText: 'Tell others about your experience (optional)'),
-              ),
+              for (var star = 1; star <= 5; star++)
+                IconButton(
+                  onPressed: _saving
+                      ? null
+                      : () => setState(() {
+                          _rating = star;
+                          _showRatingError = false;
+                        }),
+                  icon: Icon(
+                    star <= _rating
+                        ? Icons.star_rounded
+                        : Icons.star_outline_rounded,
+                    color: AppColors.star,
+                    size: 32.sp,
+                  ),
+                ),
             ],
           ),
-        ),
-        actions: _saving
-            ? [const Padding(padding: EdgeInsets.all(8), child: AppLoader(size: 22))]
-            : [
-                TextButton(onPressed: Get.back, child: const Text('Cancel')),
-                TextButton(
-                  onPressed: _submit,
-                  child: const Text('Submit', style: TextStyle(fontWeight: FontWeight.w600)),
-                ),
-              ],
-      );
+          if (_showRatingError)
+            Text(
+              'Choose a rating',
+              style: TextStyle(fontSize: 12.sp, color: AppColors.danger),
+            ),
+          SizedBox(height: 8.h),
+          TextFormField(
+            controller: _text,
+            maxLines: 4,
+            maxLength: 1000,
+            enabled: !_saving,
+            decoration: const InputDecoration(
+              hintText: 'Tell others about your experience (optional)',
+            ),
+          ),
+        ],
+      ),
+    ),
+    actions: _saving
+        ? [
+            const Padding(
+              padding: EdgeInsets.all(8),
+              child: AppLoader(size: 22),
+            ),
+          ]
+        : [
+            TextButton(onPressed: Get.back, child: const Text('Cancel')),
+            TextButton(
+              onPressed: _submit,
+              child: const Text(
+                'Submit',
+                style: TextStyle(fontWeight: FontWeight.w600),
+              ),
+            ),
+          ],
+  );
 }

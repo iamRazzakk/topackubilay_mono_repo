@@ -63,7 +63,11 @@ class ChatController extends GetxController {
   final TextEditingController quoteParts = TextEditingController();
   final TextEditingController quoteMaterial = TextEditingController();
   final RxInt quoteVat = 21.obs;
-  final Rx<QuotationDraft> quoteDraft = const QuotationDraft(laborHours: 0, hourlyRate: 0, vatRate: 21).obs;
+  final Rx<QuotationDraft> quoteDraft = const QuotationDraft(
+    laborHours: 0,
+    hourlyRate: 0,
+    vatRate: 21,
+  ).obs;
   final RxBool isSendingQuote = false.obs;
 
   final List<StreamSubscription<JsonMap>> _subscriptions = [];
@@ -76,7 +80,8 @@ class ChatController extends GetxController {
   bool get isCustomer => _session.isCustomer;
   bool isMine(MessageModel message) => message.senderId == myId;
 
-  String get headerTitle => conversation.value?.counterpart.name ?? fallbackTitle.value;
+  String get headerTitle =>
+      conversation.value?.counterpart.name ?? fallbackTitle.value;
 
   @override
   void onInit() {
@@ -113,12 +118,12 @@ class ChatController extends GetxController {
   }
 
   Future<void> load({bool refresh = false}) => state.run(() async {
-        final page = await _chat.messages(conversationId);
-        messages.assignAll(page.items);
-        hasMore.value = page.hasMore;
-        _markRead();
-        return false;
-      }, silent: refresh);
+    final page = await _chat.messages(conversationId);
+    messages.assignAll(page.items);
+    hasMore.value = page.hasMore;
+    _markRead();
+    return false;
+  }, silent: refresh);
 
   void _onScroll() {
     if (!scrollController.hasClients) return;
@@ -127,12 +132,22 @@ class ChatController extends GetxController {
   }
 
   Future<void> loadOlder() async {
-    if (!hasMore.value || isLoadingOlder.value || messages.isEmpty || !state.isSuccess) return;
+    if (!hasMore.value ||
+        isLoadingOlder.value ||
+        messages.isEmpty ||
+        !state.isSuccess) {
+      return;
+    }
     isLoadingOlder.value = true;
     try {
-      final page = await _chat.messages(conversationId, before: messages.last.id);
+      final page = await _chat.messages(
+        conversationId,
+        before: messages.last.id,
+      );
       final known = messages.map((message) => message.id).toSet();
-      messages.addAll(page.items.where((message) => !known.contains(message.id)));
+      messages.addAll(
+        page.items.where((message) => !known.contains(message.id)),
+      );
       hasMore.value = page.hasMore;
     } on ApiException catch (error) {
       Helpers.showApiError(error);
@@ -189,7 +204,9 @@ class ChatController extends GetxController {
     final readerSide = asString(payload['side']);
     for (var i = 0; i < messages.length; i++) {
       final message = messages[i];
-      if (!message.isRead && message.sender != readerSide && message.sender != 'system') {
+      if (!message.isRead &&
+          message.sender != readerSide &&
+          message.sender != 'system') {
         messages[i] = message.copyWith(isRead: true);
       }
     }
@@ -202,8 +219,12 @@ class ChatController extends GetxController {
   }
 
   void _replaceQuotation(QuotationModel quotation) {
-    final index = messages.indexWhere((message) => message.quotation?.id == quotation.id);
-    if (index != -1) messages[index] = messages[index].copyWith(quotation: quotation);
+    final index = messages.indexWhere(
+      (message) => message.quotation?.id == quotation.id,
+    );
+    if (index != -1) {
+      messages[index] = messages[index].copyWith(quotation: quotation);
+    }
   }
 
   void _onTyping(JsonMap payload) {
@@ -212,7 +233,12 @@ class ChatController extends GetxController {
     final typing = asBool(payload['isTyping']);
     otherIsTyping.value = typing;
     _otherTypingTimeout?.cancel();
-    if (typing) _otherTypingTimeout = Timer(const Duration(seconds: 6), () => otherIsTyping.value = false);
+    if (typing) {
+      _otherTypingTimeout = Timer(
+        const Duration(seconds: 6),
+        () => otherIsTyping.value = false,
+      );
+    }
   }
 
   void _onTextChanged() {
@@ -280,7 +306,11 @@ class ChatController extends GetxController {
 
   void _scrollToBottom() {
     if (!scrollController.hasClients) return;
-    scrollController.animateTo(0, duration: const Duration(milliseconds: 250), curve: Curves.easeOut);
+    scrollController.animateTo(
+      0,
+      duration: const Duration(milliseconds: 250),
+      curve: Curves.easeOut,
+    );
   }
 
   Future<void> openAttachment(MessageAttachment attachment) async {
@@ -293,9 +323,11 @@ class ChatController extends GetxController {
   // ---------------------------------------------------------------------------
   // Quotation actions
 
-  bool canDecide(MessageModel message) => isCustomer && !isMine(message) && (message.quotation?.isOpen ?? false);
+  bool canDecide(MessageModel message) =>
+      isCustomer && !isMine(message) && (message.quotation?.isOpen ?? false);
 
-  bool canWithdraw(MessageModel message) => isTechnician && isMine(message) && (message.quotation?.isOpen ?? false);
+  bool canWithdraw(MessageModel message) =>
+      isTechnician && isMine(message) && (message.quotation?.isOpen ?? false);
 
   Future<void> acceptAndPay(QuotationModel quotation) async {
     if (busyQuotationId.value != null) return;
@@ -306,9 +338,13 @@ class ChatController extends GetxController {
       if (payment.isCompleted) {
         Helpers.showSuccess('Payment received. Your job is booked.');
       } else if (payment.isCancelled) {
-        Helpers.showInfo('Quotation accepted. You can finish the payment from your activity.');
+        Helpers.showInfo(
+          'Quotation accepted. You can finish the payment from your activity.',
+        );
       } else {
-        Helpers.showError(payment.message ?? 'Payment failed. Try again from your activity.');
+        Helpers.showError(
+          payment.message ?? 'Payment failed. Try again from your activity.',
+        );
       }
       await _syncLatest();
     } on ApiException catch (error) {
@@ -322,7 +358,8 @@ class ChatController extends GetxController {
     if (busyQuotationId.value != null) return;
     final confirmed = await showConfirmDialog(
       title: 'Decline quotation?',
-      message: 'The technician will be told that you declined "${quotation.title}".',
+      message:
+          'The technician will be told that you declined "${quotation.title}".',
       confirmLabel: 'Decline',
       destructive: true,
     );
@@ -343,7 +380,8 @@ class ChatController extends GetxController {
     if (busyQuotationId.value != null) return;
     final confirmed = await showConfirmDialog(
       title: 'Withdraw quotation?',
-      message: 'The customer will no longer be able to accept "${quotation.title}".',
+      message:
+          'The customer will no longer be able to accept "${quotation.title}".',
       confirmLabel: 'Withdraw',
       destructive: true,
     );
@@ -363,7 +401,14 @@ class ChatController extends GetxController {
   // Quotation form
 
   void resetQuoteForm() {
-    for (final field in [quoteTitle, quoteDescription, quoteHours, quoteRate, quoteParts, quoteMaterial]) {
+    for (final field in [
+      quoteTitle,
+      quoteDescription,
+      quoteHours,
+      quoteRate,
+      quoteParts,
+      quoteMaterial,
+    ]) {
       field.clear();
     }
     quoteVat.value = 21;
@@ -388,9 +433,12 @@ class ChatController extends GetxController {
   }
 
   String? validateTitle(String? value) => Validators.required(value, 'Title');
-  String? validateHours(String? value) => Validators.number(value, label: 'Labour hours', min: 0.25);
-  String? validateRate(String? value) => Validators.number(value, label: 'Hourly rate');
-  String? validateOptionalAmount(String? value) => Validators.number(value, label: 'Amount', isRequired: false);
+  String? validateHours(String? value) =>
+      Validators.number(value, label: 'Labour hours', min: 0.25);
+  String? validateRate(String? value) =>
+      Validators.number(value, label: 'Hourly rate');
+  String? validateOptionalAmount(String? value) =>
+      Validators.number(value, label: 'Amount', isRequired: false);
 
   Future<void> submitQuotation() async {
     if (isSendingQuote.value) return;
@@ -398,7 +446,10 @@ class ChatController extends GetxController {
     _updateDraft();
     isSendingQuote.value = true;
     try {
-      final message = await _chat.sendQuotation(conversationId, quoteDraft.value);
+      final message = await _chat.sendQuotation(
+        conversationId,
+        quoteDraft.value,
+      );
       _insert(message);
       Get.back<void>();
       Helpers.showSuccess('Quotation sent.');
@@ -418,7 +469,15 @@ class ChatController extends GetxController {
       subscription.cancel();
     }
     _socket.leaveConversation(conversationId);
-    for (final field in [textController, quoteTitle, quoteDescription, quoteHours, quoteRate, quoteParts, quoteMaterial]) {
+    for (final field in [
+      textController,
+      quoteTitle,
+      quoteDescription,
+      quoteHours,
+      quoteRate,
+      quoteParts,
+      quoteMaterial,
+    ]) {
       field.dispose();
     }
     scrollController.dispose();

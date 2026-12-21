@@ -21,7 +21,10 @@ class OldProjectDetailsView extends GetView<OldProjectDetailsController> {
       backgroundColor: AppColors.background,
       appBar: AppBar(title: const Text('Project details')),
       body: project == null
-          ? const EmptyState(title: 'Project not found', message: 'This project is no longer available.')
+          ? const EmptyState(
+              title: 'Project not found',
+              message: 'This project is no longer available.',
+            )
           : ListView(
               padding: EdgeInsets.fromLTRB(16.w, 8.h, 16.w, 24.h),
               children: [
@@ -33,18 +36,27 @@ class OldProjectDetailsView extends GetView<OldProjectDetailsController> {
                     Expanded(
                       child: Text(
                         project.title,
-                        style: TextStyle(fontSize: 18.sp, fontWeight: FontWeight.w700, color: AppColors.textPrimary),
+                        style: TextStyle(
+                          fontSize: 18.sp,
+                          fontWeight: FontWeight.w700,
+                          color: AppColors.textPrimary,
+                        ),
                       ),
                     ),
                     SizedBox(width: 8.w),
                     _StatusChip(status: project.status),
                   ],
                 ),
-                if (project.description != null && project.description!.trim().isNotEmpty) ...[
+                if (project.description != null &&
+                    project.description!.trim().isNotEmpty) ...[
                   SizedBox(height: 8.h),
                   Text(
                     project.description!,
-                    style: TextStyle(fontSize: 13.sp, height: 1.5, color: AppColors.textSecondary),
+                    style: TextStyle(
+                      fontSize: 13.sp,
+                      height: 1.5,
+                      color: AppColors.textSecondary,
+                    ),
                   ),
                 ],
                 SizedBox(height: 16.h),
@@ -53,13 +65,28 @@ class OldProjectDetailsView extends GetView<OldProjectDetailsController> {
                   decoration: artisanCardDecoration(),
                   child: Row(
                     children: [
-                      Expanded(child: _DateBlock(label: 'Start', value: project.startedAt)),
-                      Container(width: 1, height: 36.h, color: AppColors.border),
-                      Expanded(child: _DateBlock(label: 'End', value: project.completedAt)),
+                      Expanded(
+                        child: _DateBlock(
+                          label: 'Start',
+                          value: project.startedAt,
+                        ),
+                      ),
+                      Container(
+                        width: 1,
+                        height: 36.h,
+                        color: AppColors.border,
+                      ),
+                      Expanded(
+                        child: _DateBlock(
+                          label: 'End',
+                          value: project.completedAt,
+                        ),
+                      ),
                     ],
                   ),
                 ),
-                if (project.rating != null || (project.review?.trim().isNotEmpty ?? false)) ...[
+                if (project.rating != null ||
+                    (project.review?.trim().isNotEmpty ?? false)) ...[
                   SizedBox(height: 16.h),
                   Container(
                     padding: EdgeInsets.all(12.w),
@@ -69,7 +96,11 @@ class OldProjectDetailsView extends GetView<OldProjectDetailsController> {
                       children: [
                         Text(
                           'Customer review',
-                          style: TextStyle(fontSize: 14.sp, fontWeight: FontWeight.w700, color: AppColors.textPrimary),
+                          style: TextStyle(
+                            fontSize: 14.sp,
+                            fontWeight: FontWeight.w700,
+                            color: AppColors.textPrimary,
+                          ),
                         ),
                         if (project.rating != null) ...[
                           SizedBox(height: 6.h),
@@ -79,7 +110,10 @@ class OldProjectDetailsView extends GetView<OldProjectDetailsController> {
                               SizedBox(width: 6.w),
                               Text(
                                 Formatters.rating(project.rating),
-                                style: TextStyle(fontSize: 13.sp, fontWeight: FontWeight.w600),
+                                style: TextStyle(
+                                  fontSize: 13.sp,
+                                  fontWeight: FontWeight.w600,
+                                ),
                               ),
                             ],
                           ),
@@ -88,7 +122,11 @@ class OldProjectDetailsView extends GetView<OldProjectDetailsController> {
                           SizedBox(height: 8.h),
                           Text(
                             project.review!,
-                            style: TextStyle(fontSize: 13.sp, height: 1.5, color: AppColors.textSecondary),
+                            style: TextStyle(
+                              fontSize: 13.sp,
+                              height: 1.5,
+                              color: AppColors.textSecondary,
+                            ),
                           ),
                         ],
                       ],
@@ -108,33 +146,40 @@ class _Gallery extends StatelessWidget {
   final OldProjectDetailsController controller;
 
   void _openFullScreen(String url) => Get.dialog(
-        Dialog.fullscreen(
-          backgroundColor: Colors.black,
-          child: Stack(
-            children: [
-              Positioned.fill(
-                child: InteractiveViewer(child: AppNetworkImage(url: url, fit: BoxFit.contain)),
-              ),
-              Positioned(
-                top: 8,
-                right: 8,
-                child: SafeArea(
-                  child: IconButton(
-                    onPressed: Get.back,
-                    icon: const Icon(Icons.close_rounded, color: Colors.white),
-                  ),
-                ),
-              ),
-            ],
+    Dialog.fullscreen(
+      backgroundColor: Colors.black,
+      child: Stack(
+        children: [
+          Positioned.fill(
+            child: InteractiveViewer(
+              child: AppNetworkImage(url: url, fit: BoxFit.contain),
+            ),
           ),
-        ),
-      );
+          Positioned(
+            top: 8,
+            right: 8,
+            child: SafeArea(
+              child: IconButton(
+                onPressed: Get.back,
+                icon: const Icon(Icons.close_rounded, color: Colors.white),
+              ),
+            ),
+          ),
+        ],
+      ),
+    ),
+  );
 
   @override
   Widget build(BuildContext context) {
     final photos = project.photos;
     if (photos.isEmpty) {
-      return AppNetworkImage(url: null, width: double.infinity, height: 220.h, radius: 14.r);
+      return AppNetworkImage(
+        url: null,
+        width: double.infinity,
+        height: 220.h,
+        radius: 14.r,
+      );
     }
     return Column(
       children: [
@@ -147,7 +192,11 @@ class _Gallery extends StatelessWidget {
               onPageChanged: (index) => controller.photoIndex.value = index,
               itemBuilder: (_, index) => GestureDetector(
                 onTap: () => _openFullScreen(photos[index]),
-                child: AppNetworkImage(url: photos[index], width: double.infinity, height: 220.h),
+                child: AppNetworkImage(
+                  url: photos[index],
+                  width: double.infinity,
+                  height: 220.h,
+                ),
               ),
             ),
           ),
@@ -190,10 +239,17 @@ class _StatusChip extends StatelessWidget {
     final color = value == 'completed' ? AppColors.success : AppColors.warning;
     return Container(
       padding: EdgeInsets.symmetric(horizontal: 10.w, vertical: 4.h),
-      decoration: BoxDecoration(color: color.withValues(alpha: 0.12), borderRadius: BorderRadius.circular(20.r)),
+      decoration: BoxDecoration(
+        color: color.withValues(alpha: 0.12),
+        borderRadius: BorderRadius.circular(20.r),
+      ),
       child: Text(
         label[0].toUpperCase() + label.substring(1),
-        style: TextStyle(fontSize: 12.sp, fontWeight: FontWeight.w600, color: color),
+        style: TextStyle(
+          fontSize: 12.sp,
+          fontWeight: FontWeight.w600,
+          color: color,
+        ),
       ),
     );
   }
@@ -207,13 +263,20 @@ class _DateBlock extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => Column(
-        children: [
-          Text(label, style: TextStyle(fontSize: 12.sp, color: AppColors.textSecondary)),
-          SizedBox(height: 4.h),
-          Text(
-            Formatters.dateTime(value),
-            style: TextStyle(fontSize: 13.sp, fontWeight: FontWeight.w600, color: AppColors.textPrimary),
-          ),
-        ],
-      );
+    children: [
+      Text(
+        label,
+        style: TextStyle(fontSize: 12.sp, color: AppColors.textSecondary),
+      ),
+      SizedBox(height: 4.h),
+      Text(
+        Formatters.dateTime(value),
+        style: TextStyle(
+          fontSize: 13.sp,
+          fontWeight: FontWeight.w600,
+          color: AppColors.textPrimary,
+        ),
+      ),
+    ],
+  );
 }

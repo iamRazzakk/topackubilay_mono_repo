@@ -28,13 +28,21 @@ class ActivityController extends GetxController {
   static const filters = <ActivityFilter>[
     ActivityFilter('All', null),
     ActivityFilter('Awaiting payment', [JobStatus.awaitingPayment]),
-    ActivityFilter('In progress', [JobStatus.escrowFunded, JobStatus.assigned, JobStatus.inProgress, JobStatus.evidenceSubmitted]),
+    ActivityFilter('In progress', [
+      JobStatus.escrowFunded,
+      JobStatus.assigned,
+      JobStatus.inProgress,
+      JobStatus.evidenceSubmitted,
+    ]),
     ActivityFilter('Completed', [JobStatus.completed, JobStatus.paidOut]),
   ];
 
   final RxInt filterIndex = 0.obs;
   final RxnString payingJobId = RxnString();
-  late final PagedList<JobModel> jobs = PagedList((page) => _jobs.list(page: page, statuses: filters[filterIndex.value].statuses));
+  late final PagedList<JobModel> jobs = PagedList(
+    (page) =>
+        _jobs.list(page: page, statuses: filters[filterIndex.value].statuses),
+  );
   StreamSubscription<JsonMap>? _jobSub;
 
   @override

@@ -45,7 +45,10 @@ class NotificationsController extends GetxController {
   void _onLive(JsonMap payload) {
     final raw = asMapOrNull(payload['notification']) ?? payload;
     final notification = NotificationModel.fromJson(raw);
-    if (notification.id.isEmpty || list.items.any((n) => n.id == notification.id)) return;
+    if (notification.id.isEmpty ||
+        list.items.any((n) => n.id == notification.id)) {
+      return;
+    }
     list.prepend(notification);
     if (!notification.isRead) unreadCount.value++;
   }
@@ -55,7 +58,9 @@ class NotificationsController extends GetxController {
     isMarkingAll.value = true;
     try {
       await _repo.markRead();
-      list.items.assignAll(list.items.map((n) => n.isRead ? n : n.markedRead()));
+      list.items.assignAll(
+        list.items.map((n) => n.isRead ? n : n.markedRead()),
+      );
       unreadCount.value = 0;
     } on ApiException catch (error) {
       Helpers.showApiError(error);
@@ -83,16 +88,27 @@ class NotificationsController extends GetxController {
 
   Future<void> open(NotificationModel notification) async {
     if (!notification.isRead) {
-      list.replaceWhere((n) => n.id == notification.id, notification.markedRead());
+      list.replaceWhere(
+        (n) => n.id == notification.id,
+        notification.markedRead(),
+      );
       if (unreadCount.value > 0) unreadCount.value--;
-      unawaited(_repo.markRead(ids: [notification.id]).catchError((Object _) {}));
+      unawaited(
+        _repo.markRead(ids: [notification.id]).catchError((Object _) {}),
+      );
     }
     final jobId = notification.jobId;
     final conversationId = notification.conversationId;
     if (jobId != null && jobId.isNotEmpty) {
-      Get.toNamed(_session.isCustomer ? Routes.WORK_DETAILS : Routes.TECHNICIAN_EVIDENCE, arguments: {'jobId': jobId});
+      Get.toNamed(
+        _session.isCustomer ? Routes.WORK_DETAILS : Routes.TECHNICIAN_EVIDENCE,
+        arguments: {'jobId': jobId},
+      );
     } else if (conversationId != null && conversationId.isNotEmpty) {
-      Get.toNamed(Routes.CHAT_CONVERSATION, arguments: {'conversationId': conversationId});
+      Get.toNamed(
+        Routes.CHAT_CONVERSATION,
+        arguments: {'conversationId': conversationId},
+      );
     }
   }
 }

@@ -59,7 +59,9 @@ class ForgotPasswordController extends GetxController {
       Get.offAllNamed(Routes.LOGIN);
       Helpers.showSuccess('Password updated. Sign in with your new password.');
     } on ApiException catch (error) {
-      fieldErrors.assignAll(error.fieldErrors);
+      fieldErrors
+        ..clear()
+        ..addAll(error.fieldErrors);
       if (error.fieldErrors.isEmpty) Helpers.showApiError(error);
     } finally {
       isResetting.value = false;

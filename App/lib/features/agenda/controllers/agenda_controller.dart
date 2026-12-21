@@ -41,7 +41,10 @@ class AgendaController extends GetxController {
   final RxInt selected = 0.obs;
   final RxnString startingJobId = RxnString();
   late final List<PagedList<JobModel>> lists = [
-    for (final segment in segments) PagedList<JobModel>((page) => _jobs.list(page: page, statuses: segment.statuses)),
+    for (final segment in segments)
+      PagedList<JobModel>(
+        (page) => _jobs.list(page: page, statuses: segment.statuses),
+      ),
   ];
   final Set<int> _loaded = {};
   StreamSubscription<Object?>? _jobSub;
@@ -76,12 +79,15 @@ class AgendaController extends GetxController {
   }
 
   /// Silent refresh of every segment already opened (statuses move between tabs).
-  Future<void> refreshAll() => Future.wait([for (final index in _loaded) lists[index].refresh(silent: true)]);
+  Future<void> refreshAll() => Future.wait([
+    for (final index in _loaded) lists[index].refresh(silent: true),
+  ]);
 
   Future<void> startJob(JobModel job) async {
     final confirmed = await showConfirmDialog(
       title: 'Start job',
-      message: 'Start "${job.title}" now? The customer will be notified that work has begun.',
+      message:
+          'Start "${job.title}" now? The customer will be notified that work has begun.',
       confirmLabel: 'Start',
     );
     if (!confirmed) return;
@@ -99,14 +105,20 @@ class AgendaController extends GetxController {
   }
 
   Future<void> submitEvidence(JobModel job) async {
-    final result = await Get.toNamed(Routes.TECHNICIAN_EVIDENCE, arguments: {'jobId': job.id});
+    final result = await Get.toNamed(
+      Routes.TECHNICIAN_EVIDENCE,
+      arguments: {'jobId': job.id},
+    );
     if (result == true) await refreshAll();
   }
 
   void openChat(JobModel job) => Get.toNamed(
-        Routes.CHAT_CONVERSATION,
-        arguments: {'conversationId': job.conversationId, 'title': job.customer?.name ?? job.title},
-      );
+    Routes.CHAT_CONVERSATION,
+    arguments: {
+      'conversationId': job.conversationId,
+      'title': job.customer?.name ?? job.title,
+    },
+  );
 
   void openMap(JobModel job) => _links.openMap(address: job.address);
 }

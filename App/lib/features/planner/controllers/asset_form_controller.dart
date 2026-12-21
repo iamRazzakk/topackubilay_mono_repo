@@ -55,7 +55,8 @@ class AssetFormController extends GetxController {
   int get photoCount => existingKeys.length + newPhotos.length;
 
   /// Days in the chosen month (leap year, so 29 Feb is allowed).
-  int get daysInMonth => month.value == null ? 31 : DateTime(2000, month.value! + 1, 0).day;
+  int get daysInMonth =>
+      month.value == null ? 31 : DateTime(2000, month.value! + 1, 0).day;
 
   @override
   void onInit() {
@@ -65,7 +66,10 @@ class AssetFormController extends GetxController {
       final asset = args['asset'];
       if (asset is AssetModel) _fill(asset);
       final presetKind = args['kind'];
-      if (asset is! AssetModel && (presetKind == kindAnnual || presetKind == kindDispatch)) kind.value = presetKind as String;
+      if (asset is! AssetModel &&
+          (presetKind == kindAnnual || presetKind == kindDispatch)) {
+        kind.value = presetKind as String;
+      }
     }
     loadCategories();
   }
@@ -79,10 +83,16 @@ class AssetFormController extends GetxController {
     kind.value = asset.isDispatch ? kindDispatch : kindAnnual;
     month.value = asset.month;
     day.value = asset.day;
-    urgency.value = urgencies.contains(asset.urgency) ? asset.urgency : 'medium';
+    urgency.value = urgencies.contains(asset.urgency)
+        ? asset.urgency
+        : 'medium';
     existingKeys.assignAll(asset.imageKeys);
     // Only pair URLs with keys when both lists line up.
-    existingImages.assignAll(asset.images.length == asset.imageKeys.length ? asset.images : asset.imageKeys.map((_) => ''));
+    existingImages.assignAll(
+      asset.images.length == asset.imageKeys.length
+          ? asset.images
+          : asset.imageKeys.map((_) => ''),
+    );
   }
 
   @override
@@ -94,16 +104,24 @@ class AssetFormController extends GetxController {
   }
 
   Future<void> loadCategories() => categoriesState.run(() async {
-        final result = await _catalog.categories();
-        categories.assignAll(result.where((category) => category.isActive || category.id == categoryId.value));
-        return false;
-      });
+    final result = await _catalog.categories();
+    categories.assignAll(
+      result.where(
+        (category) => category.isActive || category.id == categoryId.value,
+      ),
+    );
+    return false;
+  });
 
   // Validators
-  String? validateName(String? value) => Validators.required(value, 'Asset name');
-  String? validateCategory(ServiceCategoryModel? value) => value == null ? 'Choose a category' : null;
-  String? validateMonth(int? value) => isAnnual && value == null ? 'Choose a month' : null;
-  String? validateDay(int? value) => isAnnual && value == null ? 'Choose a day' : null;
+  String? validateName(String? value) =>
+      Validators.required(value, 'Asset name');
+  String? validateCategory(ServiceCategoryModel? value) =>
+      value == null ? 'Choose a category' : null;
+  String? validateMonth(int? value) =>
+      isAnnual && value == null ? 'Choose a month' : null;
+  String? validateDay(int? value) =>
+      isAnnual && value == null ? 'Choose a day' : null;
 
   void setKind(String value) => kind.value = value;
 
@@ -161,7 +179,11 @@ class AssetFormController extends GetxController {
         await _assets.create(draft);
       }
       Get.back(result: true);
-      Helpers.showSuccess(isEditing ? 'Asset updated.' : 'Asset added. Providers near you can now send offers.');
+      Helpers.showSuccess(
+        isEditing
+            ? 'Asset updated.'
+            : 'Asset added. Providers near you can now send offers.',
+      );
     } on ApiException catch (error) {
       for (final field in ['name', 'description', 'address']) {
         final message = error.fieldError(field);

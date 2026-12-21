@@ -17,7 +17,9 @@ class RegisterView extends GetView<RegisterController> {
     final technician = controller.isTechnician;
     return AuthScaffold(
       title: 'Create an account',
-      subtitle: technician ? 'Technician account — reviewed by our team before activation' : 'Customer account',
+      subtitle: technician
+          ? 'Technician account — reviewed by our team before activation'
+          : 'Customer account',
       showBack: true,
       showLogo: false,
       children: [
@@ -62,8 +64,14 @@ class RegisterView extends GetView<RegisterController> {
                     errorText: errors['vatNumber'],
                   ),
                   SizedBox(height: 14.h),
-                  Text('CBE security requirement',
-                      style: TextStyle(fontSize: 13.sp, fontWeight: FontWeight.w500, color: AppColors.textSecondary)),
+                  Text(
+                    'CBE security requirement',
+                    style: TextStyle(
+                      fontSize: 13.sp,
+                      fontWeight: FontWeight.w500,
+                      color: AppColors.textSecondary,
+                    ),
+                  ),
                   SizedBox(height: 6.h),
                   InkWell(
                     onTap: controller.pickCbe,
@@ -72,18 +80,25 @@ class RegisterView extends GetView<RegisterController> {
                       padding: EdgeInsets.all(14.w),
                       decoration: BoxDecoration(
                         borderRadius: BorderRadius.circular(12.r),
-                        border: Border.all(color: controller.cbeMissing.value ? AppColors.danger : AppColors.border),
+                        border: Border.all(
+                          color: controller.cbeMissing.value
+                              ? AppColors.danger
+                              : AppColors.border,
+                        ),
                       ),
                       child: Row(
                         children: [
                           Icon(
-                            controller.cbeFileName.value == null ? Icons.upload_file_rounded : Icons.description_rounded,
+                            controller.cbeFileName.value == null
+                                ? Icons.upload_file_rounded
+                                : Icons.description_rounded,
                             color: AppColors.primary,
                           ),
                           SizedBox(width: 10.w),
                           Expanded(
                             child: Text(
-                              controller.cbeFileName.value ?? 'Upload CBE document (PDF or image, max 10 MB)',
+                              controller.cbeFileName.value ??
+                                  'Upload CBE document (PDF or image, max 10 MB)',
                               overflow: TextOverflow.ellipsis,
                               style: TextStyle(fontSize: 13.sp),
                             ),
@@ -95,7 +110,13 @@ class RegisterView extends GetView<RegisterController> {
                   if (controller.cbeMissing.value)
                     Padding(
                       padding: EdgeInsets.only(top: 6.h, left: 12.w),
-                      child: Text('The CBE document is required', style: TextStyle(fontSize: 12.sp, color: AppColors.danger)),
+                      child: Text(
+                        'The CBE document is required',
+                        style: TextStyle(
+                          fontSize: 12.sp,
+                          color: AppColors.danger,
+                        ),
+                      ),
                     ),
                 ],
                 SizedBox(height: 14.h),
@@ -117,16 +138,29 @@ class RegisterView extends GetView<RegisterController> {
                   prefixIcon: Icons.lock_outline_rounded,
                   isPassword: true,
                   textInputAction: TextInputAction.done,
-                  validator: (value) => Validators.confirmPassword(value, controller.passwordController.text),
+                  validator: (value) => Validators.confirmPassword(
+                    value,
+                    controller.passwordController.text,
+                  ),
                 ),
               ],
             );
           }),
         ),
         SizedBox(height: 24.h),
-        Obx(() => AppButton(label: 'Create An Account', isLoading: controller.isLoading.value, onPressed: controller.register)),
+        Obx(
+          () => AppButton(
+            label: 'Create An Account',
+            isLoading: controller.isLoading.value,
+            onPressed: controller.register,
+          ),
+        ),
         SizedBox(height: 8.h),
-        AuthSwitchLine(question: 'Already have an account?', action: 'Sign in', onTap: () => Get.back()),
+        AuthSwitchLine(
+          question: 'Already have an account?',
+          action: 'Sign in',
+          onTap: () => Get.back(),
+        ),
       ],
     );
   }

@@ -20,10 +20,14 @@ class ArtisanListController extends GetxController {
   /// Artisan id whose chat is being opened.
   final RxnString chattingId = RxnString();
 
-  late final PagedList<ArtisanModel> list =
-      PagedList((page) => _artisans.list(page: page, categoryId: categoryId, type: type.value));
+  late final PagedList<ArtisanModel> list = PagedList(
+    (page) =>
+        _artisans.list(page: page, categoryId: categoryId, type: type.value),
+  );
 
-  String get title => (categoryName == null || categoryName!.isEmpty) ? 'Artisans' : categoryName!;
+  String get title => (categoryName == null || categoryName!.isEmpty)
+      ? 'Artisans'
+      : categoryName!;
 
   @override
   void onInit() {
@@ -42,8 +46,10 @@ class ArtisanListController extends GetxController {
     list.refresh();
   }
 
-  void openArtisan(ArtisanModel artisan) =>
-      Get.toNamed(Routes.ARTISAN_DETAILS, arguments: {'type': artisan.type, 'id': artisan.id});
+  void openArtisan(ArtisanModel artisan) => Get.toNamed(
+    Routes.ARTISAN_DETAILS,
+    arguments: {'type': artisan.type, 'id': artisan.id},
+  );
 
   Future<void> chat(ArtisanModel artisan) async {
     if (chattingId.value != null) return;

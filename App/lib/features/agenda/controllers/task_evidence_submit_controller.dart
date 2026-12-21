@@ -65,10 +65,10 @@ class TaskEvidenceSubmitController extends GetxController {
   }
 
   Future<void> load({bool refresh = false}) => state.run(() async {
-        if (jobId.isEmpty) throw const ApiException('This job could not be found.');
-        job.value = await _jobs.get(jobId);
-        return false;
-      }, silent: refresh);
+    if (jobId.isEmpty) throw const ApiException('This job could not be found.');
+    job.value = await _jobs.get(jobId);
+    return false;
+  }, silent: refresh);
 
   Future<void> addFromCamera() async {
     if (!_hasRoom()) return;
@@ -91,7 +91,9 @@ class TaskEvidenceSubmitController extends GetxController {
   Future<void> _addFiles(List<XFile> files) async {
     final added = <EvidencePhoto>[];
     for (final file in files.take(maxPhotos - photos.length)) {
-      added.add(EvidencePhoto(bytes: await file.readAsBytes(), name: file.name));
+      added.add(
+        EvidencePhoto(bytes: await file.readAsBytes(), name: file.name),
+      );
     }
     photos.addAll(added);
     for (final photo in added) {
@@ -105,7 +107,11 @@ class TaskEvidenceSubmitController extends GetxController {
       ..failed = false;
     photos.refresh();
     try {
-      final uploaded = await _uploads.upload(purpose: UploadPurpose.jobEvidence, bytes: photo.bytes, fileName: photo.name);
+      final uploaded = await _uploads.upload(
+        purpose: UploadPurpose.jobEvidence,
+        bytes: photo.bytes,
+        fileName: photo.name,
+      );
       photo.key = uploaded.key;
     } on ApiException catch (error) {
       photo.failed = true;
@@ -131,7 +137,9 @@ class TaskEvidenceSubmitController extends GetxController {
       return;
     }
     if (photos.any((photo) => photo.failed)) {
-      Helpers.showError('Some photos failed to upload. Tap them to retry or remove them.');
+      Helpers.showError(
+        'Some photos failed to upload. Tap them to retry or remove them.',
+      );
       return;
     }
     isSubmitting.value = true;
@@ -144,9 +152,13 @@ class TaskEvidenceSubmitController extends GetxController {
         photoKeys: [for (final photo in photos) ?photo.key],
       );
       Get.back(result: true);
-      Helpers.showSuccess('Evidence submitted. The customer will review your work.');
+      Helpers.showSuccess(
+        'Evidence submitted. The customer will review your work.',
+      );
     } on ApiException catch (error) {
-      fieldErrors.assignAll(error.fieldErrors);
+      fieldErrors
+        ..clear()
+        ..addAll(error.fieldErrors);
       Helpers.showApiError(error);
     } finally {
       isSubmitting.value = false;

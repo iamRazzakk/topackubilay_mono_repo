@@ -41,25 +41,50 @@ class AgendaJobCard extends StatelessWidget {
         children: [
           Row(
             children: [
-              Text(job.code, style: TextStyle(fontSize: 12.sp, fontWeight: FontWeight.w600, color: AppColors.textMuted)),
+              Text(
+                job.code,
+                style: TextStyle(
+                  fontSize: 12.sp,
+                  fontWeight: FontWeight.w600,
+                  color: AppColors.textMuted,
+                ),
+              ),
               const Spacer(),
               JobStatusChip(status: job.status),
             ],
           ),
           SizedBox(height: 6.h),
-          Text(job.title, style: TextStyle(fontSize: 16.sp, fontWeight: FontWeight.w600, color: AppColors.textPrimary)),
+          Text(
+            job.title,
+            style: TextStyle(
+              fontSize: 16.sp,
+              fontWeight: FontWeight.w600,
+              color: AppColors.textPrimary,
+            ),
+          ),
           if (job.customer != null) ...[
             SizedBox(height: 8.h),
-            _InfoRow(icon: Icons.person_outline_rounded, text: job.customer!.name),
+            _InfoRow(
+              icon: Icons.person_outline_rounded,
+              text: job.customer!.name,
+            ),
           ],
           if (hasAddress) ...[
             SizedBox(height: 6.h),
             Row(
               children: [
-                Expanded(child: _InfoRow(icon: Icons.location_on_outlined, text: job.address!)),
+                Expanded(
+                  child: _InfoRow(
+                    icon: Icons.location_on_outlined,
+                    text: job.address!,
+                  ),
+                ),
                 TextButton.icon(
                   onPressed: onMap,
-                  style: TextButton.styleFrom(visualDensity: VisualDensity.compact, padding: EdgeInsets.symmetric(horizontal: 8.w)),
+                  style: TextButton.styleFrom(
+                    visualDensity: VisualDensity.compact,
+                    padding: EdgeInsets.symmetric(horizontal: 8.w),
+                  ),
                   icon: Icon(Icons.map_outlined, size: 16.sp),
                   label: Text('Map', style: TextStyle(fontSize: 13.sp)),
                 ),
@@ -68,30 +93,57 @@ class AgendaJobCard extends StatelessWidget {
           ],
           if (job.scheduledFor != null) ...[
             SizedBox(height: 6.h),
-            _InfoRow(icon: Icons.event_outlined, text: Formatters.dateTime(job.scheduledFor)),
+            _InfoRow(
+              icon: Icons.event_outlined,
+              text: Formatters.dateTime(job.scheduledFor),
+            ),
           ],
           SizedBox(height: 10.h),
           const Divider(height: 1, color: AppColors.divider),
           SizedBox(height: 10.h),
           Row(
             children: [
-              Text(Formatters.euro(amount), style: TextStyle(fontSize: 17.sp, fontWeight: FontWeight.w700, color: AppColors.primary)),
+              Text(
+                Formatters.euro(amount),
+                style: TextStyle(
+                  fontSize: 17.sp,
+                  fontWeight: FontWeight.w700,
+                  color: AppColors.primary,
+                ),
+              ),
               const Spacer(),
               if (job.conversationId != null)
                 IconButton(
                   tooltip: 'Chat',
                   onPressed: onChat,
-                  style: IconButton.styleFrom(backgroundColor: AppColors.primarySoft),
-                  icon: Icon(Icons.chat_bubble_outline_rounded, size: 20.sp, color: AppColors.primary),
+                  style: IconButton.styleFrom(
+                    backgroundColor: AppColors.primarySoft,
+                  ),
+                  icon: Icon(
+                    Icons.chat_bubble_outline_rounded,
+                    size: 20.sp,
+                    color: AppColors.primary,
+                  ),
                 ),
             ],
           ),
           if (job.canStart) ...[
             SizedBox(height: 10.h),
-            AppButton(label: 'Start job', icon: Icons.play_arrow_rounded, height: 44.h, isLoading: isStarting, onPressed: onStart),
+            AppButton(
+              label: 'Start job',
+              icon: Icons.play_arrow_rounded,
+              height: 44.h,
+              isLoading: isStarting,
+              onPressed: onStart,
+            ),
           ] else if (job.isInProgress) ...[
             SizedBox(height: 10.h),
-            AppButton(label: 'Submit evidence', icon: Icons.task_alt_rounded, height: 44.h, onPressed: onSubmitEvidence),
+            AppButton(
+              label: 'Submit evidence',
+              icon: Icons.task_alt_rounded,
+              height: 44.h,
+              onPressed: onSubmitEvidence,
+            ),
           ],
         ],
       ),
@@ -112,13 +164,25 @@ class JobStatusChip extends StatelessWidget {
       JobStatus.inProgress => AppColors.warning,
       JobStatus.evidenceSubmitted => AppColors.primary,
       JobStatus.completed || JobStatus.paidOut => AppColors.success,
-      JobStatus.disputed || JobStatus.cancelled || JobStatus.refunded => AppColors.danger,
+      JobStatus.disputed ||
+      JobStatus.cancelled ||
+      JobStatus.refunded => AppColors.danger,
       _ => AppColors.textSecondary,
     };
     return Container(
       padding: EdgeInsets.symmetric(horizontal: 10.w, vertical: 4.h),
-      decoration: BoxDecoration(color: color.withValues(alpha: 0.12), borderRadius: BorderRadius.circular(20.r)),
-      child: Text(JobStatus.label(status), style: TextStyle(fontSize: 11.sp, fontWeight: FontWeight.w600, color: color)),
+      decoration: BoxDecoration(
+        color: color.withValues(alpha: 0.12),
+        borderRadius: BorderRadius.circular(20.r),
+      ),
+      child: Text(
+        JobStatus.label(status),
+        style: TextStyle(
+          fontSize: 11.sp,
+          fontWeight: FontWeight.w600,
+          color: color,
+        ),
+      ),
     );
   }
 }
@@ -131,11 +195,16 @@ class _InfoRow extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => Row(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Icon(icon, size: 16.sp, color: AppColors.textSecondary),
-          SizedBox(width: 6.w),
-          Expanded(child: Text(text, style: TextStyle(fontSize: 13.sp, color: AppColors.textSecondary))),
-        ],
-      );
+    crossAxisAlignment: CrossAxisAlignment.start,
+    children: [
+      Icon(icon, size: 16.sp, color: AppColors.textSecondary),
+      SizedBox(width: 6.w),
+      Expanded(
+        child: Text(
+          text,
+          style: TextStyle(fontSize: 13.sp, color: AppColors.textSecondary),
+        ),
+      ),
+    ],
+  );
 }

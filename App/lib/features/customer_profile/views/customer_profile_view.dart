@@ -16,48 +16,58 @@ class CustomerProfileView extends GetView<CustomerProfileController> {
 
   @override
   Widget build(BuildContext context) => Scaffold(
-        backgroundColor: AppColors.background,
-        appBar: AppBar(title: const Text('Customer profile')),
-        body: Column(
-          children: [
-            _Header(controller: controller),
-            Padding(
-              padding: EdgeInsets.fromLTRB(16.w, 16.h, 16.w, 0),
-              child: Row(
-                children: [
-                  Text('Reviews about this customer', style: TextStyle(fontSize: 15.sp, fontWeight: FontWeight.w600)),
-                  const Spacer(),
-                  Obx(() => Text(
-                        '${controller.reviews.total.value}',
-                        style: TextStyle(fontSize: 13.sp, color: AppColors.textSecondary),
-                      )),
-                ],
+    backgroundColor: AppColors.background,
+    appBar: AppBar(title: const Text('Customer profile')),
+    body: Column(
+      children: [
+        _Header(controller: controller),
+        Padding(
+          padding: EdgeInsets.fromLTRB(16.w, 16.h, 16.w, 0),
+          child: Row(
+            children: [
+              Text(
+                'Reviews about this customer',
+                style: TextStyle(fontSize: 15.sp, fontWeight: FontWeight.w600),
               ),
-            ),
-            Expanded(
-              child: PagedListView(
-                list: controller.reviews,
-                empty: const EmptyState(
-                  title: 'No reviews yet',
-                  message: 'Other providers have not reviewed this customer.',
+              const Spacer(),
+              Obx(
+                () => Text(
+                  '${controller.reviews.total.value}',
+                  style: TextStyle(
+                    fontSize: 13.sp,
+                    color: AppColors.textSecondary,
+                  ),
                 ),
-                itemBuilder: (_, review, _) => CustomerReviewTile(review: review),
               ),
-            ),
-          ],
-        ),
-        bottomNavigationBar: SafeArea(
-          child: Padding(
-            padding: EdgeInsets.fromLTRB(16.w, 8.h, 16.w, 12.h),
-            child: Obx(() => AppButton(
-                  label: 'Chat & send quote',
-                  icon: Icons.chat_bubble_outline_rounded,
-                  isLoading: controller.isStartingChat.value,
-                  onPressed: controller.chat,
-                )),
+            ],
           ),
         ),
-      );
+        Expanded(
+          child: PagedListView(
+            list: controller.reviews,
+            empty: const EmptyState(
+              title: 'No reviews yet',
+              message: 'Other providers have not reviewed this customer.',
+            ),
+            itemBuilder: (_, review, _) => CustomerReviewTile(review: review),
+          ),
+        ),
+      ],
+    ),
+    bottomNavigationBar: SafeArea(
+      child: Padding(
+        padding: EdgeInsets.fromLTRB(16.w, 8.h, 16.w, 12.h),
+        child: Obx(
+          () => AppButton(
+            label: 'Chat & send quote',
+            icon: Icons.chat_bubble_outline_rounded,
+            isLoading: controller.isStartingChat.value,
+            onPressed: controller.chat,
+          ),
+        ),
+      ),
+    ),
+  );
 }
 
 class _Header extends StatelessWidget {
@@ -67,42 +77,50 @@ class _Header extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => Container(
-        width: double.infinity,
-        margin: EdgeInsets.fromLTRB(16.w, 12.h, 16.w, 0),
-        padding: EdgeInsets.all(16.w),
-        decoration: BoxDecoration(
-          color: AppColors.surface,
-          borderRadius: BorderRadius.circular(14.r),
-          border: Border.all(color: AppColors.border),
-        ),
-        child: Row(
-          children: [
-            AppAvatar(name: controller.name, size: 64.r),
-            SizedBox(width: 14.w),
-            Expanded(
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Text(controller.name, style: TextStyle(fontSize: 18.sp, fontWeight: FontWeight.w700)),
-                  SizedBox(height: 4.h),
-                  Obx(() {
-                    final count = controller.reviews.items.length;
-                    final average = controller.average;
-                    return Row(
-                      children: [
-                        StarRow(rating: average, size: 16),
-                        SizedBox(width: 6.w),
-                        Text(
-                          count == 0 ? 'No ratings' : '${Formatters.rating(average)} ($count)',
-                          style: TextStyle(fontSize: 13.sp, color: AppColors.textSecondary),
-                        ),
-                      ],
-                    );
-                  }),
-                ],
+    width: double.infinity,
+    margin: EdgeInsets.fromLTRB(16.w, 12.h, 16.w, 0),
+    padding: EdgeInsets.all(16.w),
+    decoration: BoxDecoration(
+      color: AppColors.surface,
+      borderRadius: BorderRadius.circular(14.r),
+      border: Border.all(color: AppColors.border),
+    ),
+    child: Row(
+      children: [
+        AppAvatar(name: controller.name, size: 64.r),
+        SizedBox(width: 14.w),
+        Expanded(
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Text(
+                controller.name,
+                style: TextStyle(fontSize: 18.sp, fontWeight: FontWeight.w700),
               ),
-            ),
-          ],
+              SizedBox(height: 4.h),
+              Obx(() {
+                final count = controller.reviews.items.length;
+                final average = controller.average;
+                return Row(
+                  children: [
+                    StarRow(rating: average, size: 16),
+                    SizedBox(width: 6.w),
+                    Text(
+                      count == 0
+                          ? 'No ratings'
+                          : '${Formatters.rating(average)} ($count)',
+                      style: TextStyle(
+                        fontSize: 13.sp,
+                        color: AppColors.textSecondary,
+                      ),
+                    ),
+                  ],
+                );
+              }),
+            ],
+          ),
         ),
-      );
+      ],
+    ),
+  );
 }

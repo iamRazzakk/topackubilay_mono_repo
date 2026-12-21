@@ -9,14 +9,19 @@ import '../../../../data/models/artisan_models.dart';
 
 /// White card with 14r radius and a light border.
 BoxDecoration artisanCardDecoration() => BoxDecoration(
-      color: AppColors.surface,
-      borderRadius: BorderRadius.circular(14.r),
-      border: Border.all(color: AppColors.border),
-    );
+  color: AppColors.surface,
+  borderRadius: BorderRadius.circular(14.r),
+  border: Border.all(color: AppColors.border),
+);
 
 /// ★ 4.5 (12)
 class RatingLabel extends StatelessWidget {
-  const RatingLabel({super.key, required this.average, this.count, this.size = 13});
+  const RatingLabel({
+    super.key,
+    required this.average,
+    this.count,
+    this.size = 13,
+  });
 
   final double average;
   final int? count;
@@ -24,18 +29,25 @@ class RatingLabel extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => Row(
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          Icon(Icons.star_rounded, color: AppColors.star, size: (size + 3).sp),
-          SizedBox(width: 3.w),
-          Text(
-            Formatters.rating(average),
-            style: TextStyle(fontSize: size.sp, fontWeight: FontWeight.w600, color: AppColors.textPrimary),
-          ),
-          if (count != null)
-            Text(' ($count)', style: TextStyle(fontSize: size.sp, color: AppColors.textSecondary)),
-        ],
-      );
+    mainAxisSize: MainAxisSize.min,
+    children: [
+      Icon(Icons.star_rounded, color: AppColors.star, size: (size + 3).sp),
+      SizedBox(width: 3.w),
+      Text(
+        Formatters.rating(average),
+        style: TextStyle(
+          fontSize: size.sp,
+          fontWeight: FontWeight.w600,
+          color: AppColors.textPrimary,
+        ),
+      ),
+      if (count != null)
+        Text(
+          ' ($count)',
+          style: TextStyle(fontSize: size.sp, color: AppColors.textSecondary),
+        ),
+    ],
+  );
 }
 
 /// Row of five stars for an integer/decimal rating.
@@ -47,17 +59,17 @@ class StarRow extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => Row(
-        mainAxisSize: MainAxisSize.min,
-        children: List.generate(5, (index) {
-          final value = rating - index;
-          final icon = value >= 1
-              ? Icons.star_rounded
-              : value >= 0.5
-                  ? Icons.star_half_rounded
-                  : Icons.star_outline_rounded;
-          return Icon(icon, size: size.sp, color: AppColors.star);
-        }),
-      );
+    mainAxisSize: MainAxisSize.min,
+    children: List.generate(5, (index) {
+      final value = rating - index;
+      final icon = value >= 1
+          ? Icons.star_rounded
+          : value >= 0.5
+          ? Icons.star_half_rounded
+          : Icons.star_outline_rounded;
+      return Icon(icon, size: size.sp, color: AppColors.star);
+    }),
+  );
 }
 
 class VerifiedBadge extends StatelessWidget {
@@ -66,7 +78,8 @@ class VerifiedBadge extends StatelessWidget {
   final double size;
 
   @override
-  Widget build(BuildContext context) => Icon(Icons.verified_rounded, size: size.sp, color: AppColors.info);
+  Widget build(BuildContext context) =>
+      Icon(Icons.verified_rounded, size: size.sp, color: AppColors.info);
 }
 
 /// Directory card for a technician or company.
@@ -115,35 +128,61 @@ class ArtisanCard extends StatelessWidget {
                             artisan.name,
                             maxLines: 1,
                             overflow: TextOverflow.ellipsis,
-                            style: TextStyle(fontSize: 15.sp, fontWeight: FontWeight.w600, color: AppColors.textPrimary),
+                            style: TextStyle(
+                              fontSize: 15.sp,
+                              fontWeight: FontWeight.w600,
+                              color: AppColors.textPrimary,
+                            ),
                           ),
                         ),
-                        if (artisan.isVerified) ...[SizedBox(width: 4.w), const VerifiedBadge(size: 15)],
+                        if (artisan.isVerified) ...[
+                          SizedBox(width: 4.w),
+                          const VerifiedBadge(size: 15),
+                        ],
                       ],
                     ),
                     SizedBox(height: 2.h),
                     Text(
-                      artisan.type == 'company' ? '${artisan.categoryLabel} · Company' : artisan.categoryLabel,
+                      artisan.type == 'company'
+                          ? '${artisan.categoryLabel} · Company'
+                          : artisan.categoryLabel,
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,
-                      style: TextStyle(fontSize: 12.sp, color: AppColors.textSecondary),
+                      style: TextStyle(
+                        fontSize: 12.sp,
+                        color: AppColors.textSecondary,
+                      ),
                     ),
                     SizedBox(height: 6.h),
                     Row(
                       children: [
-                        RatingLabel(average: artisan.rating.average, count: artisan.rating.count, size: 12),
+                        RatingLabel(
+                          average: artisan.rating.average,
+                          count: artisan.rating.count,
+                          size: 12,
+                        ),
                         if (artisan.priceFrom != null) ...[
                           SizedBox(width: 10.w),
                           Text(
                             'From ${Formatters.hourly(artisan.priceFrom)}',
-                            style: TextStyle(fontSize: 12.sp, fontWeight: FontWeight.w600, color: AppColors.primary),
+                            style: TextStyle(
+                              fontSize: 12.sp,
+                              fontWeight: FontWeight.w600,
+                              color: AppColors.primary,
+                            ),
                           ),
                         ],
                       ],
                     ),
                     if (meta.isNotEmpty) ...[
                       SizedBox(height: 4.h),
-                      Text(meta.join(' · '), style: TextStyle(fontSize: 11.sp, color: AppColors.textMuted)),
+                      Text(
+                        meta.join(' · '),
+                        style: TextStyle(
+                          fontSize: 11.sp,
+                          color: AppColors.textMuted,
+                        ),
+                      ),
                     ],
                   ],
                 ),
@@ -158,15 +197,26 @@ class ArtisanCard extends StatelessWidget {
                       backgroundColor: AppColors.primarySoft,
                       foregroundColor: AppColors.primary,
                       padding: EdgeInsets.symmetric(horizontal: 12.w),
-                      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10.r)),
+                      shape: RoundedRectangleBorder(
+                        borderRadius: BorderRadius.circular(10.r),
+                      ),
                     ),
                     child: isChatLoading
                         ? SizedBox(
                             width: 16.r,
                             height: 16.r,
-                            child: const CircularProgressIndicator(strokeWidth: 2, color: AppColors.primary),
+                            child: const CircularProgressIndicator(
+                              strokeWidth: 2,
+                              color: AppColors.primary,
+                            ),
                           )
-                        : Text(chatLabel, style: TextStyle(fontSize: 12.sp, fontWeight: FontWeight.w600)),
+                        : Text(
+                            chatLabel,
+                            style: TextStyle(
+                              fontSize: 12.sp,
+                              fontWeight: FontWeight.w600,
+                            ),
+                          ),
                   ),
                 ),
               ],
@@ -184,27 +234,31 @@ class ArtisanDetailsSkeleton extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => AppShimmer(
-        child: ListView(
-          physics: const NeverScrollableScrollPhysics(),
-          padding: EdgeInsets.all(16.w),
-          children: [
-            Center(child: SkeletonBox(height: 88.r, circle: true)),
-            SizedBox(height: 12.h),
-            Center(child: SkeletonBox(width: 160.w, height: 16.h)),
-            SizedBox(height: 8.h),
-            Center(child: SkeletonBox(width: 100.w, height: 12.h)),
-            SizedBox(height: 20.h),
-            SkeletonBox(width: double.infinity, height: 70.h, radius: 14),
-            SizedBox(height: 16.h),
-            SkeletonBox(width: double.infinity, height: 60.h, radius: 14),
-            SizedBox(height: 16.h),
-            SkeletonBox(width: double.infinity, height: 40.h, radius: 12),
-            SizedBox(height: 12.h),
-            for (var i = 0; i < 3; i++) ...[
-              SkeletonBox(width: double.infinity, height: 64.h, radius: 14),
-              SizedBox(height: 12.h),
-            ],
-          ],
+    child: ListView(
+      physics: const NeverScrollableScrollPhysics(),
+      padding: EdgeInsets.all(16.w),
+      children: [
+        Center(child: SkeletonBox(height: 88.r, circle: true)),
+        SizedBox(height: 12.h),
+        Center(
+          child: SkeletonBox(width: 160.w, height: 16.h),
         ),
-      );
+        SizedBox(height: 8.h),
+        Center(
+          child: SkeletonBox(width: 100.w, height: 12.h),
+        ),
+        SizedBox(height: 20.h),
+        SkeletonBox(width: double.infinity, height: 70.h, radius: 14),
+        SizedBox(height: 16.h),
+        SkeletonBox(width: double.infinity, height: 60.h, radius: 14),
+        SizedBox(height: 16.h),
+        SkeletonBox(width: double.infinity, height: 40.h, radius: 12),
+        SizedBox(height: 12.h),
+        for (var i = 0; i < 3; i++) ...[
+          SkeletonBox(width: double.infinity, height: 64.h, radius: 14),
+          SizedBox(height: 12.h),
+        ],
+      ],
+    ),
+  );
 }

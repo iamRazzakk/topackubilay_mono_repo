@@ -22,7 +22,9 @@ class SplashController extends GetxController {
   }
 
   Future<void> _route() async {
-    final minimumSplash = Future<void>.delayed(const Duration(milliseconds: 1200));
+    final minimumSplash = Future<void>.delayed(
+      const Duration(milliseconds: 1200),
+    );
     _session.resume();
     String? target;
     if (!_storage.languageSelected) {

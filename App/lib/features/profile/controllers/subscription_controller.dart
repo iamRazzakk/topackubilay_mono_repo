@@ -10,7 +10,8 @@ import '../../../data/repositories/subscription_repository.dart';
 
 /// Packages, my plan, subscribe (Stripe PaymentSheet) and cancel. No route arguments.
 class SubscriptionController extends GetxController {
-  final SubscriptionRepository _subscriptions = Get.find<SubscriptionRepository>();
+  final SubscriptionRepository _subscriptions =
+      Get.find<SubscriptionRepository>();
 
   final ViewState state = ViewState();
   final RxList<SubscriptionPackage> packages = <SubscriptionPackage>[].obs;
@@ -27,16 +28,20 @@ class SubscriptionController extends GetxController {
   }
 
   Future<void> load({bool refresh = false}) => state.run(() async {
-        final results = await Future.wait([_subscriptions.packages(), _subscriptions.mine()]);
-        packages.assignAll(results[0] as List<SubscriptionPackage>);
-        mine.value = results[1] as MySubscription;
-        return false;
-      }, silent: refresh);
+    final results = await Future.wait([
+      _subscriptions.packages(),
+      _subscriptions.mine(),
+    ]);
+    packages.assignAll(results[0] as List<SubscriptionPackage>);
+    mine.value = results[1] as MySubscription;
+    return false;
+  }, silent: refresh);
 
   bool isCurrent(SubscriptionPackage package) {
     final current = mine.value;
     if (current == null || current.packageId == null) return false;
-    return current.packageId == package.id || current.packageId == package.packageId;
+    return current.packageId == package.id ||
+        current.packageId == package.packageId;
   }
 
   Future<void> subscribe(SubscriptionPackage package) async {
@@ -44,19 +49,23 @@ class SubscriptionController extends GetxController {
     subscribingId.value = package.id;
     try {
       final checkout = await _subscriptions.checkout(package.id);
-      final result = await Get.find<PaymentService>().present(PaymentSheetRequest(
-        clientSecret: checkout.clientSecret,
-        publishableKey: checkout.publishableKey,
-        customerId: checkout.customerId,
-        ephemeralKey: checkout.ephemeralKey,
-      ));
+      final result = await Get.find<PaymentService>().present(
+        PaymentSheetRequest(
+          clientSecret: checkout.clientSecret,
+          publishableKey: checkout.publishableKey,
+          customerId: checkout.customerId,
+          ephemeralKey: checkout.ephemeralKey,
+        ),
+      );
       if (result.isCompleted) {
         Helpers.showSuccess('You are now subscribed to ${package.name}');
         await load(refresh: true);
       } else if (result.isCancelled) {
         Helpers.showInfo('Payment cancelled');
       } else {
-        Helpers.showError(result.message ?? 'Payment failed. Please try again.');
+        Helpers.showError(
+          result.message ?? 'Payment failed. Please try again.',
+        );
       }
     } on ApiException catch (error) {
       Helpers.showApiError(error);
@@ -68,7 +77,8 @@ class SubscriptionController extends GetxController {
   Future<void> cancel() async {
     final confirmed = await showConfirmDialog(
       title: 'Cancel subscription',
-      message: 'Your plan stays active until the end of the current period, then it will not renew.',
+      message:
+          'Your plan stays active until the end of the current period, then it will not renew.',
       confirmLabel: 'Cancel subscription',
       cancelLabel: 'Keep plan',
       destructive: true,
@@ -77,7 +87,9 @@ class SubscriptionController extends GetxController {
     isCancelling.value = true;
     try {
       await _subscriptions.cancel();
-      Helpers.showSuccess('Your subscription will end at the end of the period');
+      Helpers.showSuccess(
+        'Your subscription will end at the end of the period',
+      );
       await load(refresh: true);
     } on ApiException catch (error) {
       Helpers.showApiError(error);

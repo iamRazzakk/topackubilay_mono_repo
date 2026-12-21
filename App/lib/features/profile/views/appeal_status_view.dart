@@ -16,13 +16,16 @@ class AppealStatusView extends GetView<AppealStatusController> {
 
   @override
   Widget build(BuildContext context) => Scaffold(
-        appBar: AppBar(title: const Text('Appeal status')),
-        body: PagedListView<AppealModel>(
-          list: controller.appeals,
-          empty: const EmptyState(title: 'No appeals', message: 'Appeals you send about reviews appear here.'),
-          itemBuilder: (_, appeal, _) => _AppealCard(appeal: appeal),
-        ),
-      );
+    appBar: AppBar(title: const Text('Appeal status')),
+    body: PagedListView<AppealModel>(
+      list: controller.appeals,
+      empty: const EmptyState(
+        title: 'No appeals',
+        message: 'Appeals you send about reviews appear here.',
+      ),
+      itemBuilder: (_, appeal, _) => _AppealCard(appeal: appeal),
+    ),
+  );
 }
 
 class _AppealCard extends StatelessWidget {
@@ -32,58 +35,80 @@ class _AppealCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => ProfileCard(
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
+    child: Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Row(
           children: [
-            Row(
-              children: [
-                Expanded(
-                  child: Text(
-                    AppStrings.appealReasons[appeal.category] ?? humanize(appeal.category),
-                    style: TextStyle(fontSize: 15.sp, fontWeight: FontWeight.w600),
-                  ),
-                ),
-                StatusChip(label: appeal.statusLabel, color: StatusChip.colorFor(appeal.status)),
-              ],
-            ),
-            SizedBox(height: 4.h),
-            Text(
-              [if (appeal.code.isNotEmpty) appeal.code, Formatters.date(appeal.createdAt)].join(' · '),
-              style: TextStyle(fontSize: 12.sp, color: AppColors.textSecondary),
-            ),
-            if ((appeal.description ?? '').isNotEmpty) ...[
-              SizedBox(height: 8.h),
-              Text(appeal.description!, style: TextStyle(fontSize: 13.sp, height: 1.4)),
-            ],
-            if (appeal.reviewRating != null || (appeal.reviewText ?? '').isNotEmpty) ...[
-              SizedBox(height: 10.h),
-              Container(
-                width: double.infinity,
-                padding: EdgeInsets.all(10.w),
-                decoration: BoxDecoration(color: AppColors.divider, borderRadius: BorderRadius.circular(10.r)),
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Text(
-                      'Review${appeal.reviewCode == null ? '' : ' ${appeal.reviewCode}'}',
-                      style: TextStyle(fontSize: 12.sp, fontWeight: FontWeight.w600, color: AppColors.textSecondary),
-                    ),
-                    if (appeal.reviewRating != null) ...[
-                      SizedBox(height: 4.h),
-                      StarRow(rating: appeal.reviewRating!, size: 14),
-                    ],
-                    if ((appeal.reviewText ?? '').isNotEmpty) ...[
-                      SizedBox(height: 4.h),
-                      Text(
-                        appeal.reviewText!,
-                        style: TextStyle(fontSize: 13.sp, fontStyle: FontStyle.italic, color: AppColors.textPrimary),
-                      ),
-                    ],
-                  ],
-                ),
+            Expanded(
+              child: Text(
+                AppStrings.appealReasons[appeal.category] ??
+                    humanize(appeal.category),
+                style: TextStyle(fontSize: 15.sp, fontWeight: FontWeight.w600),
               ),
-            ],
+            ),
+            StatusChip(
+              label: appeal.statusLabel,
+              color: StatusChip.colorFor(appeal.status),
+            ),
           ],
         ),
-      );
+        SizedBox(height: 4.h),
+        Text(
+          [
+            if (appeal.code.isNotEmpty) appeal.code,
+            Formatters.date(appeal.createdAt),
+          ].join(' · '),
+          style: TextStyle(fontSize: 12.sp, color: AppColors.textSecondary),
+        ),
+        if ((appeal.description ?? '').isNotEmpty) ...[
+          SizedBox(height: 8.h),
+          Text(
+            appeal.description!,
+            style: TextStyle(fontSize: 13.sp, height: 1.4),
+          ),
+        ],
+        if (appeal.reviewRating != null ||
+            (appeal.reviewText ?? '').isNotEmpty) ...[
+          SizedBox(height: 10.h),
+          Container(
+            width: double.infinity,
+            padding: EdgeInsets.all(10.w),
+            decoration: BoxDecoration(
+              color: AppColors.divider,
+              borderRadius: BorderRadius.circular(10.r),
+            ),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  'Review${appeal.reviewCode == null ? '' : ' ${appeal.reviewCode}'}',
+                  style: TextStyle(
+                    fontSize: 12.sp,
+                    fontWeight: FontWeight.w600,
+                    color: AppColors.textSecondary,
+                  ),
+                ),
+                if (appeal.reviewRating != null) ...[
+                  SizedBox(height: 4.h),
+                  StarRow(rating: appeal.reviewRating!, size: 14),
+                ],
+                if ((appeal.reviewText ?? '').isNotEmpty) ...[
+                  SizedBox(height: 4.h),
+                  Text(
+                    appeal.reviewText!,
+                    style: TextStyle(
+                      fontSize: 13.sp,
+                      fontStyle: FontStyle.italic,
+                      color: AppColors.textPrimary,
+                    ),
+                  ),
+                ],
+              ],
+            ),
+          ),
+        ],
+      ],
+    ),
+  );
 }

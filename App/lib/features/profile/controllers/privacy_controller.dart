@@ -18,9 +18,9 @@ class PrivacyController extends GetxController {
   }
 
   Future<void> load({bool refresh = false}) => state.run(() async {
-        final content = await _catalog.content('privacy');
-        text.value = content.plainText;
-        updatedAt.value = content.updatedAt;
-        return text.value.isEmpty;
-      }, silent: refresh);
+    final content = await _catalog.content('privacy');
+    text.value = content.plainText;
+    updatedAt.value = content.updatedAt;
+    return text.value.isEmpty;
+  }, silent: refresh);
 }

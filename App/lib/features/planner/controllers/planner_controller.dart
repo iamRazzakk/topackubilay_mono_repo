@@ -20,7 +20,9 @@ class PlannerController extends GetxController {
   final AssetRepository _assets = Get.find<AssetRepository>();
   final SocketService _socket = Get.find<SocketService>();
 
-  late final PagedList<AssetModel> assets = PagedList((page) => _assets.list(page: page));
+  late final PagedList<AssetModel> assets = PagedList(
+    (page) => _assets.list(page: page),
+  );
 
   /// Offers of the asset open in the bottom sheet.
   final ViewState offersState = ViewState();
@@ -61,7 +63,8 @@ class PlannerController extends GetxController {
 
   void closeAsset() => _openAssetId = null;
 
-  Future<void> loadOffers(String assetId, {bool silent = false}) => offersState.run(() async {
+  Future<void> loadOffers(String assetId, {bool silent = false}) =>
+      offersState.run(() async {
         final result = await _assets.offers(assetId);
         if (_openAssetId == assetId) offers.assignAll(result);
         return result.isEmpty;
@@ -71,7 +74,9 @@ class PlannerController extends GetxController {
     if (acceptingQuotationId.value != null) return;
     acceptingQuotationId.value = offer.quotation.id;
     try {
-      final result = await Get.find<JobCheckout>().acceptAndPay(offer.quotation.id);
+      final result = await Get.find<JobCheckout>().acceptAndPay(
+        offer.quotation.id,
+      );
       if (Get.isBottomSheetOpen ?? false) Get.back();
       _showPayment(result.payment);
       await assets.refresh(silent: true);
@@ -84,11 +89,19 @@ class PlannerController extends GetxController {
 
   void _showPayment(PaymentResult payment) {
     if (payment.isCompleted) {
-      Helpers.showSuccess('Offer accepted and paid. The money is held in escrow until you validate the work.', title: 'Paid');
+      Helpers.showSuccess(
+        'Offer accepted and paid. The money is held in escrow until you validate the work.',
+        title: 'Paid',
+      );
     } else if (payment.isCancelled) {
-      Helpers.showInfo('Offer accepted. Payment was cancelled; you can pay later from Activity.');
+      Helpers.showInfo(
+        'Offer accepted. Payment was cancelled; you can pay later from Activity.',
+      );
     } else {
-      Helpers.showError(payment.message ?? 'Payment failed. You can retry from Activity.', title: 'Payment failed');
+      Helpers.showError(
+        payment.message ?? 'Payment failed. You can retry from Activity.',
+        title: 'Payment failed',
+      );
     }
   }
 
@@ -98,12 +111,21 @@ class PlannerController extends GetxController {
       Helpers.showInfo('No conversation is linked to this offer.');
       return;
     }
-    Get.toNamed(Routes.CHAT_CONVERSATION, arguments: {'conversationId': conversationId, 'title': offer.provider.name});
+    Get.toNamed(
+      Routes.CHAT_CONVERSATION,
+      arguments: {
+        'conversationId': conversationId,
+        'title': offer.provider.name,
+      },
+    );
   }
 
   Future<void> edit(AssetModel asset) async {
     if (Get.isBottomSheetOpen ?? false) Get.back();
-    final result = await Get.toNamed(Routes.ASSET_FORM, arguments: {'asset': asset});
+    final result = await Get.toNamed(
+      Routes.ASSET_FORM,
+      arguments: {'asset': asset},
+    );
     if (result == true) await assets.refresh(silent: true);
   }
 

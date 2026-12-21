@@ -17,7 +17,8 @@ class HomeController extends GetxController {
   final SessionService _session = Get.find<SessionService>();
   final CatalogRepository _catalog = Get.find<CatalogRepository>();
   final ArtisanRepository _artisans = Get.find<ArtisanRepository>();
-  final NotificationRepository _notifications = Get.find<NotificationRepository>();
+  final NotificationRepository _notifications =
+      Get.find<NotificationRepository>();
   final SocketService _socket = Get.find<SocketService>();
 
   final ViewState state = ViewState();
@@ -36,7 +37,9 @@ class HomeController extends GetxController {
     final query = categoryQuery.value.trim().toLowerCase();
     final active = categories.where((category) => category.isActive);
     if (query.isEmpty) return active.toList();
-    return active.where((category) => category.name.toLowerCase().contains(query)).toList();
+    return active
+        .where((category) => category.name.toLowerCase().contains(query))
+        .toList();
   }
 
   @override
@@ -44,7 +47,9 @@ class HomeController extends GetxController {
     super.onInit();
     load();
     loadUnread();
-    _notificationSub = _socket.onNotificationNew.listen((_) => unreadNotifications.value++);
+    _notificationSub = _socket.onNotificationNew.listen(
+      (_) => unreadNotifications.value++,
+    );
   }
 
   @override
@@ -54,15 +59,15 @@ class HomeController extends GetxController {
   }
 
   Future<void> load({bool refresh = false}) => state.run(() async {
-        final categoriesFuture = _catalog.categories();
-        final artisansFuture = _artisans.list(limit: 5)..ignore();
-        final allCategories = await categoriesFuture;
-        final artisans = await artisansFuture;
-        categories.assignAll(allCategories.where((category) => category.isActive));
-        recommended.assignAll(artisans.items);
-        if (refresh) loadUnread();
-        return categories.isEmpty && recommended.isEmpty;
-      }, silent: refresh);
+    final categoriesFuture = _catalog.categories();
+    final artisansFuture = _artisans.list(limit: 5)..ignore();
+    final allCategories = await categoriesFuture;
+    final artisans = await artisansFuture;
+    categories.assignAll(allCategories.where((category) => category.isActive));
+    recommended.assignAll(artisans.items);
+    if (refresh) loadUnread();
+    return categories.isEmpty && recommended.isEmpty;
+  }, silent: refresh);
 
   Future<void> loadUnread() async {
     try {
@@ -77,18 +82,23 @@ class HomeController extends GetxController {
     loadUnread();
   }
 
-  void openDispatch() => Get.toNamed(Routes.ASSET_FORM, arguments: {'kind': 'dispatch'});
+  void openDispatch() =>
+      Get.toNamed(Routes.ASSET_FORM, arguments: {'kind': 'dispatch'});
 
   void openAllCategories() {
     categoryQuery.value = '';
     Get.toNamed(Routes.CATEGORIES);
   }
 
-  void openCategory(ServiceCategoryModel category) =>
-      Get.toNamed(Routes.ARTISANS, arguments: {'categoryId': category.id, 'categoryName': category.name});
+  void openCategory(ServiceCategoryModel category) => Get.toNamed(
+    Routes.ARTISANS,
+    arguments: {'categoryId': category.id, 'categoryName': category.name},
+  );
 
   void openArtisans() => Get.toNamed(Routes.ARTISANS);
 
-  void openArtisan(ArtisanModel artisan) =>
-      Get.toNamed(Routes.ARTISAN_DETAILS, arguments: {'type': artisan.type, 'id': artisan.id});
+  void openArtisan(ArtisanModel artisan) => Get.toNamed(
+    Routes.ARTISAN_DETAILS,
+    arguments: {'type': artisan.type, 'id': artisan.id},
+  );
 }

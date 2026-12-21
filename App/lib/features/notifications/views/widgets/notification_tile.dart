@@ -6,13 +6,19 @@ import '../../../../core/utils/formatters.dart';
 import '../../../../data/models/notification_model.dart';
 
 class NotificationTile extends StatelessWidget {
-  const NotificationTile({super.key, required this.notification, required this.onTap});
+  const NotificationTile({
+    super.key,
+    required this.notification,
+    required this.onTap,
+  });
 
   final NotificationModel notification;
   final VoidCallback onTap;
 
   IconData get _icon {
-    if (notification.conversationId != null) return Icons.chat_bubble_outline_rounded;
+    if (notification.conversationId != null) {
+      return Icons.chat_bubble_outline_rounded;
+    }
     if (notification.jobId != null) return Icons.work_outline_rounded;
     return Icons.notifications_none_rounded;
   }
@@ -21,7 +27,9 @@ class NotificationTile extends StatelessWidget {
   Widget build(BuildContext context) {
     final unread = !notification.isRead;
     return Material(
-      color: unread ? AppColors.primarySoft.withValues(alpha: 0.45) : AppColors.surface,
+      color: unread
+          ? AppColors.primarySoft.withValues(alpha: 0.45)
+          : AppColors.surface,
       borderRadius: BorderRadius.circular(14.r),
       child: InkWell(
         onTap: onTap,
@@ -38,7 +46,10 @@ class NotificationTile extends StatelessWidget {
               Container(
                 width: 40.r,
                 height: 40.r,
-                decoration: const BoxDecoration(color: AppColors.primarySoft, shape: BoxShape.circle),
+                decoration: const BoxDecoration(
+                  color: AppColors.primarySoft,
+                  shape: BoxShape.circle,
+                ),
                 child: Icon(_icon, color: AppColors.primary, size: 20.sp),
               ),
               SizedBox(width: 12.w),
@@ -48,9 +59,13 @@ class NotificationTile extends StatelessWidget {
                   children: [
                     Text(
                       notification.title,
-                      style: TextStyle(fontSize: 14.sp, fontWeight: unread ? FontWeight.w700 : FontWeight.w500),
+                      style: TextStyle(
+                        fontSize: 14.sp,
+                        fontWeight: unread ? FontWeight.w700 : FontWeight.w500,
+                      ),
                     ),
-                    if (notification.body != null && notification.body!.isNotEmpty) ...[
+                    if (notification.body != null &&
+                        notification.body!.isNotEmpty) ...[
                       SizedBox(height: 3.h),
                       Text(
                         notification.body!,
@@ -58,14 +73,19 @@ class NotificationTile extends StatelessWidget {
                         overflow: TextOverflow.ellipsis,
                         style: TextStyle(
                           fontSize: 13.sp,
-                          color: unread ? AppColors.textPrimary : AppColors.textSecondary,
+                          color: unread
+                              ? AppColors.textPrimary
+                              : AppColors.textSecondary,
                         ),
                       ),
                     ],
                     SizedBox(height: 6.h),
                     Text(
                       Formatters.relative(notification.createdAt),
-                      style: TextStyle(fontSize: 11.sp, color: AppColors.textMuted),
+                      style: TextStyle(
+                        fontSize: 11.sp,
+                        color: AppColors.textMuted,
+                      ),
                     ),
                   ],
                 ),
@@ -75,7 +95,10 @@ class NotificationTile extends StatelessWidget {
                   margin: EdgeInsets.only(left: 8.w, top: 4.h),
                   width: 9.r,
                   height: 9.r,
-                  decoration: const BoxDecoration(color: AppColors.primary, shape: BoxShape.circle),
+                  decoration: const BoxDecoration(
+                    color: AppColors.primary,
+                    shape: BoxShape.circle,
+                  ),
                 ),
             ],
           ),

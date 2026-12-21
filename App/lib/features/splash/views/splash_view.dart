@@ -12,21 +12,27 @@ class SplashView extends GetView<SplashController> {
 
   @override
   Widget build(BuildContext context) => Scaffold(
-        body: Center(
-          child: Column(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              BelworkLogo(height: 72.h),
-              SizedBox(height: 14.h),
-              Text(AppStrings.tagline, style: TextStyle(fontSize: 13.sp, color: AppColors.textSecondary)),
-              SizedBox(height: 40.h),
-              SizedBox(
-                width: 24.r,
-                height: 24.r,
-                child: const CircularProgressIndicator(strokeWidth: 2.4, color: AppColors.primary),
-              ),
-            ],
+    body: Center(
+      child: Column(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          BelworkLogo(height: 72.h),
+          SizedBox(height: 14.h),
+          Text(
+            AppStrings.tagline,
+            style: TextStyle(fontSize: 13.sp, color: AppColors.textSecondary),
           ),
-        ),
-      );
+          SizedBox(height: 40.h),
+          SizedBox(
+            width: 24.r,
+            height: 24.r,
+            child: const CircularProgressIndicator(
+              strokeWidth: 2.4,
+              color: AppColors.primary,
+            ),
+          ),
+        ],
+      ),
+    ),
+  );
 }

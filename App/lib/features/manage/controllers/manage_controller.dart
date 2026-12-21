@@ -33,7 +33,8 @@ class ManageController extends GetxController {
   final RxBool isSavingRoute = false.obs;
 
   // Categories
-  final RxList<ServiceCategoryModel> allCategories = <ServiceCategoryModel>[].obs;
+  final RxList<ServiceCategoryModel> allCategories =
+      <ServiceCategoryModel>[].obs;
   final RxSet<String> selectedCategoryIds = <String>{}.obs;
   final RxBool isSavingCategories = false.obs;
 
@@ -62,13 +63,15 @@ class ManageController extends GetxController {
   }
 
   Future<void> load({bool refresh = false}) => state.run(() async {
-        final result = await _technicians.me();
-        if (allCategories.isEmpty || refresh) {
-          allCategories.assignAll((await _catalog.categories()).where((category) => category.isActive));
-        }
-        _apply(result);
-        return false;
-      }, silent: refresh);
+    final result = await _technicians.me();
+    if (allCategories.isEmpty || refresh) {
+      allCategories.assignAll(
+        (await _catalog.categories()).where((category) => category.isActive),
+      );
+    }
+    _apply(result);
+    return false;
+  }, silent: refresh);
 
   void _apply(TechnicianMe result) {
     me.value = result;
@@ -94,7 +97,8 @@ class ManageController extends GetxController {
     return TimeOfDay(hour: hour.clamp(0, 23), minute: minute.clamp(0, 59));
   }
 
-  String formatTime(TimeOfDay time) => '${time.hour.toString().padLeft(2, '0')}:${time.minute.toString().padLeft(2, '0')}';
+  String formatTime(TimeOfDay time) =>
+      '${time.hour.toString().padLeft(2, '0')}:${time.minute.toString().padLeft(2, '0')}';
 
   void setOpenHour(TimeOfDay time) => openHour.value = formatTime(time);
 
@@ -107,43 +111,75 @@ class ManageController extends GetxController {
       Helpers.showError('Closing time must be after opening time.');
       return;
     }
-    await _save(isSavingHours, () => _technicians.updateOperations(openHour: openHour.value, closeHour: closeHour.value),
-        'Working hours saved');
+    await _save(
+      isSavingHours,
+      () => _technicians.updateOperations(
+        openHour: openHour.value,
+        closeHour: closeHour.value,
+      ),
+      'Working hours saved',
+    );
   }
 
   // ---- Dispatch zone / route ----
 
-  void setDispatchZone(double value) => dispatchZoneKm.value = value.roundToDouble();
+  void setDispatchZone(double value) =>
+      dispatchZoneKm.value = value.roundToDouble();
 
-  Future<void> saveZone() =>
-      _save(isSavingZone, () => _technicians.updateOperations(dispatchZoneKm: dispatchZoneKm.value), 'Dispatch zone saved');
+  Future<void> saveZone() => _save(
+    isSavingZone,
+    () => _technicians.updateOperations(dispatchZoneKm: dispatchZoneKm.value),
+    'Dispatch zone saved',
+  );
 
-  Future<void> saveRoute() => _save(isSavingRoute,
-      () => _technicians.updateOperations(routeOpportunitiesEnabled: routeOpportunities.value), 'Route opportunities saved');
+  Future<void> saveRoute() => _save(
+    isSavingRoute,
+    () => _technicians.updateOperations(
+      routeOpportunitiesEnabled: routeOpportunities.value,
+    ),
+    'Route opportunities saved',
+  );
 
   // ---- Categories ----
 
-  void toggleCategory(String id, bool selected) => selected ? selectedCategoryIds.add(id) : selectedCategoryIds.remove(id);
+  void toggleCategory(String id, bool selected) =>
+      selected ? selectedCategoryIds.add(id) : selectedCategoryIds.remove(id);
 
   Future<void> saveCategories() async {
     if (selectedCategoryIds.isEmpty) {
       Helpers.showError('Select at least one category.');
       return;
     }
-    await _save(isSavingCategories, () => _technicians.setCategories(selectedCategoryIds.toList()), 'Categories saved');
+    await _save(
+      isSavingCategories,
+      () => _technicians.setCategories(selectedCategoryIds.toList()),
+      'Categories saved',
+    );
   }
 
   // ---- Services ----
 
   /// Adds or updates a service. Returns true on success (the sheet closes).
-  Future<bool> saveService({TechnicianService? existing, required String name, required double price, required String level}) async {
+  Future<bool> saveService({
+    TechnicianService? existing,
+    required String name,
+    required double price,
+    required String level,
+  }) async {
     try {
       if (existing == null) {
         await _technicians.addService(name: name, price: price, level: level);
       } else {
-        await _technicians.updateService(existing.id, name: name, price: price, level: level);
+        await _technicians.updateService(
+          existing.id,
+          name: name,
+          price: price,
+          level: level,
+        );
       }
-      Helpers.showSuccess(existing == null ? 'Service added' : 'Service updated');
+      Helpers.showSuccess(
+        existing == null ? 'Service added' : 'Service updated',
+      );
       await load(refresh: true);
       return true;
     } on ApiException catch (error) {
@@ -173,14 +209,21 @@ class ManageController extends GetxController {
       Helpers.showError('Corporate VAT is required.');
       return;
     }
-    await _save(isSavingVat, () => _technicians.updateVerification(vatNumber: vat), 'VAT number saved');
+    await _save(
+      isSavingVat,
+      () => _technicians.updateVerification(vatNumber: vat),
+      'VAT number saved',
+    );
   }
 
   Future<void> uploadCbe() async {
     if (isUploadingCbe.value) return;
     final List<PlatformFile> files;
     try {
-      files = await FilePicker.pickFiles(type: FileType.custom, allowedExtensions: ['pdf', 'jpg', 'jpeg', 'png']);
+      files = await FilePicker.pickFiles(
+        type: FileType.custom,
+        allowedExtensions: ['pdf', 'jpg', 'jpeg', 'png'],
+      );
     } catch (_) {
       Helpers.showError('Could not open the file picker.');
       return;
@@ -190,8 +233,15 @@ class ManageController extends GetxController {
     isUploadingCbe.value = true;
     try {
       final bytes = await file.xFile.readAsBytes();
-      final uploaded = await _uploads.upload(purpose: UploadPurpose.cbeDocument, bytes: bytes, fileName: file.name);
-      await _technicians.updateVerification(cbeDocumentKey: uploaded.key, cbeDocumentName: uploaded.name);
+      final uploaded = await _uploads.upload(
+        purpose: UploadPurpose.cbeDocument,
+        bytes: bytes,
+        fileName: file.name,
+      );
+      await _technicians.updateVerification(
+        cbeDocumentKey: uploaded.key,
+        cbeDocumentName: uploaded.name,
+      );
       cbeDocumentName.value = uploaded.name;
       Helpers.showSuccess('CBE document uploaded');
       await load(refresh: true);
@@ -204,7 +254,11 @@ class ManageController extends GetxController {
     }
   }
 
-  Future<void> _save(RxBool flag, Future<void> Function() task, String message) async {
+  Future<void> _save(
+    RxBool flag,
+    Future<void> Function() task,
+    String message,
+  ) async {
     if (flag.value) return;
     flag.value = true;
     try {

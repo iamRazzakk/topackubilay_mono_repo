@@ -13,7 +13,12 @@ import '../../profile/views/profile_view.dart';
 
 /// One bottom-navigation tab.
 class NavTab {
-  const NavTab({required this.id, required this.label, required this.icon, required this.page});
+  const NavTab({
+    required this.id,
+    required this.label,
+    required this.icon,
+    required this.page,
+  });
 
   final String id;
   final String label;
@@ -22,29 +27,74 @@ class NavTab {
   final String icon;
   final Widget Function() page;
 
-  static NavTab _chat() => NavTab(id: 'chat', label: 'Chat', icon: AppAssets.navChat, page: () => const ChatListView());
-  static NavTab _profile() => NavTab(id: 'profile', label: 'Profile', icon: AppAssets.navProfile, page: () => const ProfileView());
+  static NavTab _chat() => NavTab(
+    id: 'chat',
+    label: 'Chat',
+    icon: AppAssets.navChat,
+    page: () => const ChatListView(),
+  );
+  static NavTab _profile() => NavTab(
+    id: 'profile',
+    label: 'Profile',
+    icon: AppAssets.navProfile,
+    page: () => const ProfileView(),
+  );
 
   /// Tabs per role (see docs/ARCHITECTURE.md §4).
   static List<NavTab> forRole(UserRole? role) => switch (role) {
-        UserRole.technician => [
-            NavTab(id: 'opportunities', label: 'Home', icon: AppAssets.navHome, page: () => const OpportunitiesView()),
-            NavTab(id: 'manage', label: 'Manage', icon: AppAssets.navActivity, page: () => const ManageView()),
-            NavTab(id: 'agenda', label: 'Planner', icon: AppAssets.navPlanner, page: () => const AgendaView()),
-            _chat(),
-            _profile(),
-          ],
-        UserRole.employee => [
-            NavTab(id: 'agenda', label: 'Agenda', icon: AppAssets.navPlanner, page: () => const AgendaView()),
-            _chat(),
-            _profile(),
-          ],
-        _ => [
-            NavTab(id: 'home', label: 'Home', icon: AppAssets.navHome, page: () => const HomeView()),
-            NavTab(id: 'activity', label: 'Activity', icon: AppAssets.navActivity, page: () => const ActivityView()),
-            NavTab(id: 'planner', label: 'Planner', icon: AppAssets.navPlanner, page: () => const PlannerView()),
-            _chat(),
-            _profile(),
-          ],
-      };
+    UserRole.technician => [
+      NavTab(
+        id: 'opportunities',
+        label: 'Home',
+        icon: AppAssets.navHome,
+        page: () => const OpportunitiesView(),
+      ),
+      NavTab(
+        id: 'manage',
+        label: 'Manage',
+        icon: AppAssets.navActivity,
+        page: () => const ManageView(),
+      ),
+      NavTab(
+        id: 'agenda',
+        label: 'Planner',
+        icon: AppAssets.navPlanner,
+        page: () => const AgendaView(),
+      ),
+      _chat(),
+      _profile(),
+    ],
+    UserRole.employee => [
+      NavTab(
+        id: 'agenda',
+        label: 'Agenda',
+        icon: AppAssets.navPlanner,
+        page: () => const AgendaView(),
+      ),
+      _chat(),
+      _profile(),
+    ],
+    _ => [
+      NavTab(
+        id: 'home',
+        label: 'Home',
+        icon: AppAssets.navHome,
+        page: () => const HomeView(),
+      ),
+      NavTab(
+        id: 'activity',
+        label: 'Activity',
+        icon: AppAssets.navActivity,
+        page: () => const ActivityView(),
+      ),
+      NavTab(
+        id: 'planner',
+        label: 'Planner',
+        icon: AppAssets.navPlanner,
+        page: () => const PlannerView(),
+      ),
+      _chat(),
+      _profile(),
+    ],
+  };
 }

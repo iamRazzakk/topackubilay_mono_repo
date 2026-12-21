@@ -20,8 +20,12 @@ class MessageBubble extends GetView<ChatController> {
 
     final mine = controller.isMine(message);
     final text = message.text?.trim() ?? '';
-    final images = message.attachments.where((attachment) => attachment.isImage).toList();
-    final files = message.attachments.where((attachment) => !attachment.isImage).toList();
+    final images = message.attachments
+        .where((attachment) => attachment.isImage)
+        .toList();
+    final files = message.attachments
+        .where((attachment) => !attachment.isImage)
+        .toList();
     final bubbleColor = mine ? AppColors.primary : AppColors.surface;
     final textColor = mine ? Colors.white : AppColors.textPrimary;
     final maxWidth = MediaQuery.sizeOf(context).width * 0.78;
@@ -31,7 +35,9 @@ class MessageBubble extends GetView<ChatController> {
       child: ConstrainedBox(
         constraints: BoxConstraints(maxWidth: maxWidth),
         child: Column(
-          crossAxisAlignment: mine ? CrossAxisAlignment.end : CrossAxisAlignment.start,
+          crossAxisAlignment: mine
+              ? CrossAxisAlignment.end
+              : CrossAxisAlignment.start,
           children: [
             if (message.quotation != null) QuotationCard(message: message),
             for (final image in images)
@@ -39,14 +45,23 @@ class MessageBubble extends GetView<ChatController> {
                 padding: EdgeInsets.only(bottom: 4.h),
                 child: GestureDetector(
                   onTap: () => _showImage(image.url),
-                  child: AppNetworkImage(url: image.url, width: 220.w, height: 220.w, radius: 14.r),
+                  child: AppNetworkImage(
+                    url: image.url,
+                    width: 220.w,
+                    height: 220.w,
+                    radius: 14.r,
+                  ),
                 ),
               ),
             for (final file in files)
               Padding(
                 padding: EdgeInsets.only(bottom: 4.h),
                 child: ActionChip(
-                  avatar: Icon(Icons.insert_drive_file_outlined, size: 18.sp, color: AppColors.primary),
+                  avatar: Icon(
+                    Icons.insert_drive_file_outlined,
+                    size: 18.sp,
+                    color: AppColors.primary,
+                  ),
                   label: Text(
                     file.name ?? 'Attachment',
                     maxLines: 1,
@@ -71,19 +86,33 @@ class MessageBubble extends GetView<ChatController> {
                     bottomRight: Radius.circular(mine ? 4.r : 16.r),
                   ),
                 ),
-                child: Text(text, style: TextStyle(fontSize: 14.sp, color: textColor, height: 1.35)),
+                child: Text(
+                  text,
+                  style: TextStyle(
+                    fontSize: 14.sp,
+                    color: textColor,
+                    height: 1.35,
+                  ),
+                ),
               ),
             SizedBox(height: 3.h),
             Row(
               mainAxisSize: MainAxisSize.min,
               children: [
-                Text(Formatters.time(message.createdAt), style: TextStyle(fontSize: 10.sp, color: AppColors.textMuted)),
+                Text(
+                  Formatters.time(message.createdAt),
+                  style: TextStyle(fontSize: 10.sp, color: AppColors.textMuted),
+                ),
                 if (mine) ...[
                   SizedBox(width: 4.w),
                   Icon(
-                    message.isRead ? Icons.done_all_rounded : Icons.done_rounded,
+                    message.isRead
+                        ? Icons.done_all_rounded
+                        : Icons.done_rounded,
                     size: 14.sp,
-                    color: message.isRead ? AppColors.info : AppColors.textMuted,
+                    color: message.isRead
+                        ? AppColors.info
+                        : AppColors.textMuted,
                   ),
                 ],
               ],
@@ -102,7 +131,9 @@ class MessageBubble extends GetView<ChatController> {
         insetPadding: EdgeInsets.all(12.r),
         child: Stack(
           children: [
-            InteractiveViewer(child: AppNetworkImage(url: url, fit: BoxFit.contain)),
+            InteractiveViewer(
+              child: AppNetworkImage(url: url, fit: BoxFit.contain),
+            ),
             Positioned(
               top: 4,
               right: 4,
@@ -125,20 +156,23 @@ class _SystemMessage extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => Column(
-        children: [
-          if (message.quotation != null) QuotationCard(message: message),
-          if ((message.text ?? '').isNotEmpty)
-            Center(
-              child: Container(
-                padding: EdgeInsets.symmetric(horizontal: 12.w, vertical: 6.h),
-                decoration: BoxDecoration(color: AppColors.divider, borderRadius: BorderRadius.circular(12.r)),
-                child: Text(
-                  message.text!,
-                  textAlign: TextAlign.center,
-                  style: TextStyle(fontSize: 12.sp, color: AppColors.textSecondary),
-                ),
-              ),
+    children: [
+      if (message.quotation != null) QuotationCard(message: message),
+      if ((message.text ?? '').isNotEmpty)
+        Center(
+          child: Container(
+            padding: EdgeInsets.symmetric(horizontal: 12.w, vertical: 6.h),
+            decoration: BoxDecoration(
+              color: AppColors.divider,
+              borderRadius: BorderRadius.circular(12.r),
             ),
-        ],
-      );
+            child: Text(
+              message.text!,
+              textAlign: TextAlign.center,
+              style: TextStyle(fontSize: 12.sp, color: AppColors.textSecondary),
+            ),
+          ),
+        ),
+    ],
+  );
 }

@@ -37,34 +37,57 @@ Future<String?> showInputDialog({
   String confirmLabel = 'Submit',
   bool isRequired = true,
   int maxLines = 3,
-}) async {
-  final controller = TextEditingController();
-  final formKey = GlobalKey<FormState>();
-  final result = await Get.dialog<String>(
-    AlertDialog(
-      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16.r)),
-      title: Text(title, style: TextStyle(fontSize: 17.sp, fontWeight: FontWeight.w600)),
-      content: Form(
-        key: formKey,
-        child: TextFormField(
-          controller: controller,
-          maxLines: maxLines,
-          autofocus: true,
-          decoration: InputDecoration(hintText: hint),
-          validator: (value) => isRequired && (value ?? '').trim().isEmpty ? 'This field is required' : null,
+}) =>
+    Get.dialog<String>(
+      _InputDialog(title: title, hint: hint, confirmLabel: confirmLabel, isRequired: isRequired, maxLines: maxLines),
+    );
+
+/// Owns its controller so it is disposed only after the dialog has fully closed.
+class _InputDialog extends StatefulWidget {
+  const _InputDialog({required this.title, this.hint, required this.confirmLabel, required this.isRequired, required this.maxLines});
+
+  final String title;
+  final String? hint;
+  final String confirmLabel;
+  final bool isRequired;
+  final int maxLines;
+
+  @override
+  State<_InputDialog> createState() => _InputDialogState();
+}
+
+class _InputDialogState extends State<_InputDialog> {
+  final _controller = TextEditingController();
+  final _formKey = GlobalKey<FormState>();
+
+  @override
+  void dispose() {
+    _controller.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) => AlertDialog(
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16.r)),
+        title: Text(widget.title, style: TextStyle(fontSize: 17.sp, fontWeight: FontWeight.w600)),
+        content: Form(
+          key: _formKey,
+          child: TextFormField(
+            controller: _controller,
+            maxLines: widget.maxLines,
+            autofocus: true,
+            decoration: InputDecoration(hintText: widget.hint),
+            validator: (value) => widget.isRequired && (value ?? '').trim().isEmpty ? 'This field is required' : null,
+          ),
         ),
-      ),
-      actions: [
-        TextButton(onPressed: () => Get.back(), child: const Text('Cancel')),
-        TextButton(
-          onPressed: () {
-            if (formKey.currentState!.validate()) Get.back(result: controller.text.trim());
-          },
-          child: Text(confirmLabel, style: const TextStyle(fontWeight: FontWeight.w600)),
-        ),
-      ],
-    ),
-  );
-  controller.dispose();
-  return result;
+        actions: [
+          TextButton(onPressed: () => Get.back(), child: const Text('Cancel')),
+          TextButton(
+            onPressed: () {
+              if (_formKey.currentState!.validate()) Get.back(result: _controller.text.trim());
+            },
+            child: Text(widget.confirmLabel, style: const TextStyle(fontWeight: FontWeight.w600)),
+          ),
+        ],
+      );
 }

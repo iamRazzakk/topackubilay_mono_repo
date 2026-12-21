@@ -21,7 +21,8 @@ class TaskEvidenceController extends GetxController {
 
   late final String jobId;
 
-  bool get isBusy => isValidating.value || isRevising.value || isDisputing.value;
+  bool get isBusy =>
+      isValidating.value || isRevising.value || isDisputing.value;
 
   @override
   void onInit() {
@@ -36,15 +37,16 @@ class TaskEvidenceController extends GetxController {
   }
 
   Future<void> load({bool refresh = false}) => state.run(() async {
-        job.value = await _jobs.get(jobId);
-        return false;
-      }, silent: refresh);
+    job.value = await _jobs.get(jobId);
+    return false;
+  }, silent: refresh);
 
   Future<void> validateWork() async {
     if (isBusy) return;
     final confirmed = await showConfirmDialog(
       title: 'Validate & release payment?',
-      message: 'The money held in escrow will be released to the provider. This cannot be undone.',
+      message:
+          'The money held in escrow will be released to the provider. This cannot be undone.',
       confirmLabel: 'Release payment',
     );
     if (!confirmed) return;
@@ -52,7 +54,9 @@ class TaskEvidenceController extends GetxController {
     try {
       await _jobs.validate(jobId);
       Get.back(result: true);
-      Helpers.showSuccess('Work validated. The payment is released to the provider.');
+      Helpers.showSuccess(
+        'Work validated. The payment is released to the provider.',
+      );
     } on ApiException catch (error) {
       Helpers.showApiError(error);
     } finally {
@@ -72,7 +76,9 @@ class TaskEvidenceController extends GetxController {
     try {
       await _jobs.requestRevision(jobId, text);
       Get.back(result: true);
-      Helpers.showSuccess('Revision requested. The provider has been notified.');
+      Helpers.showSuccess(
+        'Revision requested. The provider has been notified.',
+      );
     } on ApiException catch (error) {
       Helpers.showApiError(error);
     } finally {
@@ -90,14 +96,18 @@ class TaskEvidenceController extends GetxController {
     );
     if (reason == null) return;
     if (reason.length < 3) {
-      Helpers.showError('Please describe the problem in at least 3 characters.');
+      Helpers.showError(
+        'Please describe the problem in at least 3 characters.',
+      );
       return;
     }
     isDisputing.value = true;
     try {
       await _jobs.dispute(jobId, reason);
       Get.back(result: true);
-      Helpers.showInfo('Dispute opened. Our team will review it and contact you.');
+      Helpers.showInfo(
+        'Dispute opened. Our team will review it and contact you.',
+      );
     } on ApiException catch (error) {
       Helpers.showApiError(error);
     } finally {

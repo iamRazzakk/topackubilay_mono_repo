@@ -15,8 +15,9 @@ class OpportunitiesController extends GetxController {
   /// all / annual_recurring / dispatch
   final RxString kind = 'all'.obs;
 
-  late final PagedList<OpportunityModel> list =
-      PagedList((page) => _assets.opportunities(page: page, kind: kind.value));
+  late final PagedList<OpportunityModel> list = PagedList(
+    (page) => _assets.opportunities(page: page, kind: kind.value),
+  );
 
   String get firstName => _session.currentUser.value?.firstName ?? '';
 
@@ -34,10 +35,13 @@ class OpportunitiesController extends GetxController {
 
   void openNotifications() => Get.toNamed(Routes.NOTIFICATIONS);
 
-  void open(OpportunityModel o) => Get.toNamed(Routes.CUSTOMER_PROFILE, arguments: {
-        'customerId': o.customer.id,
-        'name': o.customer.name,
-        'assetId': o.id,
-        'conversationId': o.conversationId,
-      });
+  void open(OpportunityModel o) => Get.toNamed(
+    Routes.CUSTOMER_PROFILE,
+    arguments: {
+      'customerId': o.customer.id,
+      'name': o.customer.name,
+      'assetId': o.id,
+      'conversationId': o.conversationId,
+    },
+  );
 }

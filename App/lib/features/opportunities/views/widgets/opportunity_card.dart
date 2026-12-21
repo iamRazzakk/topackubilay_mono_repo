@@ -7,7 +7,11 @@ import '../../../../core/widgets/app_network_image.dart';
 import '../../../../data/models/asset_model.dart';
 
 class OpportunityCard extends StatelessWidget {
-  const OpportunityCard({super.key, required this.opportunity, required this.onTap});
+  const OpportunityCard({
+    super.key,
+    required this.opportunity,
+    required this.onTap,
+  });
 
   final OpportunityModel opportunity;
   final VoidCallback onTap;
@@ -36,7 +40,9 @@ class OpportunityCard extends StatelessWidget {
                   width: 5.w,
                   decoration: BoxDecoration(
                     color: urgency,
-                    borderRadius: BorderRadius.horizontal(left: Radius.circular(14.r)),
+                    borderRadius: BorderRadius.horizontal(
+                      left: Radius.circular(14.r),
+                    ),
                   ),
                 ),
                 Expanded(
@@ -61,9 +67,17 @@ class OpportunityCard extends StatelessWidget {
                                 children: [
                                   Row(
                                     children: [
-                                      _Tag(label: o.isDispatch ? 'Dispatch' : 'Annual recurring', color: AppColors.primary),
+                                      _Tag(
+                                        label: o.isDispatch
+                                            ? 'Dispatch'
+                                            : 'Annual recurring',
+                                        color: AppColors.primary,
+                                      ),
                                       SizedBox(width: 6.w),
-                                      _Tag(label: _capitalize(o.urgency), color: urgency),
+                                      _Tag(
+                                        label: _capitalize(o.urgency),
+                                        color: urgency,
+                                      ),
                                     ],
                                   ),
                                   SizedBox(height: 6.h),
@@ -71,13 +85,19 @@ class OpportunityCard extends StatelessWidget {
                                     o.title,
                                     maxLines: 2,
                                     overflow: TextOverflow.ellipsis,
-                                    style: TextStyle(fontSize: 15.sp, fontWeight: FontWeight.w600),
+                                    style: TextStyle(
+                                      fontSize: 15.sp,
+                                      fontWeight: FontWeight.w600,
+                                    ),
                                   ),
                                   if (o.category != null) ...[
                                     SizedBox(height: 2.h),
                                     Text(
                                       o.category!,
-                                      style: TextStyle(fontSize: 12.sp, color: AppColors.textSecondary),
+                                      style: TextStyle(
+                                        fontSize: 12.sp,
+                                        color: AppColors.textSecondary,
+                                      ),
                                     ),
                                   ],
                                 ],
@@ -90,9 +110,16 @@ class OpportunityCard extends StatelessWidget {
                           spacing: 14.w,
                           runSpacing: 4.h,
                           children: [
-                            if (distance.isNotEmpty) _Info(icon: Icons.near_me_outlined, text: distance),
+                            if (distance.isNotEmpty)
+                              _Info(
+                                icon: Icons.near_me_outlined,
+                                text: distance,
+                              ),
                             if (o.targetInspectionDate != null)
-                              _Info(icon: Icons.event_outlined, text: Formatters.date(o.targetInspectionDate)),
+                              _Info(
+                                icon: Icons.event_outlined,
+                                text: Formatters.date(o.targetInspectionDate),
+                              ),
                           ],
                         ),
                         Divider(height: 20.h, color: AppColors.divider),
@@ -101,7 +128,11 @@ class OpportunityCard extends StatelessWidget {
                             Stack(
                               clipBehavior: Clip.none,
                               children: [
-                                AppAvatar(url: o.customer.avatar, name: o.customer.name, size: 28.r),
+                                AppAvatar(
+                                  url: o.customer.avatar,
+                                  name: o.customer.name,
+                                  size: 28.r,
+                                ),
                                 if (o.customer.isOnline)
                                   Positioned(
                                     right: -1,
@@ -112,7 +143,10 @@ class OpportunityCard extends StatelessWidget {
                                       decoration: BoxDecoration(
                                         color: AppColors.success,
                                         shape: BoxShape.circle,
-                                        border: Border.all(color: Colors.white, width: 1.5),
+                                        border: Border.all(
+                                          color: Colors.white,
+                                          width: 1.5,
+                                        ),
                                       ),
                                     ),
                                   ),
@@ -123,10 +157,17 @@ class OpportunityCard extends StatelessWidget {
                               child: Text(
                                 o.customer.name,
                                 overflow: TextOverflow.ellipsis,
-                                style: TextStyle(fontSize: 13.sp, fontWeight: FontWeight.w500),
+                                style: TextStyle(
+                                  fontSize: 13.sp,
+                                  fontWeight: FontWeight.w500,
+                                ),
                               ),
                             ),
-                            Icon(Icons.chevron_right_rounded, color: AppColors.textMuted, size: 20.sp),
+                            Icon(
+                              Icons.chevron_right_rounded,
+                              color: AppColors.textMuted,
+                              size: 20.sp,
+                            ),
                           ],
                         ),
                       ],
@@ -150,10 +191,20 @@ class _Tag extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => Container(
-        padding: EdgeInsets.symmetric(horizontal: 8.w, vertical: 2.h),
-        decoration: BoxDecoration(color: color.withValues(alpha: 0.12), borderRadius: BorderRadius.circular(20.r)),
-        child: Text(label, style: TextStyle(fontSize: 11.sp, fontWeight: FontWeight.w600, color: color)),
-      );
+    padding: EdgeInsets.symmetric(horizontal: 8.w, vertical: 2.h),
+    decoration: BoxDecoration(
+      color: color.withValues(alpha: 0.12),
+      borderRadius: BorderRadius.circular(20.r),
+    ),
+    child: Text(
+      label,
+      style: TextStyle(
+        fontSize: 11.sp,
+        fontWeight: FontWeight.w600,
+        color: color,
+      ),
+    ),
+  );
 }
 
 class _Info extends StatelessWidget {
@@ -164,13 +215,17 @@ class _Info extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => Row(
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          Icon(icon, size: 15.sp, color: AppColors.textSecondary),
-          SizedBox(width: 4.w),
-          Text(text, style: TextStyle(fontSize: 12.sp, color: AppColors.textSecondary)),
-        ],
-      );
+    mainAxisSize: MainAxisSize.min,
+    children: [
+      Icon(icon, size: 15.sp, color: AppColors.textSecondary),
+      SizedBox(width: 4.w),
+      Text(
+        text,
+        style: TextStyle(fontSize: 12.sp, color: AppColors.textSecondary),
+      ),
+    ],
+  );
 }
 
-String _capitalize(String value) => value.isEmpty ? value : '${value[0].toUpperCase()}${value.substring(1)}';
+String _capitalize(String value) =>
+    value.isEmpty ? value : '${value[0].toUpperCase()}${value.substring(1)}';

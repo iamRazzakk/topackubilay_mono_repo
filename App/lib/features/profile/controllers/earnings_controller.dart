@@ -18,12 +18,15 @@ class EarningsController extends GetxController {
   final ViewState summaryState = ViewState();
   final Rx<EarningsSummary> summary = const EarningsSummary().obs;
   final Rx<ConnectStatus> connect = const ConnectStatus().obs;
-  late final PagedList<PayoutModel> payouts = PagedList((page) => _earnings.payouts(page: page));
+  late final PagedList<PayoutModel> payouts = PagedList(
+    (page) => _earnings.payouts(page: page),
+  );
 
   final RxBool isOpeningOnboarding = false.obs;
   final RxBool isWithdrawing = false.obs;
 
-  bool get payoutsEnabled => connect.value.payoutsEnabled || summary.value.payoutsEnabled;
+  bool get payoutsEnabled =>
+      connect.value.payoutsEnabled || summary.value.payoutsEnabled;
   bool get canWithdraw => payoutsEnabled && summary.value.pending > 0;
 
   @override
@@ -33,14 +36,19 @@ class EarningsController extends GetxController {
     payouts.refresh();
   }
 
-  Future<void> loadSummary({bool refresh = false}) => summaryState.run(() async {
-        final results = await Future.wait([_earnings.summary(), _earnings.connectStatus()]);
+  Future<void> loadSummary({bool refresh = false}) =>
+      summaryState.run(() async {
+        final results = await Future.wait([
+          _earnings.summary(),
+          _earnings.connectStatus(),
+        ]);
         summary.value = results[0] as EarningsSummary;
         connect.value = results[1] as ConnectStatus;
         return false;
       }, silent: refresh);
 
-  Future<void> refreshAll() => Future.wait([loadSummary(refresh: true), payouts.refresh(silent: true)]);
+  Future<void> refreshAll() =>
+      Future.wait([loadSummary(refresh: true), payouts.refresh(silent: true)]);
 
   Future<void> setUpPayouts() async {
     isOpeningOnboarding.value = true;
@@ -61,7 +69,8 @@ class EarningsController extends GetxController {
   Future<void> withdraw() async {
     final confirmed = await showConfirmDialog(
       title: 'Withdraw earnings',
-      message: 'Transfer ${Formatters.euro(summary.value.pending)} to your payout account?',
+      message:
+          'Transfer ${Formatters.euro(summary.value.pending)} to your payout account?',
       confirmLabel: 'Withdraw',
     );
     if (!confirmed) return;

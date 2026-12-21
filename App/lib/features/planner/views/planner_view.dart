@@ -19,29 +19,34 @@ class PlannerView extends GetView<PlannerController> {
 
   @override
   Widget build(BuildContext context) => Scaffold(
-        backgroundColor: AppColors.background,
-        appBar: AppBar(title: const Text('Planner'), centerTitle: false, automaticallyImplyLeading: false),
-        floatingActionButton: FloatingActionButton.extended(
-          heroTag: 'planner_add',
-          onPressed: controller.addAsset,
-          backgroundColor: AppColors.primary,
-          foregroundColor: Colors.white,
-          icon: const Icon(Icons.add_rounded),
-          label: const Text('Add asset'),
-        ),
-        body: PagedListView<AssetModel>(
-          list: controller.assets,
-          padding: EdgeInsets.fromLTRB(16.w, 16.h, 16.w, 96.h),
-          skeleton: const _PlannerSkeleton(),
-          empty: EmptyState(
-            title: 'No assets yet',
-            message: 'Add your boiler, roof or any equipment to plan inspections and receive offers.',
-            actionLabel: 'Add asset',
-            onAction: controller.addAsset,
-          ),
-          itemBuilder: (_, asset, _) => _AssetCard(asset: asset),
-        ),
-      );
+    backgroundColor: AppColors.background,
+    appBar: AppBar(
+      title: const Text('Planner'),
+      centerTitle: false,
+      automaticallyImplyLeading: false,
+    ),
+    floatingActionButton: FloatingActionButton.extended(
+      heroTag: 'planner_add',
+      onPressed: controller.addAsset,
+      backgroundColor: AppColors.primary,
+      foregroundColor: Colors.white,
+      icon: const Icon(Icons.add_rounded),
+      label: const Text('Add asset'),
+    ),
+    body: PagedListView<AssetModel>(
+      list: controller.assets,
+      padding: EdgeInsets.fromLTRB(16.w, 16.h, 16.w, 96.h),
+      skeleton: const _PlannerSkeleton(),
+      empty: EmptyState(
+        title: 'No assets yet',
+        message:
+            'Add your boiler, roof or any equipment to plan inspections and receive offers.',
+        actionLabel: 'Add asset',
+        onAction: controller.addAsset,
+      ),
+      itemBuilder: (_, asset, _) => _AssetCard(asset: asset),
+    ),
+  );
 }
 
 class _AssetCard extends GetView<PlannerController> {
@@ -51,7 +56,10 @@ class _AssetCard extends GetView<PlannerController> {
 
   Future<void> _open() async {
     controller.openAsset(asset);
-    await Get.bottomSheet<void>(AssetSheet(asset: asset), isScrollControlled: true);
+    await Get.bottomSheet<void>(
+      AssetSheet(asset: asset),
+      isScrollControlled: true,
+    );
     controller.closeAsset();
   }
 
@@ -70,12 +78,18 @@ class _AssetCard extends GetView<PlannerController> {
             children: [
               if (asset.images.isNotEmpty)
                 ClipRRect(
-                  borderRadius: BorderRadius.vertical(top: Radius.circular(14.r)),
+                  borderRadius: BorderRadius.vertical(
+                    top: Radius.circular(14.r),
+                  ),
                   child: SizedBox(
                     height: 140.h,
                     child: PageView.builder(
                       itemCount: asset.images.length,
-                      itemBuilder: (_, index) => AppNetworkImage(url: asset.images[index], width: double.infinity, height: 140.h),
+                      itemBuilder: (_, index) => AppNetworkImage(
+                        url: asset.images[index],
+                        width: double.infinity,
+                        height: 140.h,
+                      ),
                     ),
                   ),
                 ),
@@ -91,27 +105,40 @@ class _AssetCard extends GetView<PlannerController> {
                             asset.name,
                             maxLines: 1,
                             overflow: TextOverflow.ellipsis,
-                            style: TextStyle(fontSize: 16.sp, fontWeight: FontWeight.w700),
+                            style: TextStyle(
+                              fontSize: 16.sp,
+                              fontWeight: FontWeight.w700,
+                            ),
                           ),
                         ),
-                        if (asset.offersCount > 0) OffersBadge(count: asset.offersCount),
+                        if (asset.offersCount > 0)
+                          OffersBadge(count: asset.offersCount),
                       ],
                     ),
                     SizedBox(height: 4.h),
                     Text(
                       asset.category?.name ?? 'Uncategorised',
-                      style: TextStyle(fontSize: 13.sp, color: AppColors.textSecondary),
+                      style: TextStyle(
+                        fontSize: 13.sp,
+                        color: AppColors.textSecondary,
+                      ),
                     ),
                     SizedBox(height: 12.h),
                     Wrap(
                       spacing: 8.w,
                       runSpacing: 6.h,
                       children: [
-                        TagChip(label: '${urgencyLabel(asset.urgency)} urgency', color: urgencyColor, icon: Icons.circle),
+                        TagChip(
+                          label: '${urgencyLabel(asset.urgency)} urgency',
+                          color: urgencyColor,
+                          icon: Icons.circle,
+                        ),
                         TagChip(
                           label: asset.kindLabel,
                           color: AppColors.info,
-                          icon: asset.isDispatch ? Icons.flash_on_rounded : Icons.event_repeat_rounded,
+                          icon: asset.isDispatch
+                              ? Icons.flash_on_rounded
+                              : Icons.event_repeat_rounded,
                         ),
                         if (asset.targetInspectionDate != null)
                           TagChip(
@@ -137,37 +164,42 @@ class _PlannerSkeleton extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => AppShimmer(
-        child: ListView.separated(
-          physics: const NeverScrollableScrollPhysics(),
-          padding: EdgeInsets.all(16.w),
-          itemCount: 3,
-          separatorBuilder: (_, _) => SizedBox(height: 12.h),
-          itemBuilder: (_, _) => Container(
-            decoration: BoxDecoration(border: Border.all(color: Colors.white), borderRadius: BorderRadius.circular(14.r)),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                SkeletonBox(width: double.infinity, height: 140.h, radius: 14),
-                Padding(
-                  padding: EdgeInsets.all(14.w),
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
+    child: ListView.separated(
+      physics: const NeverScrollableScrollPhysics(),
+      padding: EdgeInsets.all(16.w),
+      itemCount: 3,
+      separatorBuilder: (_, _) => SizedBox(height: 12.h),
+      itemBuilder: (_, _) => Container(
+        decoration: BoxDecoration(
+          border: Border.all(color: Colors.white),
+          borderRadius: BorderRadius.circular(14.r),
+        ),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            SkeletonBox(width: double.infinity, height: 140.h, radius: 14),
+            Padding(
+              padding: EdgeInsets.all(14.w),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  SkeletonBox(width: 180.w, height: 16.h),
+                  SizedBox(height: 8.h),
+                  SkeletonBox(width: 110.w, height: 12.h),
+                  SizedBox(height: 12.h),
+                  Row(
                     children: [
-                      SkeletonBox(width: 180.w, height: 16.h),
-                      SizedBox(height: 8.h),
-                      SkeletonBox(width: 110.w, height: 12.h),
-                      SizedBox(height: 12.h),
-                      Row(children: [
-                        SkeletonBox(width: 90.w, height: 22.h, radius: 20),
-                        SizedBox(width: 8.w),
-                        SkeletonBox(width: 110.w, height: 22.h, radius: 20),
-                      ]),
+                      SkeletonBox(width: 90.w, height: 22.h, radius: 20),
+                      SizedBox(width: 8.w),
+                      SkeletonBox(width: 110.w, height: 22.h, radius: 20),
                     ],
                   ),
-                ),
-              ],
+                ],
+              ),
             ),
-          ),
+          ],
         ),
-      );
+      ),
+    ),
+  );
 }

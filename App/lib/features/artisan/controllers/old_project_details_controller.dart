@@ -14,6 +14,8 @@ class OldProjectDetailsController extends GetxController {
   void onInit() {
     super.onInit();
     final args = Get.arguments;
-    if (args is Map && args['project'] is ArtisanProject) project = args['project'] as ArtisanProject;
+    if (args is Map && args['project'] is ArtisanProject) {
+      project = args['project'] as ArtisanProject;
+    }
   }
 }

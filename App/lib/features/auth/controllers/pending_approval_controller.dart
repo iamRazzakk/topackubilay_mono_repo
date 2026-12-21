@@ -43,7 +43,11 @@ class PendingApprovalController extends GetxController {
         AuthFlow.goHome(fresh);
         Helpers.showSuccess('Your account is approved. Welcome!');
       } else {
-        Helpers.showInfo(fresh.status == UserStatus.rejected ? 'Your application was rejected.' : 'Your account is still under review.');
+        Helpers.showInfo(
+          fresh.status == UserStatus.rejected
+              ? 'Your application was rejected.'
+              : 'Your account is still under review.',
+        );
         _loadReason();
       }
     } on ApiException catch (error) {

@@ -8,7 +8,9 @@ import '../../../data/repositories/review_repository.dart';
 class AppealStatusController extends GetxController {
   final ReviewRepository _reviews = Get.find<ReviewRepository>();
 
-  late final PagedList<AppealModel> appeals = PagedList((page) => _reviews.myAppeals(page: page));
+  late final PagedList<AppealModel> appeals = PagedList(
+    (page) => _reviews.myAppeals(page: page),
+  );
 
   @override
   void onInit() {
