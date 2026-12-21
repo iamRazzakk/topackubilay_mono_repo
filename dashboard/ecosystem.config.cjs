@@ -1,18 +1,16 @@
-// PM2: serves the built dashboard (dist/) with `vite preview` on port 4173 (see vite.config.ts → preview).
-//   yarn install && yarn build
-//   pm2 start ecosystem.config.cjs && pm2 save
+// PM2: runs `yarn run preview` (vite preview on 0.0.0.0:4173, see vite.config.ts)
 module.exports = {
   apps: [
     {
-      name: 'belwork-dashboard',
+      name: 'dashboard',
       cwd: __dirname,
-      script: 'node_modules/vite/bin/vite.js',
-      args: 'preview',
-      interpreter: 'node',
+      script: 'yarn',
+      args: 'run preview',
+      interpreter: 'none',
       env: { NODE_ENV: 'production' },
       autorestart: true,
       max_restarts: 10,
       restart_delay: 3000,
     },
   ],
-}
+};
