@@ -36,6 +36,7 @@ export const queryKeys = {
     all: ['subscriptions'] as const,
     packages: ['subscriptions', 'packages'] as const,
     settings: ['subscriptions', 'settings'] as const,
+    subscribers: (params: Params) => ['subscriptions', 'subscribers', params] as const,
   },
   grants: {
     all: ['grants'] as const,

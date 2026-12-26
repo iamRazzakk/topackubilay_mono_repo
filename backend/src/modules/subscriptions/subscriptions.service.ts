@@ -17,7 +17,8 @@ import { Role, type AuthUser } from '../auth/auth.types.js';
 import { createEphemeralKey, ensureStripeCustomer, publishableKey, assertStripeConfigured } from '../payments/stripeCustomer.js';
 import { getSetting, updatePlatformSettings } from '../settings/platformSettings.js';
 import { FREE_ASSET_LIMIT, FREE_DAILY_MESSAGE_LIMIT, hasPremium } from './entitlements.js';
-import type { CreatePackageBody, UpdatePackageBody } from './subscriptions.schemas.js';
+import type { CreatePackageBody, ListSubscribersQuery, UpdatePackageBody } from './subscriptions.schemas.js';
+import { searchRegex, toPage } from '../../shared/http.js';
 
 export const ACTIVE_STATUSES = ['active', 'trialing'];
 
@@ -382,4 +383,70 @@ export async function syncSubscriptionFromStripe(subscription: Stripe.Subscripti
     },
     { upsert: true },
   );
+}
+
+// ---------- Admin: subscribers ----------
+
+const STATUS_GROUPS: Record<ListSubscribersQuery['status'] & string, string[]> = {
+  active: ACTIVE_STATUSES,
+  past_due: ['past_due', 'unpaid'],
+  canceled: ['canceled', 'incomplete_expired'],
+  incomplete: ['incomplete'],
+};
+
+/** Every subscription with its user and package, newest first, for the dashboard. */
+export async function listSubscribers(input: ListSubscribersQuery) {
+  const filter: Record<string, unknown> = {};
+  if (input.status) filter.status = { $in: STATUS_GROUPS[input.status] };
+
+  if (input.packageId || input.audience) {
+    const pkgFilter: Record<string, unknown> = {};
+    if (input.packageId) pkgFilter._id = input.packageId;
+    if (input.audience) pkgFilter.audience = input.audience;
+    const pkgIds = await SubscriptionPackageModel.find(pkgFilter).distinct('_id');
+    filter.packageId = { $in: pkgIds };
+  }
+
+  const search = searchRegex(input.search);
+  if (search) {
+    const userIds = await UserModel.find({ $or: [{ name: search }, { email: search }] }).distinct('_id');
+    filter.userId = { $in: userIds };
+  }
+
+  const [docs, total] = await Promise.all([
+    SubscriptionModel.find(filter)
+      .sort({ createdAt: -1 })
+      .skip((input.page - 1) * input.limit)
+      .limit(input.limit),
+    SubscriptionModel.countDocuments(filter),
+  ]);
+
+  const [users, packages] = await Promise.all([
+    UserModel.find({ _id: { $in: docs.map((doc) => doc.userId) } }).select('name email role avatarKey deletedAt').lean(),
+    SubscriptionPackageModel.find({ _id: { $in: docs.map((doc) => doc.packageId) } }),
+  ]);
+  const userById = new Map(users.map((user) => [String(user._id), user]));
+  const pkgById = new Map(packages.map((pkg) => [String(pkg._id), pkg]));
+
+  const items = docs.map((doc) => {
+    const user = userById.get(String(doc.userId));
+    const pkg = pkgById.get(String(doc.packageId));
+    return {
+      ...toPublicSubscription(doc),
+      user: user
+        ? {
+            id: String(user._id),
+            name: user.name,
+            email: user.email,
+            role: user.role,
+            avatar: getPublicUrl(user.avatarKey),
+            deleted: Boolean(user.deletedAt),
+          }
+        : null,
+      package: pkg
+        ? { id: pkg.id as string, name: pkg.name, audience: pkg.audience, price: toEuros(pkg.priceCents), interval: pkg.interval }
+        : null,
+    };
+  });
+  return toPage(items, input.page, input.limit, total);
 }

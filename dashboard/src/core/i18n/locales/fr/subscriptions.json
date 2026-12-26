@@ -90,5 +90,30 @@
     "featureRequired": "Saisissez la fonctionnalité ou supprimez la ligne",
     "featureMax": "Utilisez 200 caractères maximum",
     "featuresMax": "Ajoutez 30 fonctionnalités maximum"
+  },
+  "subscribers": {
+    "title": "Abonnés",
+    "searchPlaceholder": "Rechercher un nom ou un e-mail",
+    "audienceFilter": "Type de compte",
+    "statusFilter": "Statut",
+    "all": "Tous",
+    "allStatuses": "Tous les statuts",
+    "deleted": "supprimé",
+    "cancelsAtEnd": "Résilié à la fin de la période",
+    "empty": "Personne ne s'est encore abonné.",
+    "emptyFiltered": "Aucun abonné ne correspond à ces filtres.",
+    "table": {
+      "subscriber": "Abonné",
+      "accountType": "Type de compte",
+      "package": "Formule",
+      "started": "Début",
+      "renews": "Renouvellement / fin"
+    },
+    "status": {
+      "active": "Actif",
+      "past_due": "Paiement en retard",
+      "canceled": "Résilié",
+      "incomplete": "Incomplet"
+    }
   }
 }

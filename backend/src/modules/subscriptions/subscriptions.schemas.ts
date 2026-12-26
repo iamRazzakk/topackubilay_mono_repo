@@ -1,5 +1,6 @@
 import { z } from 'zod';
 import { PackageAudience, PackageInterval } from '../../models/subscription.model.js';
+import { objectIdSchema, paginationQuery } from '../../shared/http.js';
 
 const durationMonths = z.union([z.literal(1), z.literal(3), z.literal(6), z.literal(12)]);
 
@@ -51,3 +52,12 @@ export type CheckoutSessionBody = z.infer<typeof checkoutSessionBody>;
 
 export const portalBody = z.object({ returnUrl: z.string().url().optional() });
 export type PortalBody = z.infer<typeof portalBody>;
+
+/** Admin subscribers list. `status` groups Stripe states: active = active + trialing. */
+export const SubscriberStatusFilter = ['active', 'past_due', 'canceled', 'incomplete'] as const;
+export const listSubscribersQuery = paginationQuery.extend({
+  audience: z.enum(PackageAudience).optional(),
+  packageId: objectIdSchema.optional(),
+  status: z.enum(SubscriberStatusFilter).optional(),
+});
+export type ListSubscribersQuery = z.infer<typeof listSubscribersQuery>;

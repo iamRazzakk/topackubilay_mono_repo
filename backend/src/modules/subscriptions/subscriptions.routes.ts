@@ -1,18 +1,20 @@
 import { Router } from 'express';
 import { authenticate, authorize, currentUser } from '../../shared/middlewares/auth.js';
-import { validate } from '../../shared/middlewares/validate.js';
+import { query, validate } from '../../shared/middlewares/validate.js';
 import { created, ok } from '../../shared/http.js';
 import { Role } from '../auth/auth.types.js';
 import {
   checkoutBody,
   checkoutSessionBody,
   createPackageBody,
+  listSubscribersQuery,
   portalBody,
   settingsBody,
   updatePackageBody,
   type CheckoutBody,
   type CheckoutSessionBody,
   type CreatePackageBody,
+  type ListSubscribersQuery,
   type PortalBody,
   type SettingsBody,
   type UpdatePackageBody,
@@ -23,6 +25,7 @@ import {
   createPackage,
   deactivatePackage,
   listPackages,
+  listSubscribers,
   mySubscription,
   startCheckout,
   startCheckoutSession,
@@ -51,6 +54,11 @@ subscriptionsRouter.patch('/packages/:id', authorize(Role.Admin), validate({ bod
 
 subscriptionsRouter.delete('/packages/:id', authorize(Role.Admin), async (request, response) => {
   ok(response, await deactivatePackage(String(request.params.id)), 'Package deactivated');
+});
+
+/** Admin: who is subscribed to what (customers, technicians, companies). */
+subscriptionsRouter.get('/subscribers', authorize(Role.Admin), validate({ query: listSubscribersQuery }), async (request, response) => {
+  ok(response, await listSubscribers(query<ListSubscribersQuery>(request)));
 });
 
 subscriptionsRouter.get('/settings', async (_request, response) => {

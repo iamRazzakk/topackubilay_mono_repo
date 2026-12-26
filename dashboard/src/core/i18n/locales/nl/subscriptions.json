@@ -90,5 +90,30 @@
     "featureRequired": "Voer de functie in of verwijder de rij",
     "featureMax": "Gebruik maximaal 200 tekens",
     "featuresMax": "Voeg maximaal 30 functies toe"
+  },
+  "subscribers": {
+    "title": "Abonnees",
+    "searchPlaceholder": "Zoek op naam of e-mail",
+    "audienceFilter": "Accounttype",
+    "statusFilter": "Status",
+    "all": "Alle",
+    "allStatuses": "Alle statussen",
+    "deleted": "verwijderd",
+    "cancelsAtEnd": "Stopt aan het einde van de periode",
+    "empty": "Nog niemand heeft een abonnement.",
+    "emptyFiltered": "Geen abonnees voor deze filters.",
+    "table": {
+      "subscriber": "Abonnee",
+      "accountType": "Accounttype",
+      "package": "Pakket",
+      "started": "Gestart",
+      "renews": "Verlenging / einde"
+    },
+    "status": {
+      "active": "Actief",
+      "past_due": "Betaling achterstallig",
+      "canceled": "Opgezegd",
+      "incomplete": "Onvolledig"
+    }
   }
 }

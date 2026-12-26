@@ -3,7 +3,7 @@
 > Generated from the route files by `node scripts/generate-api-doc.mjs`. Do not edit by hand.
 > Conventions (envelope, pagination, auth, errors, idempotency): see [HLD.md §4](HLD.md#4-api-conventions-the-contract-with-both-clients).
 
-Base URL: `http://localhost:5000/api/v1` · Auth: `Authorization: Bearer <token>` · Money in euros · 142 endpoints
+Base URL: `http://localhost:5000/api/v1` · Auth: `Authorization: Bearer <token>` · Money in euros · 143 endpoints
 
 "Access" is the router-level guard; services add ownership / tenant checks on top (a customer only sees their own jobs, a company admin only their company).
 
@@ -249,6 +249,7 @@ Base URL: `http://localhost:5000/api/v1` · Auth: `Authorization: Bearer <token>
 | POST | `/api/v1/subscriptions/packages` | admin | subscriptions/subscriptions.routes.ts |
 | PATCH | `/api/v1/subscriptions/packages/:id` | admin | subscriptions/subscriptions.routes.ts |
 | DELETE | `/api/v1/subscriptions/packages/:id` | admin | subscriptions/subscriptions.routes.ts |
+| GET | `/api/v1/subscriptions/subscribers` | admin | subscriptions/subscriptions.routes.ts |
 | GET | `/api/v1/subscriptions/settings` | signed in | subscriptions/subscriptions.routes.ts |
 | PATCH | `/api/v1/subscriptions/settings` | admin | subscriptions/subscriptions.routes.ts |
 | GET | `/api/v1/subscriptions/me` | ...subscriberRoles | subscriptions/subscriptions.routes.ts |

@@ -15,6 +15,7 @@ import Switch from '@/core/components/ui/Switch'
 import PackageCard from '../components/PackageCard'
 import PackageCardSkeleton from '../components/PackageCardSkeleton'
 import PackageFormModal from '../components/PackageFormModal'
+import SubscribersSection from '../components/SubscribersSection'
 import { useDeactivatePackage, useUpdatePackage } from '../hooks/usePackageMutations'
 import { usePackages } from '../hooks/usePackages'
 import { useSubscriptionSettings, useUpdateSubscriptionSettings } from '../hooks/useSubscriptionSettings'
@@ -125,6 +126,8 @@ export default function SubscriptionsPage() {
             </Alert>
           )}
         </SectionCard>
+
+        <SubscribersSection />
       </div>
 
       <PackageFormModal

@@ -90,5 +90,30 @@
     "featureRequired": "Enter the feature or remove the row",
     "featureMax": "Use at most 200 characters",
     "featuresMax": "Add at most 30 features"
+  },
+  "subscribers": {
+    "title": "Subscribers",
+    "searchPlaceholder": "Search name or email",
+    "audienceFilter": "Account type",
+    "statusFilter": "Status",
+    "all": "All",
+    "allStatuses": "All statuses",
+    "deleted": "deleted",
+    "cancelsAtEnd": "Cancels at period end",
+    "empty": "No one has subscribed yet.",
+    "emptyFiltered": "No subscribers match these filters.",
+    "table": {
+      "subscriber": "Subscriber",
+      "accountType": "Account type",
+      "package": "Package",
+      "started": "Started",
+      "renews": "Renews / ends"
+    },
+    "status": {
+      "active": "Active",
+      "past_due": "Payment overdue",
+      "canceled": "Cancelled",
+      "incomplete": "Incomplete"
+    }
   }
 }

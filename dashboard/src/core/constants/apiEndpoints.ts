@@ -45,6 +45,7 @@ export const API_ENDPOINTS = {
     packages: '/subscriptions/packages',
     package: (id: string) => `/subscriptions/packages/${id}`,
     settings: '/subscriptions/settings',
+    subscribers: '/subscriptions/subscribers',
   },
   grants: {
     list: '/grants',
