@@ -1,0 +1,85 @@
+{
+  "page": {
+    "title": "Entreprises",
+    "subtitle": "Ajoutez des entreprises sous-traitantes, vérifiez leurs documents et activez ou désactivez leur accès.",
+    "addCompany": "Ajouter une entreprise",
+    "allCompanies": "Toutes les entreprises",
+    "waitingForVerification": "En attente de vérification",
+    "searchPlaceholder": "Rechercher par nom, e-mail ou téléphone",
+    "filterLabel": "Filtre des entreprises"
+  },
+  "filters": {
+    "all": "Toutes les entreprises",
+    "toVerify": "À vérifier"
+  },
+  "table": {
+    "rating": "Note",
+    "added": "Ajoutée le",
+    "verification": "Vérification",
+    "review": "Examiner",
+    "actionsFor": "Actions pour {{name}}"
+  },
+  "empty": {
+    "toVerify": "Aucune entreprise en attente de vérification",
+    "noMatch": "Aucune entreprise ne correspond à votre recherche",
+    "none": "Aucune entreprise pour le moment"
+  },
+  "menu": {
+    "reviewVerification": "Examiner la vérification",
+    "viewVerification": "Voir la vérification",
+    "activate": "Activer",
+    "deactivate": "Désactiver"
+  },
+  "confirm": {
+    "fallbackName": "l’entreprise",
+    "deleteTitle": "Supprimer {{name}} ?",
+    "activateTitle": "Activer {{name}} ?",
+    "deactivateTitle": "Désactiver {{name}} ?",
+    "deleteDescription": "L’entreprise disparaît de toutes les listes et tous ses utilisateurs sont bloqués et déconnectés.",
+    "activateDescription": "L’entreprise et ses employés peuvent à nouveau se connecter et recevoir des missions.",
+    "deactivateDescription": "Les utilisateurs de l’entreprise sont déconnectés et l’entreprise ne reçoit plus de missions jusqu’à ce que vous la réactiviez."
+  },
+  "form": {
+    "addTitle": "Ajouter une entreprise",
+    "editTitle": "Modifier l’entreprise",
+    "addDescription": "Nous créons l’accès de l’administrateur de l’entreprise et envoyons un mot de passe temporaire à cette adresse.",
+    "editDescription": "Modifier l’e-mail ne modifie pas l’identifiant de connexion de l’administrateur de l’entreprise.",
+    "nameLabel": "Nom de l’entreprise",
+    "namePlaceholder": "p. ex. Brussels Plumbing SRL",
+    "emailPlaceholder": "p. ex. contact@brusselsplumbing.be",
+    "emailHint": "L’administrateur de l’entreprise se connecte avec cet e-mail.",
+    "phonePlaceholder": "p. ex. +32 470 12 34 56",
+    "noteLabel": "Note",
+    "notePlaceholder": "p. ex. Partenaire depuis 2024",
+    "noteHint": "Visible uniquement par les administrateurs. 120 caractères maximum."
+  },
+  "verification": {
+    "fallbackTitle": "Entreprise",
+    "verification": "Vérification",
+    "vatNumber": "Numéro de TVA",
+    "submitted": "Soumis le",
+    "reviewed": "Examiné le",
+    "rejectionReason": "Motif du refus",
+    "registrationDocument": "Document d’enregistrement",
+    "identityDocument": "Pièce d’identité"
+  },
+  "status": {
+    "notSubmitted": "Non soumis",
+    "toReview": "À examiner"
+  },
+  "toast": {
+    "created": "{{name}} a été créée. Les identifiants de connexion ont été envoyés à {{email}}.",
+    "updated": "{{name}} a été mise à jour",
+    "activated": "{{name}} a été activée",
+    "deactivated": "{{name}} a été désactivée",
+    "deleted": "Entreprise supprimée",
+    "verified": "{{name}} est vérifiée",
+    "verificationRejected": "La vérification de {{name}} a été refusée"
+  },
+  "validation": {
+    "nameRequired": "Saisissez le nom de l’entreprise",
+    "emailRequired": "Saisissez l’adresse e-mail",
+    "max120": "Utilisez 120 caractères au maximum",
+    "max40": "Utilisez 40 caractères au maximum"
+  }
+}

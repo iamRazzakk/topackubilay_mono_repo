@@ -1,4 +1,5 @@
 import { useState, type ReactNode } from 'react'
+import { useTranslation } from 'react-i18next'
 
 import { getErrorMessage } from '@/core/api/apiError'
 import Alert from '@/core/components/Alert'
@@ -28,6 +29,7 @@ function DetailItem({ label, children }: { label: string; children: ReactNode })
 
 /** Appeal + the appealed review; remove the review or dismiss the appeal while it is open. */
 export default function AppealDetailsModal({ appeal, onClose }: AppealDetailsModalProps) {
+  const { t } = useTranslation('reviews')
   const resolveAppeal = useResolveAppeal()
   const [decision, setDecision] = useState<AppealDecision | null>(null)
   const isOpen = appeal?.status === 'open'
@@ -49,8 +51,8 @@ export default function AppealDetailsModal({ appeal, onClose }: AppealDetailsMod
       open={Boolean(appeal)}
       onClose={resolveAppeal.isPending ? () => undefined : close}
       size="lg"
-      title={appeal ? `Appeal ${appeal.code}` : 'Appeal'}
-      description={appeal ? `Submitted ${formatDateTime(appeal.createdAt)}` : undefined}
+      title={appeal ? t('modal.title', { code: appeal.code }) : t('modal.titleFallback')}
+      description={appeal ? t('modal.submitted', { date: formatDateTime(appeal.createdAt) }) : undefined}
       footer={
         isOpen ? (
           <>
@@ -60,7 +62,7 @@ export default function AppealDetailsModal({ appeal, onClose }: AppealDetailsMod
               disabled={resolveAppeal.isPending}
               isLoading={resolveAppeal.isPending && decision === 'dismiss'}
             >
-              Dismiss appeal
+              {t('modal.dismiss')}
             </Button>
             <Button
               variant="danger"
@@ -68,12 +70,12 @@ export default function AppealDetailsModal({ appeal, onClose }: AppealDetailsMod
               disabled={resolveAppeal.isPending || !appeal?.review}
               isLoading={resolveAppeal.isPending && decision === 'remove_review'}
             >
-              Remove review
+              {t('modal.removeReview')}
             </Button>
           </>
         ) : (
           <Button variant="outline" onClick={close}>
-            Close
+            {t('common:actions.close')}
           </Button>
         )
       }
@@ -83,43 +85,45 @@ export default function AppealDetailsModal({ appeal, onClose }: AppealDetailsMod
           {resolveAppeal.error && <Alert tone="danger">{getErrorMessage(resolveAppeal.error)}</Alert>}
 
           <dl className="grid gap-x-6 gap-y-4 sm:grid-cols-2">
-            <DetailItem label="Status">
+            <DetailItem label={t('common:labels.status')}>
               <AppealStatusBadge status={appeal.status} />
             </DetailItem>
-            <DetailItem label="Category">{APPEAL_CATEGORY_LABELS[appeal.category] ?? appeal.category}</DetailItem>
-            <DetailItem label="Appealed by">
-              {appeal.appellant.name} ({PARTY_ROLE_LABELS[appeal.appellant.role] ?? appeal.appellant.role})
+            <DetailItem label={t('modal.category')}>
+              {APPEAL_CATEGORY_LABELS[appeal.category] ? t(APPEAL_CATEGORY_LABELS[appeal.category]) : appeal.category}
             </DetailItem>
-            <DetailItem label="Decided">{appeal.decidedAt ? formatDateTime(appeal.decidedAt) : null}</DetailItem>
+            <DetailItem label={t('modal.appealedBy')}>
+              {appeal.appellant.name} ({PARTY_ROLE_LABELS[appeal.appellant.role] ? t(PARTY_ROLE_LABELS[appeal.appellant.role]) : appeal.appellant.role})
+            </DetailItem>
+            <DetailItem label={t('modal.decided')}>{appeal.decidedAt ? formatDateTime(appeal.decidedAt) : null}</DetailItem>
             <div className="sm:col-span-2">
-              <DetailItem label="Their explanation">{appeal.description}</DetailItem>
+              <DetailItem label={t('modal.explanation')}>{appeal.description}</DetailItem>
             </div>
           </dl>
 
           <div>
-            <h3 className="mb-3 text-sm font-semibold text-slate-900 dark:text-white">Appealed review</h3>
+            <h3 className="mb-3 text-sm font-semibold text-slate-900 dark:text-white">{t('modal.appealedReview')}</h3>
             {appeal.review ? (
               <figure className="rounded-xl border border-slate-200 bg-slate-50 p-4 dark:border-slate-800 dark:bg-slate-950">
                 <div className="flex flex-wrap items-center justify-between gap-2">
                   <StarRating rating={appeal.review.rating} />
                   <span className="text-xs text-slate-500 dark:text-slate-400">
                     {appeal.review.code} · {formatDate(appeal.review.createdAt)}
-                    {appeal.review.status === 'removed' && ' · removed'}
+                    {appeal.review.status === 'removed' && ` · ${t('modal.removed')}`}
                   </span>
                 </div>
                 <blockquote className="mt-3 text-sm whitespace-pre-line text-slate-700 dark:text-slate-200">
-                  {appeal.review.text || <span className="text-slate-400 italic">No written comment.</span>}
+                  {appeal.review.text || <span className="text-slate-400 italic">{t('modal.noComment')}</span>}
                 </blockquote>
                 <figcaption className="mt-3 text-xs text-slate-500 dark:text-slate-400">— {appeal.review.author.name}</figcaption>
               </figure>
             ) : (
-              <p className="text-sm text-slate-500 dark:text-slate-400">The review no longer exists.</p>
+              <p className="text-sm text-slate-500 dark:text-slate-400">{t('modal.reviewGone')}</p>
             )}
           </div>
 
           {isOpen && (
             <p className="text-xs text-slate-500 dark:text-slate-400">
-              Removing the review hides it and recalculates the rating. Dismissing keeps the review. The appellant is notified either way.
+              {t('modal.footnote')}
             </p>
           )}
         </div>

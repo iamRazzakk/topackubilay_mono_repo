@@ -1,0 +1,40 @@
+{
+  "page": {
+    "title": "Kostenbewaking",
+    "subtitle": "Wat het platform elke maand kost.",
+    "editCosts": "Kosten bewerken",
+    "totalMonthly": "Totale maandelijkse kosten",
+    "costCount_one": "{{count}} kostenpost",
+    "costCount_other": "{{count}} kostenposten",
+    "breakdown": "Verdeling",
+    "loading": "Kosten laden",
+    "emptyTitle": "Nog geen kosten",
+    "emptyDescription": "Voeg hosting, database, API en andere maandelijkse kosten toe om ze hier op te volgen.",
+    "addCosts": "Kosten toevoegen",
+    "shareOfTotal": "Aandeel van {{label}} in het totaal"
+  },
+  "form": {
+    "title": "Maandelijkse kosten bewerken",
+    "description": "Eén rij per kostenpost. Het totaal is de som van de rijen.",
+    "submit": "Kosten opslaan",
+    "cost": "Kostenpost",
+    "costName": "Naam van kostenpost {{number}}",
+    "costPlaceholder": "bv. Hosting",
+    "amount": "Bedrag (EUR)",
+    "costAmount": "Bedrag van kostenpost {{number}}",
+    "amountPlaceholder": "bv. 49,90",
+    "removeCost": "Kostenpost {{number}} verwijderen",
+    "addCost": "Kostenpost toevoegen"
+  },
+  "toast": {
+    "saved": "Kosten bijgewerkt"
+  },
+  "validation": {
+    "nameRequired": "Voer een naam in",
+    "nameMax": "Gebruik maximaal 80 tekens",
+    "nameReserved": "Deze naam is gereserveerd",
+    "nameTaken": "Deze naam wordt al gebruikt",
+    "amountRequired": "Voer een bedrag in",
+    "amountNegative": "Het bedrag kan niet negatief zijn"
+  }
+}

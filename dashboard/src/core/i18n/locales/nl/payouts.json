@@ -1,0 +1,32 @@
+{
+  "page": {
+    "title": "Uitbetalingen",
+    "subtitle": "Overschrijvingen naar technici en bedrijven via Stripe Connect.",
+    "sectionTitle": "Uitbetalingsgeschiedenis",
+    "filterLabel": "Filteren op status",
+    "searchPlaceholder": "Zoek op naam, transactie of opdracht"
+  },
+  "table": {
+    "transactionId": "Transactie-ID",
+    "recipient": "Ontvanger",
+    "stripeAccount": "Stripe-account",
+    "accountId": "Account-ID",
+    "job": "Opdracht",
+    "method": "Methode",
+    "paidAt": "Betaald op {{date}}",
+    "attempts_one": "{{count}} poging tot nu toe",
+    "attempts_other": "{{count}} pogingen tot nu toe",
+    "retry": "Opnieuw proberen",
+    "emptyTitle": "Geen uitbetalingen gevonden",
+    "emptyFiltered": "Probeer een andere zoekopdracht of status.",
+    "emptyDefault": "Uitbetalingen verschijnen hier zodra opdrachten zijn uitbetaald."
+  },
+  "copy": {
+    "ariaLabel": "{{label}} {{value}} kopiëren",
+    "copied": "{{label}} gekopieerd",
+    "failed": "Kopiëren mislukt. Selecteer de tekst en kopieer die handmatig."
+  },
+  "toast": {
+    "queuedAgain": "Uitbetaling opnieuw in de wachtrij gezet"
+  }
+}

@@ -4,21 +4,22 @@ import type { WorkKind, WorkUrgency } from './types'
 
 export const WORK_PAGE_SIZE = 8
 
-export const WORK_KIND_LABELS: Record<WorkKind, string> = {
-  annual_recurring: 'Annual service',
-  dispatch: 'One-off request',
+/** Label keys below are `company-work` keys, translated at render. */
+export const WORK_KIND_LABEL_KEYS: Record<WorkKind, string> = {
+  annual_recurring: 'kind.annual_recurring',
+  dispatch: 'kind.dispatch',
 }
 
-export const WORK_URGENCY: Record<WorkUrgency, { label: string; tone: BadgeTone }> = {
-  low: { label: 'Low urgency', tone: 'neutral' },
-  medium: { label: 'Medium urgency', tone: 'warning' },
-  high: { label: 'Urgent', tone: 'danger' },
+export const WORK_URGENCY: Record<WorkUrgency, { labelKey: string; tone: BadgeTone }> = {
+  low: { labelKey: 'urgency.low', tone: 'neutral' },
+  medium: { labelKey: 'urgency.medium', tone: 'warning' },
+  high: { labelKey: 'urgency.high', tone: 'danger' },
 }
 
-export const WORK_KIND_FILTERS: Array<{ value: WorkKind | 'all'; label: string }> = [
-  { value: 'all', label: 'All' },
-  { value: 'dispatch', label: 'One-off' },
-  { value: 'annual_recurring', label: 'Annual' },
+export const WORK_KIND_FILTERS: Array<{ value: WorkKind | 'all'; labelKey: string }> = [
+  { value: 'all', labelKey: 'work.filters.all' },
+  { value: 'dispatch', labelKey: 'work.filters.dispatch' },
+  { value: 'annual_recurring', labelKey: 'work.filters.annual_recurring' },
 ]
 
 /** Prefix of queryKeys.company.work(params). */

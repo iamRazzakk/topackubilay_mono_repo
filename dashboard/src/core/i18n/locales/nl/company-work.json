@@ -1,0 +1,57 @@
+{
+  "page": {
+    "welcome": "Welkom, {{name}}",
+    "title": "Bedrijfsoverzicht",
+    "subtitle": "Uw team, opdrachten en omzet in één oogopslag, plus nieuwe werkaanvragen in uw buurt."
+  },
+  "stats": {
+    "employees": "Medewerkers",
+    "activeEmployees_one": "{{value}} actief",
+    "activeEmployees_other": "{{value}} actief",
+    "projectsInQueue": "Projecten in de wachtrij",
+    "projectsInQueueHint": "Betaald, wachten op start",
+    "activeJobs": "Lopende opdrachten",
+    "totalJobs_one": "{{value}} opdracht in totaal",
+    "totalJobs_other": "{{value}} opdrachten in totaal",
+    "completedThisMonth": "Voltooid deze maand",
+    "completedOverall_one": "{{value}} voltooid in totaal",
+    "completedOverall_other": "{{value}} voltooid in totaal",
+    "earnings": "Omzet",
+    "pendingPayout": "{{amount}} wacht op uitbetaling"
+  },
+  "work": {
+    "title": "Beschikbaar werk",
+    "description": "Aanvragen van klanten die bij uw diensten passen. Chat met de klant of stuur een offerte.",
+    "searchPlaceholder": "Aanvragen zoeken",
+    "typeLabel": "Type aanvraag",
+    "loading": "Werkaanvragen laden",
+    "noMatches": "Geen aanvragen gevonden voor uw zoekopdracht",
+    "noRequests": "Momenteel geen openstaande aanvragen",
+    "emptyDescription": "Nieuwe aanvragen in uw werkgebied verschijnen hier.",
+    "filters": {
+      "all": "Alle",
+      "dispatch": "Eenmalig",
+      "annual_recurring": "Jaarlijks"
+    }
+  },
+  "card": {
+    "generalCategory": "Algemeen",
+    "distance": "{{distance}} km verderop",
+    "posted": "Geplaatst op {{date}}",
+    "targetDate": "Streefdatum {{date}}",
+    "morePhotos_one": "+{{count}} foto",
+    "morePhotos_other": "+{{count}} foto's",
+    "openChat": "Chat openen",
+    "chat": "Chatten",
+    "quotation": "Offerte"
+  },
+  "kind": {
+    "annual_recurring": "Jaarlijks onderhoud",
+    "dispatch": "Eenmalige aanvraag"
+  },
+  "urgency": {
+    "low": "Lage urgentie",
+    "medium": "Gemiddelde urgentie",
+    "high": "Dringend"
+  }
+}

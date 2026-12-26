@@ -2,6 +2,7 @@ import { zodResolver } from '@hookform/resolvers/zod'
 import { Plus, Trash2 } from 'lucide-react'
 import { useEffect } from 'react'
 import { Controller, useFieldArray, useForm } from 'react-hook-form'
+import { useTranslation } from 'react-i18next'
 
 import { getErrorMessage } from '@/core/api/apiError'
 import Alert from '@/core/components/Alert'
@@ -10,8 +11,9 @@ import Input from '@/core/components/ui/Input'
 import Modal from '@/core/components/ui/Modal'
 import Select from '@/core/components/ui/Select'
 import Switch from '@/core/components/ui/Switch'
+import { translateMessage } from '@/core/i18n'
 
-import { AUDIENCE_OPTIONS, DURATION_OPTIONS, INTERVAL_OPTIONS } from '../constants'
+import { AUDIENCES, DURATIONS, INTERVALS } from '../constants'
 import { useCreatePackage, useUpdatePackage } from '../hooks/usePackageMutations'
 import { packageFormSchema, type PackageFormValues } from '../schemas/subscriptionSchemas'
 import type { PackageBody, PackageDurationMonths, SubscriptionPackage } from '../types'
@@ -53,6 +55,7 @@ function toBody(values: PackageFormValues): PackageBody {
 }
 
 export default function PackageFormModal({ open, onClose, subscriptionPackage }: PackageFormModalProps) {
+  const { t } = useTranslation('subscriptions')
   const isEdit = Boolean(subscriptionPackage)
   const createPackage = useCreatePackage()
   const updatePackage = useUpdatePackage()
@@ -68,6 +71,10 @@ export default function PackageFormModal({ open, onClose, subscriptionPackage }:
   } = useForm<PackageFormValues>({ resolver: zodResolver(packageFormSchema), defaultValues: toFormValues(subscriptionPackage) })
   const { fields, append, remove } = useFieldArray({ control, name: 'features' })
   const interval = watch('interval')
+
+  const audienceOptions = AUDIENCES.map((value) => ({ value, label: t(`audience.${value}`) }))
+  const intervalOptions = INTERVALS.map((value) => ({ value, label: t(`interval.${value}`) }))
+  const durationOptions = DURATIONS.map((months) => ({ value: String(months), label: t('duration.every', { count: months }) }))
 
   useEffect(() => {
     if (!open) return
@@ -88,15 +95,15 @@ export default function PackageFormModal({ open, onClose, subscriptionPackage }:
       open={open}
       onClose={onClose}
       size="lg"
-      title={isEdit ? 'Edit package' : 'Add package'}
-      description={isEdit ? 'Changing the price or billing period creates a new Stripe price for new subscribers.' : 'Paid packages are created in Stripe too.'}
+      title={isEdit ? t('form.editTitle') : t('form.addTitle')}
+      description={isEdit ? t('form.editDescription') : t('form.addDescription')}
       footer={
         <>
           <Button variant="outline" onClick={onClose} disabled={mutation.isPending}>
-            Cancel
+            {t('common:actions.cancel')}
           </Button>
           <Button type="submit" form={FORM_ID} isLoading={mutation.isPending}>
-            {isEdit ? 'Save changes' : 'Add package'}
+            {isEdit ? t('common:actions.saveChanges') : t('form.submitAdd')}
           </Button>
         </>
       }
@@ -105,27 +112,27 @@ export default function PackageFormModal({ open, onClose, subscriptionPackage }:
         {mutation.isError && <Alert tone="danger">{getErrorMessage(mutation.error)}</Alert>}
 
         <div className="grid gap-5 sm:grid-cols-2">
-          <Input label="Package name" required placeholder="e.g. Premium" error={errors.name?.message} autoFocus {...register('name')} />
+          <Input label={t('form.name')} required placeholder={t('form.namePlaceholder')} error={errors.name?.message} autoFocus {...register('name')} />
           <Input
-            label="Price (EUR)"
+            label={t('form.price')}
             required
             type="number"
             inputMode="decimal"
             min={0}
             step="0.01"
-            placeholder="e.g. 9.99"
-            hint="Use 0 for a free package."
+            placeholder={t('form.pricePlaceholder')}
+            hint={t('form.priceHint')}
             error={errors.price?.message}
             {...register('price', { valueAsNumber: true })}
           />
-          <Select label="For" required options={AUDIENCE_OPTIONS} error={errors.audience?.message} {...register('audience')} />
-          <Select label="Billing" required options={INTERVAL_OPTIONS} error={errors.interval?.message} {...register('interval')} />
+          <Select label={t('form.audience')} required options={audienceOptions} error={errors.audience?.message} {...register('audience')} />
+          <Select label={t('form.interval')} required options={intervalOptions} error={errors.interval?.message} {...register('interval')} />
           {interval === 'monthly' && (
             <Select
-              label="Charged"
+              label={t('form.duration')}
               required
-              options={DURATION_OPTIONS}
-              hint="How often a monthly package is billed."
+              options={durationOptions}
+              hint={t('form.durationHint')}
               error={errors.durationMonths?.message}
               containerClassName="sm:col-span-2"
               {...register('durationMonths')}
@@ -135,37 +142,37 @@ export default function PackageFormModal({ open, onClose, subscriptionPackage }:
 
         <fieldset className="space-y-3">
           <legend className="text-sm font-medium text-slate-700 dark:text-slate-200">
-            Features <span className="font-normal text-slate-400">(optional)</span>
+            {t('form.features')} <span className="font-normal text-slate-400">({t('common:optional')})</span>
           </legend>
           {fields.map((field, index) => (
             <div key={field.id} className="flex items-start gap-2">
               <Input
-                aria-label={`Feature ${index + 1}`}
-                placeholder="e.g. Unlimited messages"
+                aria-label={t('form.feature', { number: index + 1 })}
+                placeholder={t('form.featurePlaceholder')}
                 containerClassName="flex-1"
                 error={errors.features?.[index]?.value?.message}
                 {...register(`features.${index}.value` as const)}
               />
-              <Button variant="ghost" size="icon" aria-label={`Remove feature ${index + 1}`} onClick={() => remove(index)}>
+              <Button variant="ghost" size="icon" aria-label={t('form.removeFeature', { number: index + 1 })} onClick={() => remove(index)}>
                 <Trash2 className="size-4" aria-hidden />
               </Button>
             </div>
           ))}
-          {errors.features?.message && <p className="text-xs font-medium text-danger">{errors.features.message}</p>}
+          {errors.features?.message && <p className="text-xs font-medium text-danger">{translateMessage(errors.features.message)}</p>}
           <Button variant="outline-primary" size="sm" onClick={() => append({ value: '' })} disabled={fields.length >= 30}>
-            <Plus className="size-4" aria-hidden /> Add feature
+            <Plus className="size-4" aria-hidden /> {t('form.addFeature')}
           </Button>
         </fieldset>
 
         <div className="flex items-center justify-between gap-4 rounded-xl border border-slate-200 px-4 py-3 dark:border-slate-800">
           <div>
-            <p className="text-sm font-medium text-slate-800 dark:text-slate-100">Active</p>
-            <p className="text-xs text-slate-500 dark:text-slate-400">Inactive packages are hidden from the app.</p>
+            <p className="text-sm font-medium text-slate-800 dark:text-slate-100">{t('form.active')}</p>
+            <p className="text-xs text-slate-500 dark:text-slate-400">{t('form.activeHint')}</p>
           </div>
           <Controller
             control={control}
             name="isActive"
-            render={({ field }) => <Switch checked={field.value} onChange={field.onChange} label="Active" />}
+            render={({ field }) => <Switch checked={field.value} onChange={field.onChange} label={t('form.active')} />}
           />
         </div>
       </form>

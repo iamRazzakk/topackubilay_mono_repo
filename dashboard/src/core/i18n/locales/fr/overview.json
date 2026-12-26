@@ -1,0 +1,37 @@
+{
+  "hero": {
+    "welcome": "Bon retour, {{name}}",
+    "welcomeNoName": "Bon retour",
+    "subtitle": "Utilisateurs, fonds en séquestre, vérifications en attente et revenus en un coup d'œil."
+  },
+  "stats": {
+    "totalUsers": "Total des utilisateurs",
+    "customers_one": "{{value}} client",
+    "customers_other": "{{value}} clients",
+    "technicians_one": "{{value}} technicien",
+    "technicians_other": "{{value}} techniciens",
+    "companies_one": "{{value}} entreprise",
+    "companies_other": "{{value}} entreprises",
+    "heldInEscrow": "En séquestre",
+    "escrowBreakdown": "Carte {{card}} · Bancontact {{bancontact}}",
+    "pendingVerifications": "Vérifications en attente",
+    "platformRevenue": "Revenus de la plateforme",
+    "jobs_one": "{{value}} mission",
+    "jobs_other": "{{value}} missions",
+    "commission": "commission {{amount}}"
+  },
+  "chart": {
+    "title": "Revenus",
+    "description": "{{amount}} de commissions et d'abonnements sur cette période",
+    "descriptionEmpty": "Commissions et abonnements",
+    "periodLabel": "Période des revenus",
+    "loading": "Chargement du graphique des revenus",
+    "commission": "Commission",
+    "subscriptions": "Abonnements",
+    "periods": {
+      "weekly": "Hebdomadaire",
+      "monthly": "Mensuel",
+      "yearly": "Annuel"
+    }
+  }
+}

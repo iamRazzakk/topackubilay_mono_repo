@@ -1,4 +1,5 @@
 import { AlertCircle, CheckCircle2, Info, X } from 'lucide-react'
+import { useTranslation } from 'react-i18next'
 
 import { useToastStore, type ToastTone } from '@/core/store/toastStore'
 import { cn } from '@/core/utils/cn'
@@ -8,6 +9,7 @@ const TONES: Record<ToastTone, string> = { success: 'text-success', error: 'text
 
 /** Mounted once in App.tsx. */
 export default function Toaster() {
+  const { t } = useTranslation()
   const toasts = useToastStore((state) => state.toasts)
   const dismiss = useToastStore((state) => state.dismiss)
 
@@ -23,7 +25,7 @@ export default function Toaster() {
           >
             <Icon className={cn('mt-0.5 size-4.5 shrink-0', TONES[item.tone])} aria-hidden />
             <p className="flex-1 text-slate-800 dark:text-slate-100">{item.message}</p>
-            <button type="button" aria-label="Dismiss" onClick={() => dismiss(item.id)} className="text-slate-400 hover:text-slate-700 dark:hover:text-white">
+            <button type="button" aria-label={t('common:components.toaster.dismiss')} onClick={() => dismiss(item.id)} className="text-slate-400 hover:text-slate-700 dark:hover:text-white">
               <X className="size-4" aria-hidden />
             </button>
           </div>

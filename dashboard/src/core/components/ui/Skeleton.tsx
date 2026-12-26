@@ -1,4 +1,5 @@
 import type { HTMLAttributes, ReactNode } from 'react'
+import { useTranslation } from 'react-i18next'
 
 import { cn } from '@/core/utils/cn'
 
@@ -7,9 +8,10 @@ export function Skeleton({ className, ...props }: HTMLAttributes<HTMLDivElement>
 }
 
 /** Wraps skeletons so screen readers hear "Loading…" once. */
-export function LoadingRegion({ label = 'Loading', className, children }: { label?: string; className?: string; children: ReactNode }) {
+export function LoadingRegion({ label, className, children }: { label?: string; className?: string; children: ReactNode }) {
+  const { t } = useTranslation()
   return (
-    <div role="status" aria-live="polite" aria-label={label} className={className}>
+    <div role="status" aria-live="polite" aria-label={label ?? t('common:components.loading.label')} className={className}>
       {children}
     </div>
   )

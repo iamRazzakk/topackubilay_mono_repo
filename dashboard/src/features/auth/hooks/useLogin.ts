@@ -1,13 +1,14 @@
 import { useMutation } from '@tanstack/react-query'
 
 import { queryClient } from '@/app/providers/queryClient'
+import i18n from '@/core/i18n'
 import { useAuthStore } from '@/core/store/authStore'
 
 import { authApi } from '../api/authApi'
 
 export class WrongRoleError extends Error {
   constructor() {
-    super('This account cannot use the dashboard. Use the Belwork mobile app instead.')
+    super(i18n.t('auth:login.wrongRole'))
   }
 }
 

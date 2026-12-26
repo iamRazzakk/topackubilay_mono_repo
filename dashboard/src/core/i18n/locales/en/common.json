@@ -1,0 +1,176 @@
+{
+  "optional": "optional",
+  "language": {
+    "label": "Language"
+  },
+  "actions": {
+    "save": "Save",
+    "saveChanges": "Save changes",
+    "cancel": "Cancel",
+    "close": "Close",
+    "delete": "Delete",
+    "edit": "Edit",
+    "add": "Add",
+    "create": "Create",
+    "update": "Update",
+    "confirm": "Confirm",
+    "approve": "Approve",
+    "reject": "Reject",
+    "retry": "Try again",
+    "back": "Back",
+    "next": "Next",
+    "previous": "Previous",
+    "view": "View",
+    "viewAll": "View all",
+    "viewDetails": "View details",
+    "search": "Search",
+    "filter": "Filter",
+    "clear": "Clear",
+    "reset": "Reset",
+    "send": "Send",
+    "upload": "Upload",
+    "download": "Download",
+    "remove": "Remove",
+    "submit": "Submit",
+    "continue": "Continue",
+    "refresh": "Refresh",
+    "copy": "Copy",
+    "copied": "Copied",
+    "yes": "Yes",
+    "no": "No",
+    "actions": "Actions",
+    "more": "More"
+  },
+  "status": {
+    "active": "Active",
+    "inactive": "Inactive",
+    "pending": "Pending",
+    "approved": "Approved",
+    "rejected": "Rejected",
+    "verified": "Verified",
+    "unverified": "Unverified",
+    "suspended": "Suspended",
+    "blocked": "Blocked",
+    "enabled": "Enabled",
+    "disabled": "Disabled",
+    "paid": "Paid",
+    "unpaid": "Unpaid",
+    "failed": "Failed",
+    "completed": "Completed",
+    "cancelled": "Cancelled",
+    "processing": "Processing",
+    "draft": "Draft",
+    "published": "Published",
+    "open": "Open",
+    "closed": "Closed",
+    "expired": "Expired",
+    "refunded": "Refunded",
+    "all": "All"
+  },
+  "labels": {
+    "name": "Name",
+    "email": "Email",
+    "phone": "Phone",
+    "password": "Password",
+    "role": "Role",
+    "status": "Status",
+    "date": "Date",
+    "createdAt": "Created",
+    "updatedAt": "Updated",
+    "amount": "Amount",
+    "total": "Total",
+    "type": "Type",
+    "description": "Description",
+    "address": "Address",
+    "company": "Company",
+    "technician": "Technician",
+    "customer": "Customer",
+    "details": "Details",
+    "notes": "Notes",
+    "none": "None",
+    "unknown": "Unknown"
+  },
+  "roles": {
+    "admin": "Admin",
+    "company_admin": "Company admin",
+    "customer": "Customer",
+    "technician": "Technician",
+    "employee": "Employee"
+  },
+  "table": {
+    "noResults": "No results",
+    "noResultsHint": "Try a different search or filter.",
+    "searchPlaceholder": "Search…",
+    "rowsPerPage": "Rows per page",
+    "pageOf": "Page {{page}} of {{totalPages}}",
+    "showing": "Showing {{from}}–{{to}} of {{total}}"
+  },
+  "states": {
+    "loading": "Loading…",
+    "saving": "Saving…",
+    "error": "Something went wrong",
+    "errorHint": "Please try again.",
+    "empty": "Nothing here yet"
+  },
+  "validation": {
+    "required": "This field is required",
+    "email": "Enter a valid email address",
+    "minLength": "Use at least {{count}} characters",
+    "maxLength": "Use at most {{count}} characters",
+    "number": "Enter a number",
+    "positive": "Enter a number above 0",
+    "url": "Enter a valid URL",
+    "passwordsMismatch": "The passwords do not match"
+  },
+  "components": {
+    "loading": {
+      "label": "Loading",
+      "form": "Loading form",
+      "table": "Loading table"
+    },
+    "pagination": {
+      "label": "Pagination",
+      "total": "{{total}} total",
+      "previousPage": "Previous page",
+      "nextPage": "Next page"
+    },
+    "toaster": {
+      "dismiss": "Dismiss"
+    },
+    "brand": {
+      "tagline": "Connecting skills. Building trust."
+    },
+    "verification": {
+      "rejectApplication": "Reject application",
+      "documents": "Documents",
+      "noDocuments": "No documents uploaded.",
+      "open": "Open",
+      "missing": "Missing",
+      "reasonLabel": "Reason for rejection",
+      "reasonPlaceholder": "e.g. The VAT certificate is unreadable, please upload a clearer scan.",
+      "reasonHint": "The applicant receives this message.",
+      "reasonTooShort": "Please tell the applicant why (at least 3 characters)."
+    },
+    "richText": {
+      "placeholder": "Start writing…",
+      "label": "Content",
+      "toolbar": "Formatting",
+      "heading": "Heading",
+      "bold": "Bold",
+      "italic": "Italic",
+      "underline": "Underline",
+      "bulletedList": "Bulleted list",
+      "numberedList": "Numbered list",
+      "link": "Link",
+      "linkPrompt": "Link address (https://…)",
+      "undo": "Undo",
+      "redo": "Redo"
+    },
+    "loadingPage": "Loading page"
+  },
+  "errors": {
+    "generic": "Something went wrong. Please try again.",
+    "timeout": "The server took too long to answer. Please try again.",
+    "unreachable": "Cannot reach the server. Check your connection."
+  }
+}

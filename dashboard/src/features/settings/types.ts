@@ -17,8 +17,9 @@ export interface ServiceCategory {
   isActive: boolean
 }
 
-export const CONTENT_TABS: Array<{ value: ContentType; label: string }> = [
-  { value: 'privacy', label: 'Privacy policy' },
-  { value: 'terms', label: 'Terms & conditions' },
-  { value: 'about', label: 'About us' },
+/** `labelKey` is a translation key, translated at render. */
+export const CONTENT_TABS: Array<{ value: ContentType; labelKey: string }> = [
+  { value: 'privacy', labelKey: 'settings:contentTabs.privacy' },
+  { value: 'terms', labelKey: 'settings:contentTabs.terms' },
+  { value: 'about', labelKey: 'settings:contentTabs.about' },
 ]

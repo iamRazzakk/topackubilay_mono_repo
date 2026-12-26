@@ -1,0 +1,25 @@
+{
+  "card": {
+    "title": "Uitbetalingen",
+    "actionNeeded": "Actie vereist",
+    "notSetUp": "Niet ingesteld",
+    "ready": "Betalingen van klanten voor voltooide opdrachten worden via Stripe op uw bankrekening uitbetaald.",
+    "requirementsDue_one": "Stripe heeft nog {{count}} gegeven nodig voordat het u kan uitbetalen.",
+    "requirementsDue_other": "Stripe heeft nog {{count}} gegevens nodig voordat het u kan uitbetalen.",
+    "incomplete": "Rond uw Stripe-registratie af om uitbetalingen te ontvangen.",
+    "missing": "Koppel via Stripe een bankrekening om het geld voor voltooide opdrachten te ontvangen.",
+    "loadError": "Uw uitbetalingsstatus kon niet worden geladen.",
+    "openDashboard": "Stripe-dashboard openen",
+    "stripeDashboard": "Stripe-dashboard",
+    "continueSetup": "Instellen voortzetten",
+    "setUp": "Uitbetalingen instellen"
+  },
+  "return": {
+    "title": "Uitbetalingen",
+    "subtitle": "U wordt teruggestuurd…",
+    "redirecting": "Doorsturen",
+    "saved": "Uitbetalingsgegevens opgeslagen. Stripe kan enkele minuten nodig hebben om ze te controleren.",
+    "expired": "Uw Stripe-link is verlopen. Er wordt een nieuwe geopend…",
+    "openFailed": "Stripe kon niet worden geopend. Probeer het opnieuw vanaf de overzichtspagina."
+  }
+}

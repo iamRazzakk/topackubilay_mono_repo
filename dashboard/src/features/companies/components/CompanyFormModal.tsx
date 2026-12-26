@@ -1,6 +1,7 @@
 import { zodResolver } from '@hookform/resolvers/zod'
 import { useEffect } from 'react'
 import { useForm } from 'react-hook-form'
+import { useTranslation } from 'react-i18next'
 
 import { getErrorMessage } from '@/core/api/apiError'
 import Alert from '@/core/components/Alert'
@@ -22,6 +23,7 @@ export interface CompanyFormModalProps {
 const EMPTY_VALUES: CompanyFormValues = { name: '', email: '', phone: '', note: '' }
 
 export default function CompanyFormModal({ open, company, onClose }: CompanyFormModalProps) {
+  const { t } = useTranslation('companies')
   const isEditing = Boolean(company)
   const createCompany = useCreateCompany()
   const updateCompany = useUpdateCompany()
@@ -66,41 +68,39 @@ export default function CompanyFormModal({ open, company, onClose }: CompanyForm
     <Modal
       open={open}
       onClose={mutation.isPending ? () => undefined : onClose}
-      title={isEditing ? 'Edit company' : 'Add company'}
+      title={isEditing ? t('form.editTitle') : t('form.addTitle')}
       description={
-        isEditing
-          ? 'Changing the email does not change the company admin’s login.'
-          : 'We create the company admin login and email a temporary password to this address.'
+        isEditing ? t('form.editDescription') : t('form.addDescription')
       }
       footer={
         <>
           <Button variant="outline" onClick={onClose} disabled={mutation.isPending}>
-            Cancel
+            {t('common:actions.cancel')}
           </Button>
           <Button type="submit" form="company-form" isLoading={mutation.isPending}>
-            {isEditing ? 'Save changes' : 'Add company'}
+            {isEditing ? t('common:actions.saveChanges') : t('form.addTitle')}
           </Button>
         </>
       }
     >
       <form id="company-form" noValidate onSubmit={onSubmit} className="space-y-4">
         {mutation.error && <Alert tone="danger">{getErrorMessage(mutation.error)}</Alert>}
-        <Input label="Company name" required placeholder="e.g. Brussels Plumbing SRL" error={errors.name?.message} autoFocus {...register('name')} />
+        <Input label={t('form.nameLabel')} required placeholder={t('form.namePlaceholder')} error={errors.name?.message} autoFocus {...register('name')} />
         <Input
-          label="Email"
+          label={t('common:labels.email')}
           type="email"
           required
-          placeholder="e.g. contact@brusselsplumbing.be"
-          hint={isEditing ? undefined : 'The company admin signs in with this email.'}
+          placeholder={t('form.emailPlaceholder')}
+          hint={isEditing ? undefined : t('form.emailHint')}
           error={errors.email?.message}
           {...register('email')}
         />
-        <Input label="Phone" type="tel" optional placeholder="e.g. +32 470 12 34 56" error={errors.phone?.message} {...register('phone')} />
+        <Input label={t('common:labels.phone')} type="tel" optional placeholder={t('form.phonePlaceholder')} error={errors.phone?.message} {...register('phone')} />
         <Input
-          label="Note"
+          label={t('form.noteLabel')}
           optional
-          placeholder="e.g. Partner since 2024"
-          hint="Only visible to admins. Up to 120 characters."
+          placeholder={t('form.notePlaceholder')}
+          hint={t('form.noteHint')}
           error={errors.note?.message}
           {...register('note')}
         />

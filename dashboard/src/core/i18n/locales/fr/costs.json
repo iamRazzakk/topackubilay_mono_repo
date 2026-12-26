@@ -1,0 +1,40 @@
+{
+  "page": {
+    "title": "Suivi des coûts",
+    "subtitle": "Ce que coûte le fonctionnement de la plateforme chaque mois.",
+    "editCosts": "Modifier les coûts",
+    "totalMonthly": "Coût mensuel total",
+    "costCount_one": "{{count}} coût",
+    "costCount_other": "{{count}} coûts",
+    "breakdown": "Répartition",
+    "loading": "Chargement des coûts",
+    "emptyTitle": "Aucun coût pour l'instant",
+    "emptyDescription": "Ajoutez l'hébergement, la base de données, les API et les autres coûts mensuels pour les suivre ici.",
+    "addCosts": "Ajouter des coûts",
+    "shareOfTotal": "Part de {{label}} dans le total"
+  },
+  "form": {
+    "title": "Modifier les coûts mensuels",
+    "description": "Une ligne par coût. Le total est la somme des lignes.",
+    "submit": "Enregistrer les coûts",
+    "cost": "Coût",
+    "costName": "Nom du coût {{number}}",
+    "costPlaceholder": "ex. Hébergement",
+    "amount": "Montant (EUR)",
+    "costAmount": "Montant du coût {{number}}",
+    "amountPlaceholder": "ex. 49,90",
+    "removeCost": "Supprimer le coût {{number}}",
+    "addCost": "Ajouter un coût"
+  },
+  "toast": {
+    "saved": "Coûts mis à jour"
+  },
+  "validation": {
+    "nameRequired": "Saisissez un nom",
+    "nameMax": "Utilisez 80 caractères maximum",
+    "nameReserved": "Ce nom est réservé",
+    "nameTaken": "Ce nom est déjà utilisé",
+    "amountRequired": "Saisissez un montant",
+    "amountNegative": "Le montant ne peut pas être négatif"
+  }
+}

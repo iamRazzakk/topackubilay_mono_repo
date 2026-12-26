@@ -1,4 +1,5 @@
 import { MessageSquare } from 'lucide-react'
+import { useTranslation } from 'react-i18next'
 
 import type { PageMeta } from '@/core/api/types'
 import EmptyState from '@/core/components/EmptyState'
@@ -36,9 +37,10 @@ export default function ConversationList({
   onPageChange,
   className,
 }: ConversationListProps) {
+  const { t } = useTranslation('conversations')
   if (isLoading && !conversations) {
     return (
-      <LoadingRegion label="Loading conversations" className={cn('space-y-1 p-2', className)}>
+      <LoadingRegion label={t('list.loading')} className={cn('space-y-1 p-2', className)}>
         {Array.from({ length: 6 }, (_, index) => (
           <div key={index} className="flex items-center gap-3 p-3">
             <Skeleton className="size-10 rounded-full" />
@@ -57,8 +59,8 @@ export default function ConversationList({
       <EmptyState
         className={className}
         icon={<MessageSquare className="size-5" aria-hidden />}
-        title="No conversations yet"
-        description="Open a chat from an available work request on the overview page."
+        title={t('list.emptyTitle')}
+        description={t('list.emptyDescription')}
       />
     )
   }
@@ -91,12 +93,12 @@ export default function ConversationList({
                   <span className="block truncate text-xs text-primary">{conversation.title}</span>
                   <span className="flex items-center justify-between gap-2">
                     <span className={cn('truncate text-xs', hasUnread ? 'text-slate-800 dark:text-slate-100' : 'text-slate-500 dark:text-slate-400')}>
-                      {conversation.lastMessage?.text || 'No messages yet'}
+                      {conversation.lastMessage?.text || t('list.noMessages')}
                     </span>
                     {hasUnread && (
                       <span className="grid h-5 min-w-5 shrink-0 place-items-center rounded-full bg-primary px-1.5 text-[0.6875rem] font-semibold text-white">
                         {conversation.unreadCount}
-                        <span className="sr-only"> unread</span>
+                        <span className="sr-only"> {t('list.unread')}</span>
                       </span>
                     )}
                   </span>

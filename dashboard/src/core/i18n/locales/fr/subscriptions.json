@@ -1,0 +1,94 @@
+{
+  "page": {
+    "title": "Abonnements",
+    "subtitle": "Gérez les formules que les clients, techniciens et entreprises peuvent acheter.",
+    "addPackage": "Ajouter une formule"
+  },
+  "sales": {
+    "title": "Vente d'abonnements",
+    "description": "Lorsqu'elle est désactivée, personne ne peut acheter de formule et les limites du plan gratuit sont levées pour tout le monde.",
+    "loading": "Chargement des paramètres",
+    "on": "Activée",
+    "off": "Désactivée"
+  },
+  "packages": {
+    "title": "Formules",
+    "loading": "Chargement des formules",
+    "emptyTitle": "Aucune formule pour l'instant",
+    "emptyDescription": "Ajoutez une formule pour que les utilisateurs puissent s'abonner."
+  },
+  "deactivate": {
+    "title": "Désactiver la formule ?",
+    "description": "<strong>{{name}}</strong> sera masquée dans l'application. Les abonnés actuels la conservent jusqu'à la fin de leur période.",
+    "confirm": "Désactiver"
+  },
+  "audience": {
+    "customer": "Clients",
+    "technician": "Techniciens",
+    "company": "Entreprises"
+  },
+  "interval": {
+    "monthly": "Mensuel",
+    "yearly": "Annuel"
+  },
+  "duration": {
+    "every_one": "Chaque mois",
+    "every_other": "Tous les {{count}} mois"
+  },
+  "period": {
+    "year": "/ an",
+    "month_one": "/ mois",
+    "month_other": "/ {{count}} mois"
+  },
+  "card": {
+    "actionsFor": "Actions pour {{name}}",
+    "deactivate": "Désactiver",
+    "activate": "Activer",
+    "free": "Gratuit",
+    "noFeatures": "Aucune fonctionnalité indiquée.",
+    "activeSubscribers_one": "{{count}} abonné actif",
+    "activeSubscribers_other": "{{count}} abonnés actifs",
+    "subscriber": "Abonné"
+  },
+  "form": {
+    "editTitle": "Modifier la formule",
+    "addTitle": "Ajouter une formule",
+    "editDescription": "Modifier le prix ou la période de facturation crée un nouveau prix Stripe pour les nouveaux abonnés.",
+    "addDescription": "Les formules payantes sont aussi créées dans Stripe.",
+    "submitAdd": "Ajouter la formule",
+    "name": "Nom de la formule",
+    "namePlaceholder": "ex. Premium",
+    "price": "Prix (EUR)",
+    "pricePlaceholder": "ex. 9,99",
+    "priceHint": "Indiquez 0 pour une formule gratuite.",
+    "audience": "Pour",
+    "interval": "Facturation",
+    "duration": "Prélèvement",
+    "durationHint": "Fréquence de facturation d'une formule mensuelle.",
+    "features": "Fonctionnalités",
+    "feature": "Fonctionnalité {{number}}",
+    "featurePlaceholder": "ex. Messages illimités",
+    "removeFeature": "Supprimer la fonctionnalité {{number}}",
+    "addFeature": "Ajouter une fonctionnalité",
+    "active": "Active",
+    "activeHint": "Les formules inactives sont masquées dans l'application."
+  },
+  "toast": {
+    "created": "Formule créée",
+    "updated": "Formule mise à jour",
+    "deactivated": "Formule désactivée",
+    "salesOn": "Vente d'abonnements activée",
+    "salesOff": "Vente d'abonnements désactivée"
+  },
+  "validation": {
+    "nameRequired": "Saisissez un nom de formule",
+    "nameMax": "Utilisez 80 caractères maximum",
+    "priceRequired": "Saisissez un prix",
+    "priceNegative": "Le prix ne peut pas être négatif",
+    "priceTooHigh": "Le prix est trop élevé",
+    "audienceRequired": "Choisissez qui peut l'acheter",
+    "featureRequired": "Saisissez la fonctionnalité ou supprimez la ligne",
+    "featureMax": "Utilisez 200 caractères maximum",
+    "featuresMax": "Ajoutez 30 fonctionnalités maximum"
+  }
+}

@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react'
+import { useTranslation } from 'react-i18next'
 
 import { getErrorMessage } from '@/core/api/apiError'
 import Alert from '@/core/components/Alert'
@@ -15,7 +16,9 @@ export default function ContentEditor({ type }: { type: ContentType }) {
   const { data, isLoading, error } = useContent(type)
   const saveContent = useSaveContent(type)
   const [draft, setDraft] = useState('')
-  const label = CONTENT_TABS.find((tab) => tab.value === type)?.label ?? 'Content'
+  const { t } = useTranslation('settings')
+  const labelKey = CONTENT_TABS.find((tab) => tab.value === type)?.labelKey
+  const label = labelKey ? t(labelKey) : type
 
   useEffect(() => {
     if (data) setDraft(data.content)
@@ -29,17 +32,17 @@ export default function ContentEditor({ type }: { type: ContentType }) {
   return (
     <div className="space-y-4">
       {saveContent.isError && <Alert tone="danger">{getErrorMessage(saveContent.error)}</Alert>}
-      <RichTextEditor value={draft} onChange={setDraft} label={label} placeholder={`Write the ${label.toLowerCase()} here…`} />
+      <RichTextEditor value={draft} onChange={setDraft} label={label} placeholder={t(`editor.placeholder.${type}`)} />
       <div className="flex flex-wrap items-center justify-between gap-3">
         <p className="text-xs text-slate-500 dark:text-slate-400">
-          {data?.updatedAt ? `Last saved ${formatDateTime(data.updatedAt)}` : 'Not published yet'}
+          {data?.updatedAt ? t('editor.lastSaved', { date: formatDateTime(data.updatedAt) }) : t('editor.notPublished')}
         </p>
         <div className="flex gap-2">
           <Button variant="outline" disabled={!isDirty || saveContent.isPending} onClick={() => setDraft(data?.content ?? '')}>
-            Discard changes
+            {t('editor.discard')}
           </Button>
           <Button isLoading={saveContent.isPending} disabled={!isDirty} onClick={() => saveContent.mutate(draft)}>
-            Save
+            {t('common:actions.save')}
           </Button>
         </div>
       </div>

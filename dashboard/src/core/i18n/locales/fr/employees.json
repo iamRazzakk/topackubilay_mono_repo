@@ -1,0 +1,62 @@
+{
+  "page": {
+    "title": "Employés",
+    "subtitle": "Ajoutez les techniciens qui travaillent pour votre entreprise. Ils se connectent à l’application Belwork avec les identifiants que nous leur envoyons par e-mail.",
+    "addEmployee": "Ajouter un employé",
+    "teamTitle": "Votre équipe",
+    "searchPlaceholder": "Rechercher par nom, e-mail ou téléphone"
+  },
+  "table": {
+    "employee": "Employé",
+    "skill": "Compétence",
+    "added": "Ajouté le",
+    "actionsFor": "Actions pour {{name}}"
+  },
+  "empty": {
+    "noMatch": "Aucun employé ne correspond à votre recherche",
+    "none": "Aucun employé pour le moment",
+    "noneHint": "Ajoutez votre premier employé pour pouvoir lui attribuer des missions."
+  },
+  "menu": {
+    "activate": "Activer",
+    "deactivate": "Désactiver"
+  },
+  "confirm": {
+    "deleteTitle": "Supprimer l’employé ?",
+    "activateTitle": "Activer l’employé ?",
+    "deactivateTitle": "Désactiver l’employé ?",
+    "deleteDescription": "{{name}} perdra l’accès à l’application. Cette action est irréversible.",
+    "deactivateDescription": "{{name}} sera déconnecté et ne pourra plus se connecter tant que vous ne l’aurez pas réactivé.",
+    "activateDescription": "{{name}} pourra à nouveau se connecter."
+  },
+  "form": {
+    "addTitle": "Ajouter un employé",
+    "editTitle": "Modifier l’employé",
+    "addDescription": "Nous envoyons à l’employé un mot de passe temporaire par e-mail pour qu’il puisse se connecter à l’application Belwork.",
+    "nameLabel": "Nom complet",
+    "namePlaceholder": "p. ex. Lucas Peeters",
+    "emailPlaceholder": "p. ex. lucas@entreprise.be",
+    "phonePlaceholder": "p. ex. +32 470 12 34 56",
+    "skillLabel": "Compétence",
+    "skillPlaceholder": "p. ex. Électricien",
+    "noteLabel": "Note",
+    "notePlaceholder": "p. ex. Travaille du lundi au jeudi",
+    "noteHint": "Visible uniquement par votre entreprise."
+  },
+  "toast": {
+    "created": "{{name}} a été ajouté. Ses identifiants de connexion ont été envoyés à {{email}}.",
+    "updated": "Employé mis à jour",
+    "activated": "{{name}} a été activé",
+    "deactivated": "{{name}} a été désactivé",
+    "deleted": "Employé supprimé"
+  },
+  "validation": {
+    "nameRequired": "Saisissez le nom de l’employé",
+    "nameMax": "Le nom ne peut pas dépasser 120 caractères",
+    "emailRequired": "Saisissez une adresse e-mail",
+    "emailMax": "L’adresse e-mail ne peut pas dépasser 254 caractères",
+    "phoneMax": "Le téléphone ne peut pas dépasser 40 caractères",
+    "skillMax": "La compétence ne peut pas dépasser 80 caractères",
+    "noteMax": "La note ne peut pas dépasser 120 caractères"
+  }
+}

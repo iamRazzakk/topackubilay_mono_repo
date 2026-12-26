@@ -1,5 +1,6 @@
 import { useQueryClient } from '@tanstack/react-query'
 import { useEffect, useRef } from 'react'
+import { useTranslation } from 'react-i18next'
 import { useNavigate, useSearchParams } from 'react-router'
 
 import { ROUTES } from '@/app/router/routes'
@@ -13,6 +14,7 @@ import { useStartOnboarding } from '../hooks/useConnect'
 
 /** Stripe sends the admin back to /company/payments?onboarding=done|refresh. */
 export default function PaymentsReturnPage() {
+  const { t } = useTranslation('payments')
   const [searchParams] = useSearchParams()
   const navigate = useNavigate()
   const queryClient = useQueryClient()
@@ -27,15 +29,15 @@ export default function PaymentsReturnPage() {
 
     if (onboarding === 'done') {
       void queryClient.invalidateQueries({ queryKey: queryKeys.connect.status })
-      toast.success('Payout details saved. Stripe may take a few minutes to verify them.')
+      toast.success(t('return.saved'))
       goHome()
       return
     }
     if (onboarding === 'refresh') {
-      toast.info('Your Stripe link expired. Opening a fresh one…')
+      toast.info(t('return.expired'))
       startOnboarding.mutate(undefined, {
         onError: (error) => {
-          toast.error(getErrorMessage(error, 'Could not open Stripe. Try again from the overview page.'))
+          toast.error(getErrorMessage(error, t('return.openFailed')))
           goHome()
         },
       })
@@ -47,8 +49,8 @@ export default function PaymentsReturnPage() {
 
   return (
     <>
-      <HeroBanner title="Payouts" subtitle="Taking you back…" />
-      <LoadingRegion label="Redirecting" className="space-y-3 rounded-2xl border border-slate-200 bg-white p-5 dark:border-slate-800 dark:bg-slate-900">
+      <HeroBanner title={t('return.title')} subtitle={t('return.subtitle')} />
+      <LoadingRegion label={t('return.redirecting')} className="space-y-3 rounded-2xl border border-slate-200 bg-white p-5 dark:border-slate-800 dark:bg-slate-900">
         <Skeleton className="h-5 w-48" />
         <Skeleton className="h-4 w-80 max-w-full" />
       </LoadingRegion>

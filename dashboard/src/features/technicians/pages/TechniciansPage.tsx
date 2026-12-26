@@ -1,5 +1,6 @@
 import { Ban, CheckCircle2, Eye, FileSearch, Star, Trash2 } from 'lucide-react'
 import { useState } from 'react'
+import { useTranslation } from 'react-i18next'
 import { useSearchParams } from 'react-router'
 
 import { getErrorMessage } from '@/core/api/apiError'
@@ -14,7 +15,7 @@ import Button from '@/core/components/ui/Button'
 import DropdownMenu from '@/core/components/ui/DropdownMenu'
 import ToggleGroup from '@/core/components/ui/ToggleGroup'
 import { usePagination } from '@/core/hooks/usePagination'
-import { formatDate } from '@/core/utils/format'
+import { formatDate, formatDecimal } from '@/core/utils/format'
 
 import TechnicianStatusBadge from '../components/TechnicianStatusBadge'
 import TechnicianVerificationModal from '../components/TechnicianVerificationModal'
@@ -22,10 +23,7 @@ import { useDeleteTechnician, useSetTechnicianStatus } from '../hooks/useTechnic
 import { useTechnicianApplications, useTechnicians } from '../hooks/useTechnicians'
 import type { Technician, TechnicianTab } from '../types'
 
-const TAB_OPTIONS: Array<{ value: TechnicianTab; label: string }> = [
-  { value: 'technicians', label: 'Technicians' },
-  { value: 'applications', label: 'Applications' },
-]
+const TABS: TechnicianTab[] = ['technicians', 'applications']
 
 type PendingAction = { type: 'block' | 'unblock' | 'delete'; technician: Technician } | null
 
@@ -42,6 +40,7 @@ function NameCell({ technician }: { technician: Technician }) {
 }
 
 export default function TechniciansPage() {
+  const { t } = useTranslation('technicians')
   const [searchParams, setSearchParams] = useSearchParams()
   const tab: TechnicianTab = searchParams.get('tab') === 'applications' ? 'applications' : 'technicians'
   const { search, setSearch, setPage, params } = usePagination()
@@ -68,44 +67,44 @@ export default function TechniciansPage() {
   }
 
   const technicianColumns: Column<Technician>[] = [
-    { key: 'name', header: 'Name', cell: (technician) => <NameCell technician={technician} /> },
-    { key: 'phone', header: 'Phone', cell: (technician) => technician.phone || '—' },
+    { key: 'name', header: t('common:labels.name'), cell: (technician) => <NameCell technician={technician} /> },
+    { key: 'phone', header: t('common:labels.phone'), cell: (technician) => technician.phone || '—' },
     {
       key: 'rating',
-      header: 'Rating',
+      header: t('table.rating'),
       cell: (technician) => (
         <span className="inline-flex items-center gap-1">
           <Star className="size-3.5 fill-amber-400 text-amber-400" aria-hidden />
-          {technician.rating.average.toFixed(1)}
+          {formatDecimal(technician.rating.average)}
           <span className="text-xs text-slate-500">({technician.rating.count})</span>
         </span>
       ),
     },
-    { key: 'jobs', header: 'Jobs done', cell: (technician) => technician.completedJobs ?? 0 },
-    { key: 'joined', header: 'Joined', cell: (technician) => formatDate(technician.createdAt) },
-    { key: 'status', header: 'Status', cell: (technician) => <TechnicianStatusBadge status={technician.status} /> },
+    { key: 'jobs', header: t('table.jobsDone'), cell: (technician) => technician.completedJobs ?? 0 },
+    { key: 'joined', header: t('table.joined'), cell: (technician) => formatDate(technician.createdAt) },
+    { key: 'status', header: t('common:labels.status'), cell: (technician) => <TechnicianStatusBadge status={technician.status} /> },
     {
       key: 'actions',
-      header: <span className="sr-only">Actions</span>,
+      header: <span className="sr-only">{t('common:actions.actions')}</span>,
       className: 'w-12 text-right',
       cell: (technician) => (
         <DropdownMenu
-          label={`Actions for ${technician.name}`}
+          label={t('page.actionsFor', { name: technician.name })}
           items={[
-            { label: 'View details', icon: <Eye className="size-4" aria-hidden />, onSelect: () => setSelectedTechnician(technician) },
+            { label: t('common:actions.viewDetails'), icon: <Eye className="size-4" aria-hidden />, onSelect: () => setSelectedTechnician(technician) },
             technician.status === 'blocked'
               ? {
-                  label: 'Unblock',
+                  label: t('actions.unblock'),
                   icon: <CheckCircle2 className="size-4" aria-hidden />,
                   onSelect: () => setPendingAction({ type: 'unblock', technician }),
                 }
               : {
-                  label: 'Block',
+                  label: t('actions.block'),
                   icon: <Ban className="size-4" aria-hidden />,
                   onSelect: () => setPendingAction({ type: 'block', technician }),
                 },
             {
-              label: 'Delete',
+              label: t('common:actions.delete'),
               tone: 'danger',
               icon: <Trash2 className="size-4" aria-hidden />,
               onSelect: () => setPendingAction({ type: 'delete', technician }),
@@ -117,18 +116,18 @@ export default function TechniciansPage() {
   ]
 
   const applicationColumns: Column<Technician>[] = [
-    { key: 'name', header: 'Applicant', cell: (technician) => <NameCell technician={technician} /> },
-    { key: 'phone', header: 'Phone', cell: (technician) => technician.phone || '—' },
-    { key: 'vat', header: 'VAT number', cell: (technician) => technician.vatNumber || '—' },
-    { key: 'document', header: 'Document', cell: (technician) => (technician.cbeDocument ? 'Uploaded' : 'Missing') },
-    { key: 'submitted', header: 'Submitted', cell: (technician) => formatDate(technician.submittedAt ?? technician.createdAt) },
+    { key: 'name', header: t('table.applicant'), cell: (technician) => <NameCell technician={technician} /> },
+    { key: 'phone', header: t('common:labels.phone'), cell: (technician) => technician.phone || '—' },
+    { key: 'vat', header: t('table.vatNumber'), cell: (technician) => technician.vatNumber || '—' },
+    { key: 'document', header: t('table.document'), cell: (technician) => (technician.cbeDocument ? t('table.uploaded') : t('table.missing')) },
+    { key: 'submitted', header: t('table.submitted'), cell: (technician) => formatDate(technician.submittedAt ?? technician.createdAt) },
     {
       key: 'review',
-      header: <span className="sr-only">Review</span>,
+      header: <span className="sr-only">{t('table.review')}</span>,
       className: 'text-right',
       cell: (technician) => (
         <Button size="sm" variant="outline-primary" onClick={() => setSelectedTechnician(technician)}>
-          <FileSearch className="size-3.5" aria-hidden /> Review
+          <FileSearch className="size-3.5" aria-hidden /> {t('actions.review')}
         </Button>
       ),
     },
@@ -139,12 +138,18 @@ export default function TechniciansPage() {
 
   return (
     <div>
-      <HeroBanner title="Technicians" subtitle="Manage independent technicians and review new applications." />
+      <HeroBanner title={t('page.title')} subtitle={t('page.subtitle')} />
       <SectionCard
-        title={tab === 'applications' ? 'Applications' : 'All technicians'}
-        actions={<TableSearch value={search} onChange={setSearch} placeholder="Search name, email or phone" />}
+        title={tab === 'applications' ? t('page.applications') : t('page.allTechnicians')}
+        actions={<TableSearch value={search} onChange={setSearch} placeholder={t('page.searchPlaceholder')} />}
       >
-        <ToggleGroup label="Technician lists" className="mb-4" value={tab} options={TAB_OPTIONS} onChange={changeTab} />
+        <ToggleGroup
+          label={t('page.tabsLabel')}
+          className="mb-4"
+          value={tab}
+          options={TABS.map((value) => ({ value, label: t(`tabs.${value}`) }))}
+          onChange={changeTab}
+        />
         {activeQuery.error && (
           <Alert tone="danger" className="mb-4">
             {getErrorMessage(activeQuery.error)}
@@ -159,7 +164,7 @@ export default function TechniciansPage() {
           isFetching={activeQuery.isFetching}
           meta={activeQuery.data?.meta}
           onPageChange={setPage}
-          emptyTitle={tab === 'applications' ? 'No applications waiting' : search ? 'No technicians match your search' : 'No technicians yet'}
+          emptyTitle={tab === 'applications' ? t('page.emptyApplications') : search ? t('page.emptySearch') : t('page.empty')}
         />
       </SectionCard>
 
@@ -173,18 +178,18 @@ export default function TechniciansPage() {
         tone={isBlockAction || isDeleteAction ? 'danger' : 'primary'}
         title={
           isDeleteAction
-            ? `Delete ${pendingAction.technician.name}?`
+            ? t('dialogs.deleteTitle', { name: pendingAction.technician.name })
             : isBlockAction
-              ? `Block ${pendingAction.technician.name}?`
-              : `Unblock ${pendingAction?.technician.name ?? 'technician'}?`
+              ? t('dialogs.blockTitle', { name: pendingAction.technician.name })
+              : t('dialogs.unblockTitle', { name: pendingAction?.technician.name ?? t('dialogs.fallbackName') })
         }
-        confirmLabel={isDeleteAction ? 'Delete' : isBlockAction ? 'Block' : 'Unblock'}
+        confirmLabel={isDeleteAction ? t('common:actions.delete') : isBlockAction ? t('actions.block') : t('actions.unblock')}
         description={
           isDeleteAction
-            ? 'The technician is removed from every list and signed out. This cannot be undone from the dashboard.'
+            ? t('dialogs.deleteDescription')
             : isBlockAction
-              ? 'They are signed out everywhere and stop receiving jobs until you unblock them.'
-              : 'They can sign in and receive jobs again.'
+              ? t('dialogs.blockDescription')
+              : t('dialogs.unblockDescription')
         }
       />
     </div>

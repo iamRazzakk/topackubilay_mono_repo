@@ -1,5 +1,6 @@
 import { Eye } from 'lucide-react'
 import { useState } from 'react'
+import { useTranslation } from 'react-i18next'
 import { useSearchParams } from 'react-router'
 
 import { getErrorMessage } from '@/core/api/apiError'
@@ -25,6 +26,7 @@ function isAppealFilter(value: string | null): value is AppealFilter {
 }
 
 export default function ReviewsPage() {
+  const { t } = useTranslation('reviews')
   const [searchParams, setSearchParams] = useSearchParams()
   const statusParam = searchParams.get('status')
   const filter: AppealFilter = isAppealFilter(statusParam) ? statusParam : 'open'
@@ -45,21 +47,25 @@ export default function ReviewsPage() {
     )
 
   const columns: Column<ReviewAppeal>[] = [
-    { key: 'code', header: 'Appeal', cell: (appeal) => <span className="font-medium text-slate-900 dark:text-white">{appeal.code}</span> },
+    { key: 'code', header: t('table.appeal'), cell: (appeal) => <span className="font-medium text-slate-900 dark:text-white">{appeal.code}</span> },
     {
       key: 'appellant',
-      header: 'Appealed by',
+      header: t('table.appealedBy'),
       cell: (appeal) => (
         <div className="min-w-0">
           <p className="truncate">{appeal.appellant.name}</p>
-          <p className="text-xs text-slate-500 dark:text-slate-400">{PARTY_ROLE_LABELS[appeal.appellant.role] ?? appeal.appellant.role}</p>
+          <p className="text-xs text-slate-500 dark:text-slate-400">{PARTY_ROLE_LABELS[appeal.appellant.role] ? t(PARTY_ROLE_LABELS[appeal.appellant.role]) : appeal.appellant.role}</p>
         </div>
       ),
     },
-    { key: 'category', header: 'Reason', cell: (appeal) => APPEAL_CATEGORY_LABELS[appeal.category] ?? appeal.category },
+    {
+      key: 'category',
+      header: t('table.reason'),
+      cell: (appeal) => (APPEAL_CATEGORY_LABELS[appeal.category] ? t(APPEAL_CATEGORY_LABELS[appeal.category]) : appeal.category),
+    },
     {
       key: 'review',
-      header: 'Review',
+      header: t('table.review'),
       cell: (appeal) =>
         appeal.review ? (
           <div className="max-w-64">
@@ -67,18 +73,18 @@ export default function ReviewsPage() {
             {appeal.review.text && <p className="mt-0.5 truncate text-xs text-slate-500 dark:text-slate-400">{appeal.review.text}</p>}
           </div>
         ) : (
-          <span className="text-slate-400">Deleted</span>
+          <span className="text-slate-400">{t('table.deleted')}</span>
         ),
     },
-    { key: 'submitted', header: 'Submitted', cell: (appeal) => formatDate(appeal.createdAt) },
-    { key: 'status', header: 'Status', cell: (appeal) => <AppealStatusBadge status={appeal.status} /> },
+    { key: 'submitted', header: t('table.submitted'), cell: (appeal) => formatDate(appeal.createdAt) },
+    { key: 'status', header: t('common:labels.status'), cell: (appeal) => <AppealStatusBadge status={appeal.status} /> },
     {
       key: 'open',
-      header: <span className="sr-only">Details</span>,
+      header: <span className="sr-only">{t('common:labels.details')}</span>,
       className: 'text-right',
       cell: (appeal) => (
         <Button size="sm" variant="outline-primary" onClick={() => setSelectedAppeal(appeal)}>
-          <Eye className="size-3.5" aria-hidden /> {appeal.status === 'open' ? 'Review' : 'View'}
+          <Eye className="size-3.5" aria-hidden /> {appeal.status === 'open' ? t('table.reviewAction') : t('common:actions.view')}
         </Button>
       ),
     },
@@ -86,12 +92,18 @@ export default function ReviewsPage() {
 
   return (
     <div>
-      <HeroBanner title="Reviews" subtitle="Appeals against reviews: remove the review or keep it and dismiss the appeal." />
+      <HeroBanner title={t('page.title')} subtitle={t('page.subtitle')} />
       <SectionCard
-        title="Review appeals"
-        actions={<TableSearch value={search} onChange={setSearch} placeholder="Search appeal code or name" />}
+        title={t('page.sectionTitle')}
+        actions={<TableSearch value={search} onChange={setSearch} placeholder={t('page.searchPlaceholder')} />}
       >
-        <ToggleGroup label="Appeal status" className="mb-4" value={filter} options={APPEAL_FILTER_OPTIONS} onChange={changeFilter} />
+        <ToggleGroup
+          label={t('page.statusFilterLabel')}
+          className="mb-4"
+          value={filter}
+          options={APPEAL_FILTER_OPTIONS.map((option) => ({ value: option.value, label: t(option.label) }))}
+          onChange={changeFilter}
+        />
         {error && (
           <Alert tone="danger" className="mb-4">
             {getErrorMessage(error)}
@@ -105,7 +117,7 @@ export default function ReviewsPage() {
           isFetching={isFetching}
           meta={data?.meta}
           onPageChange={setPage}
-          emptyTitle={filter === 'open' ? 'No open appeals' : 'No appeals found'}
+          emptyTitle={filter === 'open' ? t('table.emptyOpen') : t('table.emptyAll')}
         />
       </SectionCard>
       <AppealDetailsModal appeal={selectedAppeal} onClose={() => setSelectedAppeal(null)} />

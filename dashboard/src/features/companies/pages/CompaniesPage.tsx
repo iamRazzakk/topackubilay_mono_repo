@@ -1,5 +1,6 @@
 import { CheckCircle2, FileSearch, Pencil, Plus, PowerOff, Star, Trash2 } from 'lucide-react'
 import { useState } from 'react'
+import { useTranslation } from 'react-i18next'
 import { useSearchParams } from 'react-router'
 
 import { getErrorMessage } from '@/core/api/apiError'
@@ -14,7 +15,7 @@ import Button from '@/core/components/ui/Button'
 import DropdownMenu, { type DropdownItem } from '@/core/components/ui/DropdownMenu'
 import ToggleGroup from '@/core/components/ui/ToggleGroup'
 import { usePagination } from '@/core/hooks/usePagination'
-import { formatDate } from '@/core/utils/format'
+import { formatDate, formatDecimal } from '@/core/utils/format'
 
 import CompanyFormModal from '../components/CompanyFormModal'
 import CompanyStatusBadge, { CompanyVerificationBadge } from '../components/CompanyStatusBadge'
@@ -25,14 +26,16 @@ import type { Company } from '../types'
 
 type CompanyFilter = 'all' | 'to_verify'
 
-const FILTER_OPTIONS: Array<{ value: CompanyFilter; label: string }> = [
-  { value: 'all', label: 'All companies' },
-  { value: 'to_verify', label: 'To verify' },
+/** `labelKey` is translated at render. */
+const FILTER_OPTIONS: Array<{ value: CompanyFilter; labelKey: string }> = [
+  { value: 'all', labelKey: 'filters.all' },
+  { value: 'to_verify', labelKey: 'filters.toVerify' },
 ]
 
 type PendingAction = { type: 'activate' | 'deactivate' | 'delete'; company: Company } | null
 
 export default function CompaniesPage() {
+  const { t } = useTranslation('companies')
   const [searchParams, setSearchParams] = useSearchParams()
   const filter: CompanyFilter = searchParams.get('filter') === 'to_verify' ? 'to_verify' : 'all'
   const { search, setSearch, setPage, params } = usePagination()
@@ -68,30 +71,30 @@ export default function CompaniesPage() {
   }
 
   const menuItems = (company: Company): DropdownItem[] => [
-    { label: 'Edit', icon: <Pencil className="size-4" aria-hidden />, onSelect: () => setFormState({ open: true, company }) },
+    { label: t('common:actions.edit'), icon: <Pencil className="size-4" aria-hidden />, onSelect: () => setFormState({ open: true, company }) },
     {
-      label: company.verification.status === 'pending' ? 'Review verification' : 'View verification',
+      label: company.verification.status === 'pending' ? t('menu.reviewVerification') : t('menu.viewVerification'),
       icon: <FileSearch className="size-4" aria-hidden />,
       onSelect: () => setVerifyingCompany(company),
     },
     company.status === 'active'
       ? {
-          label: 'Deactivate',
+          label: t('menu.deactivate'),
           icon: <PowerOff className="size-4" aria-hidden />,
           onSelect: () => setPendingAction({ type: 'deactivate', company }),
         }
       : {
-          label: 'Activate',
+          label: t('menu.activate'),
           icon: <CheckCircle2 className="size-4" aria-hidden />,
           onSelect: () => setPendingAction({ type: 'activate', company }),
         },
-    { label: 'Delete', tone: 'danger', icon: <Trash2 className="size-4" aria-hidden />, onSelect: () => setPendingAction({ type: 'delete', company }) },
+    { label: t('common:actions.delete'), tone: 'danger', icon: <Trash2 className="size-4" aria-hidden />, onSelect: () => setPendingAction({ type: 'delete', company }) },
   ]
 
   const columns: Column<Company>[] = [
     {
       key: 'name',
-      header: 'Company',
+      header: t('common:labels.company'),
       cell: (company) => (
         <div className="flex items-center gap-3">
           <Avatar name={company.name} src={company.logo} size="sm" />
@@ -102,58 +105,64 @@ export default function CompaniesPage() {
         </div>
       ),
     },
-    { key: 'phone', header: 'Phone', cell: (company) => company.phone || '—' },
+    { key: 'phone', header: t('common:labels.phone'), cell: (company) => company.phone || '—' },
     {
       key: 'rating',
-      header: 'Rating',
+      header: t('table.rating'),
       cell: (company) => (
         <span className="inline-flex items-center gap-1">
           <Star className="size-3.5 fill-amber-400 text-amber-400" aria-hidden />
-          {company.rating.average.toFixed(1)}
+          {formatDecimal(company.rating.average)}
           <span className="text-xs text-slate-500">({company.rating.count})</span>
         </span>
       ),
     },
-    { key: 'created', header: 'Added', cell: (company) => formatDate(company.createdAt) },
+    { key: 'created', header: t('table.added'), cell: (company) => formatDate(company.createdAt) },
     {
       key: 'verification',
-      header: 'Verification',
+      header: t('table.verification'),
       cell: (company) =>
         company.verification.status === 'pending' ? (
           <Button size="sm" variant="outline-primary" onClick={() => setVerifyingCompany(company)}>
-            <FileSearch className="size-3.5" aria-hidden /> Review
+            <FileSearch className="size-3.5" aria-hidden /> {t('table.review')}
           </Button>
         ) : (
           <CompanyVerificationBadge status={company.verification.status} />
         ),
     },
-    { key: 'status', header: 'Status', cell: (company) => <CompanyStatusBadge status={company.status} /> },
+    { key: 'status', header: t('common:labels.status'), cell: (company) => <CompanyStatusBadge status={company.status} /> },
     {
       key: 'actions',
-      header: <span className="sr-only">Actions</span>,
+      header: <span className="sr-only">{t('common:actions.actions')}</span>,
       className: 'w-12 text-right',
-      cell: (company) => <DropdownMenu label={`Actions for ${company.name}`} items={menuItems(company)} />,
+      cell: (company) => <DropdownMenu label={t('table.actionsFor', { name: company.name })} items={menuItems(company)} />,
     },
   ]
 
-  const actionName = pendingAction?.company.name ?? 'company'
+  const actionName = pendingAction?.company.name ?? t('confirm.fallbackName')
 
   return (
     <div>
       <HeroBanner
-        title="Companies"
-        subtitle="Add contractor companies, verify their documents and switch their access on or off."
+        title={t('page.title')}
+        subtitle={t('page.subtitle')}
         actions={
           <Button variant="secondary" onClick={() => setFormState({ open: true, company: null })}>
-            <Plus className="size-4" aria-hidden /> Add company
+            <Plus className="size-4" aria-hidden /> {t('page.addCompany')}
           </Button>
         }
       />
       <SectionCard
-        title={filter === 'to_verify' ? 'Waiting for verification' : 'All companies'}
-        actions={<TableSearch value={search} onChange={setSearch} placeholder="Search name, email or phone" />}
+        title={filter === 'to_verify' ? t('page.waitingForVerification') : t('page.allCompanies')}
+        actions={<TableSearch value={search} onChange={setSearch} placeholder={t('page.searchPlaceholder')} />}
       >
-        <ToggleGroup label="Company filter" className="mb-4" value={filter} options={FILTER_OPTIONS} onChange={changeFilter} />
+        <ToggleGroup
+          label={t('page.filterLabel')}
+          className="mb-4"
+          value={filter}
+          options={FILTER_OPTIONS.map((option) => ({ value: option.value, label: t(option.labelKey) }))}
+          onChange={changeFilter}
+        />
         {error && (
           <Alert tone="danger" className="mb-4">
             {getErrorMessage(error)}
@@ -167,7 +176,7 @@ export default function CompaniesPage() {
           isFetching={isFetching}
           meta={data?.meta}
           onPageChange={setPage}
-          emptyTitle={filter === 'to_verify' ? 'No companies waiting for verification' : search ? 'No companies match your search' : 'No companies yet'}
+          emptyTitle={filter === 'to_verify' ? t('empty.toVerify') : search ? t('empty.noMatch') : t('empty.none')}
         />
       </SectionCard>
 
@@ -181,18 +190,24 @@ export default function CompaniesPage() {
         tone={pendingAction?.type === 'activate' ? 'primary' : 'danger'}
         title={
           pendingAction?.type === 'delete'
-            ? `Delete ${actionName}?`
+            ? t('confirm.deleteTitle', { name: actionName })
             : pendingAction?.type === 'activate'
-              ? `Activate ${actionName}?`
-              : `Deactivate ${actionName}?`
+              ? t('confirm.activateTitle', { name: actionName })
+              : t('confirm.deactivateTitle', { name: actionName })
         }
-        confirmLabel={pendingAction?.type === 'delete' ? 'Delete' : pendingAction?.type === 'activate' ? 'Activate' : 'Deactivate'}
+        confirmLabel={
+          pendingAction?.type === 'delete'
+            ? t('common:actions.delete')
+            : pendingAction?.type === 'activate'
+              ? t('menu.activate')
+              : t('menu.deactivate')
+        }
         description={
           pendingAction?.type === 'delete'
-            ? 'The company disappears from every list and all its users are blocked and signed out.'
+            ? t('confirm.deleteDescription')
             : pendingAction?.type === 'activate'
-              ? 'The company and its employees can sign in and receive work again.'
-              : 'The company’s users are signed out and the company stops receiving work until you activate it.'
+              ? t('confirm.activateDescription')
+              : t('confirm.deactivateDescription')
         }
       />
     </div>

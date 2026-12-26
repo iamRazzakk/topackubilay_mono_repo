@@ -1,5 +1,6 @@
 import { FileText } from 'lucide-react'
 import { useState } from 'react'
+import { useTranslation } from 'react-i18next'
 
 import ConfirmDialog from '@/core/components/ConfirmDialog'
 import Badge from '@/core/components/ui/Badge'
@@ -19,6 +20,7 @@ export interface QuotationCardProps {
 }
 
 export default function QuotationCard({ quotation, isOwn, className }: QuotationCardProps) {
+  const { t } = useTranslation('conversations')
   const [isConfirmOpen, setConfirmOpen] = useState(false)
   const withdrawQuotation = useWithdrawQuotation(quotation.conversationId)
   const status = QUOTATION_STATUS[quotation.status]
@@ -31,12 +33,12 @@ export default function QuotationCard({ quotation, isOwn, className }: Quotation
             <FileText className="size-4" aria-hidden />
           </span>
           <div className="min-w-0">
-            <p className="text-xs text-slate-500 dark:text-slate-400">Quotation</p>
+            <p className="text-xs text-slate-500 dark:text-slate-400">{t('quotation.label')}</p>
             <p className="truncate font-semibold">{quotation.title}</p>
           </div>
         </div>
         <Badge tone={status.tone} variant="outline">
-          {status.label}
+          {t(status.labelKey)}
         </Badge>
       </div>
       {quotation.description && <p className="mb-3 text-sm whitespace-pre-line text-slate-600 dark:text-slate-300">{quotation.description}</p>}
@@ -44,7 +46,7 @@ export default function QuotationCard({ quotation, isOwn, className }: Quotation
       {isOwn && quotation.status === 'sent' && (
         <div className="mt-3 flex justify-end">
           <Button variant="outline" size="sm" onClick={() => setConfirmOpen(true)}>
-            Withdraw
+            {t('quotation.withdraw')}
           </Button>
         </div>
       )}
@@ -52,9 +54,9 @@ export default function QuotationCard({ quotation, isOwn, className }: Quotation
         open={isConfirmOpen}
         onClose={() => setConfirmOpen(false)}
         onConfirm={() => withdrawQuotation.mutate(quotation.id, { onSettled: () => setConfirmOpen(false) })}
-        title="Withdraw this quotation?"
-        description="The customer can no longer accept it. You can send a new quotation afterwards."
-        confirmLabel="Withdraw quotation"
+        title={t('quotation.withdrawTitle')}
+        description={t('quotation.withdrawDescription')}
+        confirmLabel={t('quotation.withdrawConfirm')}
         tone="danger"
         isLoading={withdrawQuotation.isPending}
       />

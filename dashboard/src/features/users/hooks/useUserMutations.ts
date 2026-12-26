@@ -1,6 +1,7 @@
 import { useMutation, useQueryClient } from '@tanstack/react-query'
 
 import { queryKeys } from '@/core/constants/queryKeys'
+import i18n from '@/core/i18n'
 import { toast } from '@/core/store/toastStore'
 
 import { usersApi, type ChangeableUserStatus } from '../api/usersApi'
@@ -21,7 +22,7 @@ export function useSetUserStatus() {
     mutationFn: ({ id, status }: { id: string; status: ChangeableUserStatus }) => usersApi.setStatus(id, status),
     onSuccess: async (user) => {
       await invalidate()
-      toast.success(user.status === 'blocked' ? `${user.name} is blocked` : `${user.name} is active again`)
+      toast.success(i18n.t(user.status === 'blocked' ? 'users:toast.blocked' : 'users:toast.active', { name: user.name }))
     },
   })
 }
@@ -32,7 +33,7 @@ export function useDeleteUser() {
     mutationFn: (id: string) => usersApi.remove(id),
     onSuccess: async () => {
       await invalidate()
-      toast.success('User deleted')
+      toast.success(i18n.t('users:toast.deleted'))
     },
   })
 }

@@ -1,0 +1,54 @@
+{
+  "page": {
+    "title": "Utilisateurs",
+    "subtitle": "Toutes les personnes qui utilisent l'app Belwork : clients, techniciens, employés et administrateurs d'entreprise.",
+    "allUsers": "Tous les utilisateurs",
+    "searchPlaceholder": "Rechercher par nom, e-mail ou téléphone",
+    "roleFilter": "Rôle",
+    "emptySearch": "Aucun utilisateur ne correspond à votre recherche",
+    "empty": "Aucun utilisateur pour le moment",
+    "actionsFor": "Actions pour {{name}}"
+  },
+  "roleFilters": {
+    "customer": "Clients",
+    "technician": "Techniciens",
+    "employee": "Employés",
+    "company_admin": "Administrateurs d'entreprise"
+  },
+  "table": {
+    "joined": "Inscription"
+  },
+  "actions": {
+    "block": "Bloquer",
+    "unblock": "Débloquer"
+  },
+  "detail": {
+    "fallbackTitle": "Utilisateur",
+    "subtitle": "{{role}} · inscrit le {{date}}",
+    "fallbackSubtitle": "Détails du compte",
+    "back": "Retour aux utilisateurs",
+    "account": "Compte",
+    "loading": "Chargement de l'utilisateur",
+    "language": "Langue",
+    "rating": "Note",
+    "ratingValue_one": "{{average}} ({{count}} avis)",
+    "ratingValue_other": "{{average}} ({{count}} avis)",
+    "skill": "Compétence",
+    "note": "Remarque",
+    "bio": "Bio"
+  },
+  "dialogs": {
+    "fallbackName": "cet utilisateur",
+    "blockTitle": "Bloquer {{name}} ?",
+    "unblockTitle": "Débloquer {{name}} ?",
+    "deleteTitle": "Supprimer {{name}} ?",
+    "blockDescription": "Cette personne est déconnectée partout et ne peut plus se connecter tant que vous ne la débloquez pas.",
+    "unblockDescription": "Cette personne peut à nouveau se connecter et utiliser l'app.",
+    "deleteDescription": "Le compte est retiré de toutes les listes et déconnecté. Cette action ne peut pas être annulée depuis le tableau de bord."
+  },
+  "toast": {
+    "blocked": "Le compte de {{name}} est bloqué",
+    "active": "Le compte de {{name}} est de nouveau actif",
+    "deleted": "Utilisateur supprimé"
+  }
+}

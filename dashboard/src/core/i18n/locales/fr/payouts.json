@@ -1,0 +1,32 @@
+{
+  "page": {
+    "title": "Versements",
+    "subtitle": "Virements aux techniciens et aux entreprises via Stripe Connect.",
+    "sectionTitle": "Historique des versements",
+    "filterLabel": "Filtrer par statut",
+    "searchPlaceholder": "Rechercher un nom, une transaction ou une mission"
+  },
+  "table": {
+    "transactionId": "ID de transaction",
+    "recipient": "Bénéficiaire",
+    "stripeAccount": "Compte Stripe",
+    "accountId": "ID de compte",
+    "job": "Mission",
+    "method": "Méthode",
+    "paidAt": "Payé le {{date}}",
+    "attempts_one": "{{count}} tentative jusqu’à présent",
+    "attempts_other": "{{count}} tentatives jusqu’à présent",
+    "retry": "Réessayer",
+    "emptyTitle": "Aucun versement trouvé",
+    "emptyFiltered": "Essayez une autre recherche ou un autre statut.",
+    "emptyDefault": "Les versements apparaissent ici une fois les missions payées."
+  },
+  "copy": {
+    "ariaLabel": "Copier {{label}} {{value}}",
+    "copied": "{{label}} copié",
+    "failed": "Copie impossible. Sélectionnez le texte et copiez-le manuellement."
+  },
+  "toast": {
+    "queuedAgain": "Versement remis en file d’attente"
+  }
+}

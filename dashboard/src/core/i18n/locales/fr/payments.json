@@ -1,0 +1,25 @@
+{
+  "card": {
+    "title": "Versements",
+    "actionNeeded": "Action requise",
+    "notSetUp": "Non configuré",
+    "ready": "Les paiements des clients pour les missions terminées sont versés sur votre compte bancaire via Stripe.",
+    "requirementsDue_one": "Stripe a encore besoin de {{count}} information avant de pouvoir vous verser les fonds.",
+    "requirementsDue_other": "Stripe a encore besoin de {{count}} informations avant de pouvoir vous verser les fonds.",
+    "incomplete": "Terminez votre inscription Stripe pour recevoir des versements.",
+    "missing": "Associez un compte bancaire via Stripe pour recevoir l'argent des missions terminées.",
+    "loadError": "Impossible de charger l'état de vos versements.",
+    "openDashboard": "Ouvrir le tableau de bord Stripe",
+    "stripeDashboard": "Tableau de bord Stripe",
+    "continueSetup": "Poursuivre la configuration",
+    "setUp": "Configurer les versements"
+  },
+  "return": {
+    "title": "Versements",
+    "subtitle": "Redirection en cours…",
+    "redirecting": "Redirection",
+    "saved": "Coordonnées de versement enregistrées. Stripe peut mettre quelques minutes à les vérifier.",
+    "expired": "Votre lien Stripe a expiré. Ouverture d'un nouveau lien…",
+    "openFailed": "Impossible d'ouvrir Stripe. Réessayez depuis la page d'aperçu."
+  }
+}

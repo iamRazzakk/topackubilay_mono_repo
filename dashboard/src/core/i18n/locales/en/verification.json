@@ -1,0 +1,63 @@
+{
+  "page": {
+    "title": "Corporate identity",
+    "subtitle": "Verify your company to receive work requests and payouts. We check your VAT number and two documents.",
+    "statusTitle": "Verification status",
+    "documentsTitle": "Documents",
+    "documentsDescription": "Both documents are stored privately and only seen by the Belwork team.",
+    "submittedTitle": "Submitted information"
+  },
+  "status": {
+    "notSubmitted": "Not submitted",
+    "underReview": "Under review"
+  },
+  "message": {
+    "approvedTitle": "Your company is verified",
+    "approvedBody": "Verified on {{date}}.",
+    "pendingTitle": "We are reviewing your documents",
+    "pendingBody": "Submitted on {{date}}. You will get a notification when the review is done.",
+    "rejectedTitle": "Your verification was rejected",
+    "rejectedFallback": "Please check your documents and submit them again.",
+    "notSubmitted": "Submit your VAT number and documents below to start the verification."
+  },
+  "form": {
+    "vatLabel": "VAT number",
+    "vatPlaceholder": "e.g. BE0123456789",
+    "vatHint": "Your Belgian company number, as on your KBO/BCE registration.",
+    "registrationLabel": "Company registration (KBO/BCE extract)",
+    "identityLabel": "Identity document of the company manager",
+    "submit": "Submit for review"
+  },
+  "documents": {
+    "vatNumber": "VAT number",
+    "registration": "Company registration",
+    "identity": "Identity document",
+    "missing": "Missing",
+    "open": "Open"
+  },
+  "progress": {
+    "title": "Compliance progress",
+    "steps": {
+      "submit": "Submit documents",
+      "review": "Review by Belwork",
+      "verified": "Verified"
+    }
+  },
+  "upload": {
+    "chooseFile": "Choose a file",
+    "orDragHere": "or drag it here",
+    "formats": "PDF, JPG, PNG or WebP, up to 10 MB",
+    "remove": "Remove {{name}}"
+  },
+  "toast": {
+    "submitted": "Documents submitted. We will review them shortly."
+  },
+  "validation": {
+    "vatRequired": "Enter your VAT number",
+    "vatTooLong": "The VAT number is too long",
+    "registrationRequired": "Upload the company registration document",
+    "identityRequired": "Upload the identity document",
+    "fileType": "Use a PDF, JPG, PNG or WebP file",
+    "fileSize": "The file must be 10 MB or less"
+  }
+}

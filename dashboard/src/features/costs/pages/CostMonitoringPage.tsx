@@ -1,5 +1,6 @@
 import { Pencil, Wallet } from 'lucide-react'
 import { useMemo, useState } from 'react'
+import { useTranslation } from 'react-i18next'
 
 import { getErrorMessage } from '@/core/api/apiError'
 import Alert from '@/core/components/Alert'
@@ -16,6 +17,7 @@ import { costItemsOf, totalOf } from '../costItems'
 import { useCostSummary } from '../hooks/useCostSummary'
 
 export default function CostMonitoringPage() {
+  const { t } = useTranslation('costs')
   const costs = useCostSummary()
   const [isEditing, setIsEditing] = useState(false)
 
@@ -25,11 +27,11 @@ export default function CostMonitoringPage() {
   return (
     <>
       <HeroBanner
-        title="Cost monitoring"
-        subtitle="What running the platform costs each month."
+        title={t('page.title')}
+        subtitle={t('page.subtitle')}
         actions={
           <Button variant="secondary" onClick={() => setIsEditing(true)} disabled={costs.isLoading || costs.isError}>
-            <Pencil className="size-4" aria-hidden /> Edit costs
+            <Pencil className="size-4" aria-hidden /> {t('page.editCosts')}
           </Button>
         }
       />
@@ -39,17 +41,17 @@ export default function CostMonitoringPage() {
       ) : (
         <div className="grid gap-6 lg:grid-cols-[minmax(0,20rem)_minmax(0,1fr)]">
           <StatCard
-            label="Total monthly cost"
+            label={t('page.totalMonthly')}
             icon={<Wallet className="size-5" aria-hidden />}
             value={formatCurrency(total)}
-            hint={`${items.length} ${items.length === 1 ? 'cost' : 'costs'}`}
+            hint={t('page.costCount', { count: items.length })}
             isLoading={costs.isLoading}
             className="h-fit"
           />
 
-          <SectionCard title="Breakdown">
+          <SectionCard title={t('page.breakdown')}>
             {costs.isLoading ? (
-              <LoadingRegion label="Loading costs" className="space-y-4">
+              <LoadingRegion label={t('page.loading')} className="space-y-4">
                 {Array.from({ length: 4 }, (_, index) => (
                   <div key={index} className="space-y-2">
                     <div className="flex justify-between">
@@ -62,9 +64,9 @@ export default function CostMonitoringPage() {
               </LoadingRegion>
             ) : items.length === 0 ? (
               <EmptyState
-                title="No costs yet"
-                description="Add hosting, database, API and other monthly costs to track them here."
-                action={<Button onClick={() => setIsEditing(true)}>Add costs</Button>}
+                title={t('page.emptyTitle')}
+                description={t('page.emptyDescription')}
+                action={<Button onClick={() => setIsEditing(true)}>{t('page.addCosts')}</Button>}
               />
             ) : (
               <ul className="space-y-4 rounded-xl border border-slate-200 bg-white p-5 dark:border-slate-800 dark:bg-slate-900">
@@ -82,7 +84,7 @@ export default function CostMonitoringPage() {
                       <div
                         className="mt-1.5 h-2 overflow-hidden rounded-full bg-slate-100 dark:bg-slate-800"
                         role="progressbar"
-                        aria-label={`${item.label} share of the total`}
+                        aria-label={t('page.shareOfTotal', { label: item.label })}
                         aria-valuenow={Math.round(share)}
                         aria-valuemin={0}
                         aria-valuemax={100}

@@ -1,0 +1,97 @@
+{
+  "page": {
+    "title": "Messages",
+    "subtitle": "Échangez avec les clients au sujet de leurs demandes de travaux et envoyez des devis.",
+    "searchPlaceholder": "Rechercher des conversations",
+    "listLabel": "Conversations",
+    "threadLabel": "Conversation",
+    "selectTitle": "Sélectionnez une conversation",
+    "selectDescription": "Choisissez un client à gauche pour lire ses messages et y répondre."
+  },
+  "list": {
+    "loading": "Chargement des conversations",
+    "emptyTitle": "Aucune conversation pour l’instant",
+    "emptyDescription": "Ouvrez une discussion depuis une demande de travaux disponible sur la page Vue d’ensemble.",
+    "noMessages": "Aucun message pour l’instant",
+    "unread": "non lu(s)"
+  },
+  "thread": {
+    "back": "Retour aux conversations",
+    "sendQuotation": "Envoyer un devis",
+    "loadingMessages": "Chargement des messages",
+    "loadOlder": "Charger les messages plus anciens",
+    "empty": "Aucun message pour l’instant. Dites bonjour ou envoyez un devis.",
+    "messageLabel": "Message",
+    "messagePlaceholder": "Écrivez un message… (Entrée pour envoyer, Maj+Entrée pour une nouvelle ligne)",
+    "sendMessage": "Envoyer le message"
+  },
+  "modal": {
+    "chatTitle": "Discussion"
+  },
+  "message": {
+    "attachment": "Pièce jointe",
+    "read": "Lu",
+    "sent": "Envoyé"
+  },
+  "quotation": {
+    "label": "Devis",
+    "withdraw": "Retirer",
+    "withdrawTitle": "Retirer ce devis ?",
+    "withdrawDescription": "Le client ne pourra plus l’accepter. Vous pourrez ensuite envoyer un nouveau devis.",
+    "withdrawConfirm": "Retirer le devis",
+    "status": {
+      "sent": "Envoyé",
+      "accepted": "Accepté",
+      "declined": "Refusé",
+      "withdrawn": "Retiré"
+    }
+  },
+  "breakdown": {
+    "labour": "Main-d’œuvre ({{hours}} h × {{rate}})",
+    "parts": "Pièces",
+    "materials": "Matériaux",
+    "subtotal": "Sous-total (hors TVA)",
+    "vat": "TVA {{rate}} %",
+    "total": "Total (TVA comprise)"
+  },
+  "form": {
+    "title": "Envoyer un devis",
+    "description": "Le client voit le détail dans la discussion et peut l’accepter ou le refuser.",
+    "submit": "Envoyer le devis",
+    "titleLabel": "Titre",
+    "titlePlaceholder": "p. ex. Entretien annuel de la chaudière",
+    "titleHint": "Laissez vide pour utiliser le nom de la demande de travaux.",
+    "descriptionLabel": "Description",
+    "descriptionPlaceholder": "p. ex. Nettoyage, contrôle de combustion et remplacement de l’électrode d’allumage.",
+    "laborHoursLabel": "Heures de main-d’œuvre",
+    "laborHoursPlaceholder": "p. ex. 2,5",
+    "hourlyRateLabel": "Tarif horaire (€, hors TVA)",
+    "hourlyRatePlaceholder": "p. ex. 55",
+    "partsLabel": "Pièces (€, hors TVA)",
+    "partsPlaceholder": "p. ex. 40",
+    "materialsLabel": "Matériaux (€, hors TVA)",
+    "materialsPlaceholder": "p. ex. 15",
+    "zeroIfNone": "0 si aucun.",
+    "vatRateLabel": "Taux de TVA",
+    "vatRateHint": "Le taux de 6 % s’applique uniquement à la rénovation de logements privés de plus de 10 ans.",
+    "vatRate21": "21 % (taux normal)",
+    "vatRate6": "6 % (rénovation d’un logement de plus de 10 ans)",
+    "preview": "Aperçu"
+  },
+  "validation": {
+    "titleMax": "160 caractères maximum",
+    "descriptionMax": "2000 caractères maximum",
+    "laborHoursRequired": "Indiquez les heures de main-d’œuvre",
+    "laborHoursMax": "10 000 heures maximum",
+    "hourlyRateRequired": "Indiquez le tarif horaire (0 si aucun)",
+    "partsPriceRequired": "Indiquez le prix des pièces (0 si aucun)",
+    "materialCostRequired": "Indiquez le coût des matériaux (0 si aucun)",
+    "notNegative": "Ne peut pas être négatif",
+    "amountMax": "1 000 000 € maximum",
+    "vatRate": "Choisissez 6 % ou 21 %"
+  },
+  "toast": {
+    "quotationSent": "Devis envoyé au client.",
+    "quotationWithdrawn": "Devis retiré."
+  }
+}

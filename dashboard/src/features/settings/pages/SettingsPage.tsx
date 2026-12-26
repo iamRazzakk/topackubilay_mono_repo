@@ -1,5 +1,6 @@
 import { Pencil, Plus, Trash2 } from 'lucide-react'
 import { useState } from 'react'
+import { useTranslation } from 'react-i18next'
 
 import { getErrorMessage } from '@/core/api/apiError'
 import Alert from '@/core/components/Alert'
@@ -18,6 +19,7 @@ import { useDeleteServiceCategory, useServiceCategories, useUpdateServiceCategor
 import type { ServiceCategory } from '../types'
 
 export default function SettingsPage() {
+  const { t } = useTranslation('settings')
   const { data, isLoading, isFetching, error } = useServiceCategories()
   const updateCategory = useUpdateServiceCategory()
   const deleteCategory = useDeleteServiceCategory()
@@ -27,7 +29,7 @@ export default function SettingsPage() {
   const columns: Column<ServiceCategory>[] = [
     {
       key: 'name',
-      header: 'Category',
+      header: t('categories.table.category'),
       cell: (category) => (
         <div className="flex items-center gap-3">
           {category.icon ? (
@@ -43,35 +45,35 @@ export default function SettingsPage() {
     },
     {
       key: 'rate',
-      header: 'Starting rate',
-      cell: (category) => (category.startingRate == null ? '—' : `from ${formatCurrency(category.startingRate)}`),
+      header: t('categories.table.startingRate'),
+      cell: (category) => (category.startingRate == null ? '—' : t('categories.table.fromRate', { amount: formatCurrency(category.startingRate) })),
     },
-    { key: 'order', header: 'Order', cell: (category) => category.sortOrder },
+    { key: 'order', header: t('categories.table.order'), cell: (category) => category.sortOrder },
     {
       key: 'active',
-      header: 'Visible in app',
+      header: t('categories.table.visibleInApp'),
       cell: (category) => (
         <div className="flex items-center gap-3">
           <Switch
             checked={category.isActive}
-            label={`Show ${category.name} in the app`}
+            label={t('categories.table.showInApp', { name: category.name })}
             disabled={updateCategory.isPending && updateCategory.variables?.id === category.id}
             onChange={(isActive) => updateCategory.mutate({ id: category.id, body: { isActive } })}
           />
-          {!category.isActive && <Badge>Hidden</Badge>}
+          {!category.isActive && <Badge>{t('categories.table.hidden')}</Badge>}
         </div>
       ),
     },
     {
       key: 'actions',
-      header: <span className="sr-only">Actions</span>,
+      header: <span className="sr-only">{t('common:actions.actions')}</span>,
       className: 'w-12 text-right',
       cell: (category) => (
         <DropdownMenu
-          label={`Actions for ${category.name}`}
+          label={t('categories.table.actionsFor', { name: category.name })}
           items={[
-            { label: 'Edit', icon: <Pencil className="size-4" aria-hidden />, onSelect: () => setFormTarget({ category }) },
-            { label: 'Delete', tone: 'danger', icon: <Trash2 className="size-4" aria-hidden />, onSelect: () => setDeleting(category) },
+            { label: t('common:actions.edit'), icon: <Pencil className="size-4" aria-hidden />, onSelect: () => setFormTarget({ category }) },
+            { label: t('common:actions.delete'), tone: 'danger', icon: <Trash2 className="size-4" aria-hidden />, onSelect: () => setDeleting(category) },
           ]}
         />
       ),
@@ -81,15 +83,15 @@ export default function SettingsPage() {
   return (
     <div>
       <HeroBanner
-        title="Settings"
-        subtitle="Service categories customers choose from when they post a request."
+        title={t('categories.title')}
+        subtitle={t('categories.subtitle')}
         actions={
           <Button variant="secondary" onClick={() => setFormTarget({ category: null })}>
-            <Plus className="size-4" aria-hidden /> Add category
+            <Plus className="size-4" aria-hidden /> {t('categories.add')}
           </Button>
         }
       />
-      <SectionCard title="Service categories">
+      <SectionCard title={t('categories.sectionTitle')}>
         {(error || updateCategory.isError) && (
           <Alert tone="danger" className="mb-4">
             {getErrorMessage(error ?? updateCategory.error)}
@@ -101,8 +103,8 @@ export default function SettingsPage() {
           rowKey={(category) => category.id}
           isLoading={isLoading}
           isFetching={isFetching}
-          emptyTitle="No service categories yet"
-          emptyDescription="Add the services customers can request, e.g. Plumbing or Heat pumps."
+          emptyTitle={t('categories.emptyTitle')}
+          emptyDescription={t('categories.emptyDescription')}
         />
       </SectionCard>
 
@@ -117,11 +119,11 @@ export default function SettingsPage() {
         onConfirm={() => deleting && deleteCategory.mutate(deleting.id, { onSuccess: () => setDeleting(null) })}
         isLoading={deleteCategory.isPending}
         tone="danger"
-        title="Delete category?"
-        confirmLabel="Delete"
+        title={t('categories.delete.title')}
+        confirmLabel={t('common:actions.delete')}
         description={
           <div className="space-y-3">
-            <p>“{deleting?.name}” will be removed. To keep it for existing requests, hide it instead.</p>
+            <p>{t('categories.delete.description', { name: deleting?.name ?? '' })}</p>
             {deleteCategory.isError && <Alert tone="danger">{getErrorMessage(deleteCategory.error)}</Alert>}
           </div>
         }

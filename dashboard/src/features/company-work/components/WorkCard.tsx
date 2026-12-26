@@ -1,4 +1,5 @@
 import { CalendarClock, FileText, ImageIcon, MapPin, MessageSquare, UserRound } from 'lucide-react'
+import { useTranslation } from 'react-i18next'
 
 import Badge from '@/core/components/ui/Badge'
 import Button from '@/core/components/ui/Button'
@@ -14,6 +15,7 @@ export interface WorkCardProps {
 }
 
 export default function WorkCard({ work, onChat, onQuote, isOpening }: WorkCardProps) {
+  const { t } = useTranslation('company-work')
   return (
     <article className="flex flex-col overflow-hidden rounded-2xl border border-slate-200 bg-white dark:border-slate-800 dark:bg-slate-900">
       <div className="relative h-36 bg-slate-100 dark:bg-slate-800">
@@ -31,7 +33,7 @@ export default function WorkCard({ work, onChat, onQuote, isOpening }: WorkCardP
         </div>
         {work.imageCount > 1 && (
           <span className="absolute right-3 bottom-3 rounded-full bg-slate-900/70 px-2 py-0.5 text-[0.6875rem] text-white">
-            +{work.imageCount - 1} photos
+            {t('card.morePhotos', { count: work.imageCount - 1 })}
           </span>
         )}
       </div>
@@ -58,18 +60,18 @@ export default function WorkCard({ work, onChat, onQuote, isOpening }: WorkCardP
           )}
           <li className="flex items-center gap-1.5">
             <CalendarClock className="size-3.5 shrink-0 text-slate-400" aria-hidden />
-            <span className="truncate">{work.targetDateLabel ? `Target date ${work.targetDateLabel}` : work.postedLabel}</span>
+            <span className="truncate">{work.targetDateLabel ? t('card.targetDate', { date: work.targetDateLabel }) : work.postedLabel}</span>
           </li>
         </ul>
 
         <div className="mt-auto flex gap-2 pt-1">
           <Button variant="outline-primary" size="sm" className="flex-1" onClick={onChat} disabled={isOpening}>
             <MessageSquare className="size-3.5" aria-hidden />
-            {work.conversationId ? 'Open chat' : 'Chat'}
+            {work.conversationId ? t('card.openChat') : t('card.chat')}
           </Button>
           <Button size="sm" className="flex-1" onClick={onQuote} disabled={isOpening}>
             <FileText className="size-3.5" aria-hidden />
-            Quotation
+            {t('card.quotation')}
           </Button>
         </div>
       </div>

@@ -7,17 +7,18 @@ export const CONVERSATIONS_PAGE_SIZE = 20
 export const MESSAGES_PAGE_SIZE = 30
 export const MESSAGE_MAX_LENGTH = 2000
 
-/** Belgian VAT on renovation work: 6% (dwelling older than 10 years, private customer) or 21% (standard). */
+/** Belgian VAT on renovation work: 6% (dwelling older than 10 years, private customer) or 21% (standard). Labels are `conversations` keys. */
 export const VAT_RATE_OPTIONS = [
-  { value: '21', label: '21% (standard rate)' },
-  { value: '6', label: '6% (renovation of a home older than 10 years)' },
-]
+  { value: '21', labelKey: 'form.vatRate21' },
+  { value: '6', labelKey: 'form.vatRate6' },
+] as const
 
-export const QUOTATION_STATUS: Record<QuotationStatus, { label: string; tone: BadgeTone }> = {
-  sent: { label: 'Sent', tone: 'warning' },
-  accepted: { label: 'Accepted', tone: 'success' },
-  declined: { label: 'Declined', tone: 'danger' },
-  withdrawn: { label: 'Withdrawn', tone: 'neutral' },
+/** `labelKey` is a `conversations` key, translated at render. */
+export const QUOTATION_STATUS: Record<QuotationStatus, { labelKey: string; tone: BadgeTone }> = {
+  sent: { labelKey: 'quotation.status.sent', tone: 'warning' },
+  accepted: { labelKey: 'quotation.status.accepted', tone: 'success' },
+  declined: { labelKey: 'quotation.status.declined', tone: 'danger' },
+  withdrawn: { labelKey: 'quotation.status.withdrawn', tone: 'neutral' },
 }
 
 /** Not in core/constants/apiEndpoints.ts: GET /conversations/:id (company admins are allowed). */

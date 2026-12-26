@@ -1,3 +1,4 @@
+import { useTranslation } from 'react-i18next'
 import { useSearchParams } from 'react-router'
 
 import { getErrorMessage } from '@/core/api/apiError'
@@ -16,6 +17,7 @@ import { useConversations } from '../hooks/useConversations'
 const CONVERSATION_PARAM = 'conversation'
 
 export default function MessagesPage() {
+  const { t } = useTranslation('conversations')
   const [searchParams, setSearchParams] = useSearchParams()
   const { search, setSearch, setPage, params } = usePagination(CONVERSATIONS_PAGE_SIZE)
   const conversationsQuery = useConversations(params)
@@ -35,7 +37,7 @@ export default function MessagesPage() {
 
   return (
     <>
-      <HeroBanner title="Messages" subtitle="Chat with customers about their work requests and send quotations." />
+      <HeroBanner title={t('page.title')} subtitle={t('page.subtitle')} />
 
       {conversationsQuery.isError && (
         <Alert tone="danger" className="mb-4">
@@ -45,14 +47,14 @@ export default function MessagesPage() {
 
       <div className="grid h-[calc(100dvh-16rem)] min-h-[32rem] gap-4 lg:grid-cols-[22rem_minmax(0,1fr)]">
         <section
-          aria-label="Conversations"
+          aria-label={t('page.listLabel')}
           className={cn(
             'flex min-h-0 flex-col overflow-hidden rounded-2xl border border-slate-200 bg-white dark:border-slate-800 dark:bg-slate-900',
             selectedId && 'hidden lg:flex',
           )}
         >
           <div className="border-b border-slate-200 p-3 dark:border-slate-800">
-            <TableSearch value={search} onChange={setSearch} placeholder="Search conversations" className="sm:w-full" />
+            <TableSearch value={search} onChange={setSearch} placeholder={t('page.searchPlaceholder')} className="sm:w-full" />
           </div>
           <ConversationList
             className="min-h-0 flex-1"
@@ -67,7 +69,7 @@ export default function MessagesPage() {
         </section>
 
         <section
-          aria-label="Conversation"
+          aria-label={t('page.threadLabel')}
           className={cn(
             'min-h-0 overflow-hidden rounded-2xl border border-slate-200 bg-white dark:border-slate-800 dark:bg-slate-900',
             !selectedId && 'hidden lg:block',
@@ -82,7 +84,7 @@ export default function MessagesPage() {
               onBack={() => selectConversation(null)}
             />
           ) : (
-            <EmptyState className="h-full" title="Select a conversation" description="Pick a customer on the left to read and answer their messages." />
+            <EmptyState className="h-full" title={t('page.selectTitle')} description={t('page.selectDescription')} />
           )}
         </section>
       </div>

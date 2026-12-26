@@ -1,11 +1,13 @@
 import { LogOut, Moon, Sun, X } from 'lucide-react'
 import { useEffect, useState } from 'react'
+import { useTranslation } from 'react-i18next'
 import { Link, NavLink, useLocation, useNavigate } from 'react-router'
 
 import { ROUTES } from '@/app/router/routes'
 import { signOut } from '@/core/api/signOut'
 import BrandLogo from '@/core/components/BrandLogo'
 import ConfirmDialog from '@/core/components/ConfirmDialog'
+import LanguageSwitcher from '@/core/components/LanguageSwitcher'
 import Avatar from '@/core/components/ui/Avatar'
 import { useAuthStore } from '@/core/store/authStore'
 import { useUiStore } from '@/core/store/uiStore'
@@ -15,6 +17,7 @@ import ProfileModal from '@/features/profile/components/ProfileModal'
 import { NAV_ITEMS_BY_ROLE } from './navConfig'
 
 export default function Sidebar() {
+  const { t } = useTranslation('nav')
   const user = useAuthStore((state) => state.user)
   const { theme, toggleTheme, sidebarOpen, setSidebarOpen, openAccountModal } = useUiStore()
   const location = useLocation()
@@ -40,7 +43,7 @@ export default function Sidebar() {
     <span className="flex min-w-0 items-center gap-3">
       <Avatar name={user?.name} src={user?.avatar} size="sm" className="bg-white/15 text-white" />
       <span className="min-w-0 text-left">
-        <span className="block truncate text-sm font-medium">{user?.name ?? 'Account'}</span>
+        <span className="block truncate text-sm font-medium">{user?.name ?? t('sidebar.account')}</span>
         <span className="block truncate text-xs text-white/70">{user?.email}</span>
       </span>
     </span>
@@ -52,7 +55,7 @@ export default function Sidebar() {
         <div aria-hidden className="fixed inset-0 z-30 bg-slate-950/50 lg:hidden" onClick={() => setSidebarOpen(false)} />
       )}
       <aside
-        aria-label="Main navigation"
+        aria-label={t('sidebar.mainNavigation')}
         className={cn(
           'fixed inset-y-0 left-0 z-40 flex w-64 flex-col bg-primary text-white transition-transform lg:translate-x-0',
           sidebarOpen ? 'translate-x-0' : '-translate-x-full',
@@ -64,7 +67,7 @@ export default function Sidebar() {
           </Link>
           <button
             type="button"
-            aria-label="Close menu"
+            aria-label={t('sidebar.closeMenu')}
             onClick={() => setSidebarOpen(false)}
             className="grid size-8 place-items-center rounded-lg hover:bg-white/15 lg:hidden"
           >
@@ -86,7 +89,7 @@ export default function Sidebar() {
               }
             >
               <item.icon className="size-4.5 shrink-0" aria-hidden />
-              {item.label}
+              {t(item.labelKey)}
             </NavLink>
           ))}
         </nav>
@@ -101,13 +104,14 @@ export default function Sidebar() {
               {userBlock}
             </Link>
           )}
+          <LanguageSwitcher variant="onPrimary" />
           <button
             type="button"
             onClick={toggleTheme}
             className="flex w-full items-center gap-3 rounded-xl px-3 py-2.5 text-sm text-white/85 hover:bg-white/10 hover:text-white"
           >
             {theme === 'dark' ? <Sun className="size-4.5" aria-hidden /> : <Moon className="size-4.5" aria-hidden />}
-            {theme === 'dark' ? 'Light mode' : 'Dark mode'}
+            {theme === 'dark' ? t('sidebar.lightMode') : t('sidebar.darkMode')}
           </button>
           <button
             type="button"
@@ -115,7 +119,7 @@ export default function Sidebar() {
             className="flex w-full items-center gap-3 rounded-xl px-3 py-2.5 text-sm text-white/85 hover:bg-white/10 hover:text-white"
           >
             <LogOut className="size-4.5" aria-hidden />
-            Log out
+            {t('sidebar.logOut')}
           </button>
         </div>
       </aside>
@@ -124,9 +128,9 @@ export default function Sidebar() {
         open={isConfirmingLogout}
         onClose={() => setConfirmingLogout(false)}
         onConfirm={logout}
-        title="Log out?"
-        description="You will need to sign in again to use the dashboard."
-        confirmLabel="Log out"
+        title={t('sidebar.logOutTitle')}
+        description={t('sidebar.logOutDescription')}
+        confirmLabel={t('sidebar.logOut')}
         tone="danger"
         isLoading={isSigningOut}
       />

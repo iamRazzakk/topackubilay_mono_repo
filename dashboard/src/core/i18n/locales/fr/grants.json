@@ -1,0 +1,63 @@
+{
+  "page": {
+    "title": "Primes",
+    "subtitle": "Les primes que les clients peuvent demander, par région.",
+    "addGrant": "Ajouter une prime",
+    "listTitle": "Toutes les primes",
+    "filterLabel": "Filtrer par région",
+    "loading": "Chargement des primes",
+    "emptyTitle": "Aucune prime pour l'instant",
+    "emptyDescription": "Ajoutez une prime pour que les clients puissent trouver des aides.",
+    "emptyRegion": "Aucune prime pour cette région."
+  },
+  "region": {
+    "all": "Toutes les régions",
+    "brussels": "Bruxelles",
+    "flanders": "Flandre",
+    "wallonia": "Wallonie",
+    "nationwide": "National"
+  },
+  "card": {
+    "actionsFor": "Actions pour {{title}}",
+    "added": "Ajoutée le {{date}}",
+    "learnMore": "En savoir plus"
+  },
+  "delete": {
+    "title": "Supprimer la prime ?",
+    "description": "<strong>{{title}}</strong> sera retirée de l'application. Cette action est irréversible."
+  },
+  "form": {
+    "editTitle": "Modifier la prime",
+    "addTitle": "Ajouter une prime",
+    "description": "Primes affichées aux clients dans l'application.",
+    "submitAdd": "Ajouter la prime",
+    "title": "Titre",
+    "titlePlaceholder": "ex. Prime à la rénovation",
+    "amount": "Montant (EUR)",
+    "amountPlaceholder": "ex. 1500",
+    "region": "Région",
+    "subtitle": "Sous-titre",
+    "subtitlePlaceholder": "ex. Pour les rénovations économes en énergie",
+    "subsidyFor": "Prime pour",
+    "subsidyForPlaceholder": "ex. Pompes à chaleur",
+    "subsidyForHint": "Le type de travaux couvert par la prime.",
+    "learnMoreUrl": "Lien « En savoir plus »",
+    "learnMoreUrlPlaceholder": "ex. https://www.energiesparen.be"
+  },
+  "toast": {
+    "created": "Prime ajoutée",
+    "updated": "Prime mise à jour",
+    "deleted": "Prime supprimée"
+  },
+  "validation": {
+    "titleRequired": "Saisissez un titre",
+    "titleMax": "Utilisez 120 caractères maximum",
+    "amountRequired": "Saisissez un montant",
+    "amountNegative": "Le montant ne peut pas être négatif",
+    "amountTooHigh": "Le montant est trop élevé",
+    "subtitleMax": "Utilisez 200 caractères maximum",
+    "subsidyForMax": "Utilisez 80 caractères maximum",
+    "urlInvalid": "Saisissez un lien complet, ex. https://…",
+    "urlMax": "Utilisez 500 caractères maximum"
+  }
+}

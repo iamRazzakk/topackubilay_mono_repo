@@ -1,0 +1,57 @@
+{
+  "page": {
+    "welcome": "Welcome, {{name}}",
+    "title": "Company overview",
+    "subtitle": "Your team, jobs and earnings at a glance, plus new work requests near you."
+  },
+  "stats": {
+    "employees": "Employees",
+    "activeEmployees_one": "{{value}} active",
+    "activeEmployees_other": "{{value}} active",
+    "projectsInQueue": "Projects in queue",
+    "projectsInQueueHint": "Paid, waiting to start",
+    "activeJobs": "Active jobs",
+    "totalJobs_one": "{{value}} job in total",
+    "totalJobs_other": "{{value}} jobs in total",
+    "completedThisMonth": "Completed this month",
+    "completedOverall_one": "{{value}} completed overall",
+    "completedOverall_other": "{{value}} completed overall",
+    "earnings": "Earnings",
+    "pendingPayout": "{{amount}} pending payout"
+  },
+  "work": {
+    "title": "Available work",
+    "description": "Requests from customers that match your services. Chat with the customer or send a quotation.",
+    "searchPlaceholder": "Search requests",
+    "typeLabel": "Request type",
+    "loading": "Loading work requests",
+    "noMatches": "No requests match your search",
+    "noRequests": "No open requests right now",
+    "emptyDescription": "New requests in your service area show up here.",
+    "filters": {
+      "all": "All",
+      "dispatch": "One-off",
+      "annual_recurring": "Annual"
+    }
+  },
+  "card": {
+    "generalCategory": "General",
+    "distance": "{{distance}} km away",
+    "posted": "Posted {{date}}",
+    "targetDate": "Target date {{date}}",
+    "morePhotos_one": "+{{count}} photo",
+    "morePhotos_other": "+{{count}} photos",
+    "openChat": "Open chat",
+    "chat": "Chat",
+    "quotation": "Quotation"
+  },
+  "kind": {
+    "annual_recurring": "Annual service",
+    "dispatch": "One-off request"
+  },
+  "urgency": {
+    "low": "Low urgency",
+    "medium": "Medium urgency",
+    "high": "Urgent"
+  }
+}

@@ -1,4 +1,5 @@
 import { CircleCheck, CircleAlert, ExternalLink, Landmark } from 'lucide-react'
+import { useTranslation } from 'react-i18next'
 
 import { getErrorMessage } from '@/core/api/apiError'
 import Alert from '@/core/components/Alert'
@@ -11,6 +12,7 @@ import { useConnectStatus, useOpenStripeDashboard, useStartOnboarding } from '..
 
 /** Stripe Connect payouts: status + "Set up payouts" / "Open Stripe dashboard". */
 export default function PayoutSetupCard({ className }: { className?: string }) {
+  const { t } = useTranslation('payments')
   const statusQuery = useConnectStatus()
   const startOnboarding = useStartOnboarding()
   const openDashboard = useOpenStripeDashboard()
@@ -28,30 +30,30 @@ export default function PayoutSetupCard({ className }: { className?: string }) {
           </span>
           <div className="min-w-0">
             <div className="flex flex-wrap items-center gap-2">
-              <h2 className="font-semibold text-slate-900 dark:text-white">Payouts</h2>
+              <h2 className="font-semibold text-slate-900 dark:text-white">{t('card.title')}</h2>
               {state === 'ready' && (
                 <Badge tone="success">
-                  <CircleCheck className="size-3" aria-hidden /> Active
+                  <CircleCheck className="size-3" aria-hidden /> {t('common:status.active')}
                 </Badge>
               )}
               {state === 'incomplete' && (
                 <Badge tone="warning">
-                  <CircleAlert className="size-3" aria-hidden /> Action needed
+                  <CircleAlert className="size-3" aria-hidden /> {t('card.actionNeeded')}
                 </Badge>
               )}
-              {state === 'missing' && <Badge tone="neutral">Not set up</Badge>}
+              {state === 'missing' && <Badge tone="neutral">{t('card.notSetUp')}</Badge>}
             </div>
             {statusQuery.isPending ? (
               <Skeleton className="mt-2 h-4 w-64" />
             ) : (
               <p className="mt-1 text-sm text-slate-500 dark:text-slate-400">
-                {state === 'ready' && 'Customer payments for completed jobs are paid out to your bank account through Stripe.'}
+                {state === 'ready' && t('card.ready')}
                 {state === 'incomplete' &&
                   (status?.requirementsDue.length
-                    ? `Stripe still needs ${status.requirementsDue.length} detail${status.requirementsDue.length === 1 ? '' : 's'} before it can pay you out.`
-                    : 'Finish your Stripe onboarding to receive payouts.')}
-                {state === 'missing' && 'Connect a bank account through Stripe to receive the money for completed jobs.'}
-                {statusQuery.isError && 'Could not load your payout status.'}
+                    ? t('card.requirementsDue', { count: status.requirementsDue.length })
+                    : t('card.incomplete'))}
+                {state === 'missing' && t('card.missing')}
+                {statusQuery.isError && t('card.loadError')}
               </p>
             )}
           </div>
@@ -62,17 +64,17 @@ export default function PayoutSetupCard({ className }: { className?: string }) {
             <Skeleton className="h-10 w-36" />
           ) : state === 'ready' ? (
             <Button variant="outline" onClick={() => openDashboard.mutate()} isLoading={openDashboard.isPending}>
-              Open Stripe dashboard <ExternalLink className="size-3.5" aria-hidden />
+              {t('card.openDashboard')} <ExternalLink className="size-3.5" aria-hidden />
             </Button>
           ) : (
             <>
               {state === 'incomplete' && status?.detailsSubmitted && (
                 <Button variant="outline" onClick={() => openDashboard.mutate()} isLoading={openDashboard.isPending}>
-                  Stripe dashboard
+                  {t('card.stripeDashboard')}
                 </Button>
               )}
               <Button onClick={() => startOnboarding.mutate()} isLoading={startOnboarding.isPending || startOnboarding.isSuccess}>
-                {state === 'incomplete' ? 'Continue setup' : 'Set up payouts'}
+                {state === 'incomplete' ? t('card.continueSetup') : t('card.setUp')}
               </Button>
             </>
           )}

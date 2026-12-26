@@ -1,5 +1,6 @@
 import { ArrowLeft, FileText, SendHorizontal } from 'lucide-react'
 import { useEffect, useMemo, useRef, useState, type FormEvent, type KeyboardEvent } from 'react'
+import { useTranslation } from 'react-i18next'
 
 import { getErrorMessage } from '@/core/api/apiError'
 import Alert from '@/core/components/Alert'
@@ -29,6 +30,7 @@ export interface ChatThreadProps {
 
 /** Header, messages (older ones on demand), composer and "Send quotation". Shared by MessagesPage and ChatModal. */
 export default function ChatThread({ conversationId, conversation: listConversation, onBack, className }: ChatThreadProps) {
+  const { t } = useTranslation('conversations')
   useConversationRoom(conversationId)
   const conversationQuery = useConversation(conversationId)
   const conversation = conversationQuery.data ?? listConversation
@@ -99,7 +101,7 @@ export default function ChatThread({ conversationId, conversation: listConversat
         {onBack && (
           <button
             type="button"
-            aria-label="Back to conversations"
+            aria-label={t('thread.back')}
             onClick={onBack}
             className="grid size-8 place-items-center rounded-lg text-slate-600 hover:bg-slate-100 lg:hidden dark:text-slate-300 dark:hover:bg-slate-800"
           >
@@ -128,14 +130,14 @@ export default function ChatThread({ conversationId, conversation: listConversat
         )}
         <Button variant="outline-primary" size="sm" onClick={() => setQuotationOpen(true)}>
           <FileText className="size-3.5" aria-hidden />
-          <span className="hidden sm:inline">Send quotation</span>
+          <span className="hidden sm:inline">{t('thread.sendQuotation')}</span>
         </Button>
       </header>
 
       <div ref={scrollRef} className="min-h-0 flex-1 space-y-4 overflow-y-auto bg-slate-50 px-4 py-4 dark:bg-slate-950/40">
         {messagesQuery.isError && <Alert tone="danger">{getErrorMessage(messagesQuery.error)}</Alert>}
         {messagesQuery.isPending && !messagesQuery.isError ? (
-          <LoadingRegion label="Loading messages" className="space-y-4">
+          <LoadingRegion label={t('thread.loadingMessages')} className="space-y-4">
             {Array.from({ length: 5 }, (_, index) => (
               <div key={index} className={cn('flex', index % 2 ? 'justify-end' : 'justify-start')}>
                 <Skeleton className={cn('h-12 rounded-2xl', index % 2 ? 'w-1/2' : 'w-2/5')} />
@@ -147,13 +149,13 @@ export default function ChatThread({ conversationId, conversation: listConversat
             {messagesQuery.hasNextPage && (
               <div className="flex justify-center">
                 <Button variant="ghost" size="sm" onClick={loadOlder} isLoading={messagesQuery.isFetchingNextPage}>
-                  Load older messages
+                  {t('thread.loadOlder')}
                 </Button>
               </div>
             )}
             {messages.length === 0 && !messagesQuery.isError && (
               <p className="py-10 text-center text-sm text-slate-500 dark:text-slate-400">
-                No messages yet. Say hello or send a quotation.
+                {t('thread.empty')}
               </p>
             )}
             {messages.map((message, index) => {
@@ -180,7 +182,7 @@ export default function ChatThread({ conversationId, conversation: listConversat
         )}
         <div className="flex items-end gap-2">
           <label className="sr-only" htmlFor={`message-${conversationId}`}>
-            Message
+            {t('thread.messageLabel')}
           </label>
           <textarea
             id={`message-${conversationId}`}
@@ -189,10 +191,10 @@ export default function ChatThread({ conversationId, conversation: listConversat
             maxLength={MESSAGE_MAX_LENGTH}
             onChange={(event) => setText(event.target.value)}
             onKeyDown={onKeyDown}
-            placeholder="Write a message… (Enter to send, Shift+Enter for a new line)"
+            placeholder={t('thread.messagePlaceholder')}
             className={cn(fieldClass, 'max-h-40 min-h-10 resize-none')}
           />
-          <Button type="submit" size="icon" className="size-10" aria-label="Send message" disabled={!text.trim()} isLoading={sendMessage.isPending}>
+          <Button type="submit" size="icon" className="size-10" aria-label={t('thread.sendMessage')} disabled={!text.trim()} isLoading={sendMessage.isPending}>
             {!sendMessage.isPending && <SendHorizontal className="size-4" aria-hidden />}
           </Button>
         </div>

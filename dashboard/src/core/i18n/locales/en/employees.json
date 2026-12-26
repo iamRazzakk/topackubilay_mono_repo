@@ -1,0 +1,62 @@
+{
+  "page": {
+    "title": "Employees",
+    "subtitle": "Add the technicians who work for your company. They sign in to the Belwork app with the details we email them.",
+    "addEmployee": "Add employee",
+    "teamTitle": "Your team",
+    "searchPlaceholder": "Search name, email or phone"
+  },
+  "table": {
+    "employee": "Employee",
+    "skill": "Skill",
+    "added": "Added",
+    "actionsFor": "Actions for {{name}}"
+  },
+  "empty": {
+    "noMatch": "No employees match your search",
+    "none": "No employees yet",
+    "noneHint": "Add your first employee to assign jobs to them."
+  },
+  "menu": {
+    "activate": "Activate",
+    "deactivate": "Deactivate"
+  },
+  "confirm": {
+    "deleteTitle": "Delete employee?",
+    "activateTitle": "Activate employee?",
+    "deactivateTitle": "Deactivate employee?",
+    "deleteDescription": "{{name}} will lose access to the app. This cannot be undone.",
+    "deactivateDescription": "{{name}} will be signed out and cannot sign in until you activate them again.",
+    "activateDescription": "{{name}} will be able to sign in again."
+  },
+  "form": {
+    "addTitle": "Add employee",
+    "editTitle": "Edit employee",
+    "addDescription": "We email the employee a temporary password so they can sign in to the Belwork app.",
+    "nameLabel": "Full name",
+    "namePlaceholder": "e.g. Lucas Peeters",
+    "emailPlaceholder": "e.g. lucas@company.be",
+    "phonePlaceholder": "e.g. +32 470 12 34 56",
+    "skillLabel": "Skill",
+    "skillPlaceholder": "e.g. Electrician",
+    "noteLabel": "Note",
+    "notePlaceholder": "e.g. Works Mondays to Thursdays",
+    "noteHint": "Only visible to your company."
+  },
+  "toast": {
+    "created": "{{name}} was added. Their login details were sent to {{email}}.",
+    "updated": "Employee updated",
+    "activated": "{{name}} was activated",
+    "deactivated": "{{name}} was deactivated",
+    "deleted": "Employee deleted"
+  },
+  "validation": {
+    "nameRequired": "Enter the employee’s name",
+    "nameMax": "The name must be 120 characters or less",
+    "emailRequired": "Enter an email address",
+    "emailMax": "The email address must be 254 characters or less",
+    "phoneMax": "Phone must be 40 characters or less",
+    "skillMax": "Skill must be 80 characters or less",
+    "noteMax": "Note must be 120 characters or less"
+  }
+}

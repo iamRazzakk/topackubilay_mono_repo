@@ -1,6 +1,7 @@
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
 
 import { queryKeys } from '@/core/constants/queryKeys'
+import i18n from '@/core/i18n'
 import { toast } from '@/core/store/toastStore'
 
 import { subscriptionsApi } from '../api/subscriptionsApi'
@@ -15,7 +16,7 @@ export function useUpdateSubscriptionSettings() {
     mutationFn: (enabled: boolean) => subscriptionsApi.updateSettings({ enabled }),
     onSuccess: (settings) => {
       queryClient.setQueryData(queryKeys.subscriptions.settings, settings)
-      toast.success(settings.enabled ? 'Subscription sales turned on' : 'Subscription sales turned off')
+      toast.success(i18n.t(settings.enabled ? 'subscriptions:toast.salesOn' : 'subscriptions:toast.salesOff'))
     },
   })
 }

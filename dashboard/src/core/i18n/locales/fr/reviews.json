@@ -1,0 +1,57 @@
+{
+  "page": {
+    "title": "Avis",
+    "subtitle": "Recours contre des avis : supprimez l’avis ou conservez-le et rejetez le recours.",
+    "sectionTitle": "Recours contre des avis",
+    "searchPlaceholder": "Rechercher un code de recours ou un nom",
+    "statusFilterLabel": "Statut du recours"
+  },
+  "status": {
+    "open": "Ouvert",
+    "review_removed": "Avis supprimé",
+    "dismissed": "Rejeté"
+  },
+  "category": {
+    "false_review": "Faux avis",
+    "abuse": "Abus",
+    "offensive": "Offensant",
+    "off_topic": "Hors sujet",
+    "misleading": "Trompeur",
+    "policy_violation": "Violation des règles",
+    "spam": "Spam",
+    "mistake": "Erreur",
+    "other": "Autre"
+  },
+  "table": {
+    "appeal": "Recours",
+    "appealedBy": "Introduit par",
+    "reason": "Motif",
+    "review": "Avis",
+    "submitted": "Soumis le",
+    "deleted": "Supprimé",
+    "reviewAction": "Examiner",
+    "emptyOpen": "Aucun recours ouvert",
+    "emptyAll": "Aucun recours trouvé"
+  },
+  "modal": {
+    "title": "Recours {{code}}",
+    "titleFallback": "Recours",
+    "submitted": "Soumis le {{date}}",
+    "dismiss": "Rejeter le recours",
+    "removeReview": "Supprimer l’avis",
+    "category": "Catégorie",
+    "appealedBy": "Introduit par",
+    "decided": "Décision le",
+    "explanation": "Son explication",
+    "appealedReview": "Avis contesté",
+    "removed": "supprimé",
+    "noComment": "Aucun commentaire écrit.",
+    "reviewGone": "L’avis n’existe plus.",
+    "footnote": "Supprimer l’avis le masque et recalcule la note. Rejeter le recours conserve l’avis. Dans les deux cas, l’auteur du recours est informé."
+  },
+  "stars": "{{rating}} étoiles sur 5",
+  "toast": {
+    "reviewRemoved": "Avis supprimé (recours {{code}})",
+    "appealDismissed": "Recours {{code}} rejeté"
+  }
+}

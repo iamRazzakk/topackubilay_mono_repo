@@ -1,0 +1,54 @@
+{
+  "page": {
+    "title": "Gebruikers",
+    "subtitle": "Iedereen die de Belwork-app gebruikt: klanten, technici, medewerkers en bedrijfsbeheerders.",
+    "allUsers": "Alle gebruikers",
+    "searchPlaceholder": "Zoeken op naam, e-mail of telefoon",
+    "roleFilter": "Rol",
+    "emptySearch": "Geen gebruikers gevonden voor uw zoekopdracht",
+    "empty": "Nog geen gebruikers",
+    "actionsFor": "Acties voor {{name}}"
+  },
+  "roleFilters": {
+    "customer": "Klanten",
+    "technician": "Technici",
+    "employee": "Medewerkers",
+    "company_admin": "Bedrijfsbeheerders"
+  },
+  "table": {
+    "joined": "Lid sinds"
+  },
+  "actions": {
+    "block": "Blokkeren",
+    "unblock": "Deblokkeren"
+  },
+  "detail": {
+    "fallbackTitle": "Gebruiker",
+    "subtitle": "{{role}} · lid sinds {{date}}",
+    "fallbackSubtitle": "Accountgegevens",
+    "back": "Terug naar gebruikers",
+    "account": "Account",
+    "loading": "Gebruiker laden",
+    "language": "Taal",
+    "rating": "Beoordeling",
+    "ratingValue_one": "{{average}} ({{count}} beoordeling)",
+    "ratingValue_other": "{{average}} ({{count}} beoordelingen)",
+    "skill": "Vaardigheid",
+    "note": "Notitie",
+    "bio": "Bio"
+  },
+  "dialogs": {
+    "fallbackName": "deze gebruiker",
+    "blockTitle": "{{name}} blokkeren?",
+    "unblockTitle": "{{name}} deblokkeren?",
+    "deleteTitle": "{{name}} verwijderen?",
+    "blockDescription": "Deze persoon wordt overal afgemeld en kan niet meer aanmelden tot u de blokkering opheft.",
+    "unblockDescription": "Deze persoon kan weer aanmelden en de app gebruiken.",
+    "deleteDescription": "Het account wordt uit alle lijsten verwijderd en afgemeld. Dit kan niet ongedaan worden gemaakt vanuit het dashboard."
+  },
+  "toast": {
+    "blocked": "Het account van {{name}} is geblokkeerd",
+    "active": "Het account van {{name}} is weer actief",
+    "deleted": "Gebruiker verwijderd"
+  }
+}

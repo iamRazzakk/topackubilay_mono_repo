@@ -1,0 +1,16 @@
+{
+  "notFound": {
+    "title": "Page introuvable",
+    "description": "La page que vous cherchez n’existe pas ou a été déplacée.",
+    "backToDashboard": "Retour au tableau de bord"
+  },
+  "route": {
+    "updateTitle": "Mise à jour disponible",
+    "updateMessage": "Une nouvelle version du tableau de bord est disponible.",
+    "errorTitle": "Erreur inattendue",
+    "errorMessage": "Une erreur s’est produite lors de l’affichage de cette page.",
+    "technicalDetails": "Détails techniques",
+    "reload": "Recharger",
+    "goHome": "Retour à l’accueil"
+  }
+}

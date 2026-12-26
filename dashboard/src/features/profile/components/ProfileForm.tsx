@@ -1,6 +1,7 @@
 import { zodResolver } from '@hookform/resolvers/zod'
 import { useEffect } from 'react'
 import { useForm } from 'react-hook-form'
+import { useTranslation } from 'react-i18next'
 
 import { getErrorMessage } from '@/core/api/apiError'
 import Alert from '@/core/components/Alert'
@@ -12,6 +13,7 @@ import { useUpdateProfile } from '../hooks/useProfile'
 import { profileSchema, type ProfileValues } from '../schemas/profileSchemas'
 
 export default function ProfileForm({ user, onSaved }: { user: User; onSaved?: () => void }) {
+  const { t } = useTranslation('profile')
   const updateProfile = useUpdateProfile()
   const {
     register,
@@ -31,12 +33,12 @@ export default function ProfileForm({ user, onSaved }: { user: User; onSaved?: (
   return (
     <form onSubmit={onSubmit} noValidate className="space-y-4">
       {updateProfile.isError && <Alert tone="danger">{getErrorMessage(updateProfile.error)}</Alert>}
-      <Input label="Full name" required placeholder="e.g. Sophie Janssens" error={errors.name?.message} {...register('name')} />
-      <Input label="Email" type="email" value={user.email} disabled readOnly hint="Contact support to change your email." />
-      <Input label="Phone" optional type="tel" placeholder="e.g. +32 470 12 34 56" error={errors.phone?.message} {...register('phone')} />
+      <Input label={t('form.nameLabel')} required placeholder={t('form.namePlaceholder')} error={errors.name?.message} {...register('name')} />
+      <Input label={t('form.emailLabel')} type="email" value={user.email} disabled readOnly hint={t('form.emailHint')} />
+      <Input label={t('form.phoneLabel')} optional type="tel" placeholder={t('form.phonePlaceholder')} error={errors.phone?.message} {...register('phone')} />
       <div className="flex justify-end">
         <Button type="submit" isLoading={updateProfile.isPending} disabled={!isDirty}>
-          Save profile
+          {t('form.saveProfile')}
         </Button>
       </div>
     </form>

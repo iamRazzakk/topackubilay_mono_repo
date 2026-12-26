@@ -1,6 +1,7 @@
 import { ArrowLeft, X } from 'lucide-react'
 import { useEffect, useId, useRef, type ReactNode } from 'react'
 import { createPortal } from 'react-dom'
+import { useTranslation } from 'react-i18next'
 
 import { cn } from '@/core/utils/cn'
 
@@ -21,6 +22,7 @@ const SIZES = { md: 'max-w-lg', lg: 'max-w-2xl', xl: 'max-w-4xl' }
 const FOCUSABLE = 'a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"]), [contenteditable="true"]'
 
 export default function Modal({ open, onClose, title, description, header = 'title', size = 'md', footer, className, children }: ModalProps) {
+  const { t } = useTranslation()
   const panelRef = useRef<HTMLDivElement>(null)
   const titleId = useId()
   const descriptionId = useId()
@@ -87,7 +89,7 @@ export default function Modal({ open, onClose, title, description, header = 'tit
             <h2 id={titleId} className="text-base font-semibold">
               {title}
             </h2>
-            <button type="button" aria-label="Close" onClick={onClose} className="grid size-8 place-items-center rounded-lg hover:bg-white/15">
+            <button type="button" aria-label={t('common:actions.close')} onClick={onClose} className="grid size-8 place-items-center rounded-lg hover:bg-white/15">
               <X className="size-4.5" aria-hidden />
             </button>
           </div>
@@ -96,7 +98,7 @@ export default function Modal({ open, onClose, title, description, header = 'tit
           <div className="flex items-center gap-3 border-b border-slate-200 px-5 py-4 dark:border-slate-800">
             <button
               type="button"
-              aria-label="Back"
+              aria-label={t('common:actions.back')}
               onClick={onClose}
               className="grid size-8 place-items-center rounded-lg text-slate-600 hover:bg-slate-100 dark:text-slate-300 dark:hover:bg-slate-800"
             >
@@ -121,7 +123,7 @@ export default function Modal({ open, onClose, title, description, header = 'tit
             </div>
             <button
               type="button"
-              aria-label="Close"
+              aria-label={t('common:actions.close')}
               onClick={onClose}
               className="grid size-8 shrink-0 place-items-center rounded-full bg-danger/10 text-danger transition hover:bg-danger hover:text-white"
             >

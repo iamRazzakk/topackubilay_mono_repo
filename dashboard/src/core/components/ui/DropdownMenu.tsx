@@ -1,6 +1,7 @@
 import { MoreVertical } from 'lucide-react'
 import { useEffect, useLayoutEffect, useRef, useState, type ReactNode } from 'react'
 import { createPortal } from 'react-dom'
+import { useTranslation } from 'react-i18next'
 
 import { cn } from '@/core/utils/cn'
 
@@ -20,7 +21,8 @@ export interface DropdownMenuProps {
 const MENU_WIDTH = 192
 
 /** ⋮ kebab menu for table rows. Portalled so tables don't clip it; flips up near the bottom of the screen. */
-export default function DropdownMenu({ items, label = 'Actions' }: DropdownMenuProps) {
+export default function DropdownMenu({ items, label }: DropdownMenuProps) {
+  const { t } = useTranslation()
   const [open, setOpen] = useState(false)
   const [position, setPosition] = useState({ top: 0, left: 0 })
   const buttonRef = useRef<HTMLButtonElement>(null)
@@ -65,7 +67,7 @@ export default function DropdownMenu({ items, label = 'Actions' }: DropdownMenuP
       <button
         ref={buttonRef}
         type="button"
-        aria-label={label}
+        aria-label={label ?? t('common:actions.actions')}
         aria-haspopup="menu"
         aria-expanded={open}
         onClick={() => setOpen((value) => !value)}

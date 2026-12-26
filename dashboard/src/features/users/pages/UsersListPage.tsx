@@ -1,5 +1,6 @@
 import { Ban, CheckCircle2, Eye, Trash2 } from 'lucide-react'
 import { useState } from 'react'
+import { useTranslation } from 'react-i18next'
 import { useNavigate, useSearchParams } from 'react-router'
 
 import { userDetailPath } from '@/app/router/routes'
@@ -26,6 +27,7 @@ function isListedRole(value: string | null): value is ListedUserRole {
 }
 
 export default function UsersListPage() {
+  const { t } = useTranslation('users')
   const navigate = useNavigate()
   const [searchParams, setSearchParams] = useSearchParams()
   const roleParam = searchParams.get('role')
@@ -49,7 +51,7 @@ export default function UsersListPage() {
   const columns: Column<AppUser>[] = [
     {
       key: 'name',
-      header: 'Name',
+      header: t('common:labels.name'),
       cell: (user) => (
         <div className="flex items-center gap-3">
           <Avatar name={user.name} src={user.avatar} size="sm" />
@@ -60,23 +62,23 @@ export default function UsersListPage() {
         </div>
       ),
     },
-    { key: 'phone', header: 'Phone', cell: (user) => user.phone || '—' },
-    { key: 'joined', header: 'Joined', cell: (user) => formatDate(user.createdAt) },
-    { key: 'status', header: 'Status', cell: (user) => <UserStatusBadge status={user.status} /> },
+    { key: 'phone', header: t('common:labels.phone'), cell: (user) => user.phone || '—' },
+    { key: 'joined', header: t('table.joined'), cell: (user) => formatDate(user.createdAt) },
+    { key: 'status', header: t('common:labels.status'), cell: (user) => <UserStatusBadge status={user.status} /> },
     {
       key: 'actions',
-      header: <span className="sr-only">Actions</span>,
+      header: <span className="sr-only">{t('common:actions.actions')}</span>,
       className: 'w-12 text-right',
       cell: (user) => (
         <div onClick={(event) => event.stopPropagation()}>
           <DropdownMenu
-            label={`Actions for ${user.name}`}
+            label={t('page.actionsFor', { name: user.name })}
             items={[
-              { label: 'View details', icon: <Eye className="size-4" aria-hidden />, onSelect: () => navigate(userDetailPath(user.id)) },
+              { label: t('common:actions.viewDetails'), icon: <Eye className="size-4" aria-hidden />, onSelect: () => navigate(userDetailPath(user.id)) },
               user.status === 'blocked'
-                ? { label: 'Unblock', icon: <CheckCircle2 className="size-4" aria-hidden />, onSelect: () => setAction({ type: 'unblock', user }) }
-                : { label: 'Block', icon: <Ban className="size-4" aria-hidden />, onSelect: () => setAction({ type: 'block', user }) },
-              { label: 'Delete', tone: 'danger', icon: <Trash2 className="size-4" aria-hidden />, onSelect: () => setAction({ type: 'delete', user }) },
+                ? { label: t('actions.unblock'), icon: <CheckCircle2 className="size-4" aria-hidden />, onSelect: () => setAction({ type: 'unblock', user }) }
+                : { label: t('actions.block'), icon: <Ban className="size-4" aria-hidden />, onSelect: () => setAction({ type: 'block', user }) },
+              { label: t('common:actions.delete'), tone: 'danger', icon: <Trash2 className="size-4" aria-hidden />, onSelect: () => setAction({ type: 'delete', user }) },
             ]}
           />
         </div>
@@ -86,12 +88,18 @@ export default function UsersListPage() {
 
   return (
     <div>
-      <HeroBanner title="Users" subtitle="Everyone using the Belwork app: customers, technicians, employees and company admins." />
+      <HeroBanner title={t('page.title')} subtitle={t('page.subtitle')} />
       <SectionCard
-        title="All users"
-        actions={<TableSearch value={search} onChange={setSearch} placeholder="Search name, email or phone" />}
+        title={t('page.allUsers')}
+        actions={<TableSearch value={search} onChange={setSearch} placeholder={t('page.searchPlaceholder')} />}
       >
-        <ToggleGroup label="Role" className="mb-4" value={role} options={USER_ROLE_OPTIONS} onChange={changeRole} />
+        <ToggleGroup
+          label={t('page.roleFilter')}
+          className="mb-4"
+          value={role}
+          options={USER_ROLE_OPTIONS.map((option) => ({ value: option.value, label: t(option.labelKey) }))}
+          onChange={changeRole}
+        />
         {error && <Alert tone="danger" className="mb-4">{getErrorMessage(error)}</Alert>}
         <DataTable
           columns={columns}
@@ -102,7 +110,7 @@ export default function UsersListPage() {
           meta={data?.meta}
           onPageChange={setPage}
           onRowClick={(user) => navigate(userDetailPath(user.id))}
-          emptyTitle={search ? 'No users match your search' : 'No users yet'}
+          emptyTitle={search ? t('page.emptySearch') : t('page.empty')}
         />
       </SectionCard>
       <UserActionDialogs action={action} onClose={() => setAction(null)} />

@@ -1,0 +1,25 @@
+{
+  "card": {
+    "title": "Payouts",
+    "actionNeeded": "Action needed",
+    "notSetUp": "Not set up",
+    "ready": "Customer payments for completed jobs are paid out to your bank account through Stripe.",
+    "requirementsDue_one": "Stripe still needs {{count}} detail before it can pay you out.",
+    "requirementsDue_other": "Stripe still needs {{count}} details before it can pay you out.",
+    "incomplete": "Finish your Stripe onboarding to receive payouts.",
+    "missing": "Connect a bank account through Stripe to receive the money for completed jobs.",
+    "loadError": "Could not load your payout status.",
+    "openDashboard": "Open Stripe dashboard",
+    "stripeDashboard": "Stripe dashboard",
+    "continueSetup": "Continue setup",
+    "setUp": "Set up payouts"
+  },
+  "return": {
+    "title": "Payouts",
+    "subtitle": "Taking you back…",
+    "redirecting": "Redirecting",
+    "saved": "Payout details saved. Stripe may take a few minutes to verify them.",
+    "expired": "Your Stripe link expired. Opening a fresh one…",
+    "openFailed": "Could not open Stripe. Try again from the overview page."
+  }
+}

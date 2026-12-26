@@ -1,5 +1,6 @@
 import { CheckCircle2, Pencil, Plus, PowerOff, Trash2 } from 'lucide-react'
 import { useState } from 'react'
+import { useTranslation } from 'react-i18next'
 
 import { getErrorMessage } from '@/core/api/apiError'
 import Alert from '@/core/components/Alert'
@@ -21,15 +22,17 @@ import { useDeleteEmployee, useSetEmployeeStatus } from '../hooks/useEmployeeMut
 import { useEmployees } from '../hooks/useEmployees'
 import type { Employee, EmployeeStatusFilter } from '../types'
 
-const STATUS_FILTERS: Array<{ value: EmployeeStatusFilter; label: string }> = [
-  { value: 'all', label: 'All' },
-  { value: 'active', label: 'Active' },
-  { value: 'blocked', label: 'Inactive' },
+/** `labelKey` is translated at render. */
+const STATUS_FILTERS: Array<{ value: EmployeeStatusFilter; labelKey: string }> = [
+  { value: 'all', labelKey: 'common:status.all' },
+  { value: 'active', labelKey: 'common:status.active' },
+  { value: 'blocked', labelKey: 'common:status.inactive' },
 ]
 
 type PendingAction = { type: 'delete' | 'toggle'; employee: Employee } | null
 
 export default function EmployeesPage() {
+  const { t } = useTranslation('employees')
   const { search, setSearch, setPage, params } = usePagination()
   const [statusFilter, setStatusFilter] = useState<EmployeeStatusFilter>('all')
   const { data, isLoading, isFetching, error } = useEmployees({
@@ -52,7 +55,7 @@ export default function EmployeesPage() {
   const columns: Column<Employee>[] = [
     {
       key: 'name',
-      header: 'Employee',
+      header: t('table.employee'),
       cell: (employee) => (
         <div className="flex items-center gap-3">
           <Avatar name={employee.name} src={employee.avatar} size="sm" />
@@ -63,23 +66,23 @@ export default function EmployeesPage() {
         </div>
       ),
     },
-    { key: 'phone', header: 'Phone', cell: (employee) => employee.phone || '—' },
-    { key: 'skill', header: 'Skill', cell: (employee) => employee.skill || '—' },
-    { key: 'added', header: 'Added', cell: (employee) => formatDate(employee.createdAt) },
-    { key: 'status', header: 'Status', cell: (employee) => <EmployeeStatusBadge status={employee.status} /> },
+    { key: 'phone', header: t('common:labels.phone'), cell: (employee) => employee.phone || '—' },
+    { key: 'skill', header: t('table.skill'), cell: (employee) => employee.skill || '—' },
+    { key: 'added', header: t('table.added'), cell: (employee) => formatDate(employee.createdAt) },
+    { key: 'status', header: t('common:labels.status'), cell: (employee) => <EmployeeStatusBadge status={employee.status} /> },
     {
       key: 'actions',
-      header: <span className="sr-only">Actions</span>,
+      header: <span className="sr-only">{t('common:actions.actions')}</span>,
       className: 'w-12 text-right',
       cell: (employee) => (
         <DropdownMenu
-          label={`Actions for ${employee.name}`}
+          label={t('table.actionsFor', { name: employee.name })}
           items={[
-            { label: 'Edit', icon: <Pencil className="size-4" aria-hidden />, onSelect: () => setFormTarget({ employee }) },
+            { label: t('common:actions.edit'), icon: <Pencil className="size-4" aria-hidden />, onSelect: () => setFormTarget({ employee }) },
             employee.status === 'active'
-              ? { label: 'Deactivate', icon: <PowerOff className="size-4" aria-hidden />, onSelect: () => setPending({ type: 'toggle', employee }) }
-              : { label: 'Activate', icon: <CheckCircle2 className="size-4" aria-hidden />, onSelect: () => setPending({ type: 'toggle', employee }) },
-            { label: 'Delete', tone: 'danger', icon: <Trash2 className="size-4" aria-hidden />, onSelect: () => setPending({ type: 'delete', employee }) },
+              ? { label: t('menu.deactivate'), icon: <PowerOff className="size-4" aria-hidden />, onSelect: () => setPending({ type: 'toggle', employee }) }
+              : { label: t('menu.activate'), icon: <CheckCircle2 className="size-4" aria-hidden />, onSelect: () => setPending({ type: 'toggle', employee }) },
+            { label: t('common:actions.delete'), tone: 'danger', icon: <Trash2 className="size-4" aria-hidden />, onSelect: () => setPending({ type: 'delete', employee }) },
           ]}
         />
       ),
@@ -91,20 +94,20 @@ export default function EmployeesPage() {
   return (
     <div>
       <HeroBanner
-        title="Employees"
-        subtitle="Add the technicians who work for your company. They sign in to the Belwork app with the details we email them."
+        title={t('page.title')}
+        subtitle={t('page.subtitle')}
         actions={
           <Button variant="secondary" onClick={() => setFormTarget({ employee: null })}>
-            <Plus className="size-4" aria-hidden /> Add employee
+            <Plus className="size-4" aria-hidden /> {t('page.addEmployee')}
           </Button>
         }
       />
-      <SectionCard title="Your team" actions={<TableSearch value={search} onChange={setSearch} placeholder="Search name, email or phone" />}>
+      <SectionCard title={t('page.teamTitle')} actions={<TableSearch value={search} onChange={setSearch} placeholder={t('page.searchPlaceholder')} />}>
         <ToggleGroup
-          label="Status"
+          label={t('common:labels.status')}
           className="mb-4"
           value={statusFilter}
-          options={STATUS_FILTERS}
+          options={STATUS_FILTERS.map((option) => ({ value: option.value, label: t(option.labelKey) }))}
           onChange={(value) => {
             setStatusFilter(value)
             setPage(1)
@@ -123,8 +126,8 @@ export default function EmployeesPage() {
           isFetching={isFetching}
           meta={data?.meta}
           onPageChange={setPage}
-          emptyTitle={search ? 'No employees match your search' : 'No employees yet'}
-          emptyDescription={search ? undefined : 'Add your first employee to assign jobs to them.'}
+          emptyTitle={search ? t('empty.noMatch') : t('empty.none')}
+          emptyDescription={search ? undefined : t('empty.noneHint')}
         />
       </SectionCard>
 
@@ -139,16 +142,16 @@ export default function EmployeesPage() {
         onConfirm={confirmPending}
         isLoading={pendingMutation.isPending}
         tone={pending?.type === 'toggle' && !isDeactivating ? 'primary' : 'danger'}
-        title={pending?.type === 'delete' ? 'Delete employee?' : isDeactivating ? 'Deactivate employee?' : 'Activate employee?'}
-        confirmLabel={pending?.type === 'delete' ? 'Delete' : isDeactivating ? 'Deactivate' : 'Activate'}
+        title={pending?.type === 'delete' ? t('confirm.deleteTitle') : isDeactivating ? t('confirm.deactivateTitle') : t('confirm.activateTitle')}
+        confirmLabel={pending?.type === 'delete' ? t('common:actions.delete') : isDeactivating ? t('menu.deactivate') : t('menu.activate')}
         description={
           <div className="space-y-3">
             <p>
               {pending?.type === 'delete'
-                ? `${pending.employee.name} will lose access to the app. This cannot be undone.`
+                ? t('confirm.deleteDescription', { name: pending.employee.name })
                 : isDeactivating
-                  ? `${pending?.employee.name} will be signed out and cannot sign in until you activate them again.`
-                  : `${pending?.employee.name} will be able to sign in again.`}
+                  ? t('confirm.deactivateDescription', { name: pending?.employee.name })
+                  : t('confirm.activateDescription', { name: pending?.employee.name })}
             </p>
             {pendingMutation.isError && <Alert tone="danger">{getErrorMessage(pendingMutation.error)}</Alert>}
           </div>

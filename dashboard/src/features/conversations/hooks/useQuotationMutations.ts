@@ -1,6 +1,7 @@
 import { useMutation, useQueryClient } from '@tanstack/react-query'
 
 import { queryKeys } from '@/core/constants/queryKeys'
+import i18n from '@/core/i18n'
 import { toast } from '@/core/store/toastStore'
 
 import { conversationsApi } from '../api/conversationsApi'
@@ -15,7 +16,7 @@ export function useCreateQuotation(conversationId: string) {
       void queryClient.invalidateQueries({ queryKey: queryKeys.conversations.messages(conversationId) })
       void queryClient.invalidateQueries({ queryKey: CONVERSATION_LIST_KEY })
       void queryClient.invalidateQueries({ queryKey: ['company', 'work'] })
-      toast.success('Quotation sent to the customer.')
+      toast.success(i18n.t('conversations:toast.quotationSent'))
     },
   })
 }
@@ -26,7 +27,7 @@ export function useWithdrawQuotation(conversationId: string) {
     mutationFn: (quotationId: string) => conversationsApi.withdrawQuotation(conversationId, quotationId),
     onSuccess: () => {
       void queryClient.invalidateQueries({ queryKey: queryKeys.conversations.messages(conversationId) })
-      toast.success('Quotation withdrawn.')
+      toast.success(i18n.t('conversations:toast.quotationWithdrawn'))
     },
   })
 }

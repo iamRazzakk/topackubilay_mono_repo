@@ -1,6 +1,7 @@
 import { zodResolver } from '@hookform/resolvers/zod'
 import { ExternalLink, FileText } from 'lucide-react'
 import { Controller, useForm } from 'react-hook-form'
+import { useTranslation } from 'react-i18next'
 
 import { getErrorMessage } from '@/core/api/apiError'
 import Alert from '@/core/components/Alert'
@@ -20,6 +21,7 @@ import { verificationSchema, type VerificationValues } from '../schemas/verifica
 import type { CompanyVerification, VerificationDocument } from '../types'
 
 export default function VerificationPage() {
+  const { t } = useTranslation('verification')
   const { data: verification, isLoading, error } = useVerification()
   const canSubmit = verification && (verification.status === 'not_submitted' || verification.status === 'rejected')
 
@@ -27,15 +29,15 @@ export default function VerificationPage() {
     <div className="space-y-6">
       <HeroBanner
         className="mb-0"
-        title="Corporate identity"
-        subtitle="Verify your company to receive work requests and payouts. We check your VAT number and two documents."
+        title={t('page.title')}
+        subtitle={t('page.subtitle')}
       />
 
       {error && <Alert tone="danger">{getErrorMessage(error)}</Alert>}
 
       <SectionCard
-        title="Verification status"
-        actions={verification && <Badge tone={VERIFICATION_STATUS[verification.status].tone}>{VERIFICATION_STATUS[verification.status].label}</Badge>}
+        title={t('page.statusTitle')}
+        actions={verification && <Badge tone={VERIFICATION_STATUS[verification.status].tone}>{t(VERIFICATION_STATUS[verification.status].labelKey)}</Badge>}
       >
         {isLoading || !verification ? (
           <FormSkeleton fields={1} />
@@ -48,7 +50,7 @@ export default function VerificationPage() {
       </SectionCard>
 
       {isLoading ? (
-        <SectionCard title="Documents">
+        <SectionCard title={t('page.documentsTitle')}>
           <FormSkeleton fields={3} />
         </SectionCard>
       ) : canSubmit ? (
@@ -61,27 +63,33 @@ export default function VerificationPage() {
 }
 
 function StatusMessage({ verification }: { verification: CompanyVerification }) {
+  const { t } = useTranslation('verification')
   switch (verification.status) {
     case 'approved':
-      return <Alert tone="success" title="Your company is verified">Verified on {formatDate(verification.reviewedAt)}.</Alert>
+      return (
+        <Alert tone="success" title={t('message.approvedTitle')}>
+          {t('message.approvedBody', { date: formatDate(verification.reviewedAt) })}
+        </Alert>
+      )
     case 'pending':
       return (
-        <Alert tone="info" title="We are reviewing your documents">
-          Submitted on {formatDate(verification.submittedAt)}. You will get a notification when the review is done.
+        <Alert tone="info" title={t('message.pendingTitle')}>
+          {t('message.pendingBody', { date: formatDate(verification.submittedAt) })}
         </Alert>
       )
     case 'rejected':
       return (
-        <Alert tone="danger" title="Your verification was rejected">
-          {verification.rejectionReason ?? 'Please check your documents and submit them again.'}
+        <Alert tone="danger" title={t('message.rejectedTitle')}>
+          {verification.rejectionReason ?? t('message.rejectedFallback')}
         </Alert>
       )
     default:
-      return <Alert tone="warning">Submit your VAT number and documents below to start the verification.</Alert>
+      return <Alert tone="warning">{t('message.notSubmitted')}</Alert>
   }
 }
 
 function SubmitForm({ defaultVatNumber }: { defaultVatNumber: string }) {
+  const { t } = useTranslation('verification')
   const submitVerification = useSubmitVerification()
   const {
     register,
@@ -97,14 +105,14 @@ function SubmitForm({ defaultVatNumber }: { defaultVatNumber: string }) {
   const busy = submitVerification.isPending
 
   return (
-    <SectionCard title="Documents" description="Both documents are stored privately and only seen by the Belwork team.">
+    <SectionCard title={t('page.documentsTitle')} description={t('page.documentsDescription')}>
       <form onSubmit={onSubmit} noValidate className="space-y-5 rounded-xl bg-white p-5 dark:bg-slate-900">
         {submitVerification.isError && <Alert tone="danger">{getErrorMessage(submitVerification.error)}</Alert>}
         <Input
-          label="VAT number"
+          label={t('form.vatLabel')}
           required
-          placeholder="e.g. BE0123456789"
-          hint="Your Belgian company number, as on your KBO/BCE registration."
+          placeholder={t('form.vatPlaceholder')}
+          hint={t('form.vatHint')}
           error={errors.vatNumber?.message}
           disabled={busy}
           containerClassName="max-w-md"
@@ -116,7 +124,7 @@ function SubmitForm({ defaultVatNumber }: { defaultVatNumber: string }) {
             name="registrationDocument"
             render={({ field, fieldState }) => (
               <DocumentUpload
-                label="Company registration (KBO/BCE extract)"
+                label={t('form.registrationLabel')}
                 file={field.value ?? null}
                 onChange={(file) => field.onChange(file ?? undefined)}
                 error={fieldState.error?.message}
@@ -129,7 +137,7 @@ function SubmitForm({ defaultVatNumber }: { defaultVatNumber: string }) {
             name="identityDocument"
             render={({ field, fieldState }) => (
               <DocumentUpload
-                label="Identity document of the company manager"
+                label={t('form.identityLabel')}
                 file={field.value ?? null}
                 onChange={(file) => field.onChange(file ?? undefined)}
                 error={fieldState.error?.message}
@@ -140,7 +148,7 @@ function SubmitForm({ defaultVatNumber }: { defaultVatNumber: string }) {
         </div>
         <div className="flex justify-end">
           <Button type="submit" isLoading={busy}>
-            Submit for review
+            {t('form.submit')}
           </Button>
         </div>
       </form>
@@ -149,15 +157,16 @@ function SubmitForm({ defaultVatNumber }: { defaultVatNumber: string }) {
 }
 
 function SubmittedDocuments({ verification }: { verification: CompanyVerification }) {
+  const { t } = useTranslation('verification')
   const documents: Array<{ label: string; document: VerificationDocument | null }> = [
-    { label: 'Company registration', document: verification.registrationDocument },
-    { label: 'Identity document', document: verification.identityDocument },
+    { label: t('documents.registration'), document: verification.registrationDocument },
+    { label: t('documents.identity'), document: verification.identityDocument },
   ]
   return (
-    <SectionCard title="Submitted information">
+    <SectionCard title={t('page.submittedTitle')}>
       <div className="space-y-4 rounded-xl bg-white p-5 dark:bg-slate-900">
         <div>
-          <p className="text-xs font-medium tracking-wide text-slate-500 uppercase">VAT number</p>
+          <p className="text-xs font-medium tracking-wide text-slate-500 uppercase">{t('documents.vatNumber')}</p>
           <p className="mt-1 font-medium">{verification.vatNumber ?? '—'}</p>
         </div>
         <div className="grid gap-3 sm:grid-cols-2">
@@ -166,11 +175,11 @@ function SubmittedDocuments({ verification }: { verification: CompanyVerificatio
               <FileText className="size-5 shrink-0 text-primary" aria-hidden />
               <div className="min-w-0 flex-1">
                 <p className="text-xs text-slate-500">{label}</p>
-                <p className="truncate text-sm font-medium">{document?.name || 'Missing'}</p>
+                <p className="truncate text-sm font-medium">{document?.name || t('documents.missing')}</p>
               </div>
               {document?.url && (
                 <a href={document.url} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1 text-sm text-primary hover:underline">
-                  Open <ExternalLink className="size-3.5" aria-hidden />
+                  {t('documents.open')} <ExternalLink className="size-3.5" aria-hidden />
                 </a>
               )}
             </div>

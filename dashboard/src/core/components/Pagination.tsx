@@ -1,4 +1,5 @@
 import { ChevronLeft, ChevronRight } from 'lucide-react'
+import { useTranslation } from 'react-i18next'
 
 import { cn } from '@/core/utils/cn'
 import { formatNumber } from '@/core/utils/format'
@@ -26,19 +27,20 @@ function pageList(page: number, totalPages: number): Array<number | 'gap'> {
 }
 
 export default function Pagination({ page, totalPages, onPageChange, total, tone = 'neutral', className }: PaginationProps) {
+  const { t } = useTranslation()
   if (totalPages <= 1 && total === undefined) return null
   const activeClass = tone === 'primary' ? 'bg-primary text-white' : 'bg-slate-900 text-white dark:bg-white dark:text-slate-900'
   const itemClass =
     'grid h-8 min-w-8 place-items-center rounded-lg px-2 text-sm font-medium transition disabled:opacity-40 disabled:hover:bg-transparent'
 
   return (
-    <nav aria-label="Pagination" className={cn('flex flex-wrap items-center justify-between gap-3', className)}>
-      <p className="text-sm text-slate-500 dark:text-slate-400">{total !== undefined && `${formatNumber(total)} total`}</p>
+    <nav aria-label={t('common:components.pagination.label')} className={cn('flex flex-wrap items-center justify-between gap-3', className)}>
+      <p className="text-sm text-slate-500 dark:text-slate-400">{total !== undefined && t('common:components.pagination.total', { total: formatNumber(total) })}</p>
       {totalPages > 1 && (
         <div className="flex items-center gap-1">
           <button
             type="button"
-            aria-label="Previous page"
+            aria-label={t('common:components.pagination.previousPage')}
             disabled={page <= 1}
             onClick={() => onPageChange(page - 1)}
             className={cn(itemClass, 'hover:bg-slate-200 dark:hover:bg-slate-800')}
@@ -64,7 +66,7 @@ export default function Pagination({ page, totalPages, onPageChange, total, tone
           )}
           <button
             type="button"
-            aria-label="Next page"
+            aria-label={t('common:components.pagination.nextPage')}
             disabled={page >= totalPages}
             onClick={() => onPageChange(page + 1)}
             className={cn(itemClass, 'hover:bg-slate-200 dark:hover:bg-slate-800')}

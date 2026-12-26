@@ -1,0 +1,59 @@
+{
+  "page": {
+    "title": "Technicians",
+    "subtitle": "Manage independent technicians and review new applications.",
+    "allTechnicians": "All technicians",
+    "applications": "Applications",
+    "searchPlaceholder": "Search name, email or phone",
+    "tabsLabel": "Technician lists",
+    "emptyApplications": "No applications waiting",
+    "emptySearch": "No technicians match your search",
+    "empty": "No technicians yet",
+    "actionsFor": "Actions for {{name}}"
+  },
+  "tabs": {
+    "technicians": "Technicians",
+    "applications": "Applications"
+  },
+  "table": {
+    "rating": "Rating",
+    "jobsDone": "Jobs done",
+    "joined": "Joined",
+    "applicant": "Applicant",
+    "vatNumber": "VAT number",
+    "document": "Document",
+    "submitted": "Submitted",
+    "review": "Review",
+    "uploaded": "Uploaded",
+    "missing": "Missing"
+  },
+  "actions": {
+    "block": "Block",
+    "unblock": "Unblock",
+    "review": "Review"
+  },
+  "dialogs": {
+    "fallbackName": "technician",
+    "blockTitle": "Block {{name}}?",
+    "unblockTitle": "Unblock {{name}}?",
+    "deleteTitle": "Delete {{name}}?",
+    "blockDescription": "They are signed out everywhere and stop receiving jobs until you unblock them.",
+    "unblockDescription": "They can sign in and receive jobs again.",
+    "deleteDescription": "The technician is removed from every list and signed out. This cannot be undone from the dashboard."
+  },
+  "modal": {
+    "vatNumber": "VAT number",
+    "submitted": "Submitted",
+    "categories": "Categories",
+    "services": "Services",
+    "rejectionReason": "Rejection reason",
+    "cbeDocument": "CBE document"
+  },
+  "toast": {
+    "approved": "{{name}} is approved",
+    "rejected": "{{name}}'s application was rejected",
+    "blocked": "Technician blocked",
+    "unblocked": "Technician unblocked",
+    "deleted": "Technician deleted"
+  }
+}

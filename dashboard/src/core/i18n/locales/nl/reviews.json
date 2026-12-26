@@ -1,0 +1,57 @@
+{
+  "page": {
+    "title": "Beoordelingen",
+    "subtitle": "Bezwaren tegen beoordelingen: verwijder de beoordeling of behoud ze en wijs het bezwaar af.",
+    "sectionTitle": "Bezwaren tegen beoordelingen",
+    "searchPlaceholder": "Zoek op bezwaarcode of naam",
+    "statusFilterLabel": "Status van bezwaar"
+  },
+  "status": {
+    "open": "Open",
+    "review_removed": "Beoordeling verwijderd",
+    "dismissed": "Afgewezen"
+  },
+  "category": {
+    "false_review": "Valse beoordeling",
+    "abuse": "Misbruik",
+    "offensive": "Beledigend",
+    "off_topic": "Niet ter zake",
+    "misleading": "Misleidend",
+    "policy_violation": "Schending van de regels",
+    "spam": "Spam",
+    "mistake": "Vergissing",
+    "other": "Andere"
+  },
+  "table": {
+    "appeal": "Bezwaar",
+    "appealedBy": "Ingediend door",
+    "reason": "Reden",
+    "review": "Beoordeling",
+    "submitted": "Ingediend",
+    "deleted": "Verwijderd",
+    "reviewAction": "Behandelen",
+    "emptyOpen": "Geen open bezwaren",
+    "emptyAll": "Geen bezwaren gevonden"
+  },
+  "modal": {
+    "title": "Bezwaar {{code}}",
+    "titleFallback": "Bezwaar",
+    "submitted": "Ingediend op {{date}}",
+    "dismiss": "Bezwaar afwijzen",
+    "removeReview": "Beoordeling verwijderen",
+    "category": "Categorie",
+    "appealedBy": "Ingediend door",
+    "decided": "Beslist op",
+    "explanation": "Toelichting",
+    "appealedReview": "Betwiste beoordeling",
+    "removed": "verwijderd",
+    "noComment": "Geen geschreven opmerking.",
+    "reviewGone": "De beoordeling bestaat niet meer.",
+    "footnote": "Als u de beoordeling verwijdert, wordt ze verborgen en wordt de score herberekend. Bij afwijzing blijft de beoordeling staan. De indiener wordt in beide gevallen op de hoogte gebracht."
+  },
+  "stars": "{{rating}} van de 5 sterren",
+  "toast": {
+    "reviewRemoved": "Beoordeling verwijderd (bezwaar {{code}})",
+    "appealDismissed": "Bezwaar {{code}} afgewezen"
+  }
+}

@@ -1,0 +1,54 @@
+{
+  "page": {
+    "title": "Users",
+    "subtitle": "Everyone using the Belwork app: customers, technicians, employees and company admins.",
+    "allUsers": "All users",
+    "searchPlaceholder": "Search name, email or phone",
+    "roleFilter": "Role",
+    "emptySearch": "No users match your search",
+    "empty": "No users yet",
+    "actionsFor": "Actions for {{name}}"
+  },
+  "roleFilters": {
+    "customer": "Customers",
+    "technician": "Technicians",
+    "employee": "Employees",
+    "company_admin": "Company admins"
+  },
+  "table": {
+    "joined": "Joined"
+  },
+  "actions": {
+    "block": "Block",
+    "unblock": "Unblock"
+  },
+  "detail": {
+    "fallbackTitle": "User",
+    "subtitle": "{{role}} · joined {{date}}",
+    "fallbackSubtitle": "Account details",
+    "back": "Back to users",
+    "account": "Account",
+    "loading": "Loading user",
+    "language": "Language",
+    "rating": "Rating",
+    "ratingValue_one": "{{average}} ({{count}} review)",
+    "ratingValue_other": "{{average}} ({{count}} reviews)",
+    "skill": "Skill",
+    "note": "Note",
+    "bio": "Bio"
+  },
+  "dialogs": {
+    "fallbackName": "user",
+    "blockTitle": "Block {{name}}?",
+    "unblockTitle": "Unblock {{name}}?",
+    "deleteTitle": "Delete {{name}}?",
+    "blockDescription": "They are signed out everywhere and cannot sign in until you unblock them.",
+    "unblockDescription": "They can sign in and use the app again.",
+    "deleteDescription": "The account is removed from every list and signed out. This cannot be undone from the dashboard."
+  },
+  "toast": {
+    "blocked": "{{name}} is blocked",
+    "active": "{{name}} is active again",
+    "deleted": "User deleted"
+  }
+}

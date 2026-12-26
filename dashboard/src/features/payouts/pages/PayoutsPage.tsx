@@ -1,4 +1,5 @@
 import { RotateCw } from 'lucide-react'
+import { useTranslation } from 'react-i18next'
 import { useSearchParams } from 'react-router'
 
 import { getErrorMessage } from '@/core/api/apiError'
@@ -22,6 +23,7 @@ import type { Payout, PayoutStatus } from '../types'
 const isStatus = (value: string | null): value is PayoutStatus => value === 'pending' || value === 'paid' || value === 'failed'
 
 export default function PayoutsPage() {
+  const { t } = useTranslation('payouts')
   const { search, setSearch, setPage, params } = usePagination(10)
   const [searchParams, setSearchParams] = useSearchParams()
   const statusParam = searchParams.get('status')
@@ -45,48 +47,50 @@ export default function PayoutsPage() {
   const columns: Column<Payout>[] = [
     {
       key: 'transaction',
-      header: 'Transaction ID',
-      cell: (payout) => <CopyableId value={payout.transactionId} label="Transaction ID" />,
+      header: t('table.transactionId'),
+      cell: (payout) => <CopyableId value={payout.transactionId} label={t('table.transactionId')} />,
     },
     {
       key: 'recipient',
-      header: 'Recipient',
+      header: t('table.recipient'),
       cell: (payout) => (
         <div className="min-w-0">
           <p className="font-medium text-slate-900 dark:text-white">{payout.recipientName}</p>
-          <p className="text-xs text-slate-500 capitalize dark:text-slate-400">{payout.recipientType}</p>
+          <p className="text-xs text-slate-500 dark:text-slate-400">
+            {payout.recipientType === 'company' ? t('common:labels.company') : t('common:roles.technician')}
+          </p>
         </div>
       ),
     },
     {
       key: 'account',
-      header: 'Stripe account',
-      cell: (payout) => <CopyableId value={payout.accountId} label="Account ID" />,
+      header: t('table.stripeAccount'),
+      cell: (payout) => <CopyableId value={payout.accountId} label={t('table.accountId')} />,
     },
     {
       key: 'job',
-      header: 'Job',
+      header: t('table.job'),
       cell: (payout) => (payout.jobCode ? <Badge tone="neutral">{payout.jobCode}</Badge> : <span className="text-slate-400">—</span>),
     },
     {
       key: 'amount',
-      header: 'Amount',
+      header: t('common:labels.amount'),
       cell: (payout) => <span className="font-semibold tabular-nums">{formatCurrency(payout.amount, payout.currency)}</span>,
     },
-    { key: 'method', header: 'Method', cell: (payout) => payout.method },
+    { key: 'method', header: t('table.method'), cell: (payout) => payout.method },
     {
       key: 'date',
-      header: 'Date',
+      header: t('common:labels.date'),
       cell: (payout) => (
         <div className="whitespace-nowrap">
           <p>{formatDateTime(payout.createdAt)}</p>
-          {payout.paidAt && <p className="text-xs text-slate-500 dark:text-slate-400">Paid {formatDateTime(payout.paidAt)}</p>}
+          {payout.paidAt && <p className="text-xs text-slate-500 dark:text-slate-400">{t('table.paidAt', { date: formatDateTime(payout.paidAt) })}</p>}
         </div>
       ),
     },
     {
       key: 'status',
-      header: 'Status',
+      header: t('common:labels.status'),
       cell: (payout) => (
         <div className="space-y-1">
           <PayoutStatusBadge status={payout.status} />
@@ -100,7 +104,7 @@ export default function PayoutsPage() {
     },
     {
       key: 'actions',
-      header: <span className="sr-only">Actions</span>,
+      header: <span className="sr-only">{t('common:actions.actions')}</span>,
       className: 'text-right',
       cell: (payout) =>
         payout.status === 'failed' ? (
@@ -110,10 +114,10 @@ export default function PayoutsPage() {
             onClick={() => retryPayout.mutate(payout.id)}
             isLoading={retryPayout.isPending && retryPayout.variables === payout.id}
             disabled={retryPayout.isPending}
-            title={`${payout.attempts} ${payout.attempts === 1 ? 'attempt' : 'attempts'} so far`}
+            title={t('table.attempts', { count: payout.attempts })}
           >
             {!(retryPayout.isPending && retryPayout.variables === payout.id) && <RotateCw className="size-3.5" aria-hidden />}
-            Retry
+            {t('table.retry')}
           </Button>
         ) : null,
     },
@@ -121,14 +125,19 @@ export default function PayoutsPage() {
 
   return (
     <>
-      <HeroBanner title="Payouts" subtitle="Transfers to technicians and companies through Stripe Connect." />
+      <HeroBanner title={t('page.title')} subtitle={t('page.subtitle')} />
 
       <SectionCard
-        title="Payout history"
+        title={t('page.sectionTitle')}
         actions={
           <>
-            <ToggleGroup label="Filter by status" value={status} options={PAYOUT_STATUS_FILTERS} onChange={changeStatus} />
-            <TableSearch value={search} onChange={setSearch} placeholder="Search name, transaction or job" />
+            <ToggleGroup
+              label={t('page.filterLabel')}
+              value={status}
+              options={PAYOUT_STATUS_FILTERS.map((option) => ({ value: option.value, label: t(option.label) }))}
+              onChange={changeStatus}
+            />
+            <TableSearch value={search} onChange={setSearch} placeholder={t('page.searchPlaceholder')} />
           </>
         }
       >
@@ -141,8 +150,8 @@ export default function PayoutsPage() {
             rowKey={(payout) => payout.id}
             isLoading={payouts.isLoading}
             isFetching={payouts.isPlaceholderData}
-            emptyTitle="No payouts found"
-            emptyDescription={search || status !== 'all' ? 'Try another search or status.' : 'Payouts appear here once jobs are paid out.'}
+            emptyTitle={t('table.emptyTitle')}
+            emptyDescription={search || status !== 'all' ? t('table.emptyFiltered') : t('table.emptyDefault')}
             meta={payouts.data?.meta}
             onPageChange={setPage}
           />

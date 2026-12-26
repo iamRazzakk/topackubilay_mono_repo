@@ -1,6 +1,7 @@
 import { zodResolver } from '@hookform/resolvers/zod'
 import { useEffect } from 'react'
 import { useForm, useWatch } from 'react-hook-form'
+import { useTranslation } from 'react-i18next'
 
 import { getErrorMessage } from '@/core/api/apiError'
 import Alert from '@/core/components/Alert'
@@ -37,7 +38,9 @@ const emptyValues = (title = ''): QuotationValues => ({
 
 /** Devis: labour × rate + parts + materials, then 6% or 21% VAT; the live preview uses the server's maths. */
 export default function QuotationFormModal({ open, onClose, conversationId, defaultTitle, onSent }: QuotationFormModalProps) {
+  const { t } = useTranslation('conversations')
   const createQuotation = useCreateQuotation(conversationId)
+  const vatRateOptions = VAT_RATE_OPTIONS.map((option) => ({ value: option.value, label: t(option.labelKey) }))
   const {
     register,
     handleSubmit,
@@ -90,16 +93,16 @@ export default function QuotationFormModal({ open, onClose, conversationId, defa
     <Modal
       open={open}
       onClose={close}
-      title="Send a quotation"
-      description="The customer sees the breakdown in the chat and can accept or decline it."
+      title={t('form.title')}
+      description={t('form.description')}
       size="lg"
       footer={
         <>
           <Button variant="outline" onClick={close} disabled={createQuotation.isPending}>
-            Cancel
+            {t('common:actions.cancel')}
           </Button>
           <Button type="submit" form="quotation-form" isLoading={createQuotation.isPending}>
-            Send quotation
+            {t('form.submit')}
           </Button>
         </>
       }
@@ -108,82 +111,82 @@ export default function QuotationFormModal({ open, onClose, conversationId, defa
         {createQuotation.isError && <Alert tone="danger">{getErrorMessage(createQuotation.error)}</Alert>}
 
         <Input
-          label="Title"
+          label={t('form.titleLabel')}
           optional
-          placeholder="e.g. Annual boiler service"
-          hint="Leave empty to use the work request name."
+          placeholder={t('form.titlePlaceholder')}
+          hint={t('form.titleHint')}
           error={errors.title?.message}
           {...register('title')}
         />
         <Textarea
-          label="Description"
+          label={t('form.descriptionLabel')}
           optional
           rows={3}
-          placeholder="e.g. Cleaning, combustion check and replacement of the ignition electrode."
+          placeholder={t('form.descriptionPlaceholder')}
           error={errors.description?.message}
           {...register('description')}
         />
 
         <div className="grid gap-4 sm:grid-cols-2">
           <Input
-            label="Labour hours"
+            label={t('form.laborHoursLabel')}
             required
             type="number"
             inputMode="decimal"
             min={0}
             step="0.25"
-            placeholder="e.g. 2.5"
+            placeholder={t('form.laborHoursPlaceholder')}
             error={errors.laborHours?.message}
             {...register('laborHours', { valueAsNumber: true })}
           />
           <Input
-            label="Hourly rate (€, excl. VAT)"
+            label={t('form.hourlyRateLabel')}
             required
             type="number"
             inputMode="decimal"
             min={0}
             step="0.01"
-            placeholder="e.g. 55"
+            placeholder={t('form.hourlyRatePlaceholder')}
             error={errors.hourlyRate?.message}
             {...register('hourlyRate', { valueAsNumber: true })}
           />
           <Input
-            label="Parts (€, excl. VAT)"
+            label={t('form.partsLabel')}
             required
             type="number"
             inputMode="decimal"
             min={0}
             step="0.01"
-            placeholder="e.g. 40"
-            hint="0 if none."
+            placeholder={t('form.partsPlaceholder')}
+            hint={t('form.zeroIfNone')}
             error={errors.partsPrice?.message}
             {...register('partsPrice', { valueAsNumber: true })}
           />
           <Input
-            label="Materials (€, excl. VAT)"
+            label={t('form.materialsLabel')}
             required
             type="number"
             inputMode="decimal"
             min={0}
             step="0.01"
-            placeholder="e.g. 15"
-            hint="0 if none."
+            placeholder={t('form.materialsPlaceholder')}
+            hint={t('form.zeroIfNone')}
             error={errors.materialCost?.message}
             {...register('materialCost', { valueAsNumber: true })}
           />
         </div>
 
         <Select
-          label="VAT rate"
+          label={t('form.vatRateLabel')}
           required
-          options={VAT_RATE_OPTIONS}
-          hint="6% only applies to renovation of private homes older than 10 years."
+          options={vatRateOptions}
+          hint={t('form.vatRateHint')}
           error={errors.vatRate?.message}
           {...register('vatRate', { valueAsNumber: true })}
         />
 
         <div className="rounded-xl bg-slate-50 p-4 dark:bg-slate-800/60">
-          <p className="mb-2 text-sm font-semibold text-slate-900 dark:text-white">Preview</p>
+          <p className="mb-2 text-sm font-semibold text-slate-900 dark:text-white">{t('form.preview')}</p>
           <QuotationBreakdown values={{ ...input, ...totals }} />
         </div>
       </form>

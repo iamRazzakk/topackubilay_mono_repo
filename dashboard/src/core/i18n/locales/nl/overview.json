@@ -1,0 +1,37 @@
+{
+  "hero": {
+    "welcome": "Welkom terug, {{name}}",
+    "welcomeNoName": "Welkom terug",
+    "subtitle": "Gebruikers, geld in escrow, verificaties die op u wachten en omzet in één oogopslag."
+  },
+  "stats": {
+    "totalUsers": "Totaal aantal gebruikers",
+    "customers_one": "{{value}} klant",
+    "customers_other": "{{value}} klanten",
+    "technicians_one": "{{value}} technicus",
+    "technicians_other": "{{value}} technici",
+    "companies_one": "{{value}} bedrijf",
+    "companies_other": "{{value}} bedrijven",
+    "heldInEscrow": "In escrow",
+    "escrowBreakdown": "Kaart {{card}} · Bancontact {{bancontact}}",
+    "pendingVerifications": "Openstaande verificaties",
+    "platformRevenue": "Omzet van het platform",
+    "jobs_one": "{{value}} opdracht",
+    "jobs_other": "{{value}} opdrachten",
+    "commission": "commissie {{amount}}"
+  },
+  "chart": {
+    "title": "Omzet",
+    "description": "{{amount}} aan commissie en abonnementen in deze periode",
+    "descriptionEmpty": "Commissie en abonnementen",
+    "periodLabel": "Omzetperiode",
+    "loading": "Omzetgrafiek laden",
+    "commission": "Commissie",
+    "subscriptions": "Abonnementen",
+    "periods": {
+      "weekly": "Wekelijks",
+      "monthly": "Maandelijks",
+      "yearly": "Jaarlijks"
+    }
+  }
+}

@@ -1,0 +1,51 @@
+{
+  "page": {
+    "title": "Profile",
+    "subtitle": "Your admin account details and password.",
+    "platformAdmin": "Platform admin",
+    "memberSince": "Member since {{date}}",
+    "personalDetails": "Personal details",
+    "changePassword": "Change password"
+  },
+  "modal": {
+    "title": "Your account",
+    "profile": "Profile",
+    "password": "Password",
+    "chooseOwnPassword": "Choose your own password",
+    "temporaryNotice": "You signed in with a temporary password. Pick a new one to continue."
+  },
+  "form": {
+    "nameLabel": "Full name",
+    "namePlaceholder": "e.g. Sophie Janssens",
+    "emailLabel": "Email",
+    "emailHint": "Contact support to change your email.",
+    "phoneLabel": "Phone",
+    "phonePlaceholder": "e.g. +32 470 12 34 56",
+    "saveProfile": "Save profile"
+  },
+  "password": {
+    "temporaryLabel": "Temporary password",
+    "temporaryHint": "The password from your welcome email.",
+    "currentLabel": "Current password",
+    "newLabel": "New password",
+    "newHint": "At least 8 characters. Other devices will be signed out.",
+    "confirmLabel": "Confirm new password",
+    "submit": "Change password"
+  },
+  "banner": {
+    "title": "Choose your own password",
+    "description": "You signed in with a temporary password from your email. Set a new one to secure your account.",
+    "action": "Change password"
+  },
+  "toast": {
+    "profileUpdated": "Profile updated",
+    "passwordChanged": "Password changed"
+  },
+  "validation": {
+    "nameRequired": "Enter your name",
+    "phoneMax": "Phone must be 40 characters or less",
+    "currentPasswordRequired": "Enter your current password",
+    "passwordMin": "Use at least 8 characters",
+    "passwordSame": "Choose a password different from the current one"
+  }
+}

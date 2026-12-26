@@ -1,0 +1,57 @@
+{
+  "page": {
+    "welcome": "Bienvenue, {{name}}",
+    "title": "Vue d’ensemble de l’entreprise",
+    "subtitle": "Votre équipe, vos missions et vos revenus en un coup d’œil, ainsi que les nouvelles demandes de travaux près de chez vous."
+  },
+  "stats": {
+    "employees": "Employés",
+    "activeEmployees_one": "{{value}} actif",
+    "activeEmployees_other": "{{value}} actifs",
+    "projectsInQueue": "Projets en attente",
+    "projectsInQueueHint": "Payés, en attente de démarrage",
+    "activeJobs": "Missions en cours",
+    "totalJobs_one": "{{value}} mission au total",
+    "totalJobs_other": "{{value}} missions au total",
+    "completedThisMonth": "Terminées ce mois-ci",
+    "completedOverall_one": "{{value}} terminée au total",
+    "completedOverall_other": "{{value}} terminées au total",
+    "earnings": "Revenus",
+    "pendingPayout": "{{amount}} en attente de versement"
+  },
+  "work": {
+    "title": "Travaux disponibles",
+    "description": "Demandes de clients correspondant à vos services. Discutez avec le client ou envoyez un devis.",
+    "searchPlaceholder": "Rechercher des demandes",
+    "typeLabel": "Type de demande",
+    "loading": "Chargement des demandes de travaux",
+    "noMatches": "Aucune demande ne correspond à votre recherche",
+    "noRequests": "Aucune demande ouverte pour le moment",
+    "emptyDescription": "Les nouvelles demandes dans votre zone d’intervention s’affichent ici.",
+    "filters": {
+      "all": "Toutes",
+      "dispatch": "Ponctuelles",
+      "annual_recurring": "Annuelles"
+    }
+  },
+  "card": {
+    "generalCategory": "Général",
+    "distance": "À {{distance}} km",
+    "posted": "Publiée le {{date}}",
+    "targetDate": "Date souhaitée : {{date}}",
+    "morePhotos_one": "+{{count}} photo",
+    "morePhotos_other": "+{{count}} photos",
+    "openChat": "Ouvrir la discussion",
+    "chat": "Discuter",
+    "quotation": "Devis"
+  },
+  "kind": {
+    "annual_recurring": "Entretien annuel",
+    "dispatch": "Demande ponctuelle"
+  },
+  "urgency": {
+    "low": "Urgence faible",
+    "medium": "Urgence moyenne",
+    "high": "Urgent"
+  }
+}

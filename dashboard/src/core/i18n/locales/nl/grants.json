@@ -1,0 +1,63 @@
+{
+  "page": {
+    "title": "Premies",
+    "subtitle": "Premies die klanten kunnen aanvragen, per regio.",
+    "addGrant": "Premie toevoegen",
+    "listTitle": "Alle premies",
+    "filterLabel": "Filteren op regio",
+    "loading": "Premies laden",
+    "emptyTitle": "Nog geen premies",
+    "emptyDescription": "Voeg een premie toe zodat klanten subsidies kunnen vinden.",
+    "emptyRegion": "Geen premies voor deze regio."
+  },
+  "region": {
+    "all": "Alle regio's",
+    "brussels": "Brussel",
+    "flanders": "Vlaanderen",
+    "wallonia": "Wallonië",
+    "nationwide": "Nationaal"
+  },
+  "card": {
+    "actionsFor": "Acties voor {{title}}",
+    "added": "Toegevoegd op {{date}}",
+    "learnMore": "Meer info"
+  },
+  "delete": {
+    "title": "Premie verwijderen?",
+    "description": "<strong>{{title}}</strong> wordt uit de app verwijderd. Dit kan niet ongedaan worden gemaakt."
+  },
+  "form": {
+    "editTitle": "Premie bewerken",
+    "addTitle": "Premie toevoegen",
+    "description": "Premies die aan klanten in de app worden getoond.",
+    "submitAdd": "Premie toevoegen",
+    "title": "Titel",
+    "titlePlaceholder": "bv. Renovatiepremie",
+    "amount": "Bedrag (EUR)",
+    "amountPlaceholder": "bv. 1500",
+    "region": "Regio",
+    "subtitle": "Ondertitel",
+    "subtitlePlaceholder": "bv. Voor energiebesparende renovaties",
+    "subsidyFor": "Premie voor",
+    "subsidyForPlaceholder": "bv. Warmtepompen",
+    "subsidyForHint": "Het soort werken waarvoor de premie geldt.",
+    "learnMoreUrl": "Link voor meer info",
+    "learnMoreUrlPlaceholder": "bv. https://www.energiesparen.be"
+  },
+  "toast": {
+    "created": "Premie toegevoegd",
+    "updated": "Premie bijgewerkt",
+    "deleted": "Premie verwijderd"
+  },
+  "validation": {
+    "titleRequired": "Voer een titel in",
+    "titleMax": "Gebruik maximaal 120 tekens",
+    "amountRequired": "Voer een bedrag in",
+    "amountNegative": "Het bedrag kan niet negatief zijn",
+    "amountTooHigh": "Het bedrag is te hoog",
+    "subtitleMax": "Gebruik maximaal 200 tekens",
+    "subsidyForMax": "Gebruik maximaal 80 tekens",
+    "urlInvalid": "Voer een volledige link in, bv. https://…",
+    "urlMax": "Gebruik maximaal 500 tekens"
+  }
+}

@@ -1,5 +1,6 @@
 import { zodResolver } from '@hookform/resolvers/zod'
 import { useForm } from 'react-hook-form'
+import { useTranslation } from 'react-i18next'
 
 import { getErrorMessage } from '@/core/api/apiError'
 import Alert from '@/core/components/Alert'
@@ -12,6 +13,7 @@ import { passwordSchema, type PasswordValues } from '../schemas/profileSchemas'
 const EMPTY: PasswordValues = { currentPassword: '', newPassword: '', confirmPassword: '' }
 
 export default function PasswordForm({ isTemporary, onChanged }: { isTemporary?: boolean; onChanged?: () => void }) {
+  const { t } = useTranslation('profile')
   const changePassword = useChangePassword()
   const {
     register,
@@ -36,25 +38,25 @@ export default function PasswordForm({ isTemporary, onChanged }: { isTemporary?:
     <form onSubmit={onSubmit} noValidate className="space-y-4">
       {changePassword.isError && <Alert tone="danger">{getErrorMessage(changePassword.error)}</Alert>}
       <Input
-        label={isTemporary ? 'Temporary password' : 'Current password'}
+        label={isTemporary ? t('password.temporaryLabel') : t('password.currentLabel')}
         type="password"
         autoComplete="current-password"
         required
-        hint={isTemporary ? 'The password from your welcome email.' : undefined}
+        hint={isTemporary ? t('password.temporaryHint') : undefined}
         error={errors.currentPassword?.message}
         {...register('currentPassword')}
       />
       <Input
-        label="New password"
+        label={t('password.newLabel')}
         type="password"
         autoComplete="new-password"
         required
-        hint="At least 8 characters. Other devices will be signed out."
+        hint={t('password.newHint')}
         error={errors.newPassword?.message}
         {...register('newPassword')}
       />
       <Input
-        label="Confirm new password"
+        label={t('password.confirmLabel')}
         type="password"
         autoComplete="new-password"
         required
@@ -63,7 +65,7 @@ export default function PasswordForm({ isTemporary, onChanged }: { isTemporary?:
       />
       <div className="flex justify-end">
         <Button type="submit" isLoading={changePassword.isPending}>
-          Change password
+          {t('password.submit')}
         </Button>
       </div>
     </form>

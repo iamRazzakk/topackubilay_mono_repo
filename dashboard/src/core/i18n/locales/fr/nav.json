@@ -1,0 +1,60 @@
+{
+  "items": {
+    "overview": "Vue d'ensemble",
+    "technicians": "Techniciens",
+    "companies": "Entreprises",
+    "reviews": "Avis",
+    "subscriptions": "Abonnements",
+    "grants": "Primes",
+    "costs": "Suivi des coûts",
+    "payouts": "Versements",
+    "settings": "Paramètres",
+    "policies": "Confidentialité et conditions",
+    "companyPolicies": "Conditions",
+    "employees": "Employés",
+    "messages": "Messages",
+    "verification": "Vérification",
+    "users": "Utilisateurs",
+    "payments": "Paiements"
+  },
+  "titles": {
+    "signIn": "Connexion",
+    "forgotPassword": "Mot de passe oublié",
+    "overview": "Vue d'ensemble",
+    "technicians": "Techniciens",
+    "companies": "Entreprises",
+    "reviews": "Avis",
+    "subscriptions": "Abonnements",
+    "grants": "Primes",
+    "settings": "Paramètres",
+    "costs": "Suivi des coûts",
+    "payouts": "Versements",
+    "policies": "Confidentialité et conditions",
+    "users": "Utilisateurs",
+    "user": "Utilisateur",
+    "profile": "Profil",
+    "employees": "Employés",
+    "messages": "Messages",
+    "verification": "Vérification",
+    "companyPolicies": "Conditions",
+    "payments": "Paiements"
+  },
+  "sidebar": {
+    "mainNavigation": "Navigation principale",
+    "openMenu": "Ouvrir le menu",
+    "closeMenu": "Fermer le menu",
+    "account": "Compte",
+    "lightMode": "Mode clair",
+    "darkMode": "Mode sombre",
+    "logOut": "Se déconnecter",
+    "logOutTitle": "Se déconnecter ?",
+    "logOutDescription": "Vous devrez vous reconnecter pour utiliser le tableau de bord."
+  },
+  "auth": {
+    "headline": "Gérez Belwork depuis un seul endroit.",
+    "intro": "Relier les compétences. Bâtir la confiance. Connectez-vous pour gérer les techniciens, les entreprises, les abonnements et les versements.",
+    "highlightVerify": "Vérifier les techniciens et les entreprises",
+    "highlightMoney": "Suivre le séquestre, les versements et les revenus",
+    "highlightModerate": "Modérer les avis et les recours"
+  }
+}

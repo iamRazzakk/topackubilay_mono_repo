@@ -1,6 +1,7 @@
 import { useMutation, useQueryClient } from '@tanstack/react-query'
 
 import { queryKeys } from '@/core/constants/queryKeys'
+import i18n from '@/core/i18n'
 import { toast } from '@/core/store/toastStore'
 
 import { employeesApi, type EmployeeBody } from '../api/employeesApi'
@@ -21,7 +22,7 @@ export function useCreateEmployee() {
     mutationFn: (body: EmployeeBody) => employeesApi.create(body),
     onSuccess: (employee) => {
       invalidate()
-      toast.success(`${employee.name} was added. Their login details were sent to ${employee.email}.`)
+      toast.success(i18n.t('employees:toast.created', { name: employee.name, email: employee.email }))
     },
   })
 }
@@ -32,7 +33,7 @@ export function useUpdateEmployee() {
     mutationFn: ({ id, body }: { id: string; body: Partial<EmployeeBody> }) => employeesApi.update(id, body),
     onSuccess: () => {
       invalidate()
-      toast.success('Employee updated')
+      toast.success(i18n.t('employees:toast.updated'))
     },
   })
 }
@@ -43,7 +44,9 @@ export function useSetEmployeeStatus() {
     mutationFn: ({ id, status }: { id: string; status: 'active' | 'blocked' }) => employeesApi.setStatus(id, status),
     onSuccess: (employee) => {
       invalidate()
-      toast.success(employee.status === 'active' ? `${employee.name} was activated` : `${employee.name} was deactivated`)
+      toast.success(
+        i18n.t(employee.status === 'active' ? 'employees:toast.activated' : 'employees:toast.deactivated', { name: employee.name }),
+      )
     },
   })
 }
@@ -54,7 +57,7 @@ export function useDeleteEmployee() {
     mutationFn: (id: string) => employeesApi.remove(id),
     onSuccess: () => {
       invalidate()
-      toast.success('Employee deleted')
+      toast.success(i18n.t('employees:toast.deleted'))
     },
   })
 }

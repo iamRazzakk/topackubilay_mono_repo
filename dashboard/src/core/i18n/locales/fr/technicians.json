@@ -1,0 +1,59 @@
+{
+  "page": {
+    "title": "Techniciens",
+    "subtitle": "Gérez les techniciens indépendants et examinez les nouvelles candidatures.",
+    "allTechnicians": "Tous les techniciens",
+    "applications": "Candidatures",
+    "searchPlaceholder": "Rechercher par nom, e-mail ou téléphone",
+    "tabsLabel": "Listes de techniciens",
+    "emptyApplications": "Aucune candidature en attente",
+    "emptySearch": "Aucun technicien ne correspond à votre recherche",
+    "empty": "Aucun technicien pour le moment",
+    "actionsFor": "Actions pour {{name}}"
+  },
+  "tabs": {
+    "technicians": "Techniciens",
+    "applications": "Candidatures"
+  },
+  "table": {
+    "rating": "Note",
+    "jobsDone": "Missions réalisées",
+    "joined": "Inscription",
+    "applicant": "Candidat",
+    "vatNumber": "Numéro de TVA",
+    "document": "Document",
+    "submitted": "Envoyée le",
+    "review": "Examiner",
+    "uploaded": "Envoyé",
+    "missing": "Manquant"
+  },
+  "actions": {
+    "block": "Bloquer",
+    "unblock": "Débloquer",
+    "review": "Examiner"
+  },
+  "dialogs": {
+    "fallbackName": "ce technicien",
+    "blockTitle": "Bloquer {{name}} ?",
+    "unblockTitle": "Débloquer {{name}} ?",
+    "deleteTitle": "Supprimer {{name}} ?",
+    "blockDescription": "Cette personne est déconnectée partout et ne reçoit plus de missions tant que vous ne la débloquez pas.",
+    "unblockDescription": "Cette personne peut à nouveau se connecter et recevoir des missions.",
+    "deleteDescription": "Le technicien est retiré de toutes les listes et déconnecté. Cette action ne peut pas être annulée depuis le tableau de bord."
+  },
+  "modal": {
+    "vatNumber": "Numéro de TVA",
+    "submitted": "Envoyée le",
+    "categories": "Catégories",
+    "services": "Services",
+    "rejectionReason": "Motif du refus",
+    "cbeDocument": "Document BCE"
+  },
+  "toast": {
+    "approved": "La candidature de {{name}} est approuvée",
+    "rejected": "La candidature de {{name}} a été refusée",
+    "blocked": "Technicien bloqué",
+    "unblocked": "Technicien débloqué",
+    "deleted": "Technicien supprimé"
+  }
+}

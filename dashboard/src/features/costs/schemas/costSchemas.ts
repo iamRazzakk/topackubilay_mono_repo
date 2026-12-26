@@ -7,10 +7,10 @@ export const costsFormSchema = z
         label: z
           .string()
           .trim()
-          .min(1, 'Enter a name')
-          .max(80, 'Use at most 80 characters')
-          .refine((label) => label.toLowerCase() !== 'total', 'This name is reserved'),
-        amount: z.number({ error: 'Enter an amount' }).min(0, 'The amount cannot be negative'),
+          .min(1, 'costs:validation.nameRequired')
+          .max(80, 'costs:validation.nameMax')
+          .refine((label) => label.toLowerCase() !== 'total', 'costs:validation.nameReserved'),
+        amount: z.number({ error: 'costs:validation.amountRequired' }).min(0, 'costs:validation.amountNegative'),
       }),
     ),
   })
@@ -18,7 +18,7 @@ export const costsFormSchema = z
     const seen = new Set<string>()
     values.items.forEach((item, index) => {
       const key = item.label.trim().toLowerCase()
-      if (seen.has(key)) context.addIssue({ code: 'custom', message: 'This name is already used', path: ['items', index, 'label'] })
+      if (seen.has(key)) context.addIssue({ code: 'custom', message: 'costs:validation.nameTaken', path: ['items', index, 'label'] })
       seen.add(key)
     })
   })

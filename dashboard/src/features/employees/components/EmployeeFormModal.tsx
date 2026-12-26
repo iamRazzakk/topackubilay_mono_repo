@@ -1,6 +1,7 @@
 import { zodResolver } from '@hookform/resolvers/zod'
 import { useEffect } from 'react'
 import { useForm } from 'react-hook-form'
+import { useTranslation } from 'react-i18next'
 
 import { getErrorMessage } from '@/core/api/apiError'
 import Alert from '@/core/components/Alert'
@@ -43,6 +44,7 @@ function toBody(values: EmployeeValues) {
 }
 
 export default function EmployeeFormModal({ open, onClose, employee }: EmployeeFormModalProps) {
+  const { t } = useTranslation('employees')
   const isEdit = Boolean(employee)
   const createEmployee = useCreateEmployee()
   const updateEmployee = useUpdateEmployee()
@@ -73,28 +75,28 @@ export default function EmployeeFormModal({ open, onClose, employee }: EmployeeF
     <Modal
       open={open}
       onClose={mutation.isPending ? () => undefined : onClose}
-      title={isEdit ? 'Edit employee' : 'Add employee'}
-      description={isEdit ? undefined : 'We email the employee a temporary password so they can sign in to the Belwork app.'}
+      title={isEdit ? t('form.editTitle') : t('form.addTitle')}
+      description={isEdit ? undefined : t('form.addDescription')}
       footer={
         <>
           <Button variant="outline" onClick={onClose} disabled={mutation.isPending}>
-            Cancel
+            {t('common:actions.cancel')}
           </Button>
           <Button type="submit" form={FORM_ID} isLoading={mutation.isPending}>
-            {isEdit ? 'Save changes' : 'Add employee'}
+            {isEdit ? t('common:actions.saveChanges') : t('form.addTitle')}
           </Button>
         </>
       }
     >
       <form id={FORM_ID} onSubmit={onSubmit} noValidate className="space-y-4">
         {mutation.isError && <Alert tone="danger">{getErrorMessage(mutation.error)}</Alert>}
-        <Input label="Full name" required placeholder="e.g. Lucas Peeters" error={errors.name?.message} autoFocus {...register('name')} />
-        <Input label="Email" type="email" required placeholder="e.g. lucas@company.be" error={errors.email?.message} {...register('email')} />
+        <Input label={t('form.nameLabel')} required placeholder={t('form.namePlaceholder')} error={errors.name?.message} autoFocus {...register('name')} />
+        <Input label={t('common:labels.email')} type="email" required placeholder={t('form.emailPlaceholder')} error={errors.email?.message} {...register('email')} />
         <div className="grid gap-4 sm:grid-cols-2">
-          <Input label="Phone" optional type="tel" placeholder="e.g. +32 470 12 34 56" error={errors.phone?.message} {...register('phone')} />
-          <Input label="Skill" optional placeholder="e.g. Electrician" error={errors.skill?.message} {...register('skill')} />
+          <Input label={t('common:labels.phone')} optional type="tel" placeholder={t('form.phonePlaceholder')} error={errors.phone?.message} {...register('phone')} />
+          <Input label={t('form.skillLabel')} optional placeholder={t('form.skillPlaceholder')} error={errors.skill?.message} {...register('skill')} />
         </div>
-        <Input label="Note" optional placeholder="e.g. Works Mondays to Thursdays" hint="Only visible to your company." error={errors.note?.message} {...register('note')} />
+        <Input label={t('form.noteLabel')} optional placeholder={t('form.notePlaceholder')} hint={t('form.noteHint')} error={errors.note?.message} {...register('note')} />
       </form>
     </Modal>
   )

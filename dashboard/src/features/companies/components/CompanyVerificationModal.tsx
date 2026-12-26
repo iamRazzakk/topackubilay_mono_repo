@@ -1,3 +1,5 @@
+import { useTranslation } from 'react-i18next'
+
 import VerificationModal from '@/core/components/VerificationModal'
 import { getErrorMessage } from '@/core/api/apiError'
 import { formatDate } from '@/core/utils/format'
@@ -13,6 +15,7 @@ export interface CompanyVerificationModalProps {
 
 /** company.verification (VAT + both documents); approve / reject only while pending. */
 export default function CompanyVerificationModal({ company, onClose }: CompanyVerificationModalProps) {
+  const { t } = useTranslation('companies')
   const approveVerification = useApproveCompanyVerification()
   const rejectVerification = useRejectCompanyVerification()
   const mutationError = approveVerification.error ?? rejectVerification.error
@@ -28,7 +31,7 @@ export default function CompanyVerificationModal({ company, onClose }: CompanyVe
     <VerificationModal
       open={Boolean(company)}
       onClose={close}
-      title={company?.name ?? 'Company'}
+      title={company?.name ?? t('verification.fallbackTitle')}
       subtitle={company?.email}
       readOnly={verification?.status !== 'pending'}
       rejectReason="required"
@@ -40,13 +43,13 @@ export default function CompanyVerificationModal({ company, onClose }: CompanyVe
       details={
         company && verification
           ? [
-              { label: 'Verification', value: <CompanyVerificationBadge status={verification.status} /> },
-              { label: 'VAT number', value: verification.vatNumber },
-              { label: 'Phone', value: company.phone },
-              { label: 'Address', value: company.address },
-              { label: 'Submitted', value: formatDate(verification.submittedAt) },
-              { label: 'Reviewed', value: formatDate(verification.reviewedAt) },
-              ...(verification.rejectionReason ? [{ label: 'Rejection reason', value: verification.rejectionReason }] : []),
+              { label: t('verification.verification'), value: <CompanyVerificationBadge status={verification.status} /> },
+              { label: t('verification.vatNumber'), value: verification.vatNumber },
+              { label: t('common:labels.phone'), value: company.phone },
+              { label: t('common:labels.address'), value: company.address },
+              { label: t('verification.submitted'), value: formatDate(verification.submittedAt) },
+              { label: t('verification.reviewed'), value: formatDate(verification.reviewedAt) },
+              ...(verification.rejectionReason ? [{ label: t('verification.rejectionReason'), value: verification.rejectionReason }] : []),
             ]
           : []
       }
@@ -54,12 +57,12 @@ export default function CompanyVerificationModal({ company, onClose }: CompanyVe
         verification
           ? [
               {
-                label: 'Registration document',
+                label: t('verification.registrationDocument'),
                 url: verification.registrationDocument?.url,
                 fileName: verification.registrationDocument?.name,
               },
               {
-                label: 'Identity document',
+                label: t('verification.identityDocument'),
                 url: verification.identityDocument?.url,
                 fileName: verification.identityDocument?.name,
               },

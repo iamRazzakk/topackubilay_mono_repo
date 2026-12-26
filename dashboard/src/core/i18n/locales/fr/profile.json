@@ -1,0 +1,51 @@
+{
+  "page": {
+    "title": "Profil",
+    "subtitle": "Les informations et le mot de passe de votre compte administrateur.",
+    "platformAdmin": "Administrateur de la plateforme",
+    "memberSince": "Membre depuis le {{date}}",
+    "personalDetails": "Informations personnelles",
+    "changePassword": "Changer le mot de passe"
+  },
+  "modal": {
+    "title": "Votre compte",
+    "profile": "Profil",
+    "password": "Mot de passe",
+    "chooseOwnPassword": "Choisissez votre propre mot de passe",
+    "temporaryNotice": "Vous vous êtes connecté avec un mot de passe temporaire. Choisissez-en un nouveau pour continuer."
+  },
+  "form": {
+    "nameLabel": "Nom complet",
+    "namePlaceholder": "ex. Sophie Janssens",
+    "emailLabel": "E-mail",
+    "emailHint": "Contactez le support pour modifier votre e-mail.",
+    "phoneLabel": "Téléphone",
+    "phonePlaceholder": "ex. +32 470 12 34 56",
+    "saveProfile": "Enregistrer le profil"
+  },
+  "password": {
+    "temporaryLabel": "Mot de passe temporaire",
+    "temporaryHint": "Le mot de passe reçu dans votre e-mail de bienvenue.",
+    "currentLabel": "Mot de passe actuel",
+    "newLabel": "Nouveau mot de passe",
+    "newHint": "Au moins 8 caractères. Vos autres appareils seront déconnectés.",
+    "confirmLabel": "Confirmer le nouveau mot de passe",
+    "submit": "Changer le mot de passe"
+  },
+  "banner": {
+    "title": "Choisissez votre propre mot de passe",
+    "description": "Vous vous êtes connecté avec un mot de passe temporaire reçu par e-mail. Définissez-en un nouveau pour sécuriser votre compte.",
+    "action": "Changer le mot de passe"
+  },
+  "toast": {
+    "profileUpdated": "Profil mis à jour",
+    "passwordChanged": "Mot de passe modifié"
+  },
+  "validation": {
+    "nameRequired": "Saisissez votre nom",
+    "phoneMax": "Le téléphone doit compter 40 caractères au maximum",
+    "currentPasswordRequired": "Saisissez votre mot de passe actuel",
+    "passwordMin": "Utilisez au moins 8 caractères",
+    "passwordSame": "Choisissez un mot de passe différent de l’actuel"
+  }
+}

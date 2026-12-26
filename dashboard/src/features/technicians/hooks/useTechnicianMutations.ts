@@ -1,6 +1,7 @@
 import { useMutation, useQueryClient } from '@tanstack/react-query'
 
 import { queryKeys } from '@/core/constants/queryKeys'
+import i18n from '@/core/i18n'
 import { toast } from '@/core/store/toastStore'
 
 import { techniciansApi } from '../api/techniciansApi'
@@ -21,7 +22,7 @@ export function useApproveTechnician() {
     mutationFn: (id: string) => techniciansApi.approve(id),
     onSuccess: async (technician) => {
       await invalidate()
-      toast.success(`${technician.name} is approved`)
+      toast.success(i18n.t('technicians:toast.approved', { name: technician.name }))
     },
   })
 }
@@ -32,7 +33,7 @@ export function useRejectTechnician() {
     mutationFn: ({ id, reason }: { id: string; reason: string }) => techniciansApi.reject(id, reason),
     onSuccess: async (technician) => {
       await invalidate()
-      toast.success(`${technician.name}'s application was rejected`)
+      toast.success(i18n.t('technicians:toast.rejected', { name: technician.name }))
     },
   })
 }
@@ -43,7 +44,7 @@ export function useSetTechnicianStatus() {
     mutationFn: ({ id, status }: { id: string; status: 'active' | 'blocked' }) => techniciansApi.setStatus(id, status),
     onSuccess: async (_result, { status }) => {
       await invalidate()
-      toast.success(status === 'blocked' ? 'Technician blocked' : 'Technician unblocked')
+      toast.success(i18n.t(status === 'blocked' ? 'technicians:toast.blocked' : 'technicians:toast.unblocked'))
     },
   })
 }
@@ -54,7 +55,7 @@ export function useDeleteTechnician() {
     mutationFn: (id: string) => techniciansApi.remove(id),
     onSuccess: async () => {
       await invalidate()
-      toast.success('Technician deleted')
+      toast.success(i18n.t('technicians:toast.deleted'))
     },
   })
 }

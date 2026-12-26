@@ -1,4 +1,5 @@
 import type { ReactNode } from 'react'
+import { useTranslation } from 'react-i18next'
 
 import type { PageMeta } from '@/core/api/types'
 import { cn } from '@/core/utils/cn'
@@ -38,13 +39,14 @@ export default function DataTable<T>({
   isLoading,
   isFetching,
   skeletonRows = 6,
-  emptyTitle = 'No results',
+  emptyTitle,
   emptyDescription,
   meta,
   onPageChange,
   onRowClick,
   className,
 }: DataTableProps<T>) {
+  const { t } = useTranslation()
   const showSkeleton = isLoading && !rows
   const isEmpty = !showSkeleton && (!rows || rows.length === 0)
 
@@ -94,8 +96,8 @@ export default function DataTable<T>({
             </tbody>
           )}
         </table>
-        {showSkeleton && <LoadingRegion label="Loading table" className="sr-only">Loading</LoadingRegion>}
-        {isEmpty && <EmptyState title={emptyTitle} description={emptyDescription} />}
+        {showSkeleton && <LoadingRegion label={t('common:components.loading.table')} className="sr-only">{t('common:components.loading.label')}</LoadingRegion>}
+        {isEmpty && <EmptyState title={emptyTitle ?? t('common:table.noResults')} description={emptyDescription} />}
       </div>
       {meta && onPageChange && meta.totalPages > 1 && (
         <Pagination page={meta.page} totalPages={meta.totalPages} total={meta.total} onPageChange={onPageChange} />

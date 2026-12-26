@@ -1,9 +1,13 @@
 import { FileText, UploadCloud, X } from 'lucide-react'
 import { useId, useRef, useState, type DragEvent } from 'react'
+import { useTranslation } from 'react-i18next'
+
+import { translateMessage } from '@/core/i18n'
 
 import { cn } from '@/core/utils/cn'
 
 import { ACCEPT_ATTRIBUTE } from '../constants'
+import { formatDecimal } from '@/core/utils/format'
 
 export interface DocumentUploadProps {
   label: string
@@ -15,11 +19,12 @@ export interface DocumentUploadProps {
 }
 
 function formatSize(bytes: number) {
-  return bytes >= 1024 * 1024 ? `${(bytes / 1024 / 1024).toFixed(1)} MB` : `${Math.max(1, Math.round(bytes / 1024))} KB`
+  return bytes >= 1024 * 1024 ? `${formatDecimal(bytes / 1024 / 1024)} MB` : `${Math.max(1, Math.round(bytes / 1024))} KB`
 }
 
 /** Drop zone / file picker for one document (PDF or image). */
 export default function DocumentUpload({ label, description, file, onChange, error, disabled }: DocumentUploadProps) {
+  const { t } = useTranslation('verification')
   const inputId = useId()
   const inputRef = useRef<HTMLInputElement>(null)
   const [isDragging, setDragging] = useState(false)
@@ -51,7 +56,7 @@ export default function DocumentUpload({ label, description, file, onChange, err
           </div>
           <button
             type="button"
-            aria-label={`Remove ${file.name}`}
+            aria-label={t('upload.remove', { name: file.name })}
             disabled={disabled}
             onClick={() => {
               onChange(null)
@@ -80,9 +85,9 @@ export default function DocumentUpload({ label, description, file, onChange, err
         >
           <UploadCloud className="size-7 text-primary" aria-hidden />
           <span className="mt-2 text-sm font-medium">
-            <span className="text-primary">Choose a file</span> or drag it here
+            <span className="text-primary">{t('upload.chooseFile')}</span> {t('upload.orDragHere')}
           </span>
-          <span className="mt-1 text-xs text-slate-500">{description ?? 'PDF, JPG, PNG or WebP, up to 10 MB'}</span>
+          <span className="mt-1 text-xs text-slate-500">{description ?? t('upload.formats')}</span>
         </label>
       )}
       <input
@@ -97,7 +102,7 @@ export default function DocumentUpload({ label, description, file, onChange, err
       />
       {error && (
         <p role="alert" className="text-xs font-medium text-danger">
-          {error}
+          {translateMessage(error)}
         </p>
       )}
     </div>

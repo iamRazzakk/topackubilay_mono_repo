@@ -1,0 +1,63 @@
+{
+  "page": {
+    "title": "Grants",
+    "subtitle": "Subsidies customers can apply for, by region.",
+    "addGrant": "Add grant",
+    "listTitle": "All grants",
+    "filterLabel": "Filter by region",
+    "loading": "Loading grants",
+    "emptyTitle": "No grants yet",
+    "emptyDescription": "Add a grant so customers can find subsidies.",
+    "emptyRegion": "No grants for this region."
+  },
+  "region": {
+    "all": "All regions",
+    "brussels": "Brussels",
+    "flanders": "Flanders",
+    "wallonia": "Wallonia",
+    "nationwide": "Nationwide"
+  },
+  "card": {
+    "actionsFor": "Actions for {{title}}",
+    "added": "Added {{date}}",
+    "learnMore": "Learn more"
+  },
+  "delete": {
+    "title": "Delete grant?",
+    "description": "<strong>{{title}}</strong> will be removed from the app. This cannot be undone."
+  },
+  "form": {
+    "editTitle": "Edit grant",
+    "addTitle": "Add grant",
+    "description": "Subsidies shown to customers in the app.",
+    "submitAdd": "Add grant",
+    "title": "Title",
+    "titlePlaceholder": "e.g. Renovation premium",
+    "amount": "Amount (EUR)",
+    "amountPlaceholder": "e.g. 1500",
+    "region": "Region",
+    "subtitle": "Subtitle",
+    "subtitlePlaceholder": "e.g. For energy-saving renovations",
+    "subsidyFor": "Subsidy for",
+    "subsidyForPlaceholder": "e.g. Heat pumps",
+    "subsidyForHint": "The kind of work the grant covers.",
+    "learnMoreUrl": "Learn more link",
+    "learnMoreUrlPlaceholder": "e.g. https://www.energiesparen.be"
+  },
+  "toast": {
+    "created": "Grant added",
+    "updated": "Grant updated",
+    "deleted": "Grant deleted"
+  },
+  "validation": {
+    "titleRequired": "Enter a title",
+    "titleMax": "Use at most 120 characters",
+    "amountRequired": "Enter an amount",
+    "amountNegative": "The amount cannot be negative",
+    "amountTooHigh": "The amount is too high",
+    "subtitleMax": "Use at most 200 characters",
+    "subsidyForMax": "Use at most 80 characters",
+    "urlInvalid": "Enter a full link, e.g. https://…",
+    "urlMax": "Use at most 500 characters"
+  }
+}

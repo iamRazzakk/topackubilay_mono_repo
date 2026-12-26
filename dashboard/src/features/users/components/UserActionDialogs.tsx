@@ -1,3 +1,5 @@
+import { useTranslation } from 'react-i18next'
+
 import ConfirmDialog from '@/core/components/ConfirmDialog'
 
 import type { AppUser } from '../api/usersApi'
@@ -13,6 +15,7 @@ export interface UserActionDialogsProps {
 
 /** Block / unblock / delete confirmations shared by the list and the detail page. */
 export default function UserActionDialogs({ action, onClose, onDeleted }: UserActionDialogsProps) {
+  const { t } = useTranslation('users')
   const setUserStatus = useSetUserStatus()
   const deleteUser = useDeleteUser()
 
@@ -42,13 +45,13 @@ export default function UserActionDialogs({ action, onClose, onDeleted }: UserAc
         onConfirm={confirmStatus}
         isLoading={setUserStatus.isPending}
         tone={action?.type === 'block' ? 'danger' : 'primary'}
-        title={action?.type === 'block' ? `Block ${action.user.name}?` : `Unblock ${action?.user.name ?? 'user'}?`}
-        confirmLabel={action?.type === 'block' ? 'Block' : 'Unblock'}
-        description={
+        title={
           action?.type === 'block'
-            ? 'They are signed out everywhere and cannot sign in until you unblock them.'
-            : 'They can sign in and use the app again.'
+            ? t('dialogs.blockTitle', { name: action.user.name })
+            : t('dialogs.unblockTitle', { name: action?.user.name ?? t('dialogs.fallbackName') })
         }
+        confirmLabel={action?.type === 'block' ? t('actions.block') : t('actions.unblock')}
+        description={action?.type === 'block' ? t('dialogs.blockDescription') : t('dialogs.unblockDescription')}
       />
       <ConfirmDialog
         open={action?.type === 'delete'}
@@ -56,9 +59,9 @@ export default function UserActionDialogs({ action, onClose, onDeleted }: UserAc
         onConfirm={confirmDelete}
         isLoading={deleteUser.isPending}
         tone="danger"
-        title={`Delete ${action?.user.name ?? 'user'}?`}
-        confirmLabel="Delete"
-        description="The account is removed from every list and signed out. This cannot be undone from the dashboard."
+        title={t('dialogs.deleteTitle', { name: action?.user.name ?? t('dialogs.fallbackName') })}
+        confirmLabel={t('common:actions.delete')}
+        description={t('dialogs.deleteDescription')}
       />
     </>
   )

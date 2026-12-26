@@ -1,0 +1,82 @@
+{
+  "contentTabs": {
+    "privacy": "Privacybeleid",
+    "terms": "Algemene voorwaarden",
+    "about": "Over ons"
+  },
+  "policies": {
+    "title": "Privacy en beleid",
+    "subtitle": "De juridische pagina’s die in de Belwork-app en aan bedrijfsbeheerders worden getoond.",
+    "pageLabel": "Pagina"
+  },
+  "policyView": {
+    "title": "Beleid",
+    "subtitle": "Het privacybeleid, de algemene voorwaarden en de bedrijfsinformatie van Belwork.",
+    "emptyTitle": "Nog niet gepubliceerd",
+    "emptyDescription": "Belwork heeft deze pagina nog niet gepubliceerd.",
+    "lastUpdated": "Laatst bijgewerkt op {{date}}"
+  },
+  "editor": {
+    "placeholder": {
+      "privacy": "Schrijf hier het privacybeleid…",
+      "terms": "Schrijf hier de algemene voorwaarden…",
+      "about": "Schrijf hier de pagina Over ons…"
+    },
+    "lastSaved": "Laatst opgeslagen op {{date}}",
+    "notPublished": "Nog niet gepubliceerd",
+    "discard": "Wijzigingen verwerpen"
+  },
+  "categories": {
+    "title": "Instellingen",
+    "subtitle": "Dienstcategorieën waaruit klanten kiezen wanneer ze een aanvraag plaatsen.",
+    "add": "Categorie toevoegen",
+    "sectionTitle": "Dienstcategorieën",
+    "table": {
+      "category": "Categorie",
+      "startingRate": "Starttarief",
+      "fromRate": "vanaf {{amount}}",
+      "order": "Volgorde",
+      "visibleInApp": "Zichtbaar in app",
+      "showInApp": "{{name}} tonen in de app",
+      "hidden": "Verborgen",
+      "actionsFor": "Acties voor {{name}}"
+    },
+    "emptyTitle": "Nog geen dienstcategorieën",
+    "emptyDescription": "Voeg de diensten toe die klanten kunnen aanvragen, bv. Sanitair of Warmtepompen.",
+    "delete": {
+      "title": "Categorie verwijderen?",
+      "description": "“{{name}}” wordt verwijderd. Verberg de categorie liever als u ze wilt behouden voor bestaande aanvragen."
+    }
+  },
+  "form": {
+    "titleAdd": "Dienstcategorie toevoegen",
+    "titleEdit": "Dienstcategorie bewerken",
+    "submitAdd": "Categorie toevoegen",
+    "namePlaceholder": "bv. Warmtepompen",
+    "startingRate": "Starttarief (€)",
+    "startingRatePlaceholder": "bv. 65",
+    "startingRateHint": "Aan klanten getoond als “vanaf € …”.",
+    "sortOrder": "Sorteervolgorde",
+    "sortOrderPlaceholder": "bv. 10",
+    "sortOrderHint": "Lagere getallen komen eerst.",
+    "activeHint": "Inactieve categorieën zijn verborgen in de app."
+  },
+  "validation": {
+    "nameRequired": "Vul een categorienaam in",
+    "nameMax": "Gebruik maximaal 80 tekens",
+    "rateNegative": "Het tarief kan niet negatief zijn",
+    "rateMax": "Vul 100.000 of minder in",
+    "wholeNumber": "Vul een geheel getal in",
+    "sortOrderRange": "Vul een getal tussen 0 en 10.000 in"
+  },
+  "toast": {
+    "contentSaved": {
+      "privacy": "Privacybeleid opgeslagen",
+      "terms": "Algemene voorwaarden opgeslagen",
+      "about": "Over ons opgeslagen"
+    },
+    "categoryAdded": "“{{name}}” toegevoegd",
+    "categoryUpdated": "Categorie bijgewerkt",
+    "categoryDeleted": "Categorie verwijderd"
+  }
+}

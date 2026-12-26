@@ -1,6 +1,7 @@
 import { zodResolver } from '@hookform/resolvers/zod'
 import { useEffect } from 'react'
 import { useForm } from 'react-hook-form'
+import { useTranslation } from 'react-i18next'
 
 import { getErrorMessage } from '@/core/api/apiError'
 import Alert from '@/core/components/Alert'
@@ -9,7 +10,7 @@ import Input from '@/core/components/ui/Input'
 import Modal from '@/core/components/ui/Modal'
 import Select from '@/core/components/ui/Select'
 
-import { GRANT_REGION_OPTIONS } from '../constants'
+import { GRANT_REGIONS } from '../constants'
 import { useCreateGrant, useUpdateGrant } from '../hooks/useGrantMutations'
 import { grantFormSchema, type GrantFormValues } from '../schemas/grantSchemas'
 import type { Grant, GrantBody } from '../types'
@@ -35,6 +36,7 @@ function toFormValues(grant: Grant | null): GrantFormValues {
 }
 
 export default function GrantFormModal({ open, onClose, grant }: GrantFormModalProps) {
+  const { t } = useTranslation('grants')
   const createGrant = useCreateGrant()
   const updateGrant = useUpdateGrant()
   const mutation = grant ? updateGrant : createGrant
@@ -53,6 +55,8 @@ export default function GrantFormModal({ open, onClose, grant }: GrantFormModalP
     updateGrant.reset()
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [open, grant, reset])
+
+  const regionOptions = GRANT_REGIONS.map((value) => ({ value, label: t(`region.${value}`) }))
 
   const onSubmit = handleSubmit((values) => {
     if (grant) {
@@ -75,56 +79,56 @@ export default function GrantFormModal({ open, onClose, grant }: GrantFormModalP
     <Modal
       open={open}
       onClose={onClose}
-      title={grant ? 'Edit grant' : 'Add grant'}
-      description="Subsidies shown to customers in the app."
+      title={grant ? t('form.editTitle') : t('form.addTitle')}
+      description={t('form.description')}
       footer={
         <>
           <Button variant="outline" onClick={onClose} disabled={mutation.isPending}>
-            Cancel
+            {t('common:actions.cancel')}
           </Button>
           <Button type="submit" form={FORM_ID} isLoading={mutation.isPending}>
-            {grant ? 'Save changes' : 'Add grant'}
+            {grant ? t('common:actions.saveChanges') : t('form.submitAdd')}
           </Button>
         </>
       }
     >
       <form id={FORM_ID} onSubmit={onSubmit} noValidate className="space-y-5">
         {mutation.isError && <Alert tone="danger">{getErrorMessage(mutation.error)}</Alert>}
-        <Input label="Title" required placeholder="e.g. Renovation premium" error={errors.title?.message} autoFocus {...register('title')} />
+        <Input label={t('form.title')} required placeholder={t('form.titlePlaceholder')} error={errors.title?.message} autoFocus {...register('title')} />
         <div className="grid gap-5 sm:grid-cols-2">
           <Input
-            label="Amount (EUR)"
+            label={t('form.amount')}
             required
             type="number"
             inputMode="decimal"
             min={0}
             step="0.01"
-            placeholder="e.g. 1500"
+            placeholder={t('form.amountPlaceholder')}
             error={errors.amount?.message}
             {...register('amount', { valueAsNumber: true })}
           />
-          <Select label="Region" required options={GRANT_REGION_OPTIONS} error={errors.category?.message} {...register('category')} />
+          <Select label={t('form.region')} required options={regionOptions} error={errors.category?.message} {...register('category')} />
         </div>
         <Input
-          label="Subtitle"
+          label={t('form.subtitle')}
           optional
-          placeholder="e.g. For energy-saving renovations"
+          placeholder={t('form.subtitlePlaceholder')}
           error={errors.subtitle?.message}
           {...register('subtitle')}
         />
         <Input
-          label="Subsidy for"
+          label={t('form.subsidyFor')}
           optional
-          placeholder="e.g. Heat pumps"
-          hint="The kind of work the grant covers."
+          placeholder={t('form.subsidyForPlaceholder')}
+          hint={t('form.subsidyForHint')}
           error={errors.subsidyFor?.message}
           {...register('subsidyFor')}
         />
         <Input
-          label="Learn more link"
+          label={t('form.learnMoreUrl')}
           optional
           type="url"
-          placeholder="e.g. https://www.energiesparen.be"
+          placeholder={t('form.learnMoreUrlPlaceholder')}
           error={errors.learnMoreUrl?.message}
           {...register('learnMoreUrl')}
         />

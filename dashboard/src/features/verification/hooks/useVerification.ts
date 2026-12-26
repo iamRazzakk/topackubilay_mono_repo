@@ -1,6 +1,7 @@
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
 
 import { queryKeys } from '@/core/constants/queryKeys'
+import i18n from '@/core/i18n'
 import { toast } from '@/core/store/toastStore'
 
 import { verificationApi } from '../api/verificationApi'
@@ -15,7 +16,7 @@ export function useSubmitVerification() {
     mutationFn: verificationApi.submit,
     onSuccess: (verification) => {
       queryClient.setQueryData(queryKeys.company.verification, verification)
-      toast.success('Documents submitted. We will review them shortly.')
+      toast.success(i18n.t('verification:toast.submitted'))
     },
   })
 }

@@ -2,6 +2,7 @@ import { keepPreviousData, useMutation, useQuery, useQueryClient } from '@tansta
 
 import { getErrorMessage } from '@/core/api/apiError'
 import { queryKeys } from '@/core/constants/queryKeys'
+import i18n from '@/core/i18n'
 import { toast } from '@/core/store/toastStore'
 
 import { payoutsApi } from '../api/payoutsApi'
@@ -21,7 +22,7 @@ export function useRetryPayout() {
     mutationFn: (id: string) => payoutsApi.retry(id),
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: queryKeys.payouts.all })
-      toast.success('Payout queued again')
+      toast.success(i18n.t('payouts:toast.queuedAgain'))
     },
     onError: (error) => toast.error(getErrorMessage(error)),
   })

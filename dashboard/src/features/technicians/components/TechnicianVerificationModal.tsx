@@ -1,3 +1,5 @@
+import { useTranslation } from 'react-i18next'
+
 import VerificationModal from '@/core/components/VerificationModal'
 import { getErrorMessage } from '@/core/api/apiError'
 import { formatDate, formatCurrency } from '@/core/utils/format'
@@ -13,6 +15,7 @@ export interface TechnicianVerificationModalProps {
 
 /** Application details + CBE document; approve / reject only while pending. */
 export default function TechnicianVerificationModal({ technician, onClose }: TechnicianVerificationModalProps) {
+  const { t } = useTranslation('technicians')
   const approveTechnician = useApproveTechnician()
   const rejectTechnician = useRejectTechnician()
   const mutationError = approveTechnician.error ?? rejectTechnician.error
@@ -27,7 +30,7 @@ export default function TechnicianVerificationModal({ technician, onClose }: Tec
     <VerificationModal
       open={Boolean(technician)}
       onClose={close}
-      title={technician?.name ?? 'Technician'}
+      title={technician?.name ?? t('common:labels.technician')}
       subtitle={technician?.email}
       readOnly={technician?.status !== 'pending'}
       rejectReason="required"
@@ -39,23 +42,23 @@ export default function TechnicianVerificationModal({ technician, onClose }: Tec
       details={
         technician
           ? [
-              { label: 'Status', value: <TechnicianStatusBadge status={technician.status} /> },
-              { label: 'Phone', value: technician.phone },
-              { label: 'VAT number', value: technician.vatNumber },
-              { label: 'Address', value: technician.address },
-              { label: 'Submitted', value: formatDate(technician.submittedAt ?? technician.createdAt) },
-              { label: 'Categories', value: technician.categories?.map((category) => category.name).join(', ') },
+              { label: t('common:labels.status'), value: <TechnicianStatusBadge status={technician.status} /> },
+              { label: t('common:labels.phone'), value: technician.phone },
+              { label: t('modal.vatNumber'), value: technician.vatNumber },
+              { label: t('common:labels.address'), value: technician.address },
+              { label: t('modal.submitted'), value: formatDate(technician.submittedAt ?? technician.createdAt) },
+              { label: t('modal.categories'), value: technician.categories?.map((category) => category.name).join(', ') },
               {
-                label: 'Services',
+                label: t('modal.services'),
                 value: technician.services?.map((service) => `${service.name} (${formatCurrency(service.price)})`).join(', '),
               },
-              ...(technician.rejectionReason ? [{ label: 'Rejection reason', value: technician.rejectionReason }] : []),
+              ...(technician.rejectionReason ? [{ label: t('modal.rejectionReason'), value: technician.rejectionReason }] : []),
             ]
           : []
       }
       documents={
         technician?.cbeDocument
-          ? [{ label: 'CBE document', url: technician.cbeDocument.url, fileName: technician.cbeDocument.name }]
+          ? [{ label: t('modal.cbeDocument'), url: technician.cbeDocument.url, fileName: technician.cbeDocument.name }]
           : []
       }
     />

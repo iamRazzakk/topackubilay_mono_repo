@@ -1,0 +1,85 @@
+{
+  "page": {
+    "title": "Bedrijven",
+    "subtitle": "Voeg aannemersbedrijven toe, controleer hun documenten en zet hun toegang aan of uit.",
+    "addCompany": "Bedrijf toevoegen",
+    "allCompanies": "Alle bedrijven",
+    "waitingForVerification": "Wacht op verificatie",
+    "searchPlaceholder": "Zoek op naam, e-mail of telefoon",
+    "filterLabel": "Bedrijfsfilter"
+  },
+  "filters": {
+    "all": "Alle bedrijven",
+    "toVerify": "Te verifiëren"
+  },
+  "table": {
+    "rating": "Score",
+    "added": "Toegevoegd",
+    "verification": "Verificatie",
+    "review": "Beoordelen",
+    "actionsFor": "Acties voor {{name}}"
+  },
+  "empty": {
+    "toVerify": "Geen bedrijven die op verificatie wachten",
+    "noMatch": "Geen bedrijven gevonden voor uw zoekopdracht",
+    "none": "Nog geen bedrijven"
+  },
+  "menu": {
+    "reviewVerification": "Verificatie beoordelen",
+    "viewVerification": "Verificatie bekijken",
+    "activate": "Activeren",
+    "deactivate": "Deactiveren"
+  },
+  "confirm": {
+    "fallbackName": "bedrijf",
+    "deleteTitle": "{{name}} verwijderen?",
+    "activateTitle": "{{name}} activeren?",
+    "deactivateTitle": "{{name}} deactiveren?",
+    "deleteDescription": "Het bedrijf verdwijnt uit alle lijsten en al zijn gebruikers worden geblokkeerd en afgemeld.",
+    "activateDescription": "Het bedrijf en zijn medewerkers kunnen opnieuw aanmelden en opdrachten ontvangen.",
+    "deactivateDescription": "De gebruikers van het bedrijf worden afgemeld en het bedrijf ontvangt geen opdrachten meer tot u het opnieuw activeert."
+  },
+  "form": {
+    "addTitle": "Bedrijf toevoegen",
+    "editTitle": "Bedrijf bewerken",
+    "addDescription": "We maken de login van de bedrijfsbeheerder aan en mailen een tijdelijk wachtwoord naar dit adres.",
+    "editDescription": "Als u het e-mailadres wijzigt, verandert de login van de bedrijfsbeheerder niet.",
+    "nameLabel": "Bedrijfsnaam",
+    "namePlaceholder": "bv. Brussels Plumbing SRL",
+    "emailPlaceholder": "bv. contact@brusselsplumbing.be",
+    "emailHint": "De bedrijfsbeheerder meldt zich aan met dit e-mailadres.",
+    "phonePlaceholder": "bv. +32 470 12 34 56",
+    "noteLabel": "Notitie",
+    "notePlaceholder": "bv. Partner sinds 2024",
+    "noteHint": "Alleen zichtbaar voor beheerders. Maximaal 120 tekens."
+  },
+  "verification": {
+    "fallbackTitle": "Bedrijf",
+    "verification": "Verificatie",
+    "vatNumber": "Btw-nummer",
+    "submitted": "Ingediend",
+    "reviewed": "Beoordeeld",
+    "rejectionReason": "Reden van afwijzing",
+    "registrationDocument": "Registratiedocument",
+    "identityDocument": "Identiteitsdocument"
+  },
+  "status": {
+    "notSubmitted": "Niet ingediend",
+    "toReview": "Te beoordelen"
+  },
+  "toast": {
+    "created": "{{name}} is aangemaakt. De inloggegevens zijn gemaild naar {{email}}.",
+    "updated": "{{name}} is bijgewerkt",
+    "activated": "{{name}} is geactiveerd",
+    "deactivated": "{{name}} is gedeactiveerd",
+    "deleted": "Bedrijf verwijderd",
+    "verified": "{{name}} is geverifieerd",
+    "verificationRejected": "De verificatie van {{name}} is afgewezen"
+  },
+  "validation": {
+    "nameRequired": "Vul de bedrijfsnaam in",
+    "emailRequired": "Vul het e-mailadres in",
+    "max120": "Gebruik maximaal 120 tekens",
+    "max40": "Gebruik maximaal 40 tekens"
+  }
+}

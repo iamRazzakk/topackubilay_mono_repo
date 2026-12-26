@@ -1,0 +1,63 @@
+{
+  "page": {
+    "title": "Bedrijfsidentiteit",
+    "subtitle": "Laat uw bedrijf verifiëren om opdrachtaanvragen en uitbetalingen te ontvangen. We controleren uw btw-nummer en twee documenten.",
+    "statusTitle": "Verificatiestatus",
+    "documentsTitle": "Documenten",
+    "documentsDescription": "Beide documenten worden vertrouwelijk bewaard en alleen door het Belwork-team bekeken.",
+    "submittedTitle": "Ingediende gegevens"
+  },
+  "status": {
+    "notSubmitted": "Niet ingediend",
+    "underReview": "In beoordeling"
+  },
+  "message": {
+    "approvedTitle": "Uw bedrijf is geverifieerd",
+    "approvedBody": "Geverifieerd op {{date}}.",
+    "pendingTitle": "We beoordelen uw documenten",
+    "pendingBody": "Ingediend op {{date}}. U krijgt een melding zodra de beoordeling klaar is.",
+    "rejectedTitle": "Uw verificatie is afgewezen",
+    "rejectedFallback": "Controleer uw documenten en dien ze opnieuw in.",
+    "notSubmitted": "Dien hieronder uw btw-nummer en documenten in om de verificatie te starten."
+  },
+  "form": {
+    "vatLabel": "Btw-nummer",
+    "vatPlaceholder": "bv. BE0123456789",
+    "vatHint": "Uw Belgisch ondernemingsnummer, zoals vermeld in uw KBO-inschrijving.",
+    "registrationLabel": "Bedrijfsregistratie (KBO-uittreksel)",
+    "identityLabel": "Identiteitsdocument van de bedrijfsleider",
+    "submit": "Indienen ter beoordeling"
+  },
+  "documents": {
+    "vatNumber": "Btw-nummer",
+    "registration": "Bedrijfsregistratie",
+    "identity": "Identiteitsdocument",
+    "missing": "Ontbreekt",
+    "open": "Openen"
+  },
+  "progress": {
+    "title": "Voortgang van de controle",
+    "steps": {
+      "submit": "Documenten indienen",
+      "review": "Beoordeling door Belwork",
+      "verified": "Geverifieerd"
+    }
+  },
+  "upload": {
+    "chooseFile": "Kies een bestand",
+    "orDragHere": "of sleep het hierheen",
+    "formats": "PDF, JPG, PNG of WebP, maximaal 10 MB",
+    "remove": "{{name}} verwijderen"
+  },
+  "toast": {
+    "submitted": "Documenten ingediend. We beoordelen ze zo snel mogelijk."
+  },
+  "validation": {
+    "vatRequired": "Vul uw btw-nummer in",
+    "vatTooLong": "Het btw-nummer is te lang",
+    "registrationRequired": "Upload het registratiedocument van het bedrijf",
+    "identityRequired": "Upload het identiteitsdocument",
+    "fileType": "Gebruik een PDF-, JPG-, PNG- of WebP-bestand",
+    "fileSize": "Het bestand mag maximaal 10 MB groot zijn"
+  }
+}

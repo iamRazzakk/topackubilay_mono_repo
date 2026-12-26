@@ -1,0 +1,62 @@
+{
+  "page": {
+    "title": "Medewerkers",
+    "subtitle": "Voeg de technici toe die voor uw bedrijf werken. Ze melden zich aan in de Belwork-app met de gegevens die we hun mailen.",
+    "addEmployee": "Medewerker toevoegen",
+    "teamTitle": "Uw team",
+    "searchPlaceholder": "Zoek op naam, e-mail of telefoon"
+  },
+  "table": {
+    "employee": "Medewerker",
+    "skill": "Vaardigheid",
+    "added": "Toegevoegd",
+    "actionsFor": "Acties voor {{name}}"
+  },
+  "empty": {
+    "noMatch": "Geen medewerkers gevonden voor uw zoekopdracht",
+    "none": "Nog geen medewerkers",
+    "noneHint": "Voeg uw eerste medewerker toe om opdrachten aan hem of haar toe te wijzen."
+  },
+  "menu": {
+    "activate": "Activeren",
+    "deactivate": "Deactiveren"
+  },
+  "confirm": {
+    "deleteTitle": "Medewerker verwijderen?",
+    "activateTitle": "Medewerker activeren?",
+    "deactivateTitle": "Medewerker deactiveren?",
+    "deleteDescription": "{{name}} verliest de toegang tot de app. Dit kan niet ongedaan worden gemaakt.",
+    "deactivateDescription": "{{name}} wordt afgemeld en kan zich pas opnieuw aanmelden als u hem of haar weer activeert.",
+    "activateDescription": "{{name}} kan zich opnieuw aanmelden."
+  },
+  "form": {
+    "addTitle": "Medewerker toevoegen",
+    "editTitle": "Medewerker bewerken",
+    "addDescription": "We mailen de medewerker een tijdelijk wachtwoord zodat hij of zij zich kan aanmelden in de Belwork-app.",
+    "nameLabel": "Volledige naam",
+    "namePlaceholder": "bv. Lucas Peeters",
+    "emailPlaceholder": "bv. lucas@bedrijf.be",
+    "phonePlaceholder": "bv. +32 470 12 34 56",
+    "skillLabel": "Vaardigheid",
+    "skillPlaceholder": "bv. Elektricien",
+    "noteLabel": "Notitie",
+    "notePlaceholder": "bv. Werkt van maandag tot donderdag",
+    "noteHint": "Alleen zichtbaar voor uw bedrijf."
+  },
+  "toast": {
+    "created": "{{name}} is toegevoegd. De inloggegevens zijn verstuurd naar {{email}}.",
+    "updated": "Medewerker bijgewerkt",
+    "activated": "{{name}} is geactiveerd",
+    "deactivated": "{{name}} is gedeactiveerd",
+    "deleted": "Medewerker verwijderd"
+  },
+  "validation": {
+    "nameRequired": "Vul de naam van de medewerker in",
+    "nameMax": "De naam mag maximaal 120 tekens lang zijn",
+    "emailRequired": "Vul een e-mailadres in",
+    "emailMax": "Het e-mailadres mag maximaal 254 tekens lang zijn",
+    "phoneMax": "Het telefoonnummer mag maximaal 40 tekens lang zijn",
+    "skillMax": "De vaardigheid mag maximaal 80 tekens lang zijn",
+    "noteMax": "De notitie mag maximaal 120 tekens lang zijn"
+  }
+}

@@ -1,0 +1,82 @@
+{
+  "contentTabs": {
+    "privacy": "Privacy policy",
+    "terms": "Terms & conditions",
+    "about": "About us"
+  },
+  "policies": {
+    "title": "Privacy & policies",
+    "subtitle": "The legal pages shown in the Belwork app and to company admins.",
+    "pageLabel": "Page"
+  },
+  "policyView": {
+    "title": "Policies",
+    "subtitle": "Belwork’s privacy policy, terms and conditions, and company information.",
+    "emptyTitle": "Not published yet",
+    "emptyDescription": "Belwork has not published this page yet.",
+    "lastUpdated": "Last updated {{date}}"
+  },
+  "editor": {
+    "placeholder": {
+      "privacy": "Write the privacy policy here…",
+      "terms": "Write the terms & conditions here…",
+      "about": "Write the about us page here…"
+    },
+    "lastSaved": "Last saved {{date}}",
+    "notPublished": "Not published yet",
+    "discard": "Discard changes"
+  },
+  "categories": {
+    "title": "Settings",
+    "subtitle": "Service categories customers choose from when they post a request.",
+    "add": "Add category",
+    "sectionTitle": "Service categories",
+    "table": {
+      "category": "Category",
+      "startingRate": "Starting rate",
+      "fromRate": "from {{amount}}",
+      "order": "Order",
+      "visibleInApp": "Visible in app",
+      "showInApp": "Show {{name}} in the app",
+      "hidden": "Hidden",
+      "actionsFor": "Actions for {{name}}"
+    },
+    "emptyTitle": "No service categories yet",
+    "emptyDescription": "Add the services customers can request, e.g. Plumbing or Heat pumps.",
+    "delete": {
+      "title": "Delete category?",
+      "description": "“{{name}}” will be removed. To keep it for existing requests, hide it instead."
+    }
+  },
+  "form": {
+    "titleAdd": "Add service category",
+    "titleEdit": "Edit service category",
+    "submitAdd": "Add category",
+    "namePlaceholder": "e.g. Heat pumps",
+    "startingRate": "Starting rate (€)",
+    "startingRatePlaceholder": "e.g. 65",
+    "startingRateHint": "Shown to customers as “from €…”.",
+    "sortOrder": "Sort order",
+    "sortOrderPlaceholder": "e.g. 10",
+    "sortOrderHint": "Lower numbers come first.",
+    "activeHint": "Inactive categories are hidden in the app."
+  },
+  "validation": {
+    "nameRequired": "Enter a category name",
+    "nameMax": "Use 80 characters or less",
+    "rateNegative": "The rate cannot be negative",
+    "rateMax": "Enter 100,000 or less",
+    "wholeNumber": "Enter a whole number",
+    "sortOrderRange": "Enter a number between 0 and 10,000"
+  },
+  "toast": {
+    "contentSaved": {
+      "privacy": "Privacy policy saved",
+      "terms": "Terms & conditions saved",
+      "about": "About us saved"
+    },
+    "categoryAdded": "“{{name}}” added",
+    "categoryUpdated": "Category updated",
+    "categoryDeleted": "Category deleted"
+  }
+}

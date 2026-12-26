@@ -1,6 +1,7 @@
 import { useMutation, useQueryClient } from '@tanstack/react-query'
 
 import { queryKeys } from '@/core/constants/queryKeys'
+import i18n from '@/core/i18n'
 import { toast } from '@/core/store/toastStore'
 
 import { companiesApi } from '../api/companiesApi'
@@ -22,7 +23,7 @@ export function useCreateCompany() {
     mutationFn: (body: CompanyBody) => companiesApi.create(body),
     onSuccess: async (company) => {
       await invalidate()
-      toast.success(`${company.name} created. Login details were emailed to ${company.email}.`)
+      toast.success(i18n.t('companies:toast.created', { name: company.name, email: company.email }))
     },
   })
 }
@@ -33,7 +34,7 @@ export function useUpdateCompany() {
     mutationFn: ({ id, body }: { id: string; body: Partial<CompanyBody> }) => companiesApi.update(id, body),
     onSuccess: async (company) => {
       await invalidate()
-      toast.success(`${company.name} updated`)
+      toast.success(i18n.t('companies:toast.updated', { name: company.name }))
     },
   })
 }
@@ -44,7 +45,9 @@ export function useSetCompanyStatus() {
     mutationFn: ({ id, status }: { id: string; status: CompanyStatus }) => companiesApi.setStatus(id, status),
     onSuccess: async (company) => {
       await invalidate()
-      toast.success(company.status === 'inactive' ? `${company.name} deactivated` : `${company.name} activated`)
+      toast.success(
+        i18n.t(company.status === 'inactive' ? 'companies:toast.deactivated' : 'companies:toast.activated', { name: company.name }),
+      )
     },
   })
 }
@@ -55,7 +58,7 @@ export function useDeleteCompany() {
     mutationFn: (id: string) => companiesApi.remove(id),
     onSuccess: async () => {
       await invalidate()
-      toast.success('Company deleted')
+      toast.success(i18n.t('companies:toast.deleted'))
     },
   })
 }
@@ -66,7 +69,7 @@ export function useApproveCompanyVerification() {
     mutationFn: (id: string) => companiesApi.approveVerification(id),
     onSuccess: async (company) => {
       await invalidate()
-      toast.success(`${company.name} is verified`)
+      toast.success(i18n.t('companies:toast.verified', { name: company.name }))
     },
   })
 }
@@ -77,7 +80,7 @@ export function useRejectCompanyVerification() {
     mutationFn: ({ id, reason }: { id: string; reason: string }) => companiesApi.rejectVerification(id, reason),
     onSuccess: async (company) => {
       await invalidate()
-      toast.success(`${company.name}'s verification was rejected`)
+      toast.success(i18n.t('companies:toast.verificationRejected', { name: company.name }))
     },
   })
 }

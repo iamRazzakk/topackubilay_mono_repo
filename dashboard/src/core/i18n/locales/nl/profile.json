@@ -1,0 +1,51 @@
+{
+  "page": {
+    "title": "Profiel",
+    "subtitle": "De gegevens en het wachtwoord van uw beheerdersaccount.",
+    "platformAdmin": "Platformbeheerder",
+    "memberSince": "Lid sinds {{date}}",
+    "personalDetails": "Persoonlijke gegevens",
+    "changePassword": "Wachtwoord wijzigen"
+  },
+  "modal": {
+    "title": "Uw account",
+    "profile": "Profiel",
+    "password": "Wachtwoord",
+    "chooseOwnPassword": "Kies uw eigen wachtwoord",
+    "temporaryNotice": "U bent aangemeld met een tijdelijk wachtwoord. Kies een nieuw wachtwoord om verder te gaan."
+  },
+  "form": {
+    "nameLabel": "Volledige naam",
+    "namePlaceholder": "bv. Sophie Janssens",
+    "emailLabel": "E-mail",
+    "emailHint": "Neem contact op met support om uw e-mailadres te wijzigen.",
+    "phoneLabel": "Telefoon",
+    "phonePlaceholder": "bv. +32 470 12 34 56",
+    "saveProfile": "Profiel opslaan"
+  },
+  "password": {
+    "temporaryLabel": "Tijdelijk wachtwoord",
+    "temporaryHint": "Het wachtwoord uit uw welkomstmail.",
+    "currentLabel": "Huidig wachtwoord",
+    "newLabel": "Nieuw wachtwoord",
+    "newHint": "Minstens 8 tekens. Andere toestellen worden afgemeld.",
+    "confirmLabel": "Nieuw wachtwoord bevestigen",
+    "submit": "Wachtwoord wijzigen"
+  },
+  "banner": {
+    "title": "Kies uw eigen wachtwoord",
+    "description": "U bent aangemeld met een tijdelijk wachtwoord uit uw e-mail. Stel een nieuw wachtwoord in om uw account te beveiligen.",
+    "action": "Wachtwoord wijzigen"
+  },
+  "toast": {
+    "profileUpdated": "Profiel bijgewerkt",
+    "passwordChanged": "Wachtwoord gewijzigd"
+  },
+  "validation": {
+    "nameRequired": "Vul uw naam in",
+    "phoneMax": "Het telefoonnummer mag maximaal 40 tekens bevatten",
+    "currentPasswordRequired": "Vul uw huidige wachtwoord in",
+    "passwordMin": "Gebruik minstens 8 tekens",
+    "passwordSame": "Kies een ander wachtwoord dan het huidige"
+  }
+}

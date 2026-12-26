@@ -1,14 +1,14 @@
 import { z } from 'zod'
 
 export const grantFormSchema = z.object({
-  title: z.string().trim().min(1, 'Enter a title').max(120, 'Use at most 120 characters'),
+  title: z.string().trim().min(1, 'grants:validation.titleRequired').max(120, 'grants:validation.titleMax'),
   amount: z
-    .number({ error: 'Enter an amount' })
-    .min(0, 'The amount cannot be negative')
-    .max(10_000_000, 'The amount is too high'),
+    .number({ error: 'grants:validation.amountRequired' })
+    .min(0, 'grants:validation.amountNegative')
+    .max(10_000_000, 'grants:validation.amountTooHigh'),
   category: z.enum(['all', 'brussels', 'flanders', 'wallonia']),
-  subtitle: z.string().trim().max(200, 'Use at most 200 characters'),
-  subsidyFor: z.string().trim().max(80, 'Use at most 80 characters'),
-  learnMoreUrl: z.union([z.literal(''), z.url('Enter a full link, e.g. https://…').max(500, 'Use at most 500 characters')]),
+  subtitle: z.string().trim().max(200, 'grants:validation.subtitleMax'),
+  subsidyFor: z.string().trim().max(80, 'grants:validation.subsidyForMax'),
+  learnMoreUrl: z.union([z.literal(''), z.url('grants:validation.urlInvalid').max(500, 'grants:validation.urlMax')]),
 })
 export type GrantFormValues = z.infer<typeof grantFormSchema>

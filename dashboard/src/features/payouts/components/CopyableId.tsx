@@ -1,10 +1,12 @@
 import { Check, Copy } from 'lucide-react'
 import { useEffect, useState } from 'react'
+import { useTranslation } from 'react-i18next'
 
 import { toast } from '@/core/store/toastStore'
 
 /** Shortened id + a copy-to-clipboard button. */
 export default function CopyableId({ value, label }: { value: string; label: string }) {
+  const { t } = useTranslation('payouts')
   const [copied, setCopied] = useState(false)
 
   useEffect(() => {
@@ -20,9 +22,9 @@ export default function CopyableId({ value, label }: { value: string; label: str
     try {
       await navigator.clipboard.writeText(value)
       setCopied(true)
-      toast.success(`${label} copied`)
+      toast.success(t('copy.copied', { label }))
     } catch {
-      toast.error('Could not copy. Select the text and copy it instead.')
+      toast.error(t('copy.failed'))
     }
   }
 
@@ -34,7 +36,7 @@ export default function CopyableId({ value, label }: { value: string; label: str
       <button
         type="button"
         onClick={copy}
-        aria-label={`Copy ${label.toLowerCase()} ${value}`}
+        aria-label={t('copy.ariaLabel', { label: label.toLowerCase(), value })}
         className="grid size-7 shrink-0 place-items-center rounded-md text-slate-400 hover:bg-slate-100 hover:text-slate-700 dark:hover:bg-slate-800 dark:hover:text-white"
       >
         {copied ? <Check className="size-3.5 text-success" aria-hidden /> : <Copy className="size-3.5" aria-hidden />}

@@ -1,0 +1,57 @@
+{
+  "page": {
+    "title": "Reviews",
+    "subtitle": "Appeals against reviews: remove the review or keep it and dismiss the appeal.",
+    "sectionTitle": "Review appeals",
+    "searchPlaceholder": "Search appeal code or name",
+    "statusFilterLabel": "Appeal status"
+  },
+  "status": {
+    "open": "Open",
+    "review_removed": "Review removed",
+    "dismissed": "Dismissed"
+  },
+  "category": {
+    "false_review": "False review",
+    "abuse": "Abuse",
+    "offensive": "Offensive",
+    "off_topic": "Off topic",
+    "misleading": "Misleading",
+    "policy_violation": "Policy violation",
+    "spam": "Spam",
+    "mistake": "Mistake",
+    "other": "Other"
+  },
+  "table": {
+    "appeal": "Appeal",
+    "appealedBy": "Appealed by",
+    "reason": "Reason",
+    "review": "Review",
+    "submitted": "Submitted",
+    "deleted": "Deleted",
+    "reviewAction": "Review",
+    "emptyOpen": "No open appeals",
+    "emptyAll": "No appeals found"
+  },
+  "modal": {
+    "title": "Appeal {{code}}",
+    "titleFallback": "Appeal",
+    "submitted": "Submitted {{date}}",
+    "dismiss": "Dismiss appeal",
+    "removeReview": "Remove review",
+    "category": "Category",
+    "appealedBy": "Appealed by",
+    "decided": "Decided",
+    "explanation": "Their explanation",
+    "appealedReview": "Appealed review",
+    "removed": "removed",
+    "noComment": "No written comment.",
+    "reviewGone": "The review no longer exists.",
+    "footnote": "Removing the review hides it and recalculates the rating. Dismissing keeps the review. The appellant is notified either way."
+  },
+  "stars": "{{rating}} out of 5 stars",
+  "toast": {
+    "reviewRemoved": "Review removed (appeal {{code}})",
+    "appealDismissed": "Appeal {{code}} dismissed"
+  }
+}

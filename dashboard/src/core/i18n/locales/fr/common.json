@@ -1,0 +1,176 @@
+{
+  "optional": "facultatif",
+  "language": {
+    "label": "Langue"
+  },
+  "actions": {
+    "save": "Enregistrer",
+    "saveChanges": "Enregistrer les modifications",
+    "cancel": "Annuler",
+    "close": "Fermer",
+    "delete": "Supprimer",
+    "edit": "Modifier",
+    "add": "Ajouter",
+    "create": "Créer",
+    "update": "Mettre à jour",
+    "confirm": "Confirmer",
+    "approve": "Approuver",
+    "reject": "Refuser",
+    "retry": "Réessayer",
+    "back": "Retour",
+    "next": "Suivant",
+    "previous": "Précédent",
+    "view": "Voir",
+    "viewAll": "Tout voir",
+    "viewDetails": "Voir les détails",
+    "search": "Rechercher",
+    "filter": "Filtrer",
+    "clear": "Effacer",
+    "reset": "Réinitialiser",
+    "send": "Envoyer",
+    "upload": "Téléverser",
+    "download": "Télécharger",
+    "remove": "Retirer",
+    "submit": "Soumettre",
+    "continue": "Continuer",
+    "refresh": "Actualiser",
+    "copy": "Copier",
+    "copied": "Copié",
+    "yes": "Oui",
+    "no": "Non",
+    "actions": "Actions",
+    "more": "Plus"
+  },
+  "status": {
+    "active": "Actif",
+    "inactive": "Inactif",
+    "pending": "En attente",
+    "approved": "Approuvé",
+    "rejected": "Refusé",
+    "verified": "Vérifié",
+    "unverified": "Non vérifié",
+    "suspended": "Suspendu",
+    "blocked": "Bloqué",
+    "enabled": "Activé",
+    "disabled": "Désactivé",
+    "paid": "Payé",
+    "unpaid": "Impayé",
+    "failed": "Échoué",
+    "completed": "Terminé",
+    "cancelled": "Annulé",
+    "processing": "En cours",
+    "draft": "Brouillon",
+    "published": "Publié",
+    "open": "Ouvert",
+    "closed": "Fermé",
+    "expired": "Expiré",
+    "refunded": "Remboursé",
+    "all": "Tous"
+  },
+  "labels": {
+    "name": "Nom",
+    "email": "E-mail",
+    "phone": "Téléphone",
+    "password": "Mot de passe",
+    "role": "Rôle",
+    "status": "Statut",
+    "date": "Date",
+    "createdAt": "Créé le",
+    "updatedAt": "Mis à jour",
+    "amount": "Montant",
+    "total": "Total",
+    "type": "Type",
+    "description": "Description",
+    "address": "Adresse",
+    "company": "Entreprise",
+    "technician": "Technicien",
+    "customer": "Client",
+    "details": "Détails",
+    "notes": "Notes",
+    "none": "Aucun",
+    "unknown": "Inconnu"
+  },
+  "roles": {
+    "admin": "Administrateur",
+    "company_admin": "Administrateur d'entreprise",
+    "customer": "Client",
+    "technician": "Technicien",
+    "employee": "Employé"
+  },
+  "table": {
+    "noResults": "Aucun résultat",
+    "noResultsHint": "Essayez une autre recherche ou un autre filtre.",
+    "searchPlaceholder": "Rechercher…",
+    "rowsPerPage": "Lignes par page",
+    "pageOf": "Page {{page}} sur {{totalPages}}",
+    "showing": "{{from}}–{{to}} sur {{total}}"
+  },
+  "states": {
+    "loading": "Chargement…",
+    "saving": "Enregistrement…",
+    "error": "Une erreur s'est produite",
+    "errorHint": "Veuillez réessayer.",
+    "empty": "Rien pour l'instant"
+  },
+  "validation": {
+    "required": "Ce champ est obligatoire",
+    "email": "Saisissez une adresse e-mail valide",
+    "minLength": "Utilisez au moins {{count}} caractères",
+    "maxLength": "Utilisez au maximum {{count}} caractères",
+    "number": "Saisissez un nombre",
+    "positive": "Saisissez un nombre supérieur à 0",
+    "url": "Saisissez une URL valide",
+    "passwordsMismatch": "Les mots de passe ne correspondent pas"
+  },
+  "components": {
+    "loading": {
+      "label": "Chargement",
+      "form": "Chargement du formulaire",
+      "table": "Chargement du tableau"
+    },
+    "pagination": {
+      "label": "Pagination",
+      "total": "{{total}} au total",
+      "previousPage": "Page précédente",
+      "nextPage": "Page suivante"
+    },
+    "toaster": {
+      "dismiss": "Fermer"
+    },
+    "brand": {
+      "tagline": "Relier les compétences. Bâtir la confiance."
+    },
+    "verification": {
+      "rejectApplication": "Refuser la demande",
+      "documents": "Documents",
+      "noDocuments": "Aucun document téléversé.",
+      "open": "Ouvrir",
+      "missing": "Manquant",
+      "reasonLabel": "Motif du refus",
+      "reasonPlaceholder": "ex. L’attestation TVA est illisible, veuillez téléverser un scan plus net.",
+      "reasonHint": "Le demandeur reçoit ce message.",
+      "reasonTooShort": "Veuillez indiquer la raison au demandeur (au moins 3 caractères)."
+    },
+    "richText": {
+      "placeholder": "Commencez à écrire…",
+      "label": "Contenu",
+      "toolbar": "Mise en forme",
+      "heading": "Titre",
+      "bold": "Gras",
+      "italic": "Italique",
+      "underline": "Souligné",
+      "bulletedList": "Liste à puces",
+      "numberedList": "Liste numérotée",
+      "link": "Lien",
+      "linkPrompt": "Adresse du lien (https://…)",
+      "undo": "Annuler",
+      "redo": "Rétablir"
+    },
+    "loadingPage": "Chargement de la page"
+  },
+  "errors": {
+    "generic": "Une erreur s’est produite. Veuillez réessayer.",
+    "timeout": "Le serveur a mis trop de temps à répondre. Veuillez réessayer.",
+    "unreachable": "Impossible de joindre le serveur. Vérifiez votre connexion."
+  }
+}

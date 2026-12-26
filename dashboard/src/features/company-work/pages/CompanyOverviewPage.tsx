@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import { useTranslation } from 'react-i18next'
 import { useNavigate } from 'react-router'
 
 import { companyMessagesPath } from '@/app/router/routes'
@@ -35,6 +36,7 @@ interface QuotationTarget {
 }
 
 export default function CompanyOverviewPage() {
+  const { t } = useTranslation('company-work')
   const navigate = useNavigate()
   const userName = useAuthStore((state) => state.user?.name)
   const { page, search, setPage, setSearch } = usePagination(WORK_PAGE_SIZE)
@@ -67,8 +69,8 @@ export default function CompanyOverviewPage() {
     <div className="space-y-6">
       <HeroBanner
         className="mb-0"
-        title={userName ? `Welcome, ${userName.split(' ')[0]}` : 'Company overview'}
-        subtitle="Your team, jobs and earnings at a glance, plus new work requests near you."
+        title={userName ? t('page.welcome', { name: userName.split(' ')[0] }) : t('page.title')}
+        subtitle={t('page.subtitle')}
       />
 
       {statsQuery.error && <Alert tone="danger">{getErrorMessage(statsQuery.error)}</Alert>}
@@ -77,15 +79,15 @@ export default function CompanyOverviewPage() {
       <PayoutSetupCard />
 
       <SectionCard
-        title="Available work"
-        description="Requests from customers that match your services. Chat with the customer or send a quotation."
-        actions={<TableSearch value={search} onChange={setSearch} placeholder="Search requests" />}
+        title={t('work.title')}
+        description={t('work.description')}
+        actions={<TableSearch value={search} onChange={setSearch} placeholder={t('work.searchPlaceholder')} />}
       >
         <ToggleGroup
-          label="Request type"
+          label={t('work.typeLabel')}
           className="mb-4"
           value={kind}
-          options={WORK_KIND_FILTERS}
+          options={WORK_KIND_FILTERS.map((filter) => ({ value: filter.value, label: t(filter.labelKey) }))}
           onChange={(value) => {
             setKind(value)
             setPage(1)
@@ -98,15 +100,15 @@ export default function CompanyOverviewPage() {
         )}
 
         {workQuery.isLoading && !items ? (
-          <LoadingRegion label="Loading work requests" className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3 desk:grid-cols-4">
+          <LoadingRegion label={t('work.loading')} className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3 desk:grid-cols-4">
             {Array.from({ length: 4 }, (_, index) => (
               <WorkCardSkeleton key={index} />
             ))}
           </LoadingRegion>
         ) : !items?.length ? (
           <EmptyState
-            title={search ? 'No requests match your search' : 'No open requests right now'}
-            description="New requests in your service area show up here."
+            title={search ? t('work.noMatches') : t('work.noRequests')}
+            description={t('work.emptyDescription')}
           />
         ) : (
           <div

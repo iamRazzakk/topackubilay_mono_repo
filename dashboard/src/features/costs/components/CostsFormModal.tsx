@@ -2,6 +2,7 @@ import { zodResolver } from '@hookform/resolvers/zod'
 import { Plus, Trash2 } from 'lucide-react'
 import { useEffect } from 'react'
 import { useFieldArray, useForm } from 'react-hook-form'
+import { useTranslation } from 'react-i18next'
 
 import { getErrorMessage } from '@/core/api/apiError'
 import Alert from '@/core/components/Alert'
@@ -28,6 +29,7 @@ function toFormValues(summary: CostSummary | undefined): CostsFormValues {
 }
 
 export default function CostsFormModal({ open, onClose, summary }: CostsFormModalProps) {
+  const { t } = useTranslation('costs')
   const saveCosts = useSaveCostSummary()
   const {
     register,
@@ -60,15 +62,15 @@ export default function CostsFormModal({ open, onClose, summary }: CostsFormModa
       open={open}
       onClose={onClose}
       size="lg"
-      title="Edit monthly costs"
-      description="One row per cost. The total is the sum of the rows."
+      title={t('form.title')}
+      description={t('form.description')}
       footer={
         <>
           <Button variant="outline" onClick={onClose} disabled={saveCosts.isPending}>
-            Cancel
+            {t('common:actions.cancel')}
           </Button>
           <Button type="submit" form={FORM_ID} isLoading={saveCosts.isPending}>
-            Save costs
+            {t('form.submit')}
           </Button>
         </>
       }
@@ -78,23 +80,23 @@ export default function CostsFormModal({ open, onClose, summary }: CostsFormModa
         {fields.map((field, index) => (
           <div key={field.id} className="flex items-start gap-3">
             <Input
-              label={index === 0 ? 'Cost' : undefined}
-              aria-label={`Cost ${index + 1} name`}
+              label={index === 0 ? t('form.cost') : undefined}
+              aria-label={t('form.costName', { number: index + 1 })}
               required
-              placeholder="e.g. Hosting"
+              placeholder={t('form.costPlaceholder')}
               containerClassName="flex-1"
               error={errors.items?.[index]?.label?.message}
               {...register(`items.${index}.label` as const)}
             />
             <Input
-              label={index === 0 ? 'Amount (EUR)' : undefined}
-              aria-label={`Cost ${index + 1} amount`}
+              label={index === 0 ? t('form.amount') : undefined}
+              aria-label={t('form.costAmount', { number: index + 1 })}
               required
               type="number"
               inputMode="decimal"
               min={0}
               step="0.01"
-              placeholder="e.g. 49.90"
+              placeholder={t('form.amountPlaceholder')}
               containerClassName="w-36"
               error={errors.items?.[index]?.amount?.message}
               {...register(`items.${index}.amount` as const, { valueAsNumber: true })}
@@ -102,7 +104,7 @@ export default function CostsFormModal({ open, onClose, summary }: CostsFormModa
             <Button
               variant="ghost"
               size="icon"
-              aria-label={`Remove cost ${index + 1}`}
+              aria-label={t('form.removeCost', { number: index + 1 })}
               onClick={() => remove(index)}
               className={index === 0 ? 'mt-7' : undefined}
             >
@@ -111,7 +113,7 @@ export default function CostsFormModal({ open, onClose, summary }: CostsFormModa
           </div>
         ))}
         <Button variant="outline-primary" size="sm" onClick={() => append({ label: '', amount: Number.NaN })}>
-          <Plus className="size-4" aria-hidden /> Add cost
+          <Plus className="size-4" aria-hidden /> {t('form.addCost')}
         </Button>
       </form>
     </Modal>

@@ -1,0 +1,37 @@
+{
+  "hero": {
+    "welcome": "Welcome back, {{name}}",
+    "welcomeNoName": "Welcome back",
+    "subtitle": "Users, money held in escrow, verifications waiting for you and revenue at a glance."
+  },
+  "stats": {
+    "totalUsers": "Total users",
+    "customers_one": "{{value}} customer",
+    "customers_other": "{{value}} customers",
+    "technicians_one": "{{value}} technician",
+    "technicians_other": "{{value}} technicians",
+    "companies_one": "{{value}} company",
+    "companies_other": "{{value}} companies",
+    "heldInEscrow": "Held in escrow",
+    "escrowBreakdown": "Card {{card}} · Bancontact {{bancontact}}",
+    "pendingVerifications": "Pending verifications",
+    "platformRevenue": "Platform revenue",
+    "jobs_one": "{{value}} job",
+    "jobs_other": "{{value}} jobs",
+    "commission": "commission {{amount}}"
+  },
+  "chart": {
+    "title": "Revenue",
+    "description": "{{amount}} in commission and subscriptions over this period",
+    "descriptionEmpty": "Commission and subscriptions",
+    "periodLabel": "Revenue period",
+    "loading": "Loading revenue chart",
+    "commission": "Commission",
+    "subscriptions": "Subscriptions",
+    "periods": {
+      "weekly": "Weekly",
+      "monthly": "Monthly",
+      "yearly": "Yearly"
+    }
+  }
+}

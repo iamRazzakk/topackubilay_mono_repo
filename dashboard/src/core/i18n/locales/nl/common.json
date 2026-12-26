@@ -1,0 +1,176 @@
+{
+  "optional": "optioneel",
+  "language": {
+    "label": "Taal"
+  },
+  "actions": {
+    "save": "Opslaan",
+    "saveChanges": "Wijzigingen opslaan",
+    "cancel": "Annuleren",
+    "close": "Sluiten",
+    "delete": "Verwijderen",
+    "edit": "Bewerken",
+    "add": "Toevoegen",
+    "create": "Aanmaken",
+    "update": "Bijwerken",
+    "confirm": "Bevestigen",
+    "approve": "Goedkeuren",
+    "reject": "Afwijzen",
+    "retry": "Opnieuw proberen",
+    "back": "Terug",
+    "next": "Volgende",
+    "previous": "Vorige",
+    "view": "Bekijken",
+    "viewAll": "Alles bekijken",
+    "viewDetails": "Details bekijken",
+    "search": "Zoeken",
+    "filter": "Filteren",
+    "clear": "Wissen",
+    "reset": "Herstellen",
+    "send": "Verzenden",
+    "upload": "Uploaden",
+    "download": "Downloaden",
+    "remove": "Verwijderen",
+    "submit": "Indienen",
+    "continue": "Doorgaan",
+    "refresh": "Vernieuwen",
+    "copy": "Kopiëren",
+    "copied": "Gekopieerd",
+    "yes": "Ja",
+    "no": "Nee",
+    "actions": "Acties",
+    "more": "Meer"
+  },
+  "status": {
+    "active": "Actief",
+    "inactive": "Inactief",
+    "pending": "In afwachting",
+    "approved": "Goedgekeurd",
+    "rejected": "Afgewezen",
+    "verified": "Geverifieerd",
+    "unverified": "Niet geverifieerd",
+    "suspended": "Geschorst",
+    "blocked": "Geblokkeerd",
+    "enabled": "Ingeschakeld",
+    "disabled": "Uitgeschakeld",
+    "paid": "Betaald",
+    "unpaid": "Onbetaald",
+    "failed": "Mislukt",
+    "completed": "Voltooid",
+    "cancelled": "Geannuleerd",
+    "processing": "In behandeling",
+    "draft": "Concept",
+    "published": "Gepubliceerd",
+    "open": "Open",
+    "closed": "Gesloten",
+    "expired": "Verlopen",
+    "refunded": "Terugbetaald",
+    "all": "Alle"
+  },
+  "labels": {
+    "name": "Naam",
+    "email": "E-mail",
+    "phone": "Telefoon",
+    "password": "Wachtwoord",
+    "role": "Rol",
+    "status": "Status",
+    "date": "Datum",
+    "createdAt": "Aangemaakt",
+    "updatedAt": "Bijgewerkt",
+    "amount": "Bedrag",
+    "total": "Totaal",
+    "type": "Type",
+    "description": "Beschrijving",
+    "address": "Adres",
+    "company": "Bedrijf",
+    "technician": "Technicus",
+    "customer": "Klant",
+    "details": "Details",
+    "notes": "Notities",
+    "none": "Geen",
+    "unknown": "Onbekend"
+  },
+  "roles": {
+    "admin": "Beheerder",
+    "company_admin": "Bedrijfsbeheerder",
+    "customer": "Klant",
+    "technician": "Technicus",
+    "employee": "Medewerker"
+  },
+  "table": {
+    "noResults": "Geen resultaten",
+    "noResultsHint": "Probeer een andere zoekopdracht of filter.",
+    "searchPlaceholder": "Zoeken…",
+    "rowsPerPage": "Rijen per pagina",
+    "pageOf": "Pagina {{page}} van {{totalPages}}",
+    "showing": "{{from}}–{{to}} van {{total}}"
+  },
+  "states": {
+    "loading": "Laden…",
+    "saving": "Opslaan…",
+    "error": "Er is iets misgegaan",
+    "errorHint": "Probeer het opnieuw.",
+    "empty": "Hier is nog niets"
+  },
+  "validation": {
+    "required": "Dit veld is verplicht",
+    "email": "Voer een geldig e-mailadres in",
+    "minLength": "Gebruik minstens {{count}} tekens",
+    "maxLength": "Gebruik maximaal {{count}} tekens",
+    "number": "Voer een getal in",
+    "positive": "Voer een getal groter dan 0 in",
+    "url": "Voer een geldige URL in",
+    "passwordsMismatch": "De wachtwoorden komen niet overeen"
+  },
+  "components": {
+    "loading": {
+      "label": "Laden",
+      "form": "Formulier laden",
+      "table": "Tabel laden"
+    },
+    "pagination": {
+      "label": "Paginering",
+      "total": "{{total}} in totaal",
+      "previousPage": "Vorige pagina",
+      "nextPage": "Volgende pagina"
+    },
+    "toaster": {
+      "dismiss": "Sluiten"
+    },
+    "brand": {
+      "tagline": "Vaardigheden verbinden. Vertrouwen opbouwen."
+    },
+    "verification": {
+      "rejectApplication": "Aanvraag weigeren",
+      "documents": "Documenten",
+      "noDocuments": "Geen documenten geüpload.",
+      "open": "Openen",
+      "missing": "Ontbreekt",
+      "reasonLabel": "Reden van weigering",
+      "reasonPlaceholder": "bv. Het btw-attest is onleesbaar, upload een duidelijkere scan.",
+      "reasonHint": "De aanvrager ontvangt dit bericht.",
+      "reasonTooShort": "Laat de aanvrager weten waarom (minstens 3 tekens)."
+    },
+    "richText": {
+      "placeholder": "Begin met schrijven…",
+      "label": "Inhoud",
+      "toolbar": "Opmaak",
+      "heading": "Kop",
+      "bold": "Vet",
+      "italic": "Cursief",
+      "underline": "Onderstrepen",
+      "bulletedList": "Lijst met opsommingstekens",
+      "numberedList": "Genummerde lijst",
+      "link": "Link",
+      "linkPrompt": "Linkadres (https://…)",
+      "undo": "Ongedaan maken",
+      "redo": "Opnieuw"
+    },
+    "loadingPage": "Pagina laden"
+  },
+  "errors": {
+    "generic": "Er ging iets mis. Probeer het opnieuw.",
+    "timeout": "De server deed er te lang over om te antwoorden. Probeer het opnieuw.",
+    "unreachable": "De server is niet bereikbaar. Controleer uw verbinding."
+  }
+}

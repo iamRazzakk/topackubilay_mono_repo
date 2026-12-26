@@ -1,0 +1,85 @@
+{
+  "page": {
+    "title": "Companies",
+    "subtitle": "Add contractor companies, verify their documents and switch their access on or off.",
+    "addCompany": "Add company",
+    "allCompanies": "All companies",
+    "waitingForVerification": "Waiting for verification",
+    "searchPlaceholder": "Search name, email or phone",
+    "filterLabel": "Company filter"
+  },
+  "filters": {
+    "all": "All companies",
+    "toVerify": "To verify"
+  },
+  "table": {
+    "rating": "Rating",
+    "added": "Added",
+    "verification": "Verification",
+    "review": "Review",
+    "actionsFor": "Actions for {{name}}"
+  },
+  "empty": {
+    "toVerify": "No companies waiting for verification",
+    "noMatch": "No companies match your search",
+    "none": "No companies yet"
+  },
+  "menu": {
+    "reviewVerification": "Review verification",
+    "viewVerification": "View verification",
+    "activate": "Activate",
+    "deactivate": "Deactivate"
+  },
+  "confirm": {
+    "fallbackName": "company",
+    "deleteTitle": "Delete {{name}}?",
+    "activateTitle": "Activate {{name}}?",
+    "deactivateTitle": "Deactivate {{name}}?",
+    "deleteDescription": "The company disappears from every list and all its users are blocked and signed out.",
+    "activateDescription": "The company and its employees can sign in and receive work again.",
+    "deactivateDescription": "The company’s users are signed out and the company stops receiving work until you activate it."
+  },
+  "form": {
+    "addTitle": "Add company",
+    "editTitle": "Edit company",
+    "addDescription": "We create the company admin login and email a temporary password to this address.",
+    "editDescription": "Changing the email does not change the company admin’s login.",
+    "nameLabel": "Company name",
+    "namePlaceholder": "e.g. Brussels Plumbing SRL",
+    "emailPlaceholder": "e.g. contact@brusselsplumbing.be",
+    "emailHint": "The company admin signs in with this email.",
+    "phonePlaceholder": "e.g. +32 470 12 34 56",
+    "noteLabel": "Note",
+    "notePlaceholder": "e.g. Partner since 2024",
+    "noteHint": "Only visible to admins. Up to 120 characters."
+  },
+  "verification": {
+    "fallbackTitle": "Company",
+    "verification": "Verification",
+    "vatNumber": "VAT number",
+    "submitted": "Submitted",
+    "reviewed": "Reviewed",
+    "rejectionReason": "Rejection reason",
+    "registrationDocument": "Registration document",
+    "identityDocument": "Identity document"
+  },
+  "status": {
+    "notSubmitted": "Not submitted",
+    "toReview": "To review"
+  },
+  "toast": {
+    "created": "{{name}} created. Login details were emailed to {{email}}.",
+    "updated": "{{name}} updated",
+    "activated": "{{name}} activated",
+    "deactivated": "{{name}} deactivated",
+    "deleted": "Company deleted",
+    "verified": "{{name}} is verified",
+    "verificationRejected": "{{name}}’s verification was rejected"
+  },
+  "validation": {
+    "nameRequired": "Enter the company name",
+    "emailRequired": "Enter the email address",
+    "max120": "Use at most 120 characters",
+    "max40": "Use at most 40 characters"
+  }
+}

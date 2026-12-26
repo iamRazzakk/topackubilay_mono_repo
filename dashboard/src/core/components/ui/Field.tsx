@@ -1,4 +1,7 @@
 import type { ReactNode } from 'react'
+import { useTranslation } from 'react-i18next'
+
+import { translateMessage } from '@/core/i18n'
 
 import { cn } from '@/core/utils/cn'
 
@@ -17,6 +20,7 @@ export interface FieldProps {
 
 /** Label (+ required * / optional), the control, hint and error. Shared by Input / Select / Textarea. */
 export default function Field({ id, label, required, optional, hint, error, className, children }: FieldProps) {
+  const { t } = useTranslation()
   const { hintId, errorId } = fieldIds(id)
   return (
     <div className={cn('space-y-1.5', className)}>
@@ -28,7 +32,7 @@ export default function Field({ id, label, required, optional, hint, error, clas
               *
             </span>
           )}
-          {optional && <span className="ml-1 font-normal text-slate-400">(optional)</span>}
+          {optional && <span className="ml-1 font-normal text-slate-400">({t('common:optional')})</span>}
         </label>
       )}
       {children}
@@ -39,7 +43,7 @@ export default function Field({ id, label, required, optional, hint, error, clas
       )}
       {error && (
         <p id={errorId} role="alert" className="text-xs font-medium text-danger">
-          {error}
+          {translateMessage(error)}
         </p>
       )}
     </div>

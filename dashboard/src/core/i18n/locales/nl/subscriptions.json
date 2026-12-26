@@ -1,0 +1,94 @@
+{
+  "page": {
+    "title": "Abonnementen",
+    "subtitle": "Beheer de pakketten die klanten, technici en bedrijven kunnen kopen.",
+    "addPackage": "Pakket toevoegen"
+  },
+  "sales": {
+    "title": "Verkoop van abonnementen",
+    "description": "Als dit uit staat, kan niemand een pakket kopen en gelden de limieten van het gratis plan voor niemand.",
+    "loading": "Instellingen laden",
+    "on": "Aan",
+    "off": "Uit"
+  },
+  "packages": {
+    "title": "Pakketten",
+    "loading": "Pakketten laden",
+    "emptyTitle": "Nog geen pakketten",
+    "emptyDescription": "Voeg een pakket toe zodat gebruikers zich kunnen abonneren."
+  },
+  "deactivate": {
+    "title": "Pakket deactiveren?",
+    "description": "<strong>{{name}}</strong> wordt verborgen in de app. Huidige abonnees behouden het tot het einde van hun periode.",
+    "confirm": "Deactiveren"
+  },
+  "audience": {
+    "customer": "Klanten",
+    "technician": "Technici",
+    "company": "Bedrijven"
+  },
+  "interval": {
+    "monthly": "Maandelijks",
+    "yearly": "Jaarlijks"
+  },
+  "duration": {
+    "every_one": "Elke maand",
+    "every_other": "Elke {{count}} maanden"
+  },
+  "period": {
+    "year": "/ jaar",
+    "month_one": "/ maand",
+    "month_other": "/ {{count}} maanden"
+  },
+  "card": {
+    "actionsFor": "Acties voor {{name}}",
+    "deactivate": "Deactiveren",
+    "activate": "Activeren",
+    "free": "Gratis",
+    "noFeatures": "Geen functies vermeld.",
+    "activeSubscribers_one": "{{count}} actieve abonnee",
+    "activeSubscribers_other": "{{count}} actieve abonnees",
+    "subscriber": "Abonnee"
+  },
+  "form": {
+    "editTitle": "Pakket bewerken",
+    "addTitle": "Pakket toevoegen",
+    "editDescription": "Als u de prijs of de factuurperiode wijzigt, wordt er een nieuwe Stripe-prijs aangemaakt voor nieuwe abonnees.",
+    "addDescription": "Betaalde pakketten worden ook in Stripe aangemaakt.",
+    "submitAdd": "Pakket toevoegen",
+    "name": "Naam van het pakket",
+    "namePlaceholder": "bv. Premium",
+    "price": "Prijs (EUR)",
+    "pricePlaceholder": "bv. 9,99",
+    "priceHint": "Gebruik 0 voor een gratis pakket.",
+    "audience": "Voor",
+    "interval": "Facturatie",
+    "duration": "Aangerekend",
+    "durationHint": "Hoe vaak een maandelijks pakket wordt gefactureerd.",
+    "features": "Functies",
+    "feature": "Functie {{number}}",
+    "featurePlaceholder": "bv. Onbeperkt berichten",
+    "removeFeature": "Functie {{number}} verwijderen",
+    "addFeature": "Functie toevoegen",
+    "active": "Actief",
+    "activeHint": "Inactieve pakketten worden verborgen in de app."
+  },
+  "toast": {
+    "created": "Pakket aangemaakt",
+    "updated": "Pakket bijgewerkt",
+    "deactivated": "Pakket gedeactiveerd",
+    "salesOn": "Verkoop van abonnementen ingeschakeld",
+    "salesOff": "Verkoop van abonnementen uitgeschakeld"
+  },
+  "validation": {
+    "nameRequired": "Voer een naam voor het pakket in",
+    "nameMax": "Gebruik maximaal 80 tekens",
+    "priceRequired": "Voer een prijs in",
+    "priceNegative": "De prijs kan niet negatief zijn",
+    "priceTooHigh": "De prijs is te hoog",
+    "audienceRequired": "Kies wie het kan kopen",
+    "featureRequired": "Voer de functie in of verwijder de rij",
+    "featureMax": "Gebruik maximaal 200 tekens",
+    "featuresMax": "Voeg maximaal 30 functies toe"
+  }
+}

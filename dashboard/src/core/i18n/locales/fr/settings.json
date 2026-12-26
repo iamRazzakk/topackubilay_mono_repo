@@ -1,0 +1,82 @@
+{
+  "contentTabs": {
+    "privacy": "Politique de confidentialité",
+    "terms": "Conditions générales",
+    "about": "À propos"
+  },
+  "policies": {
+    "title": "Confidentialité et politiques",
+    "subtitle": "Les pages légales affichées dans l’app Belwork et aux administrateurs d’entreprise.",
+    "pageLabel": "Page"
+  },
+  "policyView": {
+    "title": "Politiques",
+    "subtitle": "La politique de confidentialité, les conditions générales et les informations sur l’entreprise de Belwork.",
+    "emptyTitle": "Pas encore publiée",
+    "emptyDescription": "Belwork n’a pas encore publié cette page.",
+    "lastUpdated": "Dernière mise à jour le {{date}}"
+  },
+  "editor": {
+    "placeholder": {
+      "privacy": "Rédigez la politique de confidentialité ici…",
+      "terms": "Rédigez les conditions générales ici…",
+      "about": "Rédigez la page À propos ici…"
+    },
+    "lastSaved": "Dernier enregistrement le {{date}}",
+    "notPublished": "Pas encore publiée",
+    "discard": "Annuler les modifications"
+  },
+  "categories": {
+    "title": "Paramètres",
+    "subtitle": "Les catégories de services que les clients choisissent lorsqu’ils publient une demande.",
+    "add": "Ajouter une catégorie",
+    "sectionTitle": "Catégories de services",
+    "table": {
+      "category": "Catégorie",
+      "startingRate": "Tarif de départ",
+      "fromRate": "à partir de {{amount}}",
+      "order": "Ordre",
+      "visibleInApp": "Visible dans l’app",
+      "showInApp": "Afficher {{name}} dans l’app",
+      "hidden": "Masquée",
+      "actionsFor": "Actions pour {{name}}"
+    },
+    "emptyTitle": "Aucune catégorie de services pour l’instant",
+    "emptyDescription": "Ajoutez les services que les clients peuvent demander, p. ex. Plomberie ou Pompes à chaleur.",
+    "delete": {
+      "title": "Supprimer la catégorie ?",
+      "description": "« {{name}} » sera supprimée. Pour la conserver pour les demandes existantes, masquez-la plutôt."
+    }
+  },
+  "form": {
+    "titleAdd": "Ajouter une catégorie de services",
+    "titleEdit": "Modifier la catégorie de services",
+    "submitAdd": "Ajouter la catégorie",
+    "namePlaceholder": "p. ex. Pompes à chaleur",
+    "startingRate": "Tarif de départ (€)",
+    "startingRatePlaceholder": "p. ex. 65",
+    "startingRateHint": "Affiché aux clients sous la forme « à partir de … € ».",
+    "sortOrder": "Ordre d’affichage",
+    "sortOrderPlaceholder": "p. ex. 10",
+    "sortOrderHint": "Les plus petits nombres apparaissent en premier.",
+    "activeHint": "Les catégories inactives sont masquées dans l’app."
+  },
+  "validation": {
+    "nameRequired": "Saisissez un nom de catégorie",
+    "nameMax": "Utilisez 80 caractères maximum",
+    "rateNegative": "Le tarif ne peut pas être négatif",
+    "rateMax": "Saisissez 100 000 ou moins",
+    "wholeNumber": "Saisissez un nombre entier",
+    "sortOrderRange": "Saisissez un nombre entre 0 et 10 000"
+  },
+  "toast": {
+    "contentSaved": {
+      "privacy": "Politique de confidentialité enregistrée",
+      "terms": "Conditions générales enregistrées",
+      "about": "Page À propos enregistrée"
+    },
+    "categoryAdded": "« {{name}} » ajoutée",
+    "categoryUpdated": "Catégorie mise à jour",
+    "categoryDeleted": "Catégorie supprimée"
+  }
+}

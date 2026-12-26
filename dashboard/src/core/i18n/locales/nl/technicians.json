@@ -1,0 +1,59 @@
+{
+  "page": {
+    "title": "Technici",
+    "subtitle": "Beheer zelfstandige technici en beoordeel nieuwe aanvragen.",
+    "allTechnicians": "Alle technici",
+    "applications": "Aanvragen",
+    "searchPlaceholder": "Zoeken op naam, e-mail of telefoon",
+    "tabsLabel": "Lijsten van technici",
+    "emptyApplications": "Geen aanvragen in afwachting",
+    "emptySearch": "Geen technici gevonden voor uw zoekopdracht",
+    "empty": "Nog geen technici",
+    "actionsFor": "Acties voor {{name}}"
+  },
+  "tabs": {
+    "technicians": "Technici",
+    "applications": "Aanvragen"
+  },
+  "table": {
+    "rating": "Beoordeling",
+    "jobsDone": "Uitgevoerde opdrachten",
+    "joined": "Lid sinds",
+    "applicant": "Aanvrager",
+    "vatNumber": "Btw-nummer",
+    "document": "Document",
+    "submitted": "Ingediend op",
+    "review": "Beoordelen",
+    "uploaded": "Geüpload",
+    "missing": "Ontbreekt"
+  },
+  "actions": {
+    "block": "Blokkeren",
+    "unblock": "Deblokkeren",
+    "review": "Beoordelen"
+  },
+  "dialogs": {
+    "fallbackName": "deze technicus",
+    "blockTitle": "{{name}} blokkeren?",
+    "unblockTitle": "{{name}} deblokkeren?",
+    "deleteTitle": "{{name}} verwijderen?",
+    "blockDescription": "Deze persoon wordt overal afgemeld en krijgt geen opdrachten meer tot u de blokkering opheft.",
+    "unblockDescription": "Deze persoon kan weer aanmelden en opdrachten ontvangen.",
+    "deleteDescription": "De technicus wordt uit alle lijsten verwijderd en afgemeld. Dit kan niet ongedaan worden gemaakt vanuit het dashboard."
+  },
+  "modal": {
+    "vatNumber": "Btw-nummer",
+    "submitted": "Ingediend op",
+    "categories": "Categorieën",
+    "services": "Diensten",
+    "rejectionReason": "Reden van afwijzing",
+    "cbeDocument": "KBO-document"
+  },
+  "toast": {
+    "approved": "De aanvraag van {{name}} is goedgekeurd",
+    "rejected": "De aanvraag van {{name}} is afgewezen",
+    "blocked": "Technicus geblokkeerd",
+    "unblocked": "Technicus gedeblokkeerd",
+    "deleted": "Technicus verwijderd"
+  }
+}

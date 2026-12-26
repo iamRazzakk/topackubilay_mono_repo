@@ -1,5 +1,6 @@
 import { Plus } from 'lucide-react'
 import { useState } from 'react'
+import { Trans, useTranslation } from 'react-i18next'
 
 import { getErrorMessage } from '@/core/api/apiError'
 import Alert from '@/core/components/Alert'
@@ -15,18 +16,24 @@ import { cn } from '@/core/utils/cn'
 import GrantCard from '../components/GrantCard'
 import GrantCardSkeleton from '../components/GrantCardSkeleton'
 import GrantFormModal from '../components/GrantFormModal'
-import { GRANT_FILTER_OPTIONS, type GrantFilter } from '../constants'
+import { GRANT_FILTERS, type GrantFilter } from '../constants'
 import { useDeleteGrant } from '../hooks/useGrantMutations'
 import { useGrants } from '../hooks/useGrants'
 import type { Grant } from '../types'
 
 export default function GrantsPage() {
+  const { t } = useTranslation('grants')
   const [filter, setFilter] = useState<GrantFilter>('every')
   const grants = useGrants(filter === 'every' ? {} : { category: filter })
   const deleteGrant = useDeleteGrant()
 
   const [formState, setFormState] = useState<{ open: boolean; grant: Grant | null }>({ open: false, grant: null })
   const [grantToDelete, setGrantToDelete] = useState<Grant | null>(null)
+
+  const filterOptions = GRANT_FILTERS.map((value) => ({
+    value,
+    label: value === 'every' ? t('common:status.all') : value === 'all' ? t('region.nationwide') : t(`region.${value}`),
+  }))
 
   const openCreate = () => setFormState({ open: true, grant: null })
   const closeDelete = () => {
@@ -37,34 +44,34 @@ export default function GrantsPage() {
   return (
     <>
       <HeroBanner
-        title="Grants"
-        subtitle="Subsidies customers can apply for, by region."
+        title={t('page.title')}
+        subtitle={t('page.subtitle')}
         actions={
           <Button variant="secondary" onClick={openCreate}>
-            <Plus className="size-4" aria-hidden /> Add grant
+            <Plus className="size-4" aria-hidden /> {t('page.addGrant')}
           </Button>
         }
       />
 
       <SectionCard
-        title="All grants"
-        actions={<ToggleGroup label="Filter by region" value={filter} options={GRANT_FILTER_OPTIONS} onChange={setFilter} />}
+        title={t('page.listTitle')}
+        actions={<ToggleGroup label={t('page.filterLabel')} value={filter} options={filterOptions} onChange={setFilter} />}
       >
         {grants.isError ? (
           <Alert tone="danger">{getErrorMessage(grants.error)}</Alert>
         ) : grants.isLoading ? (
-          <LoadingRegion label="Loading grants" className="grid gap-5 md:grid-cols-2 xl:grid-cols-3 desk:grid-cols-4">
+          <LoadingRegion label={t('page.loading')} className="grid gap-5 md:grid-cols-2 xl:grid-cols-3 desk:grid-cols-4">
             {Array.from({ length: 6 }, (_, index) => (
               <GrantCardSkeleton key={index} />
             ))}
           </LoadingRegion>
         ) : !grants.data?.length ? (
           <EmptyState
-            title="No grants yet"
-            description={filter === 'every' ? 'Add a grant so customers can find subsidies.' : 'No grants for this region.'}
+            title={t('page.emptyTitle')}
+            description={filter === 'every' ? t('page.emptyDescription') : t('page.emptyRegion')}
             action={
               <Button onClick={openCreate}>
-                <Plus className="size-4" aria-hidden /> Add grant
+                <Plus className="size-4" aria-hidden /> {t('page.addGrant')}
               </Button>
             }
           />
@@ -88,10 +95,15 @@ export default function GrantsPage() {
         open={Boolean(grantToDelete)}
         onClose={closeDelete}
         onConfirm={() => grantToDelete && deleteGrant.mutate(grantToDelete.id, { onSuccess: closeDelete })}
-        title="Delete grant?"
+        title={t('delete.title')}
         description={
           <>
-            <strong>{grantToDelete?.title}</strong> will be removed from the app. This cannot be undone.
+            <Trans
+              t={t}
+              i18nKey="delete.description"
+              values={{ title: grantToDelete?.title ?? '' }}
+              components={{ strong: <strong /> }}
+            />
             {deleteGrant.isError && (
               <Alert tone="danger" className="mt-3">
                 {getErrorMessage(deleteGrant.error)}
@@ -99,7 +111,7 @@ export default function GrantsPage() {
             )}
           </>
         }
-        confirmLabel="Delete"
+        confirmLabel={t('common:actions.delete')}
         tone="danger"
         isLoading={deleteGrant.isPending}
       />

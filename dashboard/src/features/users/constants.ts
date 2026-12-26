@@ -2,17 +2,19 @@ import type { UserRole } from '@/types/user'
 
 export type ListedUserRole = Exclude<UserRole, 'admin'>
 
-export const USER_ROLE_OPTIONS: Array<{ value: ListedUserRole; label: string }> = [
-  { value: 'customer', label: 'Customers' },
-  { value: 'technician', label: 'Technicians' },
-  { value: 'employee', label: 'Employees' },
-  { value: 'company_admin', label: 'Company admins' },
+/** Role filter tabs; `labelKey` is translated at render (users namespace). */
+export const USER_ROLE_OPTIONS: Array<{ value: ListedUserRole; labelKey: string }> = [
+  { value: 'customer', labelKey: 'roleFilters.customer' },
+  { value: 'technician', labelKey: 'roleFilters.technician' },
+  { value: 'employee', labelKey: 'roleFilters.employee' },
+  { value: 'company_admin', labelKey: 'roleFilters.company_admin' },
 ]
 
-export const USER_ROLE_LABELS: Record<UserRole, string> = {
-  customer: 'Customer',
-  technician: 'Technician',
-  employee: 'Employee',
-  admin: 'Admin',
-  company_admin: 'Company admin',
+/** Translation key (common namespace) of each role's label. */
+export const USER_ROLE_LABEL_KEYS: Record<UserRole, string> = {
+  customer: 'common:roles.customer',
+  technician: 'common:roles.technician',
+  employee: 'common:roles.employee',
+  admin: 'common:roles.admin',
+  company_admin: 'common:roles.company_admin',
 }

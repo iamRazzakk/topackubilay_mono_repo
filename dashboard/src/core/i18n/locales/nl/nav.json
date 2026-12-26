@@ -1,0 +1,60 @@
+{
+  "items": {
+    "overview": "Overzicht",
+    "technicians": "Technici",
+    "companies": "Bedrijven",
+    "reviews": "Beoordelingen",
+    "subscriptions": "Abonnementen",
+    "grants": "Premies",
+    "costs": "Kostenbewaking",
+    "payouts": "Uitbetalingen",
+    "settings": "Instellingen",
+    "policies": "Privacy en voorwaarden",
+    "companyPolicies": "Voorwaarden",
+    "employees": "Medewerkers",
+    "messages": "Berichten",
+    "verification": "Verificatie",
+    "users": "Gebruikers",
+    "payments": "Betalingen"
+  },
+  "titles": {
+    "signIn": "Aanmelden",
+    "forgotPassword": "Wachtwoord vergeten",
+    "overview": "Overzicht",
+    "technicians": "Technici",
+    "companies": "Bedrijven",
+    "reviews": "Beoordelingen",
+    "subscriptions": "Abonnementen",
+    "grants": "Premies",
+    "settings": "Instellingen",
+    "costs": "Kostenbewaking",
+    "payouts": "Uitbetalingen",
+    "policies": "Privacy en voorwaarden",
+    "users": "Gebruikers",
+    "user": "Gebruiker",
+    "profile": "Profiel",
+    "employees": "Medewerkers",
+    "messages": "Berichten",
+    "verification": "Verificatie",
+    "companyPolicies": "Voorwaarden",
+    "payments": "Betalingen"
+  },
+  "sidebar": {
+    "mainNavigation": "Hoofdnavigatie",
+    "openMenu": "Menu openen",
+    "closeMenu": "Menu sluiten",
+    "account": "Account",
+    "lightMode": "Lichte modus",
+    "darkMode": "Donkere modus",
+    "logOut": "Afmelden",
+    "logOutTitle": "Afmelden?",
+    "logOutDescription": "U moet zich opnieuw aanmelden om het dashboard te gebruiken."
+  },
+  "auth": {
+    "headline": "Beheer Belwork vanaf één plek.",
+    "intro": "Vaardigheden verbinden. Vertrouwen opbouwen. Meld u aan om technici, bedrijven, abonnementen en uitbetalingen te beheren.",
+    "highlightVerify": "Technici en bedrijven verifiëren",
+    "highlightMoney": "Escrow, uitbetalingen en omzet opvolgen",
+    "highlightModerate": "Beoordelingen en bezwaren modereren"
+  }
+}

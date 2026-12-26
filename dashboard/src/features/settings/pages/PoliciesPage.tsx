@@ -1,3 +1,4 @@
+import { useTranslation } from 'react-i18next'
 import { useSearchParams } from 'react-router'
 
 import HeroBanner from '@/core/components/HeroBanner'
@@ -12,19 +13,20 @@ function isContentType(value: string | null): value is ContentType {
 }
 
 export default function PoliciesPage() {
+  const { t } = useTranslation('settings')
   const [searchParams, setSearchParams] = useSearchParams()
   const tabParam = searchParams.get('tab')
   const type: ContentType = isContentType(tabParam) ? tabParam : 'privacy'
 
   return (
     <div>
-      <HeroBanner title="Privacy & policies" subtitle="The legal pages shown in the Belwork app and to company admins." />
+      <HeroBanner title={t('policies.title')} subtitle={t('policies.subtitle')} />
       <SectionCard>
         <ToggleGroup
-          label="Page"
+          label={t('policies.pageLabel')}
           className="mb-4"
           value={type}
-          options={CONTENT_TABS}
+          options={CONTENT_TABS.map((tab) => ({ value: tab.value, label: t(tab.labelKey) }))}
           onChange={(value) => setSearchParams(value === 'privacy' ? {} : { tab: value }, { replace: true })}
         />
         <ContentEditor key={type} type={type} />

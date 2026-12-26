@@ -1,0 +1,60 @@
+{
+  "items": {
+    "overview": "Overview",
+    "technicians": "Technicians",
+    "companies": "Companies",
+    "reviews": "Reviews",
+    "subscriptions": "Subscriptions",
+    "grants": "Grants",
+    "costs": "Cost monitoring",
+    "payouts": "Payouts",
+    "settings": "Settings",
+    "policies": "Privacy & policies",
+    "companyPolicies": "Policies",
+    "employees": "Employees",
+    "messages": "Messages",
+    "verification": "Verification",
+    "users": "Users",
+    "payments": "Payments"
+  },
+  "titles": {
+    "signIn": "Sign in",
+    "forgotPassword": "Forgot password",
+    "overview": "Overview",
+    "technicians": "Technicians",
+    "companies": "Companies",
+    "reviews": "Reviews",
+    "subscriptions": "Subscriptions",
+    "grants": "Grants",
+    "settings": "Settings",
+    "costs": "Cost monitoring",
+    "payouts": "Payouts",
+    "policies": "Privacy & policies",
+    "users": "Users",
+    "user": "User",
+    "profile": "Profile",
+    "employees": "Employees",
+    "messages": "Messages",
+    "verification": "Verification",
+    "companyPolicies": "Policies",
+    "payments": "Payments"
+  },
+  "sidebar": {
+    "mainNavigation": "Main navigation",
+    "openMenu": "Open menu",
+    "closeMenu": "Close menu",
+    "account": "Account",
+    "lightMode": "Light mode",
+    "darkMode": "Dark mode",
+    "logOut": "Log out",
+    "logOutTitle": "Log out?",
+    "logOutDescription": "You will need to sign in again to use the dashboard."
+  },
+  "auth": {
+    "headline": "Run Belwork from one place.",
+    "intro": "Connecting skills. Building trust. Sign in to manage technicians, companies, subscriptions and payouts.",
+    "highlightVerify": "Verify technicians and companies",
+    "highlightMoney": "Track escrow, payouts and revenue",
+    "highlightModerate": "Moderate reviews and appeals"
+  }
+}

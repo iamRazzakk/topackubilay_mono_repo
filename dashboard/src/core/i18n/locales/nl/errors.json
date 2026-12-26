@@ -1,0 +1,16 @@
+{
+  "notFound": {
+    "title": "Pagina niet gevonden",
+    "description": "De pagina die u zoekt bestaat niet of is verplaatst.",
+    "backToDashboard": "Terug naar het dashboard"
+  },
+  "route": {
+    "updateTitle": "Update beschikbaar",
+    "updateMessage": "Er is een nieuwe versie van het dashboard beschikbaar.",
+    "errorTitle": "Onverwachte fout",
+    "errorMessage": "Er ging iets mis bij het tonen van deze pagina.",
+    "technicalDetails": "Technische details",
+    "reload": "Opnieuw laden",
+    "goHome": "Naar de startpagina"
+  }
+}

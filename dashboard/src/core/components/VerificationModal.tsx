@@ -1,5 +1,6 @@
 import { ExternalLink, FileText } from 'lucide-react'
 import { useEffect, useState, type ReactNode } from 'react'
+import { useTranslation } from 'react-i18next'
 
 import Alert from './Alert'
 import Button from './ui/Button'
@@ -55,6 +56,7 @@ export default function VerificationModal({
   readOnly,
   error,
 }: VerificationModalProps) {
+  const { t } = useTranslation()
   const [isRejectMode, setRejectMode] = useState(false)
   const [reason, setReason] = useState('')
   const [reasonError, setReasonError] = useState<string>()
@@ -70,7 +72,7 @@ export default function VerificationModal({
   const submitReject = () => {
     const trimmed = reason.trim()
     if (rejectReason === 'required' && trimmed.length < 3) {
-      setReasonError('Please tell the applicant why (at least 3 characters).')
+      setReasonError(t('common:components.verification.reasonTooShort'))
       return
     }
     onReject(trimmed || undefined)
@@ -88,24 +90,24 @@ export default function VerificationModal({
       footer={
         readOnly ? (
           <Button variant="outline" onClick={onClose}>
-            Close
+            {t('common:actions.close')}
           </Button>
         ) : isRejectMode ? (
           <>
             <Button variant="outline" onClick={() => setRejectMode(false)} disabled={busy}>
-              Back
+              {t('common:actions.back')}
             </Button>
             <Button variant="danger" onClick={submitReject} isLoading={isRejecting}>
-              Reject application
+              {t('common:components.verification.rejectApplication')}
             </Button>
           </>
         ) : (
           <>
             <Button variant="outline-primary" onClick={() => setRejectMode(true)} disabled={busy}>
-              Reject
+              {t('common:actions.reject')}
             </Button>
             <Button onClick={onApprove} isLoading={isApproving}>
-              Approve
+              {t('common:actions.approve')}
             </Button>
           </>
         )
@@ -124,9 +126,9 @@ export default function VerificationModal({
         </dl>
 
         <div>
-          <h3 className="mb-3 text-sm font-semibold text-slate-900 dark:text-white">Documents</h3>
+          <h3 className="mb-3 text-sm font-semibold text-slate-900 dark:text-white">{t('common:components.verification.documents')}</h3>
           {documents.length === 0 ? (
-            <p className="text-sm text-slate-500">No documents uploaded.</p>
+            <p className="text-sm text-slate-500">{t('common:components.verification.noDocuments')}</p>
           ) : (
             <div className="grid gap-4 sm:grid-cols-2">
               {documents.map((document) => (
@@ -142,10 +144,10 @@ export default function VerificationModal({
                     <span className="truncate font-medium">{document.label}</span>
                     {document.url ? (
                       <a href={document.url} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1 text-primary hover:underline">
-                        Open <ExternalLink className="size-3.5" aria-hidden />
+                        {t('common:components.verification.open')} <ExternalLink className="size-3.5" aria-hidden />
                       </a>
                     ) : (
-                      <span className="text-slate-400">Missing</span>
+                      <span className="text-slate-400">{t('common:components.verification.missing')}</span>
                     )}
                   </figcaption>
                 </figure>
@@ -156,11 +158,11 @@ export default function VerificationModal({
 
         {isRejectMode && (
           <Textarea
-            label="Reason for rejection"
+            label={t('common:components.verification.reasonLabel')}
             required={rejectReason === 'required'}
             optional={rejectReason === 'optional'}
-            placeholder="e.g. The VAT certificate is unreadable, please upload a clearer scan."
-            hint="The applicant receives this message."
+            placeholder={t('common:components.verification.reasonPlaceholder')}
+            hint={t('common:components.verification.reasonHint')}
             value={reason}
             onChange={(event) => {
               setReason(event.target.value)

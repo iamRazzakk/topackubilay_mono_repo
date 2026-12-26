@@ -1,4 +1,5 @@
 import { BadgeCheck, Briefcase, Users, Wallet } from 'lucide-react'
+import { useTranslation } from 'react-i18next'
 
 import Alert from '@/core/components/Alert'
 import StatCard from '@/core/components/StatCard'
@@ -8,6 +9,8 @@ import { formatCurrency, formatNumber } from '@/core/utils/format'
 import { useDashboardStats } from '../hooks/useDashboardStats'
 
 export default function StatsGrid() {
+  const { t } = useTranslation('overview')
+  const countLabel = (key: string, count: number) => t(key, { count, value: formatNumber(count) })
   const { data: stats, isLoading, error } = useDashboardStats()
 
   if (error) return <Alert tone="danger">{getErrorMessage(error)}</Alert>
@@ -15,32 +18,51 @@ export default function StatsGrid() {
   return (
     <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
       <StatCard
-        label="Total users"
+        label={t('stats.totalUsers')}
         icon={<Users className="size-5" aria-hidden />}
         isLoading={isLoading}
         value={formatNumber(stats?.users.total)}
-        hint={stats && `${formatNumber(stats.users.customers)} customers · ${formatNumber(stats.users.technicians)} technicians · ${formatNumber(stats.users.companies)} companies`}
+        hint={
+          stats &&
+          [
+            countLabel('stats.customers', stats.users.customers),
+            countLabel('stats.technicians', stats.users.technicians),
+            countLabel('stats.companies', stats.users.companies),
+          ].join(' · ')
+        }
       />
       <StatCard
-        label="Held in escrow"
+        label={t('stats.heldInEscrow')}
         icon={<Wallet className="size-5" aria-hidden />}
         isLoading={isLoading}
         value={formatCurrency(stats?.escrow.total, stats?.escrow.currency)}
-        hint={stats && `Card ${formatCurrency(stats.escrow.stripe)} · Bancontact ${formatCurrency(stats.escrow.bancontact)}`}
+        hint={
+          stats &&
+          t('stats.escrowBreakdown', { card: formatCurrency(stats.escrow.stripe), bancontact: formatCurrency(stats.escrow.bancontact) })
+        }
       />
       <StatCard
-        label="Pending verifications"
+        label={t('stats.pendingVerifications')}
         icon={<BadgeCheck className="size-5" aria-hidden />}
         isLoading={isLoading}
         value={formatNumber(stats?.pendingVerifications.total)}
-        hint={stats && `${formatNumber(stats.pendingVerifications.technicians)} technicians · ${formatNumber(stats.pendingVerifications.companies)} companies`}
+        hint={
+          stats &&
+          [
+            countLabel('stats.technicians', stats.pendingVerifications.technicians),
+            countLabel('stats.companies', stats.pendingVerifications.companies),
+          ].join(' · ')
+        }
       />
       <StatCard
-        label="Platform revenue"
+        label={t('stats.platformRevenue')}
         icon={<Briefcase className="size-5" aria-hidden />}
         isLoading={isLoading}
         value={formatCurrency(stats?.revenue.total, stats?.revenue.currency)}
-        hint={stats && `${formatNumber(stats.jobs.total)} jobs · commission ${formatCurrency(stats.revenue.commission)}`}
+        hint={
+          stats &&
+          [countLabel('stats.jobs', stats.jobs.total), t('stats.commission', { amount: formatCurrency(stats.revenue.commission) })].join(' · ')
+        }
       />
     </div>
   )

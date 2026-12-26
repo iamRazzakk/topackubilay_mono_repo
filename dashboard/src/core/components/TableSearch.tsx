@@ -1,5 +1,6 @@
 import { Search } from 'lucide-react'
 import { useEffect, useState } from 'react'
+import { useTranslation } from 'react-i18next'
 
 import { useDebounce } from '@/core/hooks/useDebounce'
 import { cn } from '@/core/utils/cn'
@@ -14,7 +15,9 @@ export interface TableSearchProps {
 }
 
 /** Debounced (300 ms) search box, bound to usePagination's search. */
-export default function TableSearch({ value, onChange, placeholder = 'Search', className }: TableSearchProps) {
+export default function TableSearch({ value, onChange, placeholder: placeholderProp, className }: TableSearchProps) {
+  const { t } = useTranslation()
+  const placeholder = placeholderProp ?? t('common:actions.search')
   const [text, setText] = useState(value)
   const debounced = useDebounce(text, 300)
 

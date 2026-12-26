@@ -4,6 +4,7 @@ import type { ReactNode } from 'react'
 import { cn } from '@/core/utils/cn'
 
 import { Skeleton } from './ui/Skeleton'
+import { formatDecimal } from '@/core/utils/format'
 
 export interface StatCardProps {
   label: string
@@ -41,7 +42,7 @@ export default function StatCard({ label, value, icon, hint, trend, isLoading, c
               <span className={cn('inline-flex items-center gap-1 font-semibold', trend >= 0 ? 'text-emerald-600' : 'text-danger')}>
                 {trend >= 0 ? <TrendingUp className="size-3.5" aria-hidden /> : <TrendingDown className="size-3.5" aria-hidden />}
                 {trend >= 0 ? '+' : ''}
-                {trend.toFixed(1)}%
+                {formatDecimal(trend)}%
               </span>
             )}
             {hint && <span className="text-slate-500 dark:text-slate-400">{hint}</span>}

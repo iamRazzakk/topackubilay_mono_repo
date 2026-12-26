@@ -1,0 +1,63 @@
+{
+  "page": {
+    "title": "Identité de l’entreprise",
+    "subtitle": "Faites vérifier votre entreprise pour recevoir des demandes de mission et des versements. Nous contrôlons votre numéro de TVA et deux documents.",
+    "statusTitle": "Statut de la vérification",
+    "documentsTitle": "Documents",
+    "documentsDescription": "Les deux documents sont conservés de manière confidentielle et ne sont consultés que par l’équipe Belwork.",
+    "submittedTitle": "Informations soumises"
+  },
+  "status": {
+    "notSubmitted": "Non soumis",
+    "underReview": "En cours d’examen"
+  },
+  "message": {
+    "approvedTitle": "Votre entreprise est vérifiée",
+    "approvedBody": "Vérifiée le {{date}}.",
+    "pendingTitle": "Nous examinons vos documents",
+    "pendingBody": "Soumis le {{date}}. Vous recevrez une notification une fois l’examen terminé.",
+    "rejectedTitle": "Votre vérification a été refusée",
+    "rejectedFallback": "Veuillez vérifier vos documents et les soumettre à nouveau.",
+    "notSubmitted": "Soumettez votre numéro de TVA et vos documents ci-dessous pour lancer la vérification."
+  },
+  "form": {
+    "vatLabel": "Numéro de TVA",
+    "vatPlaceholder": "p. ex. BE0123456789",
+    "vatHint": "Votre numéro d’entreprise belge, tel qu’il figure dans votre inscription à la BCE.",
+    "registrationLabel": "Inscription de l’entreprise (extrait BCE)",
+    "identityLabel": "Pièce d’identité du gérant de l’entreprise",
+    "submit": "Soumettre pour examen"
+  },
+  "documents": {
+    "vatNumber": "Numéro de TVA",
+    "registration": "Inscription de l’entreprise",
+    "identity": "Pièce d’identité",
+    "missing": "Manquant",
+    "open": "Ouvrir"
+  },
+  "progress": {
+    "title": "Progression de la conformité",
+    "steps": {
+      "submit": "Soumettre les documents",
+      "review": "Examen par Belwork",
+      "verified": "Vérifiée"
+    }
+  },
+  "upload": {
+    "chooseFile": "Choisissez un fichier",
+    "orDragHere": "ou glissez-le ici",
+    "formats": "PDF, JPG, PNG ou WebP, 10 Mo maximum",
+    "remove": "Retirer {{name}}"
+  },
+  "toast": {
+    "submitted": "Documents soumis. Nous les examinerons sous peu."
+  },
+  "validation": {
+    "vatRequired": "Saisissez votre numéro de TVA",
+    "vatTooLong": "Le numéro de TVA est trop long",
+    "registrationRequired": "Téléversez le document d’inscription de l’entreprise",
+    "identityRequired": "Téléversez la pièce d’identité",
+    "fileType": "Utilisez un fichier PDF, JPG, PNG ou WebP",
+    "fileSize": "Le fichier ne peut pas dépasser 10 Mo"
+  }
+}

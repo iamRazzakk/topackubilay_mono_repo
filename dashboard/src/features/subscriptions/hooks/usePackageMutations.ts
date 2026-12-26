@@ -1,6 +1,7 @@
 import { useMutation, useQueryClient } from '@tanstack/react-query'
 
 import { queryKeys } from '@/core/constants/queryKeys'
+import i18n from '@/core/i18n'
 import { toast } from '@/core/store/toastStore'
 
 import { subscriptionsApi } from '../api/subscriptionsApi'
@@ -12,7 +13,7 @@ export function useCreatePackage() {
     mutationFn: (body: PackageBody) => subscriptionsApi.createPackage(body),
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: queryKeys.subscriptions.packages })
-      toast.success('Package created')
+      toast.success(i18n.t('subscriptions:toast.created'))
     },
   })
 }
@@ -23,7 +24,7 @@ export function useUpdatePackage() {
     mutationFn: ({ id, body }: { id: string; body: Partial<PackageBody> }) => subscriptionsApi.updatePackage(id, body),
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: queryKeys.subscriptions.packages })
-      toast.success('Package updated')
+      toast.success(i18n.t('subscriptions:toast.updated'))
     },
   })
 }
@@ -34,7 +35,7 @@ export function useDeactivatePackage() {
     mutationFn: (id: string) => subscriptionsApi.deactivatePackage(id),
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: queryKeys.subscriptions.packages })
-      toast.success('Package deactivated')
+      toast.success(i18n.t('subscriptions:toast.deactivated'))
     },
   })
 }

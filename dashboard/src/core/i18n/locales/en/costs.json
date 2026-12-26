@@ -1,0 +1,40 @@
+{
+  "page": {
+    "title": "Cost monitoring",
+    "subtitle": "What running the platform costs each month.",
+    "editCosts": "Edit costs",
+    "totalMonthly": "Total monthly cost",
+    "costCount_one": "{{count}} cost",
+    "costCount_other": "{{count}} costs",
+    "breakdown": "Breakdown",
+    "loading": "Loading costs",
+    "emptyTitle": "No costs yet",
+    "emptyDescription": "Add hosting, database, API and other monthly costs to track them here.",
+    "addCosts": "Add costs",
+    "shareOfTotal": "{{label}} share of the total"
+  },
+  "form": {
+    "title": "Edit monthly costs",
+    "description": "One row per cost. The total is the sum of the rows.",
+    "submit": "Save costs",
+    "cost": "Cost",
+    "costName": "Cost {{number}} name",
+    "costPlaceholder": "e.g. Hosting",
+    "amount": "Amount (EUR)",
+    "costAmount": "Cost {{number}} amount",
+    "amountPlaceholder": "e.g. 49.90",
+    "removeCost": "Remove cost {{number}}",
+    "addCost": "Add cost"
+  },
+  "toast": {
+    "saved": "Costs updated"
+  },
+  "validation": {
+    "nameRequired": "Enter a name",
+    "nameMax": "Use at most 80 characters",
+    "nameReserved": "This name is reserved",
+    "nameTaken": "This name is already used",
+    "amountRequired": "Enter an amount",
+    "amountNegative": "The amount cannot be negative"
+  }
+}

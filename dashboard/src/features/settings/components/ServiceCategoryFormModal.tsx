@@ -1,6 +1,7 @@
 import { zodResolver } from '@hookform/resolvers/zod'
 import { useEffect } from 'react'
 import { Controller, useForm } from 'react-hook-form'
+import { useTranslation } from 'react-i18next'
 
 import { getErrorMessage } from '@/core/api/apiError'
 import Alert from '@/core/components/Alert'
@@ -31,6 +32,7 @@ function toInput(category?: ServiceCategory | null): ServiceCategoryInput {
 }
 
 export default function ServiceCategoryFormModal({ open, onClose, category }: ServiceCategoryFormModalProps) {
+  const { t } = useTranslation('settings')
   const isEdit = Boolean(category)
   const createCategory = useCreateServiceCategory()
   const updateCategory = useUpdateServiceCategory()
@@ -78,41 +80,41 @@ export default function ServiceCategoryFormModal({ open, onClose, category }: Se
     <Modal
       open={open}
       onClose={mutation.isPending ? () => undefined : onClose}
-      title={isEdit ? 'Edit service category' : 'Add service category'}
+      title={isEdit ? t('form.titleEdit') : t('form.titleAdd')}
       footer={
         <>
           <Button variant="outline" onClick={onClose} disabled={mutation.isPending}>
-            Cancel
+            {t('common:actions.cancel')}
           </Button>
           <Button type="submit" form={FORM_ID} isLoading={mutation.isPending}>
-            {isEdit ? 'Save changes' : 'Add category'}
+            {isEdit ? t('common:actions.saveChanges') : t('form.submitAdd')}
           </Button>
         </>
       }
     >
       <form id={FORM_ID} onSubmit={onSubmit} noValidate className="space-y-4">
         {mutation.isError && <Alert tone="danger">{getErrorMessage(mutation.error)}</Alert>}
-        <Input label="Name" required placeholder="e.g. Heat pumps" error={errors.name?.message} autoFocus {...register('name')} />
+        <Input label={t('common:labels.name')} required placeholder={t('form.namePlaceholder')} error={errors.name?.message} autoFocus {...register('name')} />
         <div className="grid gap-4 sm:grid-cols-2">
           <Input
-            label="Starting rate (€)"
+            label={t('form.startingRate')}
             optional
             type="number"
             min={0}
             step="0.01"
-            placeholder="e.g. 65"
-            hint="Shown to customers as “from €…”."
+            placeholder={t('form.startingRatePlaceholder')}
+            hint={t('form.startingRateHint')}
             error={errors.startingRate?.message}
             {...register('startingRate')}
           />
           <Input
-            label="Sort order"
+            label={t('form.sortOrder')}
             optional
             type="number"
             min={0}
             step={1}
-            placeholder="e.g. 10"
-            hint="Lower numbers come first."
+            placeholder={t('form.sortOrderPlaceholder')}
+            hint={t('form.sortOrderHint')}
             error={errors.sortOrder?.message}
             {...register('sortOrder')}
           />
@@ -123,10 +125,10 @@ export default function ServiceCategoryFormModal({ open, onClose, category }: Se
           render={({ field }) => (
             <div className="flex items-center justify-between gap-4 rounded-xl border border-slate-200 px-4 py-3 dark:border-slate-700">
               <div>
-                <p className="text-sm font-medium">Active</p>
-                <p className="text-xs text-slate-500 dark:text-slate-400">Inactive categories are hidden in the app.</p>
+                <p className="text-sm font-medium">{t('common:status.active')}</p>
+                <p className="text-xs text-slate-500 dark:text-slate-400">{t('form.activeHint')}</p>
               </div>
-              <Switch checked={Boolean(field.value)} onChange={field.onChange} label="Active" />
+              <Switch checked={Boolean(field.value)} onChange={field.onChange} label={t('common:status.active')} />
             </div>
           )}
         />

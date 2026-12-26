@@ -1,5 +1,6 @@
 import { ArrowLeft, Ban, CheckCircle2, Star, Trash2 } from 'lucide-react'
 import { useState, type ReactNode } from 'react'
+import { useTranslation } from 'react-i18next'
 import { Link, useNavigate, useParams } from 'react-router'
 
 import { ROUTES } from '@/app/router/routes'
@@ -10,11 +11,12 @@ import SectionCard from '@/core/components/SectionCard'
 import Avatar from '@/core/components/ui/Avatar'
 import Button from '@/core/components/ui/Button'
 import { LoadingRegion, Skeleton } from '@/core/components/ui/Skeleton'
+import { localeOf } from '@/core/i18n'
 import { formatDate } from '@/core/utils/format'
 
 import UserActionDialogs, { type UserAction } from '../components/UserActionDialogs'
 import UserStatusBadge from '../components/UserStatusBadge'
-import { USER_ROLE_LABELS } from '../constants'
+import { USER_ROLE_LABEL_KEYS } from '../constants'
 import { useUser } from '../hooks/useUser'
 
 function DetailItem({ label, children }: { label: string; children: ReactNode }) {
@@ -27,8 +29,9 @@ function DetailItem({ label, children }: { label: string; children: ReactNode })
 }
 
 function UserDetailSkeleton() {
+  const { t } = useTranslation('users')
   return (
-    <LoadingRegion label="Loading user" className="space-y-6 rounded-2xl bg-white p-6 dark:bg-slate-900">
+    <LoadingRegion label={t('detail.loading')} className="space-y-6 rounded-2xl bg-white p-6 dark:bg-slate-900">
       <div className="flex items-center gap-4">
         <Skeleton className="size-16 rounded-full" />
         <div className="space-y-2">
@@ -49,39 +52,41 @@ function UserDetailSkeleton() {
 }
 
 export default function UserDetailPage() {
+  const { t } = useTranslation('users')
   const { id } = useParams()
   const navigate = useNavigate()
   const { data: user, isLoading, error } = useUser(id)
   const [action, setAction] = useState<UserAction>(null)
+  const roleLabel = user ? (USER_ROLE_LABEL_KEYS[user.role] ? t(USER_ROLE_LABEL_KEYS[user.role]) : user.role) : ''
 
   return (
     <div>
       <HeroBanner
-        title={user?.name ?? 'User'}
-        subtitle={user ? `${USER_ROLE_LABELS[user.role] ?? user.role} · joined ${formatDate(user.createdAt)}` : 'Account details'}
+        title={user?.name ?? t('detail.fallbackTitle')}
+        subtitle={user ? t('detail.subtitle', { role: roleLabel, date: formatDate(user.createdAt) }) : t('detail.fallbackSubtitle')}
       />
       <Link
         to={ROUTES.USERS}
         className="mb-4 inline-flex items-center gap-1.5 text-sm font-medium text-slate-600 hover:text-primary dark:text-slate-300"
       >
-        <ArrowLeft className="size-4" aria-hidden /> Back to users
+        <ArrowLeft className="size-4" aria-hidden /> {t('detail.back')}
       </Link>
       <SectionCard
-        title="Account"
+        title={t('detail.account')}
         actions={
           user && user.role !== 'admin' ? (
             <>
               {user.status === 'blocked' ? (
                 <Button variant="outline" size="sm" onClick={() => setAction({ type: 'unblock', user })}>
-                  <CheckCircle2 className="size-4" aria-hidden /> Unblock
+                  <CheckCircle2 className="size-4" aria-hidden /> {t('actions.unblock')}
                 </Button>
               ) : (
                 <Button variant="outline-primary" size="sm" onClick={() => setAction({ type: 'block', user })}>
-                  <Ban className="size-4" aria-hidden /> Block
+                  <Ban className="size-4" aria-hidden /> {t('actions.block')}
                 </Button>
               )}
               <Button variant="danger" size="sm" onClick={() => setAction({ type: 'delete', user })}>
-                <Trash2 className="size-4" aria-hidden /> Delete
+                <Trash2 className="size-4" aria-hidden /> {t('common:actions.delete')}
               </Button>
             </>
           ) : undefined
@@ -104,20 +109,20 @@ export default function UserDetailPage() {
               </div>
             </div>
             <dl className="grid gap-x-6 gap-y-4 sm:grid-cols-2 lg:grid-cols-3">
-              <DetailItem label="Role">{USER_ROLE_LABELS[user.role] ?? user.role}</DetailItem>
-              <DetailItem label="Phone">{user.phone}</DetailItem>
-              <DetailItem label="Address">{user.address}</DetailItem>
-              <DetailItem label="Language">{user.language?.toUpperCase()}</DetailItem>
-              <DetailItem label="Joined">{formatDate(user.createdAt)}</DetailItem>
-              <DetailItem label="Rating">
+              <DetailItem label={t('common:labels.role')}>{roleLabel}</DetailItem>
+              <DetailItem label={t('common:labels.phone')}>{user.phone}</DetailItem>
+              <DetailItem label={t('common:labels.address')}>{user.address}</DetailItem>
+              <DetailItem label={t('detail.language')}>{user.language?.toUpperCase()}</DetailItem>
+              <DetailItem label={t('table.joined')}>{formatDate(user.createdAt)}</DetailItem>
+              <DetailItem label={t('detail.rating')}>
                 <span className="inline-flex items-center gap-1">
                   <Star className="size-4 fill-amber-400 text-amber-400" aria-hidden />
-                  {user.rating.average.toFixed(1)} ({user.rating.count} reviews)
+                  {t('detail.ratingValue', { count: user.rating.count, average: new Intl.NumberFormat(localeOf(), { minimumFractionDigits: 1, maximumFractionDigits: 1 }).format(user.rating.average) })}
                 </span>
               </DetailItem>
-              {user.skill && <DetailItem label="Skill">{user.skill}</DetailItem>}
-              {user.note && <DetailItem label="Note">{user.note}</DetailItem>}
-              {user.bio && <DetailItem label="Bio">{user.bio}</DetailItem>}
+              {user.skill && <DetailItem label={t('detail.skill')}>{user.skill}</DetailItem>}
+              {user.note && <DetailItem label={t('detail.note')}>{user.note}</DetailItem>}
+              {user.bio && <DetailItem label={t('detail.bio')}>{user.bio}</DetailItem>}
             </dl>
           </div>
         )}

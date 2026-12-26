@@ -1,6 +1,7 @@
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
 
 import { queryKeys } from '@/core/constants/queryKeys'
+import i18n from '@/core/i18n'
 import { useAuthStore } from '@/core/store/authStore'
 import { toast } from '@/core/store/toastStore'
 
@@ -26,7 +27,7 @@ export function useUpdateProfile() {
     onSuccess: (user) => {
       setUser(user)
       queryClient.setQueryData(queryKeys.profile.all, user)
-      toast.success('Profile updated')
+      toast.success(i18n.t('profile:toast.profileUpdated'))
     },
   })
 }
@@ -40,7 +41,7 @@ export function useChangePassword() {
       // Other devices are signed out; this one continues with the new session.
       setSession(session)
       queryClient.setQueryData(queryKeys.profile.all, session.user)
-      toast.success('Password changed')
+      toast.success(i18n.t('profile:toast.passwordChanged'))
     },
   })
 }

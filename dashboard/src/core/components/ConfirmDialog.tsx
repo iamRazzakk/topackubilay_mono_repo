@@ -1,4 +1,5 @@
 import type { ReactNode } from 'react'
+import { useTranslation } from 'react-i18next'
 
 import Button from './ui/Button'
 import Modal from './ui/Modal'
@@ -21,11 +22,12 @@ export default function ConfirmDialog({
   onConfirm,
   title,
   description,
-  confirmLabel = 'Confirm',
-  cancelLabel = 'Cancel',
+  confirmLabel,
+  cancelLabel,
   tone = 'primary',
   isLoading,
 }: ConfirmDialogProps) {
+  const { t } = useTranslation()
   return (
     <Modal
       open={open}
@@ -34,10 +36,10 @@ export default function ConfirmDialog({
       footer={
         <>
           <Button variant="outline" onClick={onClose} disabled={isLoading}>
-            {cancelLabel}
+            {cancelLabel ?? t('common:actions.cancel')}
           </Button>
           <Button variant={tone === 'danger' ? 'danger' : 'primary'} onClick={onConfirm} isLoading={isLoading}>
-            {confirmLabel}
+            {confirmLabel ?? t('common:actions.confirm')}
           </Button>
         </>
       }

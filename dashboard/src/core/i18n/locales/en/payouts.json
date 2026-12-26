@@ -1,0 +1,32 @@
+{
+  "page": {
+    "title": "Payouts",
+    "subtitle": "Transfers to technicians and companies through Stripe Connect.",
+    "sectionTitle": "Payout history",
+    "filterLabel": "Filter by status",
+    "searchPlaceholder": "Search name, transaction or job"
+  },
+  "table": {
+    "transactionId": "Transaction ID",
+    "recipient": "Recipient",
+    "stripeAccount": "Stripe account",
+    "accountId": "Account ID",
+    "job": "Job",
+    "method": "Method",
+    "paidAt": "Paid {{date}}",
+    "attempts_one": "{{count}} attempt so far",
+    "attempts_other": "{{count}} attempts so far",
+    "retry": "Retry",
+    "emptyTitle": "No payouts found",
+    "emptyFiltered": "Try another search or status.",
+    "emptyDefault": "Payouts appear here once jobs are paid out."
+  },
+  "copy": {
+    "ariaLabel": "Copy {{label}} {{value}}",
+    "copied": "{{label}} copied",
+    "failed": "Could not copy. Select the text and copy it instead."
+  },
+  "toast": {
+    "queuedAgain": "Payout queued again"
+  }
+}

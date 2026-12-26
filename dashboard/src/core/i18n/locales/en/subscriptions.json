@@ -1,0 +1,94 @@
+{
+  "page": {
+    "title": "Subscriptions",
+    "subtitle": "Manage the packages customers, technicians and companies can buy.",
+    "addPackage": "Add package"
+  },
+  "sales": {
+    "title": "Subscription sales",
+    "description": "When off, nobody can buy a package and the free-plan limits are lifted for everyone.",
+    "loading": "Loading settings",
+    "on": "On",
+    "off": "Off"
+  },
+  "packages": {
+    "title": "Packages",
+    "loading": "Loading packages",
+    "emptyTitle": "No packages yet",
+    "emptyDescription": "Add a package so users can subscribe."
+  },
+  "deactivate": {
+    "title": "Deactivate package?",
+    "description": "<strong>{{name}}</strong> will be hidden from the app. Current subscribers keep it until their period ends.",
+    "confirm": "Deactivate"
+  },
+  "audience": {
+    "customer": "Customers",
+    "technician": "Technicians",
+    "company": "Companies"
+  },
+  "interval": {
+    "monthly": "Monthly",
+    "yearly": "Yearly"
+  },
+  "duration": {
+    "every_one": "Every month",
+    "every_other": "Every {{count}} months"
+  },
+  "period": {
+    "year": "/ year",
+    "month_one": "/ month",
+    "month_other": "/ {{count}} months"
+  },
+  "card": {
+    "actionsFor": "Actions for {{name}}",
+    "deactivate": "Deactivate",
+    "activate": "Activate",
+    "free": "Free",
+    "noFeatures": "No features listed.",
+    "activeSubscribers_one": "{{count}} active subscriber",
+    "activeSubscribers_other": "{{count}} active subscribers",
+    "subscriber": "Subscriber"
+  },
+  "form": {
+    "editTitle": "Edit package",
+    "addTitle": "Add package",
+    "editDescription": "Changing the price or billing period creates a new Stripe price for new subscribers.",
+    "addDescription": "Paid packages are created in Stripe too.",
+    "submitAdd": "Add package",
+    "name": "Package name",
+    "namePlaceholder": "e.g. Premium",
+    "price": "Price (EUR)",
+    "pricePlaceholder": "e.g. 9.99",
+    "priceHint": "Use 0 for a free package.",
+    "audience": "For",
+    "interval": "Billing",
+    "duration": "Charged",
+    "durationHint": "How often a monthly package is billed.",
+    "features": "Features",
+    "feature": "Feature {{number}}",
+    "featurePlaceholder": "e.g. Unlimited messages",
+    "removeFeature": "Remove feature {{number}}",
+    "addFeature": "Add feature",
+    "active": "Active",
+    "activeHint": "Inactive packages are hidden from the app."
+  },
+  "toast": {
+    "created": "Package created",
+    "updated": "Package updated",
+    "deactivated": "Package deactivated",
+    "salesOn": "Subscription sales turned on",
+    "salesOff": "Subscription sales turned off"
+  },
+  "validation": {
+    "nameRequired": "Enter a package name",
+    "nameMax": "Use at most 80 characters",
+    "priceRequired": "Enter a price",
+    "priceNegative": "The price cannot be negative",
+    "priceTooHigh": "The price is too high",
+    "audienceRequired": "Choose who can buy it",
+    "featureRequired": "Enter the feature or remove the row",
+    "featureMax": "Use at most 200 characters",
+    "featuresMax": "Add at most 30 features"
+  }
+}
