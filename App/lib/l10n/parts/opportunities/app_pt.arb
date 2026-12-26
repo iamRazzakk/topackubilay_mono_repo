@@ -1,0 +1,15 @@
+{
+  "@@locale": "pt",
+  "opportunitiesHello": "Olá",
+  "opportunitiesHelloName": "Olá, {name}",
+  "opportunitiesSubtitle": "Oportunidades no meu percurso",
+  "opportunitiesNotifications": "Notificações",
+  "opportunitiesFilterAll": "Todas",
+  "opportunitiesAnnualRecurring": "Anual recorrente",
+  "opportunitiesDispatch": "Intervenção",
+  "opportunitiesEmptyTitle": "Sem oportunidades de momento",
+  "opportunitiesEmptyMessage": "Os novos pedidos perto do seu percurso aparecerão aqui.",
+  "opportunitiesUrgencyLow": "Baixa",
+  "opportunitiesUrgencyMedium": "Média",
+  "opportunitiesUrgencyHigh": "Alta"
+}

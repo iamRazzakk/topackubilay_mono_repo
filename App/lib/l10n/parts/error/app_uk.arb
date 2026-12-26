@@ -1,0 +1,11 @@
+{
+  "@@locale": "uk",
+  "errorNoInternetTitle": "Немає з'єднання з інтернетом",
+  "errorNoInternetMessage": "Немає з'єднання з інтернетом. Перевірте мережу та спробуйте ще раз.",
+  "errorRetry": "Повторити",
+  "errorGoHome": "На головну",
+  "errorNoDataTitle": "Ой!",
+  "errorNoDataMessage": "Тут поки що немає даних.",
+  "errorNotFoundTitle": "Не вдається знайти цю сторінку",
+  "errorNotFoundMessage": "Сторінку, яку ви шукаєте, переміщено або вона більше не існує."
+}

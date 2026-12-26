@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 import '../../../../core/constants/app_colors.dart';
+import '../../../../core/l10n/l10n.dart';
 import '../../../../core/utils/formatters.dart';
 import '../../../../core/widgets/app_button.dart';
 import '../../../../data/models/job_model.dart';
@@ -86,7 +87,10 @@ class AgendaJobCard extends StatelessWidget {
                     padding: EdgeInsets.symmetric(horizontal: 8.w),
                   ),
                   icon: Icon(Icons.map_outlined, size: 16.sp),
-                  label: Text('Map', style: TextStyle(fontSize: 13.sp)),
+                  label: Text(
+                    l10n.agendaMap,
+                    style: TextStyle(fontSize: 13.sp),
+                  ),
                 ),
               ],
             ),
@@ -114,7 +118,7 @@ class AgendaJobCard extends StatelessWidget {
               const Spacer(),
               if (job.conversationId != null)
                 IconButton(
-                  tooltip: 'Chat',
+                  tooltip: l10n.agendaChat,
                   onPressed: onChat,
                   style: IconButton.styleFrom(
                     backgroundColor: AppColors.primarySoft,
@@ -130,7 +134,7 @@ class AgendaJobCard extends StatelessWidget {
           if (job.canStart) ...[
             SizedBox(height: 10.h),
             AppButton(
-              label: 'Start job',
+              label: l10n.agendaStartJob,
               icon: Icons.play_arrow_rounded,
               height: 44.h,
               isLoading: isStarting,
@@ -139,7 +143,7 @@ class AgendaJobCard extends StatelessWidget {
           ] else if (job.isInProgress) ...[
             SizedBox(height: 10.h),
             AppButton(
-              label: 'Submit evidence',
+              label: l10n.agendaSubmitEvidence,
               icon: Icons.task_alt_rounded,
               height: 44.h,
               onPressed: onSubmitEvidence,

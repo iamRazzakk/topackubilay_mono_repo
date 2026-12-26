@@ -1,6 +1,7 @@
 import 'package:flutter/widgets.dart';
 
 import '../../../core/constants/app_assets.dart';
+import '../../../core/l10n/l10n.dart';
 import '../../../data/models/user_model.dart';
 import '../../activity/views/activity_view.dart';
 import '../../agenda/views/agenda_view.dart';
@@ -15,13 +16,16 @@ import '../../profile/views/profile_view.dart';
 class NavTab {
   const NavTab({
     required this.id,
-    required this.label,
+    required this.labelOf,
     required this.icon,
     required this.page,
   });
 
   final String id;
-  final String label;
+
+  /// Read at build time so the label follows the current language.
+  final String Function() labelOf;
+  String get label => labelOf();
 
   /// SVG asset.
   final String icon;
@@ -29,13 +33,13 @@ class NavTab {
 
   static NavTab _chat() => NavTab(
     id: 'chat',
-    label: 'Chat',
+    labelOf: () => l10n.mainNavChat,
     icon: AppAssets.navChat,
     page: () => const ChatListView(),
   );
   static NavTab _profile() => NavTab(
     id: 'profile',
-    label: 'Profile',
+    labelOf: () => l10n.mainNavProfile,
     icon: AppAssets.navProfile,
     page: () => const ProfileView(),
   );
@@ -45,19 +49,19 @@ class NavTab {
     UserRole.technician => [
       NavTab(
         id: 'opportunities',
-        label: 'Home',
+        labelOf: () => l10n.mainNavHome,
         icon: AppAssets.navHome,
         page: () => const OpportunitiesView(),
       ),
       NavTab(
         id: 'manage',
-        label: 'Manage',
+        labelOf: () => l10n.mainNavManage,
         icon: AppAssets.navActivity,
         page: () => const ManageView(),
       ),
       NavTab(
         id: 'agenda',
-        label: 'Planner',
+        labelOf: () => l10n.mainNavPlanner,
         icon: AppAssets.navPlanner,
         page: () => const AgendaView(),
       ),
@@ -67,7 +71,7 @@ class NavTab {
     UserRole.employee => [
       NavTab(
         id: 'agenda',
-        label: 'Agenda',
+        labelOf: () => l10n.mainNavAgenda,
         icon: AppAssets.navPlanner,
         page: () => const AgendaView(),
       ),
@@ -77,19 +81,19 @@ class NavTab {
     _ => [
       NavTab(
         id: 'home',
-        label: 'Home',
+        labelOf: () => l10n.mainNavHome,
         icon: AppAssets.navHome,
         page: () => const HomeView(),
       ),
       NavTab(
         id: 'activity',
-        label: 'Activity',
+        labelOf: () => l10n.mainNavActivity,
         icon: AppAssets.navActivity,
         page: () => const ActivityView(),
       ),
       NavTab(
         id: 'planner',
-        label: 'Planner',
+        labelOf: () => l10n.mainNavPlanner,
         icon: AppAssets.navPlanner,
         page: () => const PlannerView(),
       ),

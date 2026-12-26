@@ -3,6 +3,7 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 
 import '../../../core/constants/app_colors.dart';
+import '../../../core/l10n/l10n.dart';
 import '../../../core/utils/formatters.dart';
 import '../../../core/widgets/app_button.dart';
 import '../../../core/widgets/app_text_field.dart';
@@ -21,7 +22,7 @@ class ManageView extends GetView<ManageController> {
   Widget build(BuildContext context) => Scaffold(
     backgroundColor: AppColors.background,
     appBar: AppBar(
-      title: const Text('Manage'),
+      title: Text(l10n.manageTitle),
       automaticallyImplyLeading: false,
       centerTitle: false,
     ),
@@ -52,8 +53,8 @@ class ManageView extends GetView<ManageController> {
   );
 
   Widget _hoursCard(BuildContext context) => ManageSectionCard(
-    title: 'Working hours',
-    subtitle: 'When customers can book you',
+    title: l10n.manageHoursTitle,
+    subtitle: l10n.manageHoursSubtitle,
     icon: Icons.access_time_rounded,
     child: Obx(
       () => Column(
@@ -62,7 +63,7 @@ class ManageView extends GetView<ManageController> {
             children: [
               Expanded(
                 child: _TimeTile(
-                  label: 'Opens',
+                  label: l10n.manageOpens,
                   value: controller.openHour.value,
                   onTap: () async {
                     final picked = await showTimePicker(
@@ -78,7 +79,7 @@ class ManageView extends GetView<ManageController> {
               SizedBox(width: 12.w),
               Expanded(
                 child: _TimeTile(
-                  label: 'Closes',
+                  label: l10n.manageCloses,
                   value: controller.closeHour.value,
                   onTap: () async {
                     final picked = await showTimePicker(
@@ -95,7 +96,7 @@ class ManageView extends GetView<ManageController> {
           ),
           SizedBox(height: 14.h),
           AppButton(
-            label: 'Save hours',
+            label: l10n.manageSaveHours,
             height: 44.h,
             isLoading: controller.isSavingHours.value,
             onPressed: controller.saveHours,
@@ -106,12 +107,12 @@ class ManageView extends GetView<ManageController> {
   );
 
   Widget _zoneCard() => ManageSectionCard(
-    title: 'Dispatch zone',
-    subtitle: 'How far you travel for jobs',
+    title: l10n.manageZoneTitle,
+    subtitle: l10n.manageZoneSubtitle,
     icon: Icons.radar_rounded,
     trailing: Obx(
       () => Text(
-        '${controller.dispatchZoneKm.value.round()} km',
+        l10n.manageDistanceKm(controller.dispatchZoneKm.value.round()),
         style: TextStyle(
           fontSize: 15.sp,
           fontWeight: FontWeight.w700,
@@ -127,25 +128,27 @@ class ManageView extends GetView<ManageController> {
             min: 1,
             max: 300,
             divisions: 299,
-            label: '${controller.dispatchZoneKm.value.round()} km',
+            label: l10n.manageDistanceKm(
+              controller.dispatchZoneKm.value.round(),
+            ),
             onChanged: controller.setDispatchZone,
           ),
           Row(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
               Text(
-                '1 km',
+                l10n.manageDistanceKm(1),
                 style: TextStyle(fontSize: 12.sp, color: AppColors.textMuted),
               ),
               Text(
-                '300 km',
+                l10n.manageDistanceKm(300),
                 style: TextStyle(fontSize: 12.sp, color: AppColors.textMuted),
               ),
             ],
           ),
           SizedBox(height: 12.h),
           AppButton(
-            label: 'Save zone',
+            label: l10n.manageSaveZone,
             height: 44.h,
             isLoading: controller.isSavingZone.value,
             onPressed: controller.saveZone,
@@ -156,8 +159,8 @@ class ManageView extends GetView<ManageController> {
   );
 
   Widget _routeCard() => ManageSectionCard(
-    title: 'Route opportunities',
-    subtitle: 'Get offers for jobs along your route',
+    title: l10n.manageRouteTitle,
+    subtitle: l10n.manageRouteSubtitle,
     icon: Icons.alt_route_rounded,
     child: Obx(
       () => Column(
@@ -167,13 +170,13 @@ class ManageView extends GetView<ManageController> {
             value: controller.routeOpportunities.value,
             onChanged: (value) => controller.routeOpportunities.value = value,
             title: Text(
-              'Enable route opportunities',
+              l10n.manageRouteEnable,
               style: TextStyle(fontSize: 14.sp, color: AppColors.textPrimary),
             ),
           ),
           SizedBox(height: 8.h),
           AppButton(
-            label: 'Save',
+            label: l10n.commonSave,
             height: 44.h,
             isLoading: controller.isSavingRoute.value,
             onPressed: controller.saveRoute,
@@ -184,8 +187,8 @@ class ManageView extends GetView<ManageController> {
   );
 
   Widget _categoriesCard() => ManageSectionCard(
-    title: 'Categories',
-    subtitle: 'Trades you work in',
+    title: l10n.manageCategoriesTitle,
+    subtitle: l10n.manageCategoriesSubtitle,
     icon: Icons.category_outlined,
     child: Obx(() {
       final categories = controller.allCategories;
@@ -195,7 +198,7 @@ class ManageView extends GetView<ManageController> {
         children: [
           if (categories.isEmpty)
             Text(
-              'No categories available.',
+              l10n.manageNoCategories,
               style: TextStyle(fontSize: 13.sp, color: AppColors.textSecondary),
             )
           else
@@ -216,7 +219,7 @@ class ManageView extends GetView<ManageController> {
             ),
           SizedBox(height: 14.h),
           AppButton(
-            label: 'Save categories',
+            label: l10n.manageSaveCategories,
             height: 44.h,
             isLoading: controller.isSavingCategories.value,
             onPressed: controller.saveCategories,
@@ -227,8 +230,8 @@ class ManageView extends GetView<ManageController> {
   );
 
   Widget _servicesCard() => ManageSectionCard(
-    title: 'Services',
-    subtitle: 'Priced services you offer',
+    title: l10n.manageServicesTitle,
+    subtitle: l10n.manageServicesSubtitle,
     icon: Icons.handyman_outlined,
     child: Obx(() {
       final services = controller.services;
@@ -238,7 +241,7 @@ class ManageView extends GetView<ManageController> {
             Padding(
               padding: EdgeInsets.only(bottom: 8.h),
               child: Text(
-                'No services yet. Add your first service.',
+                l10n.manageNoServices,
                 style: TextStyle(
                   fontSize: 13.sp,
                   color: AppColors.textSecondary,
@@ -248,7 +251,7 @@ class ManageView extends GetView<ManageController> {
           for (final service in services) _serviceTile(service),
           SizedBox(height: 8.h),
           AppButton(
-            label: 'Add service',
+            label: l10n.manageAddService,
             icon: Icons.add_rounded,
             height: 44.h,
             variant: AppButtonVariant.outline,
@@ -297,7 +300,9 @@ class ManageView extends GetView<ManageController> {
                     ),
                     SizedBox(width: 8.w),
                     _Pill(
-                      label: service.isEmergency ? 'Emergency' : 'Regular',
+                      label: service.isEmergency
+                          ? l10n.manageLevelEmergency
+                          : l10n.manageLevelRegular,
                       color: service.isEmergency
                           ? AppColors.danger
                           : AppColors.info,
@@ -308,7 +313,7 @@ class ManageView extends GetView<ManageController> {
             ),
           ),
           IconButton(
-            tooltip: 'Edit',
+            tooltip: l10n.manageEdit,
             icon: Icon(
               Icons.edit_outlined,
               size: 20.sp,
@@ -335,7 +340,7 @@ class ManageView extends GetView<ManageController> {
                   ),
                 )
               : IconButton(
-                  tooltip: 'Delete',
+                  tooltip: l10n.manageDelete,
                   icon: Icon(
                     Icons.delete_outline_rounded,
                     size: 20.sp,
@@ -343,9 +348,9 @@ class ManageView extends GetView<ManageController> {
                   ),
                   onPressed: () async {
                     final confirmed = await showConfirmDialog(
-                      title: 'Delete service',
-                      message: 'Remove "${service.name}" from your services?',
-                      confirmLabel: 'Delete',
+                      title: l10n.manageDeleteServiceTitle,
+                      message: l10n.manageDeleteServiceMessage(service.name),
+                      confirmLabel: l10n.manageDelete,
                       destructive: true,
                     );
                     if (confirmed) await controller.removeService(service);
@@ -357,8 +362,8 @@ class ManageView extends GetView<ManageController> {
   }
 
   Widget _verificationCard() => ManageSectionCard(
-    title: 'Verification',
-    subtitle: 'VAT and CBE registration',
+    title: l10n.manageVerificationTitle,
+    subtitle: l10n.manageVerificationSubtitle,
     icon: Icons.verified_user_outlined,
     trailing: Obx(
       () => _statusPill(
@@ -388,21 +393,21 @@ class ManageView extends GetView<ManageController> {
           ],
           AppTextField(
             controller: controller.vatController,
-            label: 'Corporate VAT',
+            label: l10n.manageVatLabel,
             hint: 'BE0123456789',
             textCapitalization: TextCapitalization.characters,
             prefixIcon: Icons.receipt_long_outlined,
           ),
           SizedBox(height: 10.h),
           AppButton(
-            label: 'Save VAT',
+            label: l10n.manageSaveVat,
             height: 44.h,
             isLoading: controller.isSavingVat.value,
             onPressed: controller.saveVat,
           ),
           SizedBox(height: 16.h),
           Text(
-            'CBE document',
+            l10n.manageCbeDocument,
             style: TextStyle(
               fontSize: 13.sp,
               fontWeight: FontWeight.w500,
@@ -427,7 +432,7 @@ class ManageView extends GetView<ManageController> {
                 SizedBox(width: 10.w),
                 Expanded(
                   child: Text(
-                    controller.cbeDocumentName.value ?? 'No document uploaded',
+                    controller.cbeDocumentName.value ?? l10n.manageNoDocument,
                     maxLines: 1,
                     overflow: TextOverflow.ellipsis,
                     style: TextStyle(
@@ -443,7 +448,7 @@ class ManageView extends GetView<ManageController> {
           ),
           SizedBox(height: 10.h),
           AppButton(
-            label: 'Upload new',
+            label: l10n.manageUploadNew,
             icon: Icons.upload_file_rounded,
             height: 44.h,
             variant: AppButtonVariant.outline,
@@ -457,10 +462,12 @@ class ManageView extends GetView<ManageController> {
 
   Widget _statusPill(String status) {
     final (label, color) = switch (status) {
-      'active' || 'approved' || 'verified' => ('Verified', AppColors.success),
-      'blocked' => ('Blocked', AppColors.danger),
-      'rejected' => ('Rejected', AppColors.danger),
-      _ => ('Pending', AppColors.warning),
+      'active' ||
+      'approved' ||
+      'verified' => (l10n.manageStatusVerified, AppColors.success),
+      'blocked' => (l10n.manageStatusBlocked, AppColors.danger),
+      'rejected' => (l10n.manageStatusRejected, AppColors.danger),
+      _ => (l10n.manageStatusPending, AppColors.warning),
     };
     return _Pill(label: label, color: color);
   }

@@ -3,6 +3,7 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 
 import '../../../../core/constants/app_colors.dart';
+import '../../../../core/l10n/l10n.dart';
 import '../../../../core/widgets/app_loader.dart';
 
 /// 5 stars + optional text. [onSubmit] returns true when saved; the dialog then closes.
@@ -48,7 +49,7 @@ class _ReviewDialogState extends State<ReviewDialog> {
   Widget build(BuildContext context) => AlertDialog(
     shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16.r)),
     title: Text(
-      'Rate the work',
+      l10n.activityRateTitle,
       style: TextStyle(fontSize: 17.sp, fontWeight: FontWeight.w600),
     ),
     content: Form(
@@ -80,7 +81,7 @@ class _ReviewDialogState extends State<ReviewDialog> {
           ),
           if (_showRatingError)
             Text(
-              'Choose a rating',
+              l10n.activityChooseRating,
               style: TextStyle(fontSize: 12.sp, color: AppColors.danger),
             ),
           SizedBox(height: 8.h),
@@ -89,9 +90,7 @@ class _ReviewDialogState extends State<ReviewDialog> {
             maxLines: 4,
             maxLength: 1000,
             enabled: !_saving,
-            decoration: const InputDecoration(
-              hintText: 'Tell others about your experience (optional)',
-            ),
+            decoration: InputDecoration(hintText: l10n.activityReviewHint),
           ),
         ],
       ),
@@ -104,12 +103,12 @@ class _ReviewDialogState extends State<ReviewDialog> {
             ),
           ]
         : [
-            TextButton(onPressed: Get.back, child: const Text('Cancel')),
+            TextButton(onPressed: Get.back, child: Text(l10n.commonCancel)),
             TextButton(
               onPressed: _submit,
-              child: const Text(
-                'Submit',
-                style: TextStyle(fontWeight: FontWeight.w600),
+              child: Text(
+                l10n.activitySubmit,
+                style: const TextStyle(fontWeight: FontWeight.w600),
               ),
             ),
           ],

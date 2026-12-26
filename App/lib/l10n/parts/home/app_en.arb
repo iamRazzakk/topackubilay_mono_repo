@@ -1,0 +1,39 @@
+{
+  "@@locale": "en",
+  "homeAllServices": "All services",
+  "homeSearchServices": "Search services",
+  "homeNoServices": "No services yet",
+  "homeNoMatchingServices": "No matching services",
+  "homeTryAnotherSearch": "Try another search term.",
+  "homeEmptyMessage": "Categories and artisans will appear here.",
+  "homeGoodMorning": "Good morning",
+  "homeGoodAfternoon": "Good afternoon",
+  "homeGoodEvening": "Good evening",
+  "homeWelcome": "Welcome",
+  "homeHiName": "Hi, {name}",
+  "@homeHiName": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "homeNotifications": "Notifications",
+  "homeServiceCategories": "Service categories",
+  "homeSeeAll": "See all",
+  "homeRecommendedArtisans": "Recommended artisans",
+  "homeViewAll": "View all",
+  "homeInquireQuote": "Inquire quote",
+  "homeService247": "24/7 SERVICE",
+  "homeUrgentHelp": "Need urgent help?",
+  "homeSosMessage": "Send an SOS dispatch and nearby artisans will respond.",
+  "homeRequestDispatch": "Request dispatch",
+  "homeRatesFrom": "Rates from {rate}",
+  "@homeRatesFrom": {
+    "placeholders": {
+      "rate": {
+        "type": "String"
+      }
+    }
+  }
+}

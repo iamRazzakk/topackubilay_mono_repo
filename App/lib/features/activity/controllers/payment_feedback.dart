@@ -1,22 +1,26 @@
 import '../../../app/flows/job_checkout.dart';
+import '../../../core/l10n/l10n.dart';
 import '../../../core/utils/helpers.dart';
 
 /// Snackbar for the outcome of a PaymentSheet (+ server confirmation).
 void showPaymentOutcome(CheckoutResult result) {
   final payment = result.payment;
   if (payment.isCompleted && !result.isConfirmed) {
-    Helpers.showInfo('Payment received. Stripe is confirming it; your job will update in a moment.', title: 'Processing');
+    Helpers.showInfo(
+      l10n.activityPaymentProcessingMessage,
+      title: l10n.activityPaymentProcessingTitle,
+    );
   } else if (payment.isCompleted) {
     Helpers.showSuccess(
-      'Payment received. The money is held safely in escrow.',
-      title: 'Paid',
+      l10n.activityPaymentPaidMessage,
+      title: l10n.activityPaymentPaidTitle,
     );
   } else if (payment.isCancelled) {
-    Helpers.showInfo('Payment cancelled. You can pay later from Activity.');
+    Helpers.showInfo(l10n.activityPaymentCancelled);
   } else {
     Helpers.showError(
-      payment.message ?? 'Payment failed. Please try again.',
-      title: 'Payment failed',
+      payment.message ?? l10n.activityPaymentFailedMessage,
+      title: l10n.activityPaymentFailedTitle,
     );
   }
 }

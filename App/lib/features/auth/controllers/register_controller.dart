@@ -4,6 +4,7 @@ import 'package:get/get.dart';
 
 import '../../../app/routes/app_routes.dart';
 import '../../../app/routes/auth_flow.dart';
+import '../../../core/l10n/l10n.dart';
 import '../../../core/network/api_exception.dart';
 import '../../../core/services/session_service.dart';
 import '../../../core/services/storage_service.dart';
@@ -61,11 +62,11 @@ class RegisterController extends GetxController {
     try {
       bytes = await file.xFile.readAsBytes();
     } catch (_) {
-      Helpers.showError('Could not read this file. Try another one.');
+      Helpers.showError(l10n.authFileReadError);
       return;
     }
     if (bytes.length > 10 * 1024 * 1024) {
-      Helpers.showError('The file is too large (max 10 MB).');
+      Helpers.showError(l10n.authFileTooLarge);
       return;
     }
     _cbeBytes = bytes;
@@ -116,9 +117,7 @@ class RegisterController extends GetxController {
         cbeDocumentName: name,
       );
     } on ApiException catch (error) {
-      Helpers.showError(
-        'Account created, but the CBE document could not be uploaded: ${error.message}',
-      );
+      Helpers.showError(l10n.authCbeUploadFailed(error.message));
     }
   }
 

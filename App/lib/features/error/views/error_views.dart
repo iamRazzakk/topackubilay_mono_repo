@@ -4,9 +4,9 @@ import 'package:flutter_svg/flutter_svg.dart';
 import 'package:get/get.dart';
 
 import '../../../app/routes/app_routes.dart';
+import '../../../core/l10n/l10n.dart';
 import '../../../core/constants/app_assets.dart';
 import '../../../core/constants/app_colors.dart';
-import '../../../core/constants/app_strings.dart';
 import '../../../core/services/session_service.dart';
 import '../../../core/widgets/app_button.dart';
 
@@ -69,9 +69,9 @@ class NoInternetView extends StatelessWidget {
   @override
   Widget build(BuildContext context) => _ErrorPage(
     image: AppAssets.noInternet,
-    title: 'No Internet Connection',
-    message: AppStrings.noInternet,
-    actionLabel: AppStrings.retry,
+    title: l10n.errorNoInternetTitle,
+    message: l10n.errorNoInternetMessage,
+    actionLabel: l10n.errorRetry,
     onAction: () => Get.offAllNamed(Routes.SPLASH),
   );
 }
@@ -80,11 +80,11 @@ class NoDataView extends StatelessWidget {
   const NoDataView({super.key});
 
   @override
-  Widget build(BuildContext context) => const _ErrorPage(
+  Widget build(BuildContext context) => _ErrorPage(
     image: AppAssets.noData,
-    title: 'Oops!',
-    message: 'No data found here yet.',
-    actionLabel: AppStrings.goHome,
+    title: l10n.errorNoDataTitle,
+    message: l10n.errorNoDataMessage,
+    actionLabel: l10n.errorGoHome,
     onAction: _goHome,
   );
 }
@@ -93,11 +93,11 @@ class NotFoundView extends StatelessWidget {
   const NotFoundView({super.key});
 
   @override
-  Widget build(BuildContext context) => const _ErrorPage(
+  Widget build(BuildContext context) => _ErrorPage(
     image: AppAssets.notFound,
-    title: "We're Unable to Find This Page",
-    message: 'The page you are looking for was moved or no longer exists.',
-    actionLabel: AppStrings.goHome,
+    title: l10n.errorNotFoundTitle,
+    message: l10n.errorNotFoundMessage,
+    actionLabel: l10n.errorGoHome,
     onAction: _goHome,
   );
 }

@@ -4,7 +4,7 @@ import 'package:get/get.dart';
 
 import '../../../app/routes/app_routes.dart';
 import '../../../core/constants/app_colors.dart';
-import '../../../core/constants/app_strings.dart';
+import '../../../core/l10n/l10n.dart';
 import '../../../core/utils/formatters.dart';
 import '../../../core/widgets/app_button.dart';
 import '../../../core/widgets/app_dropdown.dart';
@@ -28,7 +28,7 @@ class MyRatingView extends GetView<MyRatingController> {
         borderRadius: BorderRadius.vertical(top: Radius.circular(16.r)),
       ),
       builder: (sheet) => Padding(
-        padding: EdgeInsets.only(
+        padding: EdgeInsetsDirectional.only(
           bottom: MediaQuery.of(sheet).viewInsets.bottom,
         ),
         child: SafeArea(
@@ -42,7 +42,7 @@ class MyRatingView extends GetView<MyRatingController> {
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
                   Text(
-                    'Appeal review',
+                    l10n.profileAppealReview,
                     style: TextStyle(
                       fontSize: 17.sp,
                       fontWeight: FontWeight.w700,
@@ -50,7 +50,7 @@ class MyRatingView extends GetView<MyRatingController> {
                   ),
                   SizedBox(height: 4.h),
                   Text(
-                    'Tell us why this review should be checked by our team.',
+                    l10n.profileAppealSheetSubtitle,
                     style: TextStyle(
                       fontSize: 13.sp,
                       color: AppColors.textSecondary,
@@ -59,11 +59,11 @@ class MyRatingView extends GetView<MyRatingController> {
                   SizedBox(height: 16.h),
                   Obx(
                     () => AppDropdown<String>(
-                      label: 'Reason',
-                      hint: 'Choose a reason',
-                      items: AppStrings.appealReasons.keys.toList(),
+                      label: l10n.profileReason,
+                      hint: l10n.profileChooseReason,
+                      items: appealReasonKeys,
                       value: controller.appealCategory.value,
-                      itemLabel: (key) => AppStrings.appealReasons[key] ?? key,
+                      itemLabel: appealReasonLabel,
                       onChanged: (value) =>
                           controller.appealCategory.value = value,
                       validator: controller.validateCategory,
@@ -72,8 +72,8 @@ class MyRatingView extends GetView<MyRatingController> {
                   SizedBox(height: 14.h),
                   AppTextField(
                     controller: controller.descriptionController,
-                    label: 'Description (optional)',
-                    hint: 'Add details for the moderator',
+                    label: l10n.profileDescriptionOptional,
+                    hint: l10n.profileDescriptionHint,
                     maxLines: 4,
                     minLines: 3,
                     maxLength: 1000,
@@ -84,7 +84,7 @@ class MyRatingView extends GetView<MyRatingController> {
                   SizedBox(height: 16.h),
                   Obx(
                     () => AppButton(
-                      label: 'Submit appeal',
+                      label: l10n.profileSubmitAppeal,
                       isLoading: controller.isSubmittingAppeal.value,
                       onPressed: () async {
                         final sent = await controller.submitAppeal(review);
@@ -104,12 +104,12 @@ class MyRatingView extends GetView<MyRatingController> {
   @override
   Widget build(BuildContext context) => Scaffold(
     appBar: AppBar(
-      title: const Text('My rating'),
+      title: Text(l10n.profileMenuMyRating),
       actions: [
         TextButton.icon(
           onPressed: () => Get.toNamed(Routes.APPEAL_STATUS),
           icon: const Icon(Icons.gavel_rounded, size: 18),
-          label: const Text('Appeals'),
+          label: Text(l10n.profileAppeals),
         ),
       ],
     ),
@@ -137,7 +137,7 @@ class MyRatingView extends GetView<MyRatingController> {
                       StarRow(rating: rating.average, size: 22),
                       SizedBox(height: 4.h),
                       Text(
-                        '${rating.count} review${rating.count == 1 ? '' : 's'}',
+                        l10n.profileReviewCount(rating.count),
                         style: TextStyle(
                           fontSize: 13.sp,
                           color: AppColors.textSecondary,
@@ -153,9 +153,9 @@ class MyRatingView extends GetView<MyRatingController> {
         Expanded(
           child: PagedListView<ReviewModel>(
             list: controller.reviews,
-            empty: const EmptyState(
-              title: 'No reviews yet',
-              message: 'Reviews from completed jobs appear here.',
+            empty: EmptyState(
+              title: l10n.profileReviewsEmptyTitle,
+              message: l10n.profileReviewsEmptyMessage,
             ),
             itemBuilder: (context, review, _) => _ReviewCard(
               review: review,
@@ -231,7 +231,9 @@ class _ReviewCard extends StatelessWidget {
             children: [
               if (appeal != null)
                 StatusChip(
-                  label: 'Appeal: ${_appealLabel(appeal.status)}',
+                  label: l10n.profileAppealStatusChip(
+                    appealStatusLabel(appeal.status),
+                  ),
                   color: StatusChip.colorFor(appeal.status),
                 ),
               const Spacer(),
@@ -239,7 +241,7 @@ class _ReviewCard extends StatelessWidget {
                 TextButton.icon(
                   onPressed: onAppeal,
                   icon: const Icon(Icons.flag_outlined, size: 18),
-                  label: const Text('Appeal'),
+                  label: Text(l10n.profileAppealAction),
                 ),
             ],
           ),
@@ -247,11 +249,4 @@ class _ReviewCard extends StatelessWidget {
       ),
     );
   }
-
-  static String _appealLabel(String status) => switch (status) {
-    'open' => 'Under review',
-    'review_removed' => 'Review removed',
-    'dismissed' => 'Dismissed',
-    _ => humanize(status),
-  };
 }

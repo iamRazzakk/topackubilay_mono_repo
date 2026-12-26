@@ -1,0 +1,22 @@
+{
+  "@@locale": "en",
+  "opportunitiesHello": "Hello",
+  "opportunitiesHelloName": "Hello, {name}",
+  "@opportunitiesHelloName": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "opportunitiesSubtitle": "Opportunities along my route",
+  "opportunitiesNotifications": "Notifications",
+  "opportunitiesFilterAll": "All",
+  "opportunitiesAnnualRecurring": "Annual recurring",
+  "opportunitiesDispatch": "Dispatch",
+  "opportunitiesEmptyTitle": "No opportunities right now",
+  "opportunitiesEmptyMessage": "New requests near your route will appear here.",
+  "opportunitiesUrgencyLow": "Low",
+  "opportunitiesUrgencyMedium": "Medium",
+  "opportunitiesUrgencyHigh": "High"
+}

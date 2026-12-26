@@ -1,6 +1,7 @@
 import 'package:get/get.dart';
 
 import '../../../app/routes/app_routes.dart';
+import '../../../core/l10n/l10n.dart';
 import '../../../core/utils/paged_list.dart';
 import '../../../core/utils/view_state.dart';
 import '../../../data/models/artisan_models.dart';
@@ -40,7 +41,7 @@ class ArtisanDetailsController extends GetxController {
       id = args['id']?.toString() ?? '';
     }
     if (id.isEmpty) {
-      state.fail('This profile is not available.');
+      state.fail(l10n.artisanProfileUnavailable);
       return;
     }
     load();

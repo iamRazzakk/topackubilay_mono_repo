@@ -3,7 +3,7 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 
 import '../../../core/constants/app_colors.dart';
-import '../../../core/constants/app_strings.dart';
+import '../../../core/l10n/l10n.dart';
 import '../../../core/utils/formatters.dart';
 import '../../../core/widgets/empty_state.dart';
 import '../../../core/widgets/paged_list_view.dart';
@@ -16,12 +16,12 @@ class AppealStatusView extends GetView<AppealStatusController> {
 
   @override
   Widget build(BuildContext context) => Scaffold(
-    appBar: AppBar(title: const Text('Appeal status')),
+    appBar: AppBar(title: Text(l10n.profileAppealStatusTitle)),
     body: PagedListView<AppealModel>(
       list: controller.appeals,
-      empty: const EmptyState(
-        title: 'No appeals',
-        message: 'Appeals you send about reviews appear here.',
+      empty: EmptyState(
+        title: l10n.profileAppealsEmptyTitle,
+        message: l10n.profileAppealsEmptyMessage,
       ),
       itemBuilder: (_, appeal, _) => _AppealCard(appeal: appeal),
     ),
@@ -42,13 +42,12 @@ class _AppealCard extends StatelessWidget {
           children: [
             Expanded(
               child: Text(
-                AppStrings.appealReasons[appeal.category] ??
-                    humanize(appeal.category),
+                appealReasonLabel(appeal.category),
                 style: TextStyle(fontSize: 15.sp, fontWeight: FontWeight.w600),
               ),
             ),
             StatusChip(
-              label: appeal.statusLabel,
+              label: appealStatusLabel(appeal.status),
               color: StatusChip.colorFor(appeal.status),
             ),
           ],
@@ -82,7 +81,9 @@ class _AppealCard extends StatelessWidget {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(
-                  'Review${appeal.reviewCode == null ? '' : ' ${appeal.reviewCode}'}',
+                  appeal.reviewCode == null
+                      ? l10n.profileReviewLabel
+                      : l10n.profileReviewWithCode(appeal.reviewCode!),
                   style: TextStyle(
                     fontSize: 12.sp,
                     fontWeight: FontWeight.w600,

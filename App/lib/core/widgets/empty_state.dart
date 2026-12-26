@@ -4,19 +4,21 @@ import 'package:flutter_svg/flutter_svg.dart';
 
 import '../constants/app_assets.dart';
 import '../constants/app_colors.dart';
+import '../l10n/l10n.dart';
 
 /// Illustration + title + optional action, for empty lists.
 class EmptyState extends StatelessWidget {
   const EmptyState({
     super.key,
-    this.title = 'Nothing here yet',
+    this.title,
     this.message,
     this.image = AppAssets.noData,
     this.actionLabel,
     this.onAction,
   });
 
-  final String title;
+  /// Defaults to "Nothing here yet" (translated).
+  final String? title;
   final String? message;
   final String image;
   final String? actionLabel;
@@ -32,7 +34,7 @@ class EmptyState extends StatelessWidget {
             children: [
               SvgPicture.asset(image, height: 150.h),
               SizedBox(height: 20.h),
-              Text(title, textAlign: TextAlign.center, style: TextStyle(fontSize: 16.sp, fontWeight: FontWeight.w600)),
+              Text(title ?? l10n.coreEmptyTitle, textAlign: TextAlign.center, style: TextStyle(fontSize: 16.sp, fontWeight: FontWeight.w600)),
               if (message != null) ...[
                 SizedBox(height: 6.h),
                 Text(

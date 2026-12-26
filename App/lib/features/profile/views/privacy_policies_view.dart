@@ -3,6 +3,7 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 
 import '../../../core/constants/app_colors.dart';
+import '../../../core/l10n/l10n.dart';
 import '../../../core/utils/formatters.dart';
 import '../../../core/widgets/app_shimmer.dart';
 import '../../../core/widgets/empty_state.dart';
@@ -15,13 +16,13 @@ class PrivacyPoliciesView extends GetView<PrivacyController> {
 
   @override
   Widget build(BuildContext context) => Scaffold(
-    appBar: AppBar(title: const Text('Privacy & policies')),
+    appBar: AppBar(title: Text(l10n.profileMenuPrivacy)),
     body: RefreshIndicator(
       onRefresh: () => controller.load(refresh: true),
       child: StateView(
         state: controller.state,
         onRetry: controller.load,
-        empty: const EmptyState(title: 'No policy published yet'),
+        empty: EmptyState(title: l10n.profileNoPolicy),
         skeleton: AppShimmer(
           child: ListView(
             padding: EdgeInsets.all(16.w),
@@ -47,7 +48,7 @@ class PrivacyPoliciesView extends GetView<PrivacyController> {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Text(
-                    'Privacy policy',
+                    l10n.profilePrivacyPolicy,
                     style: TextStyle(
                       fontSize: 18.sp,
                       fontWeight: FontWeight.w700,
@@ -56,7 +57,9 @@ class PrivacyPoliciesView extends GetView<PrivacyController> {
                   if (controller.updatedAt.value != null) ...[
                     SizedBox(height: 4.h),
                     Text(
-                      'Last updated ${Formatters.date(controller.updatedAt.value)}',
+                      l10n.profileLastUpdated(
+                        Formatters.date(controller.updatedAt.value),
+                      ),
                       style: TextStyle(
                         fontSize: 12.sp,
                         color: AppColors.textSecondary,

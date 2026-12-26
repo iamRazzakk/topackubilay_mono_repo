@@ -1,0 +1,10 @@
+{
+  "@@locale": "uk",
+  "mainNavHome": "Головна",
+  "mainNavManage": "Керування",
+  "mainNavPlanner": "Планувальник",
+  "mainNavAgenda": "Розклад",
+  "mainNavActivity": "Активність",
+  "mainNavChat": "Чат",
+  "mainNavProfile": "Профіль"
+}

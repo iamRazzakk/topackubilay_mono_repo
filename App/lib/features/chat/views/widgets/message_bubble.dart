@@ -8,6 +8,7 @@ import '../../../../core/widgets/app_network_image.dart';
 import '../../../../data/models/chat_models.dart';
 import '../../controllers/chat_controller.dart';
 import 'quotation_card.dart';
+import '../../../../core/l10n/l10n.dart';
 
 class MessageBubble extends GetView<ChatController> {
   const MessageBubble({super.key, required this.message});
@@ -31,7 +32,9 @@ class MessageBubble extends GetView<ChatController> {
     final maxWidth = MediaQuery.sizeOf(context).width * 0.78;
 
     return Align(
-      alignment: mine ? Alignment.centerRight : Alignment.centerLeft,
+      alignment: mine
+          ? AlignmentDirectional.centerEnd
+          : AlignmentDirectional.centerStart,
       child: ConstrainedBox(
         constraints: BoxConstraints(maxWidth: maxWidth),
         child: Column(
@@ -63,7 +66,7 @@ class MessageBubble extends GetView<ChatController> {
                     color: AppColors.primary,
                   ),
                   label: Text(
-                    file.name ?? 'Attachment',
+                    file.name ?? l10n.chatAttachment,
                     maxLines: 1,
                     overflow: TextOverflow.ellipsis,
                     style: TextStyle(fontSize: 13.sp),
@@ -79,11 +82,11 @@ class MessageBubble extends GetView<ChatController> {
                 decoration: BoxDecoration(
                   color: bubbleColor,
                   border: mine ? null : Border.all(color: AppColors.border),
-                  borderRadius: BorderRadius.only(
-                    topLeft: Radius.circular(16.r),
-                    topRight: Radius.circular(16.r),
-                    bottomLeft: Radius.circular(mine ? 16.r : 4.r),
-                    bottomRight: Radius.circular(mine ? 4.r : 16.r),
+                  borderRadius: BorderRadiusDirectional.only(
+                    topStart: Radius.circular(16.r),
+                    topEnd: Radius.circular(16.r),
+                    bottomStart: Radius.circular(mine ? 16.r : 4.r),
+                    bottomEnd: Radius.circular(mine ? 4.r : 16.r),
                   ),
                 ),
                 child: Text(
@@ -134,10 +137,11 @@ class MessageBubble extends GetView<ChatController> {
             InteractiveViewer(
               child: AppNetworkImage(url: url, fit: BoxFit.contain),
             ),
-            Positioned(
+            PositionedDirectional(
               top: 4,
-              right: 4,
+              end: 4,
               child: IconButton(
+                tooltip: l10n.chatCloseImage,
                 onPressed: () => Get.back<void>(),
                 icon: const Icon(Icons.close_rounded, color: Colors.white),
               ),

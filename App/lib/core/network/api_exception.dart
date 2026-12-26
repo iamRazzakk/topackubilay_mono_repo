@@ -31,7 +31,7 @@ class ApiException implements Exception {
       case DioExceptionType.connectionTimeout:
       case DioExceptionType.sendTimeout:
       case DioExceptionType.receiveTimeout:
-        return const ApiException(AppStrings.noInternet, isNetwork: true);
+        return ApiException(AppStrings.noInternet, isNetwork: true);
       default:
         break;
     }

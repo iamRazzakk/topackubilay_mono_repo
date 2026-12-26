@@ -4,6 +4,7 @@ import 'package:get/get.dart';
 
 import '../../../app/flows/job_checkout.dart';
 import '../../../app/routes/app_routes.dart';
+import '../../../core/l10n/l10n.dart';
 import '../../../core/network/api_response.dart';
 import '../../../core/services/socket_service.dart';
 import '../../../core/utils/paged_list.dart';
@@ -13,9 +14,17 @@ import 'payment_feedback.dart';
 
 /// Customer "Activity" tab: jobs + escrow tracker. No route arguments.
 class ActivityFilter {
-  const ActivityFilter(this.label, this.statuses);
+  const ActivityFilter(this.key, this.statuses);
 
-  final String label;
+  /// all / awaiting_payment / in_progress / completed
+  final String key;
+
+  String get label => switch (key) {
+    'awaiting_payment' => l10n.activityFilterAwaitingPayment,
+    'in_progress' => l10n.activityFilterInProgress,
+    'completed' => l10n.activityFilterCompleted,
+    _ => l10n.activityFilterAll,
+  };
 
   /// null = all statuses.
   final List<String>? statuses;
@@ -26,15 +35,15 @@ class ActivityController extends GetxController {
   final SocketService _socket = Get.find<SocketService>();
 
   static const filters = <ActivityFilter>[
-    ActivityFilter('All', null),
-    ActivityFilter('Awaiting payment', [JobStatus.awaitingPayment]),
-    ActivityFilter('In progress', [
+    ActivityFilter('all', null),
+    ActivityFilter('awaiting_payment', [JobStatus.awaitingPayment]),
+    ActivityFilter('in_progress', [
       JobStatus.escrowFunded,
       JobStatus.assigned,
       JobStatus.inProgress,
       JobStatus.evidenceSubmitted,
     ]),
-    ActivityFilter('Completed', [JobStatus.completed, JobStatus.paidOut]),
+    ActivityFilter('completed', [JobStatus.completed, JobStatus.paidOut]),
   ];
 
   final RxInt filterIndex = 0.obs;

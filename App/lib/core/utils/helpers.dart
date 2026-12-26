@@ -5,6 +5,7 @@ import 'package:get/get.dart';
 import '../../app/routes/app_routes.dart';
 import '../constants/app_colors.dart';
 import '../constants/app_strings.dart';
+import '../l10n/l10n.dart';
 import '../network/api_exception.dart';
 
 enum _Tone { success, error, info }
@@ -32,7 +33,7 @@ class Helpers {
     if (error is ApiException) {
       showError(
         error.isNetwork ? AppStrings.noInternet : error.message,
-        title: error.isNetwork ? 'No connection' : null,
+        title: error.isNetwork ? l10n.coreNoConnectionTitle : null,
         actionLabel: actionLabel,
         onAction: onAction,
       );

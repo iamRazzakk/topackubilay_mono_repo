@@ -1,5 +1,6 @@
 import 'package:get/get.dart';
 
+import '../../../core/l10n/l10n.dart';
 import '../../../core/network/api_exception.dart';
 import '../../../core/network/api_response.dart';
 import '../../../core/utils/helpers.dart';
@@ -30,7 +31,7 @@ class TaskEvidenceController extends GetxController {
     final args = Get.arguments;
     jobId = args is Map ? asString(args['jobId']) : '';
     if (jobId.isEmpty) {
-      state.fail('This job could not be found.');
+      state.fail(l10n.activityJobNotFound);
       return;
     }
     load();
@@ -44,19 +45,16 @@ class TaskEvidenceController extends GetxController {
   Future<void> validateWork() async {
     if (isBusy) return;
     final confirmed = await showConfirmDialog(
-      title: 'Validate & release payment?',
-      message:
-          'The money held in escrow will be released to the provider. This cannot be undone.',
-      confirmLabel: 'Release payment',
+      title: l10n.activityValidateDialogTitle,
+      message: l10n.activityValidateDialogMessage,
+      confirmLabel: l10n.activityReleasePayment,
     );
     if (!confirmed) return;
     isValidating.value = true;
     try {
       await _jobs.validate(jobId);
       Get.back(result: true);
-      Helpers.showSuccess(
-        'Work validated. The payment is released to the provider.',
-      );
+      Helpers.showSuccess(l10n.activityWorkValidated);
     } on ApiException catch (error) {
       Helpers.showApiError(error);
     } finally {
@@ -67,18 +65,16 @@ class TaskEvidenceController extends GetxController {
   Future<void> requestRevision() async {
     if (isBusy) return;
     final text = await showInputDialog(
-      title: 'Request a revision',
-      hint: 'Explain what still needs to be done',
-      confirmLabel: 'Send',
+      title: l10n.activityRevisionDialogTitle,
+      hint: l10n.activityRevisionDialogHint,
+      confirmLabel: l10n.activitySend,
     );
     if (text == null || text.isEmpty) return;
     isRevising.value = true;
     try {
       await _jobs.requestRevision(jobId, text);
       Get.back(result: true);
-      Helpers.showSuccess(
-        'Revision requested. The provider has been notified.',
-      );
+      Helpers.showSuccess(l10n.activityRevisionRequested);
     } on ApiException catch (error) {
       Helpers.showApiError(error);
     } finally {
@@ -89,25 +85,21 @@ class TaskEvidenceController extends GetxController {
   Future<void> openDispute() async {
     if (isBusy) return;
     final reason = await showInputDialog(
-      title: 'Open a dispute',
-      hint: 'Describe the problem (at least 3 characters)',
-      confirmLabel: 'Open dispute',
+      title: l10n.activityDisputeDialogTitle,
+      hint: l10n.activityDisputeDialogHint,
+      confirmLabel: l10n.activityOpenDispute,
       maxLines: 4,
     );
     if (reason == null) return;
     if (reason.length < 3) {
-      Helpers.showError(
-        'Please describe the problem in at least 3 characters.',
-      );
+      Helpers.showError(l10n.activityDisputeTooShort);
       return;
     }
     isDisputing.value = true;
     try {
       await _jobs.dispute(jobId, reason);
       Get.back(result: true);
-      Helpers.showInfo(
-        'Dispute opened. Our team will review it and contact you.',
-      );
+      Helpers.showInfo(l10n.activityDisputeOpened);
     } on ApiException catch (error) {
       Helpers.showApiError(error);
     } finally {

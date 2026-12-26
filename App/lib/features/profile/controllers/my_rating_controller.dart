@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
+import '../../../core/l10n/l10n.dart';
 import '../../../core/network/api_exception.dart';
 import '../../../core/services/session_service.dart';
 import '../../../core/utils/helpers.dart';
@@ -39,10 +40,10 @@ class MyRatingController extends GetxController {
   }
 
   String? validateCategory(String? value) =>
-      value == null ? 'Choose a reason' : null;
+      value == null ? l10n.profileChooseReason : null;
 
   String? validateDescription(String? value) =>
-      (value ?? '').length > 1000 ? 'Use at most 1000 characters' : null;
+      (value ?? '').length > 1000 ? l10n.profileMaxChars(1000) : null;
 
   /// Returns true when the appeal was sent (the sheet then closes).
   Future<bool> submitAppeal(ReviewModel review) async {
@@ -54,7 +55,7 @@ class MyRatingController extends GetxController {
         category: appealCategory.value!,
         description: descriptionController.text.trim(),
       );
-      Helpers.showSuccess('Your appeal has been submitted');
+      Helpers.showSuccess(l10n.profileAppealSubmitted);
       reviews.refresh(silent: true);
       return true;
     } on ApiException catch (error) {

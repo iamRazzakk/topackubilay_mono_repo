@@ -1,0 +1,15 @@
+{
+  "@@locale": "ar",
+  "opportunitiesHello": "مرحبًا",
+  "opportunitiesHelloName": "مرحبًا، {name}",
+  "opportunitiesSubtitle": "الفرص على طول مساري",
+  "opportunitiesNotifications": "الإشعارات",
+  "opportunitiesFilterAll": "الكل",
+  "opportunitiesAnnualRecurring": "سنوي متكرر",
+  "opportunitiesDispatch": "إرسال فني",
+  "opportunitiesEmptyTitle": "لا توجد فرص حاليًا",
+  "opportunitiesEmptyMessage": "ستظهر هنا الطلبات الجديدة القريبة من مسارك.",
+  "opportunitiesUrgencyLow": "منخفضة",
+  "opportunitiesUrgencyMedium": "متوسطة",
+  "opportunitiesUrgencyHigh": "عالية"
+}

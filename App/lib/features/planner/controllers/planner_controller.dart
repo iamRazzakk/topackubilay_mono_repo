@@ -4,6 +4,7 @@ import 'package:get/get.dart';
 
 import '../../../app/flows/job_checkout.dart';
 import '../../../app/routes/app_routes.dart';
+import '../../../core/l10n/l10n.dart';
 import '../../../core/network/api_exception.dart';
 import '../../../core/network/api_response.dart';
 import '../../../core/services/socket_service.dart';
@@ -89,20 +90,18 @@ class PlannerController extends GetxController {
   void _showPayment(CheckoutResult result) {
     final payment = result.payment;
     if (payment.isCompleted && !result.isConfirmed) {
-      Helpers.showInfo('Payment received. Stripe is confirming it; your job will update in a moment.');
+      Helpers.showInfo(l10n.plannerPaymentConfirming);
     } else if (payment.isCompleted) {
       Helpers.showSuccess(
-        'Offer accepted and paid. The money is held in escrow until you validate the work.',
-        title: 'Paid',
+        l10n.plannerPaidMessage,
+        title: l10n.plannerPaidTitle,
       );
     } else if (payment.isCancelled) {
-      Helpers.showInfo(
-        'Offer accepted. Payment was cancelled; you can pay later from Activity.',
-      );
+      Helpers.showInfo(l10n.plannerPaymentCancelled);
     } else {
       Helpers.showError(
-        payment.message ?? 'Payment failed. You can retry from Activity.',
-        title: 'Payment failed',
+        payment.message ?? l10n.plannerPaymentFailedMessage,
+        title: l10n.plannerPaymentFailedTitle,
       );
     }
   }
@@ -110,7 +109,7 @@ class PlannerController extends GetxController {
   void chat(AssetOffer offer) {
     final conversationId = offer.quotation.conversationId;
     if (conversationId == null) {
-      Helpers.showInfo('No conversation is linked to this offer.');
+      Helpers.showInfo(l10n.plannerNoConversation);
       return;
     }
     Get.toNamed(
@@ -133,9 +132,9 @@ class PlannerController extends GetxController {
 
   Future<void> delete(AssetModel asset) async {
     final confirmed = await showConfirmDialog(
-      title: 'Delete asset?',
-      message: '"${asset.name}" and its open requests will be removed.',
-      confirmLabel: 'Delete',
+      title: l10n.plannerDeleteTitle,
+      message: l10n.plannerDeleteMessage(asset.name),
+      confirmLabel: l10n.plannerDelete,
       destructive: true,
     );
     if (!confirmed) return;
@@ -144,7 +143,7 @@ class PlannerController extends GetxController {
       await _assets.delete(asset.id);
       if (Get.isBottomSheetOpen ?? false) Get.back();
       assets.removeWhere((item) => item.id == asset.id);
-      Helpers.showSuccess('Asset deleted.');
+      Helpers.showSuccess(l10n.plannerAssetDeleted);
     } on ApiException catch (error) {
       Helpers.showApiError(error);
     } finally {

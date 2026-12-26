@@ -1,0 +1,15 @@
+{
+  "@@locale": "ro",
+  "opportunitiesHello": "Bună",
+  "opportunitiesHelloName": "Bună, {name}",
+  "opportunitiesSubtitle": "Oportunități pe traseul meu",
+  "opportunitiesNotifications": "Notificări",
+  "opportunitiesFilterAll": "Toate",
+  "opportunitiesAnnualRecurring": "Anual recurent",
+  "opportunitiesDispatch": "Intervenție",
+  "opportunitiesEmptyTitle": "Nicio oportunitate momentan",
+  "opportunitiesEmptyMessage": "Cererile noi din apropierea traseului dvs. vor apărea aici.",
+  "opportunitiesUrgencyLow": "Scăzută",
+  "opportunitiesUrgencyMedium": "Medie",
+  "opportunitiesUrgencyHigh": "Ridicată"
+}

@@ -1,0 +1,15 @@
+{
+  "@@locale": "tr",
+  "opportunitiesHello": "Merhaba",
+  "opportunitiesHelloName": "Merhaba, {name}",
+  "opportunitiesSubtitle": "Güzergâhımdaki fırsatlar",
+  "opportunitiesNotifications": "Bildirimler",
+  "opportunitiesFilterAll": "Tümü",
+  "opportunitiesAnnualRecurring": "Yıllık tekrarlanan",
+  "opportunitiesDispatch": "Çağrı",
+  "opportunitiesEmptyTitle": "Şu anda fırsat yok",
+  "opportunitiesEmptyMessage": "Güzergâhınıza yakın yeni talepler burada görünecek.",
+  "opportunitiesUrgencyLow": "Düşük",
+  "opportunitiesUrgencyMedium": "Orta",
+  "opportunitiesUrgencyHigh": "Yüksek"
+}

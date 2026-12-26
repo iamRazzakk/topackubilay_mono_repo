@@ -92,7 +92,7 @@ class NotificationTile extends StatelessWidget {
               ),
               if (unread)
                 Container(
-                  margin: EdgeInsets.only(left: 8.w, top: 4.h),
+                  margin: EdgeInsetsDirectional.only(start: 8.w, top: 4.h),
                   width: 9.r,
                   height: 9.r,
                   decoration: const BoxDecoration(

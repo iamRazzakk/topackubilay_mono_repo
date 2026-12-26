@@ -1,0 +1,10 @@
+{
+  "@@locale": "nl",
+  "mainNavHome": "Home",
+  "mainNavManage": "Beheren",
+  "mainNavPlanner": "Planner",
+  "mainNavAgenda": "Agenda",
+  "mainNavActivity": "Activiteit",
+  "mainNavChat": "Chat",
+  "mainNavProfile": "Profiel"
+}

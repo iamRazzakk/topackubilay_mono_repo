@@ -3,6 +3,7 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 
 import '../../../core/constants/app_colors.dart';
+import '../../../core/l10n/l10n.dart';
 import '../../../core/utils/formatters.dart';
 import '../../../core/widgets/app_shimmer.dart';
 import '../../../core/widgets/empty_state.dart';
@@ -16,7 +17,7 @@ class RegionalSubsidyView extends GetView<SubsidyController> {
 
   @override
   Widget build(BuildContext context) => Scaffold(
-    appBar: AppBar(title: const Text('Regional subsidy')),
+    appBar: AppBar(title: Text(l10n.profileMenuRegionalSubsidy)),
     body: Column(
       children: [
         SizedBox(
@@ -27,18 +28,18 @@ class RegionalSubsidyView extends GetView<SubsidyController> {
               scrollDirection: Axis.horizontal,
               padding: EdgeInsets.fromLTRB(16.w, 10.h, 16.w, 0),
               children: [
-                for (final entry in SubsidyController.regions.entries)
+                for (final region in SubsidyController.regions.values)
                   Padding(
-                    padding: EdgeInsets.only(right: 8.w),
+                    padding: EdgeInsetsDirectional.only(end: 8.w),
                     child: ChoiceChip(
-                      label: Text(entry.key),
-                      selected: selected == entry.value,
-                      onSelected: (_) => controller.selectRegion(entry.value),
+                      label: Text(SubsidyController.regionLabel(region)),
+                      selected: selected == region,
+                      onSelected: (_) => controller.selectRegion(region),
                       selectedColor: AppColors.primary,
                       labelStyle: TextStyle(
                         fontSize: 13.sp,
                         fontWeight: FontWeight.w500,
-                        color: selected == entry.value
+                        color: selected == region
                             ? Colors.white
                             : AppColors.textPrimary,
                       ),
@@ -60,9 +61,9 @@ class RegionalSubsidyView extends GetView<SubsidyController> {
                 itemHeight: 120,
                 showAvatar: false,
               ),
-              empty: const EmptyState(
-                title: 'No subsidies found',
-                message: 'Try another region.',
+              empty: EmptyState(
+                title: l10n.profileSubsidiesEmptyTitle,
+                message: l10n.profileSubsidiesEmptyMessage,
               ),
               builder: (_) => ListView.separated(
                 physics: const AlwaysScrollableScrollPhysics(),
@@ -144,7 +145,9 @@ class _GrantCard extends StatelessWidget {
             children: [
               Expanded(
                 child: Text(
-                  'Up to ${Formatters.euro(grant.amount, compact: true)}',
+                  l10n.profileUpTo(
+                    Formatters.euro(grant.amount, compact: true),
+                  ),
                   style: TextStyle(
                     fontSize: 16.sp,
                     fontWeight: FontWeight.w800,
@@ -154,7 +157,7 @@ class _GrantCard extends StatelessWidget {
               ),
               if ((grant.category ?? '').isNotEmpty && grant.category != 'all')
                 Padding(
-                  padding: EdgeInsets.only(right: 8.w),
+                  padding: EdgeInsetsDirectional.only(end: 8.w),
                   child: StatusChip(
                     label: humanize(grant.category!),
                     color: AppColors.info,
@@ -163,7 +166,7 @@ class _GrantCard extends StatelessWidget {
               if (hasLink)
                 TextButton(
                   onPressed: onLearnMore,
-                  child: const Text('Learn more'),
+                  child: Text(l10n.profileLearnMore),
                 ),
             ],
           ),

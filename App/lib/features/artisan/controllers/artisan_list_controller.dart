@@ -1,6 +1,7 @@
 import 'package:get/get.dart';
 
 import '../../../app/routes/app_routes.dart';
+import '../../../core/l10n/l10n.dart';
 import '../../../core/utils/paged_list.dart';
 import '../../../data/models/artisan_models.dart';
 import '../../../data/repositories/artisan_repository.dart';
@@ -26,7 +27,7 @@ class ArtisanListController extends GetxController {
   );
 
   String get title => (categoryName == null || categoryName!.isEmpty)
-      ? 'Artisans'
+      ? l10n.artisanTitle
       : categoryName!;
 
   @override

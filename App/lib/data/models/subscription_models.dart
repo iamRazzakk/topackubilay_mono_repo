@@ -1,3 +1,4 @@
+import '../../core/l10n/l10n.dart';
 import '../../core/network/api_response.dart';
 
 class SubscriptionPackage {
@@ -36,7 +37,7 @@ class SubscriptionPackage {
   final int activeUsers;
 
   bool get isFree => price <= 0;
-  String get periodLabel => durationMonths == 1 ? 'month' : '$durationMonths months';
+  String get periodLabel => durationMonths == 1 ? l10n.modelsPeriodMonth : l10n.modelsPeriodMonths(durationMonths);
 }
 
 /// `GET /subscriptions/me`.

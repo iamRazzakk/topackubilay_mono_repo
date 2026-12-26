@@ -1,0 +1,10 @@
+{
+  "@@locale": "bg",
+  "mainNavHome": "Начало",
+  "mainNavManage": "Управление",
+  "mainNavPlanner": "Планер",
+  "mainNavAgenda": "График",
+  "mainNavActivity": "Активност",
+  "mainNavChat": "Чат",
+  "mainNavProfile": "Профил"
+}

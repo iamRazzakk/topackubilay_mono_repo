@@ -1,0 +1,10 @@
+{
+  "@@locale": "de",
+  "customerProfileTitle": "Kundenprofil",
+  "customerProfileFallbackName": "Kunde",
+  "customerProfileReviewsHeading": "Bewertungen zu diesem Kunden",
+  "customerProfileEmptyTitle": "Noch keine Bewertungen",
+  "customerProfileEmptyMessage": "Andere Dienstleister haben diesen Kunden noch nicht bewertet.",
+  "customerProfileChatQuote": "Chatten und Angebot senden",
+  "customerProfileNoRatings": "Keine Bewertungen"
+}

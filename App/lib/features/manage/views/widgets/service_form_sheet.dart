@@ -3,6 +3,7 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 
 import '../../../../core/constants/app_colors.dart';
+import '../../../../core/l10n/l10n.dart';
 import '../../../../core/utils/validators.dart';
 import '../../../../core/widgets/app_button.dart';
 import '../../../../core/widgets/app_text_field.dart';
@@ -97,7 +98,9 @@ class _ServiceFormSheetState extends State<ServiceFormSheet> {
               ),
               SizedBox(height: 16.h),
               Text(
-                widget.service == null ? 'Add service' : 'Edit service',
+                widget.service == null
+                    ? l10n.manageAddService
+                    : l10n.manageEditService,
                 style: TextStyle(
                   fontSize: 17.sp,
                   fontWeight: FontWeight.w600,
@@ -107,27 +110,27 @@ class _ServiceFormSheetState extends State<ServiceFormSheet> {
               SizedBox(height: 16.h),
               AppTextField(
                 controller: _name,
-                label: 'Service name',
-                hint: 'e.g. Boiler maintenance',
+                label: l10n.manageServiceName,
+                hint: l10n.manageServiceNameHint,
                 textCapitalization: TextCapitalization.sentences,
                 textInputAction: TextInputAction.next,
                 validator: (value) =>
-                    Validators.required(value, 'Service name'),
+                    Validators.required(value, l10n.manageServiceName),
               ),
               SizedBox(height: 14.h),
               AppTextField(
                 controller: _price,
-                label: 'Price (€)',
+                label: l10n.managePriceLabel,
                 hint: '0.00',
                 keyboardType: const TextInputType.numberWithOptions(
                   decimal: true,
                 ),
                 validator: (value) =>
-                    Validators.number(value, label: 'Price', min: 0),
+                    Validators.number(value, label: l10n.managePrice, min: 0),
               ),
               SizedBox(height: 14.h),
               Text(
-                'Level',
+                l10n.manageLevel,
                 style: TextStyle(
                   fontSize: 13.sp,
                   fontWeight: FontWeight.w500,
@@ -138,16 +141,16 @@ class _ServiceFormSheetState extends State<ServiceFormSheet> {
               SizedBox(
                 width: double.infinity,
                 child: SegmentedButton<String>(
-                  segments: const [
+                  segments: [
                     ButtonSegment(
                       value: 'regular',
-                      label: Text('Regular'),
-                      icon: Icon(Icons.schedule_rounded),
+                      label: Text(l10n.manageLevelRegular),
+                      icon: const Icon(Icons.schedule_rounded),
                     ),
                     ButtonSegment(
                       value: 'emergency',
-                      label: Text('Emergency'),
-                      icon: Icon(Icons.bolt_rounded),
+                      label: Text(l10n.manageLevelEmergency),
+                      icon: const Icon(Icons.bolt_rounded),
                     ),
                   ],
                   selected: {_level},
@@ -157,7 +160,9 @@ class _ServiceFormSheetState extends State<ServiceFormSheet> {
               ),
               SizedBox(height: 20.h),
               AppButton(
-                label: widget.service == null ? 'Add service' : 'Save changes',
+                label: widget.service == null
+                    ? l10n.manageAddService
+                    : l10n.manageSaveChanges,
                 isLoading: _saving,
                 onPressed: _submit,
               ),

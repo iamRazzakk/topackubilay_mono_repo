@@ -19,6 +19,7 @@ import '../../../data/models/quotation_model.dart';
 import '../../../data/repositories/chat_repository.dart';
 import '../../../data/repositories/job_repository.dart';
 import '../../../data/repositories/upload_repository.dart';
+import '../../../core/l10n/l10n.dart';
 
 /// One conversation.
 ///
@@ -316,7 +317,7 @@ class ChatController extends GetxController {
   Future<void> openAttachment(MessageAttachment attachment) async {
     final url = attachment.url;
     if (url == null || url.isEmpty || !await _links.openUrl(url)) {
-      Helpers.showError('This file cannot be opened.');
+      Helpers.showError(l10n.chatFileCannotOpen);
     }
   }
 
@@ -336,17 +337,13 @@ class ChatController extends GetxController {
       final result = await Get.find<JobCheckout>().acceptAndPay(quotation.id);
       final payment = result.payment;
       if (payment.isCompleted && !result.isConfirmed) {
-        Helpers.showInfo('Payment received. Stripe is confirming it; your job will update in a moment.');
+        Helpers.showInfo(l10n.chatPaymentConfirming);
       } else if (payment.isCompleted) {
-        Helpers.showSuccess('Payment received. Your job is booked.');
+        Helpers.showSuccess(l10n.chatPaymentBooked);
       } else if (payment.isCancelled) {
-        Helpers.showInfo(
-          'Quotation accepted. You can finish the payment from your activity.',
-        );
+        Helpers.showInfo(l10n.chatQuotationAcceptedPayLater);
       } else {
-        Helpers.showError(
-          payment.message ?? 'Payment failed. Try again from your activity.',
-        );
+        Helpers.showError(payment.message ?? l10n.chatPaymentFailed);
       }
       await _syncLatest();
     } on ApiException catch (error) {
@@ -359,17 +356,16 @@ class ChatController extends GetxController {
   Future<void> decline(QuotationModel quotation) async {
     if (busyQuotationId.value != null) return;
     final confirmed = await showConfirmDialog(
-      title: 'Decline quotation?',
-      message:
-          'The technician will be told that you declined "${quotation.title}".',
-      confirmLabel: 'Decline',
+      title: l10n.chatDeclineTitle,
+      message: l10n.chatDeclineMessage(quotation.title),
+      confirmLabel: l10n.chatDecline,
       destructive: true,
     );
     if (!confirmed) return;
     busyQuotationId.value = quotation.id;
     try {
       await _jobs.declineQuotation(quotation.id);
-      Helpers.showSuccess('Quotation declined.');
+      Helpers.showSuccess(l10n.chatQuotationDeclined);
       await _syncLatest();
     } on ApiException catch (error) {
       Helpers.showApiError(error);
@@ -381,17 +377,16 @@ class ChatController extends GetxController {
   Future<void> withdraw(QuotationModel quotation) async {
     if (busyQuotationId.value != null) return;
     final confirmed = await showConfirmDialog(
-      title: 'Withdraw quotation?',
-      message:
-          'The customer will no longer be able to accept "${quotation.title}".',
-      confirmLabel: 'Withdraw',
+      title: l10n.chatWithdrawTitle,
+      message: l10n.chatWithdrawMessage(quotation.title),
+      confirmLabel: l10n.chatWithdraw,
       destructive: true,
     );
     if (!confirmed) return;
     busyQuotationId.value = quotation.id;
     try {
       _replaceQuotation(await _chat.withdrawQuotation(quotation.id));
-      Helpers.showSuccess('Quotation withdrawn.');
+      Helpers.showSuccess(l10n.chatQuotationWithdrawn);
     } on ApiException catch (error) {
       Helpers.showApiError(error);
     } finally {
@@ -434,13 +429,35 @@ class ChatController extends GetxController {
     );
   }
 
-  String? validateTitle(String? value) => Validators.required(value, 'Title');
-  String? validateHours(String? value) =>
-      Validators.number(value, label: 'Labour hours', min: 0.25);
-  String? validateRate(String? value) =>
-      Validators.number(value, label: 'Hourly rate');
+  String? validateTitle(String? value) =>
+      (value == null || value.trim().isEmpty) ? l10n.chatTitleRequired : null;
+  String? validateHours(String? value) => _validateNumber(
+    value,
+    min: 0.25,
+    requiredMessage: l10n.chatHoursRequired,
+    minMessage: l10n.chatHoursMin,
+  );
+  String? validateRate(String? value) => _validateNumber(
+    value,
+    requiredMessage: l10n.chatRateRequired,
+    minMessage: l10n.chatRateMin,
+  );
   String? validateOptionalAmount(String? value) =>
-      Validators.number(value, label: 'Amount', isRequired: false);
+      _validateNumber(value, minMessage: l10n.chatAmountMin);
+
+  /// Number field check; [requiredMessage] null means the field is optional.
+  String? _validateNumber(
+    String? value, {
+    double min = 0,
+    String? requiredMessage,
+    required String minMessage,
+  }) {
+    if ((value ?? '').trim().isEmpty) return requiredMessage;
+    final parsed = Validators.parseNumber(value);
+    if (parsed == null) return l10n.chatEnterNumber;
+    if (parsed < min) return minMessage;
+    return null;
+  }
 
   Future<void> submitQuotation() async {
     if (isSendingQuote.value) return;
@@ -454,7 +471,7 @@ class ChatController extends GetxController {
       );
       _insert(message);
       Get.back<void>();
-      Helpers.showSuccess('Quotation sent.');
+      Helpers.showSuccess(l10n.chatQuotationSent);
       _scrollToBottom();
     } on ApiException catch (error) {
       Helpers.showApiError(error);

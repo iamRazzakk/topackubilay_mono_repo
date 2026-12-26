@@ -1,0 +1,8 @@
+{
+  "@@locale": "bg",
+  "notificationsTitle": "Известия",
+  "notificationsMarkAllRead": "Маркирай всички като прочетени",
+  "notificationsEmptyTitle": "Няма известия",
+  "notificationsEmptyMessage": "Тук ще се появяват новини за вашите поръчки и съобщения.",
+  "notificationsDelete": "Изтрий"
+}

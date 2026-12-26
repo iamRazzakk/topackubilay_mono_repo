@@ -5,6 +5,7 @@ import '../../../../core/constants/app_colors.dart';
 import '../../../../core/utils/formatters.dart';
 import '../../../../core/widgets/app_network_image.dart';
 import '../../../../data/models/chat_models.dart';
+import '../../../../core/l10n/l10n.dart';
 
 class ConversationTile extends StatelessWidget {
   const ConversationTile({
@@ -27,7 +28,7 @@ class ConversationTile extends StatelessWidget {
         conversation.category!,
     ].join(' · ');
     final last = (conversation.lastMessageText ?? '').isEmpty
-        ? 'No messages yet'
+        ? l10n.chatNoMessagesYet
         : conversation.lastMessageText!;
 
     return Material(
@@ -52,8 +53,8 @@ class ConversationTile extends StatelessWidget {
                     size: 48.r,
                   ),
                   if (conversation.counterpart.isOnline)
-                    Positioned(
-                      right: 1,
+                    PositionedDirectional(
+                      end: 1,
                       bottom: 1,
                       child: Container(
                         width: 12.r,

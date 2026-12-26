@@ -2,6 +2,7 @@ import 'package:file_picker/file_picker.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
+import '../../../core/l10n/l10n.dart';
 import '../../../core/network/api_exception.dart';
 import '../../../core/utils/helpers.dart';
 import '../../../core/utils/view_state.dart';
@@ -108,7 +109,7 @@ class ManageController extends GetxController {
     final open = parseTime(openHour.value);
     final close = parseTime(closeHour.value);
     if (open.hour * 60 + open.minute >= close.hour * 60 + close.minute) {
-      Helpers.showError('Closing time must be after opening time.');
+      Helpers.showError(l10n.manageHoursInvalid);
       return;
     }
     await _save(
@@ -117,7 +118,7 @@ class ManageController extends GetxController {
         openHour: openHour.value,
         closeHour: closeHour.value,
       ),
-      'Working hours saved',
+      l10n.manageHoursSaved,
     );
   }
 
@@ -129,7 +130,7 @@ class ManageController extends GetxController {
   Future<void> saveZone() => _save(
     isSavingZone,
     () => _technicians.updateOperations(dispatchZoneKm: dispatchZoneKm.value),
-    'Dispatch zone saved',
+    l10n.manageZoneSaved,
   );
 
   Future<void> saveRoute() => _save(
@@ -137,7 +138,7 @@ class ManageController extends GetxController {
     () => _technicians.updateOperations(
       routeOpportunitiesEnabled: routeOpportunities.value,
     ),
-    'Route opportunities saved',
+    l10n.manageRouteSaved,
   );
 
   // ---- Categories ----
@@ -147,13 +148,13 @@ class ManageController extends GetxController {
 
   Future<void> saveCategories() async {
     if (selectedCategoryIds.isEmpty) {
-      Helpers.showError('Select at least one category.');
+      Helpers.showError(l10n.manageSelectCategory);
       return;
     }
     await _save(
       isSavingCategories,
       () => _technicians.setCategories(selectedCategoryIds.toList()),
-      'Categories saved',
+      l10n.manageCategoriesSaved,
     );
   }
 
@@ -178,7 +179,7 @@ class ManageController extends GetxController {
         );
       }
       Helpers.showSuccess(
-        existing == null ? 'Service added' : 'Service updated',
+        existing == null ? l10n.manageServiceAdded : l10n.manageServiceUpdated,
       );
       await load(refresh: true);
       return true;
@@ -192,7 +193,7 @@ class ManageController extends GetxController {
     deletingServiceId.value = service.id;
     try {
       await _technicians.removeService(service.id);
-      Helpers.showSuccess('Service removed');
+      Helpers.showSuccess(l10n.manageServiceRemoved);
       await load(refresh: true);
     } on ApiException catch (error) {
       Helpers.showApiError(error);
@@ -206,13 +207,13 @@ class ManageController extends GetxController {
   Future<void> saveVat() async {
     final vat = vatController.text.trim();
     if (vat.isEmpty) {
-      Helpers.showError('Corporate VAT is required.');
+      Helpers.showError(l10n.manageVatRequired);
       return;
     }
     await _save(
       isSavingVat,
       () => _technicians.updateVerification(vatNumber: vat),
-      'VAT number saved',
+      l10n.manageVatSaved,
     );
   }
 
@@ -225,7 +226,7 @@ class ManageController extends GetxController {
         allowedExtensions: ['pdf', 'jpg', 'jpeg', 'png'],
       );
     } catch (_) {
-      Helpers.showError('Could not open the file picker.');
+      Helpers.showError(l10n.manageFilePickerError);
       return;
     }
     if (files.isEmpty) return;
@@ -243,12 +244,12 @@ class ManageController extends GetxController {
         cbeDocumentName: uploaded.name,
       );
       cbeDocumentName.value = uploaded.name;
-      Helpers.showSuccess('CBE document uploaded');
+      Helpers.showSuccess(l10n.manageCbeUploaded);
       await load(refresh: true);
     } on ApiException catch (error) {
       Helpers.showApiError(error);
     } catch (_) {
-      Helpers.showError('Could not read the selected file.');
+      Helpers.showError(l10n.manageFileReadError);
     } finally {
       isUploadingCbe.value = false;
     }

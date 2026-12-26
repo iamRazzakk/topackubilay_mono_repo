@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:get/get.dart';
 
 import '../../../app/routes/app_routes.dart';
+import '../../../core/l10n/l10n.dart';
 import '../../../core/network/api_exception.dart';
 import '../../../core/services/link_service.dart';
 import '../../../core/services/session_service.dart';
@@ -13,12 +14,31 @@ import '../../../core/widgets/confirm_dialog.dart';
 import '../../../data/models/job_model.dart';
 import '../../../data/repositories/job_repository.dart';
 
+/// Planner tabs.
+enum AgendaSegmentId { upcoming, inProgress, review, done }
+
 /// One tab of the planner and the job statuses it lists.
 class AgendaSegment {
-  const AgendaSegment(this.label, this.statuses);
+  const AgendaSegment(this.id, this.statuses);
 
-  final String label;
+  final AgendaSegmentId id;
   final List<String> statuses;
+
+  /// Chip label, in the current language.
+  String get label => switch (id) {
+    AgendaSegmentId.upcoming => l10n.agendaSegmentUpcoming,
+    AgendaSegmentId.inProgress => l10n.agendaSegmentInProgress,
+    AgendaSegmentId.review => l10n.agendaSegmentReview,
+    AgendaSegmentId.done => l10n.agendaSegmentDone,
+  };
+
+  /// Empty-state title, in the current language.
+  String get emptyTitle => switch (id) {
+    AgendaSegmentId.upcoming => l10n.agendaEmptyUpcoming,
+    AgendaSegmentId.inProgress => l10n.agendaEmptyInProgress,
+    AgendaSegmentId.review => l10n.agendaEmptyReview,
+    AgendaSegmentId.done => l10n.agendaEmptyDone,
+  };
 }
 
 /// Technician "Planner" / employee "Assigned deployment" tab.
@@ -32,10 +52,16 @@ class AgendaController extends GetxController {
   final LinkService _links;
 
   static const segments = [
-    AgendaSegment('Upcoming', [JobStatus.escrowFunded, JobStatus.assigned]),
-    AgendaSegment('In progress', [JobStatus.inProgress]),
-    AgendaSegment('Review', [JobStatus.evidenceSubmitted]),
-    AgendaSegment('Done', [JobStatus.completed, JobStatus.paidOut]),
+    AgendaSegment(AgendaSegmentId.upcoming, [
+      JobStatus.escrowFunded,
+      JobStatus.assigned,
+    ]),
+    AgendaSegment(AgendaSegmentId.inProgress, [JobStatus.inProgress]),
+    AgendaSegment(AgendaSegmentId.review, [JobStatus.evidenceSubmitted]),
+    AgendaSegment(AgendaSegmentId.done, [
+      JobStatus.completed,
+      JobStatus.paidOut,
+    ]),
   ];
 
   final RxInt selected = 0.obs;
@@ -50,7 +76,8 @@ class AgendaController extends GetxController {
   StreamSubscription<Object?>? _jobSub;
 
   bool get isEmployee => _session.isEmployee;
-  String get title => isEmployee ? 'Assigned deployment' : 'Planner';
+  String get title =>
+      isEmployee ? l10n.agendaTitleAssigned : l10n.agendaTitlePlanner;
   String get userName => _session.currentUser.value?.name ?? '';
   String? get userAvatar => _session.currentUser.value?.avatar;
   String? get userSkill => _session.currentUser.value?.skill;
@@ -85,16 +112,15 @@ class AgendaController extends GetxController {
 
   Future<void> startJob(JobModel job) async {
     final confirmed = await showConfirmDialog(
-      title: 'Start job',
-      message:
-          'Start "${job.title}" now? The customer will be notified that work has begun.',
-      confirmLabel: 'Start',
+      title: l10n.agendaStartJob,
+      message: l10n.agendaStartJobMessage(job.title),
+      confirmLabel: l10n.agendaStart,
     );
     if (!confirmed) return;
     startingJobId.value = job.id;
     try {
       await _jobs.start(job.id);
-      Helpers.showSuccess('Job started');
+      Helpers.showSuccess(l10n.agendaJobStarted);
       await refreshAll();
       _ensureLoaded(1);
     } on ApiException catch (error) {

@@ -8,6 +8,7 @@ import '../../../../core/widgets/app_button.dart';
 import '../../../../data/models/chat_models.dart';
 import '../../../../data/models/quotation_model.dart';
 import '../../controllers/chat_controller.dart';
+import '../../../../core/l10n/l10n.dart';
 
 /// Devis card shown inside a message.
 class QuotationCard extends GetView<ChatController> {
@@ -24,6 +25,14 @@ class QuotationCard extends GetView<ChatController> {
     'declined' => AppColors.danger,
     'withdrawn' => AppColors.textMuted,
     _ => AppColors.warning,
+  };
+
+  static String statusLabel(String status) => switch (status) {
+    'sent' => l10n.chatStatusSent,
+    'accepted' => l10n.chatStatusAccepted,
+    'declined' => l10n.chatStatusDeclined,
+    'withdrawn' => l10n.chatStatusWithdrawn,
+    _ => status,
   };
 
   @override
@@ -81,7 +90,7 @@ class QuotationCard extends GetView<ChatController> {
                   borderRadius: BorderRadius.circular(20.r),
                 ),
                 child: Text(
-                  quotation.statusLabel,
+                  statusLabel(quotation.status),
                   style: TextStyle(
                     fontSize: 11.sp,
                     color: color,
@@ -100,17 +109,20 @@ class QuotationCard extends GetView<ChatController> {
           ],
           SizedBox(height: 10.h),
           _row(
-            'Labour (${_number(quotation.laborHours)} h × ${Formatters.hourly(quotation.hourlyRate)})',
+            l10n.chatLabourLine(
+              _number(quotation.laborHours),
+              Formatters.hourly(quotation.hourlyRate),
+            ),
             Formatters.euro(laborTotal),
           ),
           if (quotation.partsPrice > 0)
-            _row('Parts', Formatters.euro(quotation.partsPrice)),
+            _row(l10n.chatParts, Formatters.euro(quotation.partsPrice)),
           if (quotation.materialCost > 0)
-            _row('Material', Formatters.euro(quotation.materialCost)),
+            _row(l10n.chatMaterial, Formatters.euro(quotation.materialCost)),
           if (quotation.subtotal > 0)
-            _row('Subtotal', Formatters.euro(quotation.subtotal)),
+            _row(l10n.chatSubtotal, Formatters.euro(quotation.subtotal)),
           _row(
-            'VAT ${_number(quotation.vatRate)}%',
+            l10n.chatVatRate(_number(quotation.vatRate)),
             Formatters.euro(quotation.vatAmount),
           ),
           Divider(height: 16.h, color: AppColors.divider),
@@ -118,7 +130,7 @@ class QuotationCard extends GetView<ChatController> {
             children: [
               Expanded(
                 child: Text(
-                  'Total',
+                  l10n.chatTotal,
                   style: TextStyle(
                     fontSize: 14.sp,
                     fontWeight: FontWeight.w600,
@@ -145,7 +157,7 @@ class QuotationCard extends GetView<ChatController> {
                   children: [
                     Expanded(
                       child: AppButton(
-                        label: 'Decline',
+                        label: l10n.chatDecline,
                         variant: AppButtonVariant.outline,
                         height: 42.h,
                         onPressed: anyBusy
@@ -157,7 +169,7 @@ class QuotationCard extends GetView<ChatController> {
                     Expanded(
                       flex: 2,
                       child: AppButton(
-                        label: 'Accept & pay',
+                        label: l10n.chatAcceptAndPay,
                         height: 42.h,
                         isLoading: busy,
                         onPressed: anyBusy
@@ -173,7 +185,7 @@ class QuotationCard extends GetView<ChatController> {
               return Padding(
                 padding: EdgeInsets.only(top: 12.h),
                 child: AppButton(
-                  label: 'Withdraw',
+                  label: l10n.chatWithdraw,
                   variant: AppButtonVariant.outline,
                   height: 42.h,
                   isLoading: busy,

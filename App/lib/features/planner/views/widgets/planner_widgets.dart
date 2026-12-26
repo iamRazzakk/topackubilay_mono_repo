@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 import '../../../../core/constants/app_colors.dart';
+import '../../../../core/l10n/l10n.dart';
 
 BoxDecoration plannerCardDecoration() => BoxDecoration(
   color: AppColors.surface,
@@ -10,9 +11,37 @@ BoxDecoration plannerCardDecoration() => BoxDecoration(
 );
 
 String urgencyLabel(String level) => switch (level) {
-  'high' => 'High',
-  'medium' => 'Medium',
-  _ => 'Low',
+  'high' => l10n.plannerUrgencyHigh,
+  'medium' => l10n.plannerUrgencyMedium,
+  _ => l10n.plannerUrgencyLow,
+};
+
+/// "High urgency" etc. for asset chips.
+String urgencyTagLabel(String level) => switch (level) {
+  'high' => l10n.plannerUrgencyHighTag,
+  'medium' => l10n.plannerUrgencyMediumTag,
+  _ => l10n.plannerUrgencyLowTag,
+};
+
+/// Asset kind (annual_recurring / dispatch).
+String assetKindLabel(bool isDispatch) =>
+    isDispatch ? l10n.plannerKindDispatch : l10n.plannerKindAnnualRecurring;
+
+/// Asset status (open / in_progress / closed).
+String assetStatusLabel(String status) => switch (status) {
+  'open' => l10n.plannerStatusOpen,
+  'in_progress' => l10n.plannerStatusInProgress,
+  'closed' => l10n.plannerStatusClosed,
+  _ => status.replaceAll('_', ' '),
+};
+
+/// Quotation status (sent / accepted / declined / withdrawn).
+String quotationStatusLabel(String status) => switch (status) {
+  'sent' => l10n.plannerQuoteAwaiting,
+  'accepted' => l10n.plannerQuoteAccepted,
+  'declined' => l10n.plannerQuoteDeclined,
+  'withdrawn' => l10n.plannerQuoteWithdrawn,
+  _ => status,
 };
 
 class TagChip extends StatelessWidget {
@@ -67,7 +96,7 @@ class OffersBadge extends StatelessWidget {
       borderRadius: BorderRadius.circular(20.r),
     ),
     child: Text(
-      '$count offer${count == 1 ? '' : 's'}',
+      l10n.plannerOffersCount(count),
       style: TextStyle(
         fontSize: 11.sp,
         fontWeight: FontWeight.w700,

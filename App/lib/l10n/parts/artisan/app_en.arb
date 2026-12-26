@@ -1,0 +1,74 @@
+{
+  "@@locale": "en",
+  "artisanTitle": "Artisans",
+  "artisanFilterAll": "All",
+  "artisanFilterTechnicians": "Technicians",
+  "artisanFilterCompanies": "Companies",
+  "artisanEmptyTitle": "No artisans found",
+  "artisanEmptyMessage": "No technicians or companies are available here yet.",
+  "artisanChat": "Chat",
+  "artisanJobsCount": "{count, plural, =1{1 job} other{{count} jobs}}",
+  "@artisanJobsCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "artisanCategoryCompany": "{category} · Company",
+  "@artisanCategoryCompany": {
+    "placeholders": {
+      "category": {
+        "type": "String"
+      }
+    }
+  },
+  "artisanPriceFrom": "From {price}",
+  "@artisanPriceFrom": {
+    "placeholders": {
+      "price": {
+        "type": "String"
+      }
+    }
+  },
+  "artisanCompany": "Company",
+  "artisanTechnician": "Technician",
+  "artisanChatRequestQuote": "Chat & request quote",
+  "artisanNoProjects": "No projects yet",
+  "artisanNoReviews": "No reviews yet",
+  "artisanHoursAlways": "Always",
+  "artisanInQueue": "In queue",
+  "artisanProjectsDone": "Projects done",
+  "artisanOpenHours": "Open hours",
+  "artisanPriceFromLabel": "Price from",
+  "artisanDispatchZone": "Dispatch zone",
+  "artisanDistance": "Distance",
+  "artisanPhone": "Phone",
+  "artisanEmail": "Email",
+  "artisanTabServices": "Services",
+  "artisanTabOldProjects": "Old projects",
+  "artisanTabReviews": "Reviews",
+  "artisanNoServices": "No services listed",
+  "artisanEmergency": "Emergency",
+  "artisanRegular": "Regular",
+  "artisanFromLower": "from",
+  "artisanCompletedOn": "Completed {date}",
+  "@artisanCompletedOn": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "artisanViewDetails": "View details",
+  "artisanProjectDetails": "Project details",
+  "artisanProjectNotFound": "Project not found",
+  "artisanProjectUnavailable": "This project is no longer available.",
+  "artisanStart": "Start",
+  "artisanEnd": "End",
+  "artisanCustomerReview": "Customer review",
+  "artisanStatusCompleted": "Completed",
+  "artisanStatusPaidOut": "Paid out",
+  "artisanProfileUnavailable": "This profile is not available.",
+  "artisanClose": "Close"
+}

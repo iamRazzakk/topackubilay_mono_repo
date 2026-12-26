@@ -1,0 +1,10 @@
+{
+  "@@locale": "pl",
+  "customerProfileTitle": "Profil klienta",
+  "customerProfileFallbackName": "Klient",
+  "customerProfileReviewsHeading": "Opinie o tym kliencie",
+  "customerProfileEmptyTitle": "Brak opinii",
+  "customerProfileEmptyMessage": "Inni wykonawcy nie ocenili jeszcze tego klienta.",
+  "customerProfileChatQuote": "Czat i wyślij wycenę",
+  "customerProfileNoRatings": "Brak ocen"
+}

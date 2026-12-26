@@ -1,0 +1,93 @@
+{
+  "@@locale": "en",
+  "authChooseRoleTitle": "Choose your role",
+  "authChooseRoleSubtitle": "How will you use Belwork?",
+  "authRoleCustomer": "Customer",
+  "authRoleCustomerSubtitle": "Find trusted artisans",
+  "authRoleTechnician": "Technician",
+  "authRoleTechnicianSubtitle": "Get jobs near you",
+  "authForgotPasswordTitle": "Forgot password?",
+  "authForgotPasswordSubtitle": "Enter your email and we'll send you a 6-digit code.",
+  "authEmail": "Email",
+  "authSendCode": "Send code",
+  "authLoginTitle": "Welcome back",
+  "authLoginSubtitle": "Sign in to continue",
+  "authPassword": "Password",
+  "authRememberMe": "Remember me",
+  "authSignIn": "Sign in",
+  "authNoAccount": "Don't have an account?",
+  "authSignUp": "Sign up",
+  "authPrivacyPolicies": "Privacy & policies",
+  "authResetPasswordTitle": "Reset password",
+  "authResetPasswordSubtitle": "Enter the code sent to {email} and choose a new password.",
+  "@authResetPasswordSubtitle": {
+    "placeholders": {
+      "email": {
+        "type": "String"
+      }
+    }
+  },
+  "authVerificationCode": "Verification code",
+  "authNewPassword": "New password",
+  "authConfirmNewPassword": "Confirm new password",
+  "authResendCodeIn": "Resend code in {seconds}s",
+  "@authResendCodeIn": {
+    "placeholders": {
+      "seconds": {
+        "type": "int"
+      }
+    }
+  },
+  "authResendCode": "Resend code",
+  "authApplicationRejected": "Application rejected",
+  "authAccountUnderReview": "Account under review",
+  "authApplicationNotApproved": "Your technician application was not approved.",
+  "authUnderReviewMessage": "Thanks for signing up, {name}! Our team is checking your VAT and CBE document. You can use Belwork as soon as your account is approved.",
+  "@authUnderReviewMessage": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "authRejectionReason": "Reason: {reason}",
+  "@authRejectionReason": {
+    "placeholders": {
+      "reason": {
+        "type": "String"
+      }
+    }
+  },
+  "authCheckStatus": "Check status",
+  "authLogOut": "Log out",
+  "authRegisterTitle": "Create an account",
+  "authRegisterTechnicianSubtitle": "Technician account — reviewed by our team before activation",
+  "authRegisterCustomerSubtitle": "Customer account",
+  "authCorporateEmail": "Corporate email",
+  "authFullName": "Full name",
+  "authFullNameHint": "Jane Doe",
+  "authCorporateVat": "Corporate VAT",
+  "authCbeRequirement": "CBE security requirement",
+  "authCbeUpload": "Upload CBE document (PDF or image, max 10 MB)",
+  "authCbeRequired": "The CBE document is required",
+  "authPasswordHint": "At least 8 characters",
+  "authConfirmPassword": "Confirm password",
+  "authConfirmPasswordHint": "Repeat your password",
+  "authCreateAccountButton": "Create An Account",
+  "authHaveAccount": "Already have an account?",
+  "authCodeResent": "A new code was sent to your email.",
+  "authPasswordUpdated": "Password updated. Sign in with your new password.",
+  "authAccountApproved": "Your account is approved. Welcome!",
+  "authApplicationRejectedInfo": "Your application was rejected.",
+  "authStillUnderReview": "Your account is still under review.",
+  "authFileReadError": "Could not read this file. Try another one.",
+  "authFileTooLarge": "The file is too large (max 10 MB).",
+  "authCbeUploadFailed": "Account created, but the CBE document could not be uploaded: {error}",
+  "@authCbeUploadFailed": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  }
+}

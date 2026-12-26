@@ -1,0 +1,11 @@
+{
+  "@@locale": "ro",
+  "errorNoInternetTitle": "Nicio conexiune la internet",
+  "errorNoInternetMessage": "Nicio conexiune la internet. Verificați rețeaua și încercați din nou.",
+  "errorRetry": "Reîncearcă",
+  "errorGoHome": "Mergi la pagina principală",
+  "errorNoDataTitle": "Hopa!",
+  "errorNoDataMessage": "Încă nu există date aici.",
+  "errorNotFoundTitle": "Nu găsim această pagină",
+  "errorNotFoundMessage": "Pagina pe care o căutați a fost mutată sau nu mai există."
+}

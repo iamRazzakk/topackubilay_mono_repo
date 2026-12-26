@@ -1,0 +1,40 @@
+{
+  "@@locale": "en",
+  "modelsRoleCustomer": "Customer",
+  "modelsRoleTechnician": "Technician",
+  "modelsRoleEmployee": "Employee",
+  "modelsRoleCompanyAdmin": "Company admin",
+  "modelsRoleAdmin": "Admin",
+  "modelsJobAwaitingPayment": "Awaiting payment",
+  "modelsJobEscrowFunded": "Escrow funded",
+  "modelsJobAssigned": "Assigned",
+  "modelsJobInProgress": "In progress",
+  "modelsJobEvidenceSubmitted": "Evidence submitted",
+  "modelsJobCompleted": "Completed",
+  "modelsJobPaidOut": "Paid out",
+  "modelsJobDisputed": "Disputed",
+  "modelsJobRefunded": "Refunded",
+  "modelsJobCancelled": "Cancelled",
+  "modelsQuotationAwaitingDecision": "Awaiting decision",
+  "modelsQuotationAccepted": "Accepted",
+  "modelsQuotationDeclined": "Declined",
+  "modelsQuotationWithdrawn": "Withdrawn",
+  "modelsAppealUnderReview": "Under review",
+  "modelsAppealReviewRemoved": "Review removed",
+  "modelsAppealDismissed": "Dismissed",
+  "modelsAssetDispatch": "Dispatch",
+  "modelsAssetAnnualRecurring": "Annual recurring",
+  "modelsPeriodMonth": "month",
+  "@modelsPeriodMonth": {
+    "description": "Subscription price period, as in '€9 / month'"
+  },
+  "modelsPeriodMonths": "{count, plural, other{{count} months}}",
+  "@modelsPeriodMonths": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "modelsArtisanCompany": "Company"
+}

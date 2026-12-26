@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
 import '../../../app/routes/app_routes.dart';
+import '../../../core/l10n/l10n.dart';
 import '../../../core/network/api_exception.dart';
 import '../../../core/services/session_service.dart';
 import '../../../core/utils/helpers.dart';
@@ -26,10 +27,10 @@ class DeleteAccountController extends GetxController {
     if (!isConfirmed.value) return;
     Helpers.hideKeyboard();
     final confirmed = await showConfirmDialog(
-      title: 'Delete account?',
-      message:
-          'This cannot be undone. Your account and personal data will be permanently removed.',
-      confirmLabel: 'Delete',
+      title: l10n.profileDeleteDialogTitle,
+      message: l10n.profileDeleteDialogMessage,
+      confirmLabel: l10n.profileDeleteConfirmButton,
+      cancelLabel: l10n.commonCancel,
       destructive: true,
     );
     if (!confirmed) return;
@@ -38,7 +39,7 @@ class DeleteAccountController extends GetxController {
       await _profile.deleteAccount();
       await _session.clear();
       Get.offAllNamed(Routes.LOGIN);
-      Helpers.showSuccess('Your account has been deleted');
+      Helpers.showSuccess(l10n.profileDeleteSuccess);
     } on ApiException catch (error) {
       Helpers.showApiError(error);
     } finally {

@@ -3,6 +3,7 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 
 import '../../../core/constants/app_colors.dart';
+import '../../../core/l10n/l10n.dart';
 import '../../../core/widgets/app_network_image.dart';
 import '../../../core/widgets/empty_state.dart';
 import '../../../core/widgets/paged_list_view.dart';
@@ -33,10 +34,8 @@ class AgendaView extends GetView<AgendaController> {
               key: ValueKey(index),
               list: controller.lists[index],
               empty: EmptyState(
-                title:
-                    'No ${AgendaController.segments[index].label.toLowerCase()} jobs',
-                message:
-                    'Jobs will appear here as they move through this stage.',
+                title: AgendaController.segments[index].emptyTitle,
+                message: l10n.agendaEmptyMessage,
               ),
               itemBuilder: (context, job, _) => Obx(
                 () => AgendaJobCard(

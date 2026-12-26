@@ -1,5 +1,6 @@
 import 'package:get/get.dart';
 
+import '../../../core/l10n/l10n.dart';
 import '../../../core/services/link_service.dart';
 import '../../../core/utils/view_state.dart';
 import '../../../data/models/content_models.dart';
@@ -10,12 +11,21 @@ class SubsidyController extends GetxController {
   final CatalogRepository _catalog = Get.find<CatalogRepository>();
   final LinkService _links = Get.find<LinkService>();
 
-  /// Filter chips: label → API region (null = all).
+  /// Filter chips: English name → API region (null = all). The chip text
+  /// comes from [regionLabel].
   static const Map<String, String?> regions = {
     'All': null,
     'Brussels': 'brussels',
     'Flanders': 'flanders',
     'Wallonia': 'wallonia',
+  };
+
+  /// Translated chip label for an API region (null = all).
+  static String regionLabel(String? region) => switch (region) {
+    'brussels' => l10n.profileRegionBrussels,
+    'flanders' => l10n.profileRegionFlanders,
+    'wallonia' => l10n.profileRegionWallonia,
+    _ => l10n.profileRegionAll,
   };
 
   final ViewState state = ViewState();

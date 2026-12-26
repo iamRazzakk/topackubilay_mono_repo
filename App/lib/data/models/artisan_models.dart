@@ -1,3 +1,4 @@
+import '../../core/l10n/l10n.dart';
 import '../../core/network/api_response.dart';
 import 'common_models.dart';
 import 'technician_profile_model.dart';
@@ -44,7 +45,7 @@ class ArtisanModel {
   final int completedJobs;
   final double? distanceKm;
 
-  String get categoryLabel => categories.isEmpty ? (type == 'company' ? 'Company' : 'Technician') : categories.first.name;
+  String get categoryLabel => categories.isEmpty ? (type == 'company' ? l10n.modelsArtisanCompany : l10n.modelsRoleTechnician) : categories.first.name;
 }
 
 /// `GET /artisans/:type/:id`.

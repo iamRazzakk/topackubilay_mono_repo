@@ -1,3 +1,4 @@
+import '../../core/l10n/l10n.dart';
 import '../../core/network/api_response.dart';
 import 'common_models.dart';
 
@@ -76,10 +77,10 @@ class QuotationModel {
   bool get isAccepted => status == 'accepted';
 
   String get statusLabel => switch (status) {
-        'sent' => 'Awaiting decision',
-        'accepted' => 'Accepted',
-        'declined' => 'Declined',
-        'withdrawn' => 'Withdrawn',
+        'sent' => l10n.modelsQuotationAwaitingDecision,
+        'accepted' => l10n.modelsQuotationAccepted,
+        'declined' => l10n.modelsQuotationDeclined,
+        'withdrawn' => l10n.modelsQuotationWithdrawn,
         _ => status,
       };
 }

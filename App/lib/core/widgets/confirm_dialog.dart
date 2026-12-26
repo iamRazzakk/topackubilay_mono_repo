@@ -3,13 +3,14 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 
 import '../constants/app_colors.dart';
+import '../l10n/l10n.dart';
 
-/// Yes/no dialog. Returns true when confirmed.
+/// Yes/no dialog. Returns true when confirmed. Labels default to "Confirm" / "Cancel" (translated).
 Future<bool> showConfirmDialog({
   required String title,
   required String message,
-  String confirmLabel = 'Confirm',
-  String cancelLabel = 'Cancel',
+  String? confirmLabel,
+  String? cancelLabel,
   bool destructive = false,
 }) async {
   final result = await Get.dialog<bool>(
@@ -18,11 +19,11 @@ Future<bool> showConfirmDialog({
       title: Text(title, style: TextStyle(fontSize: 17.sp, fontWeight: FontWeight.w600)),
       content: Text(message, style: TextStyle(fontSize: 14.sp, color: AppColors.textSecondary)),
       actions: [
-        TextButton(onPressed: () => Get.back(result: false), child: Text(cancelLabel)),
+        TextButton(onPressed: () => Get.back(result: false), child: Text(cancelLabel ?? l10n.commonCancel)),
         TextButton(
           onPressed: () => Get.back(result: true),
           style: TextButton.styleFrom(foregroundColor: destructive ? AppColors.danger : AppColors.primary),
-          child: Text(confirmLabel, style: const TextStyle(fontWeight: FontWeight.w600)),
+          child: Text(confirmLabel ?? l10n.coreConfirm, style: const TextStyle(fontWeight: FontWeight.w600)),
         ),
       ],
     ),
@@ -30,16 +31,16 @@ Future<bool> showConfirmDialog({
   return result ?? false;
 }
 
-/// Dialog with one text field (reasons, notes). Returns the text or null.
+/// Dialog with one text field (reasons, notes). Returns the text or null. [confirmLabel] defaults to "Submit" (translated).
 Future<String?> showInputDialog({
   required String title,
   String? hint,
-  String confirmLabel = 'Submit',
+  String? confirmLabel,
   bool isRequired = true,
   int maxLines = 3,
 }) =>
     Get.dialog<String>(
-      _InputDialog(title: title, hint: hint, confirmLabel: confirmLabel, isRequired: isRequired, maxLines: maxLines),
+      _InputDialog(title: title, hint: hint, confirmLabel: confirmLabel ?? l10n.coreSubmit, isRequired: isRequired, maxLines: maxLines),
     );
 
 /// Owns its controller so it is disposed only after the dialog has fully closed.
@@ -77,11 +78,11 @@ class _InputDialogState extends State<_InputDialog> {
             maxLines: widget.maxLines,
             autofocus: true,
             decoration: InputDecoration(hintText: widget.hint),
-            validator: (value) => widget.isRequired && (value ?? '').trim().isEmpty ? 'This field is required' : null,
+            validator: (value) => widget.isRequired && (value ?? '').trim().isEmpty ? l10n.coreFieldRequired : null,
           ),
         ),
         actions: [
-          TextButton(onPressed: () => Get.back(), child: const Text('Cancel')),
+          TextButton(onPressed: () => Get.back(), child: Text(l10n.commonCancel)),
           TextButton(
             onPressed: () {
               if (_formKey.currentState!.validate()) Get.back(result: _controller.text.trim());

@@ -42,7 +42,7 @@ void main() {
     expect(state.errorMessage.value, 'Server said no');
     expect(state.isNetworkError.value, isFalse);
 
-    await state.run(() async => throw const ApiException(AppStrings.noInternet, isNetwork: true));
+    await state.run(() async => throw ApiException(AppStrings.noInternet, isNetwork: true));
     expect(state.isNetworkError.value, isTrue);
     expect(state.errorMessage.value, AppStrings.noInternet);
   });

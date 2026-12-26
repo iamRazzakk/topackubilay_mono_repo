@@ -1,0 +1,10 @@
+{
+  "@@locale": "en",
+  "customerProfileTitle": "Customer profile",
+  "customerProfileFallbackName": "Customer",
+  "customerProfileReviewsHeading": "Reviews about this customer",
+  "customerProfileEmptyTitle": "No reviews yet",
+  "customerProfileEmptyMessage": "Other providers have not reviewed this customer.",
+  "customerProfileChatQuote": "Chat & send quote",
+  "customerProfileNoRatings": "No ratings"
+}

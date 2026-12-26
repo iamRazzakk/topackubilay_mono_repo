@@ -1,0 +1,10 @@
+{
+  "@@locale": "en",
+  "mainNavHome": "Home",
+  "mainNavManage": "Manage",
+  "mainNavPlanner": "Planner",
+  "mainNavAgenda": "Agenda",
+  "mainNavActivity": "Activity",
+  "mainNavChat": "Chat",
+  "mainNavProfile": "Profile"
+}

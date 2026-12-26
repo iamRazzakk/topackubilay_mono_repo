@@ -1,6 +1,7 @@
 import 'package:get/get.dart';
 
 import '../../../app/routes/app_routes.dart';
+import '../../../core/l10n/l10n.dart';
 import '../../../core/network/api_exception.dart';
 import '../../../core/utils/helpers.dart';
 import '../../../core/utils/paged_list.dart';
@@ -43,7 +44,7 @@ class CustomerProfileController extends GetxController {
     super.onInit();
     final args = Get.arguments is Map ? Get.arguments as Map : const {};
     customerId = (args['customerId'] ?? '').toString();
-    name = (args['name'] as String?) ?? 'Customer';
+    name = (args['name'] as String?) ?? l10n.customerProfileFallbackName;
     assetId = args['assetId'] as String?;
     conversationId = args['conversationId'] as String?;
     reviews.refresh();

@@ -1,0 +1,8 @@
+{
+  "@@locale": "nl",
+  "notificationsTitle": "Meldingen",
+  "notificationsMarkAllRead": "Alles als gelezen markeren",
+  "notificationsEmptyTitle": "Geen meldingen",
+  "notificationsEmptyMessage": "Updates over uw opdrachten en berichten verschijnen hier.",
+  "notificationsDelete": "Verwijderen"
+}

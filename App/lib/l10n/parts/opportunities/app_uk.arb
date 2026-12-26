@@ -1,0 +1,15 @@
+{
+  "@@locale": "uk",
+  "opportunitiesHello": "Вітаємо",
+  "opportunitiesHelloName": "Вітаємо, {name}",
+  "opportunitiesSubtitle": "Можливості на моєму маршруті",
+  "opportunitiesNotifications": "Сповіщення",
+  "opportunitiesFilterAll": "Усі",
+  "opportunitiesAnnualRecurring": "Щорічне",
+  "opportunitiesDispatch": "Виклик",
+  "opportunitiesEmptyTitle": "Наразі можливостей немає",
+  "opportunitiesEmptyMessage": "Нові запити поблизу вашого маршруту з'являться тут.",
+  "opportunitiesUrgencyLow": "Низька",
+  "opportunitiesUrgencyMedium": "Середня",
+  "opportunitiesUrgencyHigh": "Висока"
+}

@@ -1,0 +1,10 @@
+{
+  "@@locale": "ro",
+  "mainNavHome": "Acasă",
+  "mainNavManage": "Gestionare",
+  "mainNavPlanner": "Planificator",
+  "mainNavAgenda": "Agendă",
+  "mainNavActivity": "Activitate",
+  "mainNavChat": "Chat",
+  "mainNavProfile": "Profil"
+}

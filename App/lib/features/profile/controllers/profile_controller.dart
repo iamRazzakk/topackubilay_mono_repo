@@ -1,6 +1,7 @@
 import 'package:get/get.dart';
 
 import '../../../app/routes/auth_flow.dart';
+import '../../../core/l10n/l10n.dart';
 import '../../../core/network/api_exception.dart';
 import '../../../core/services/session_service.dart';
 import '../../../core/utils/helpers.dart';
@@ -27,9 +28,10 @@ class ProfileController extends GetxController {
 
   Future<void> logout() async {
     final confirmed = await showConfirmDialog(
-      title: 'Log out',
-      message: 'Are you sure you want to log out?',
-      confirmLabel: 'Log out',
+      title: l10n.profileLogOut,
+      message: l10n.profileLogOutConfirm,
+      confirmLabel: l10n.profileLogOut,
+      cancelLabel: l10n.commonCancel,
       destructive: true,
     );
     if (!confirmed) return;

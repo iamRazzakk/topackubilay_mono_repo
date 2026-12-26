@@ -1,5 +1,6 @@
 import 'package:get/get.dart';
 
+import '../../../core/l10n/l10n.dart';
 import '../../../core/network/api_exception.dart';
 import '../../../core/services/payment_service.dart';
 import '../../../core/utils/helpers.dart';
@@ -58,14 +59,12 @@ class SubscriptionController extends GetxController {
         ),
       );
       if (result.isCompleted) {
-        Helpers.showSuccess('You are now subscribed to ${package.name}');
+        Helpers.showSuccess(l10n.profileSubscribedTo(package.name));
         await load(refresh: true);
       } else if (result.isCancelled) {
-        Helpers.showInfo('Payment cancelled');
+        Helpers.showInfo(l10n.profilePaymentCancelled);
       } else {
-        Helpers.showError(
-          result.message ?? 'Payment failed. Please try again.',
-        );
+        Helpers.showError(result.message ?? l10n.profilePaymentFailed);
       }
     } on ApiException catch (error) {
       Helpers.showApiError(error);
@@ -76,20 +75,17 @@ class SubscriptionController extends GetxController {
 
   Future<void> cancel() async {
     final confirmed = await showConfirmDialog(
-      title: 'Cancel subscription',
-      message:
-          'Your plan stays active until the end of the current period, then it will not renew.',
-      confirmLabel: 'Cancel subscription',
-      cancelLabel: 'Keep plan',
+      title: l10n.profileCancelSubscription,
+      message: l10n.profileCancelSubscriptionMessage,
+      confirmLabel: l10n.profileCancelSubscription,
+      cancelLabel: l10n.profileKeepPlan,
       destructive: true,
     );
     if (!confirmed) return;
     isCancelling.value = true;
     try {
       await _subscriptions.cancel();
-      Helpers.showSuccess(
-        'Your subscription will end at the end of the period',
-      );
+      Helpers.showSuccess(l10n.profileSubscriptionEnding);
       await load(refresh: true);
     } on ApiException catch (error) {
       Helpers.showApiError(error);

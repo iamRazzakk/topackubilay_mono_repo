@@ -1,0 +1,108 @@
+{
+  "@@locale": "en",
+  "chatMessagesTitle": "Messages",
+  "chatListEmptyTitle": "No conversations yet",
+  "chatListEmptyMessage": "Your chats with customers and technicians will appear here.",
+  "chatTyping": "typing…",
+  "chatConversationFallback": "Conversation",
+  "chatNoMessagesYet": "No messages yet",
+  "chatEmptyMessage": "Say hello to start the conversation.",
+  "chatAttachment": "Attachment",
+  "chatPhoto": "Photo",
+  "chatPreviewQuotation": "Quotation: {title}",
+  "@chatPreviewQuotation": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "chatPhotoLibrary": "Photo library",
+  "chatTakePhoto": "Take a photo",
+  "chatAttachPhoto": "Attach photo",
+  "chatSendQuotation": "Send quotation",
+  "chatMessageHint": "Write a message…",
+  "chatFileCannotOpen": "This file cannot be opened.",
+  "chatPaymentConfirming": "Payment received. Stripe is confirming it; your job will update in a moment.",
+  "chatPaymentBooked": "Payment received. Your job is booked.",
+  "chatQuotationAcceptedPayLater": "Quotation accepted. You can finish the payment from your activity.",
+  "chatPaymentFailed": "Payment failed. Try again from your activity.",
+  "chatDeclineTitle": "Decline quotation?",
+  "chatDeclineMessage": "The technician will be told that you declined \"{title}\".",
+  "@chatDeclineMessage": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "chatDecline": "Decline",
+  "chatQuotationDeclined": "Quotation declined.",
+  "chatWithdrawTitle": "Withdraw quotation?",
+  "chatWithdrawMessage": "The customer will no longer be able to accept \"{title}\".",
+  "@chatWithdrawMessage": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "chatWithdraw": "Withdraw",
+  "chatQuotationWithdrawn": "Quotation withdrawn.",
+  "chatQuotationSent": "Quotation sent.",
+  "chatTitleRequired": "Title is required",
+  "chatHoursRequired": "Labour hours is required",
+  "chatHoursMin": "Labour hours must be at least 0.25",
+  "chatRateRequired": "Hourly rate is required",
+  "chatRateMin": "Hourly rate must be at least 0",
+  "chatAmountMin": "Amount must be at least 0",
+  "chatEnterNumber": "Enter a number",
+  "chatLabourLine": "Labour ({hours} h × {rate})",
+  "@chatLabourLine": {
+    "placeholders": {
+      "hours": {
+        "type": "String"
+      },
+      "rate": {
+        "type": "String"
+      }
+    }
+  },
+  "chatLabour": "Labour",
+  "chatParts": "Parts",
+  "chatMaterial": "Material",
+  "chatSubtotal": "Subtotal",
+  "chatVatRate": "VAT {rate}%",
+  "@chatVatRate": {
+    "placeholders": {
+      "rate": {
+        "type": "String"
+      }
+    }
+  },
+  "chatVat": "VAT",
+  "chatPercent": "{rate}%",
+  "@chatPercent": {
+    "placeholders": {
+      "rate": {
+        "type": "int"
+      }
+    }
+  },
+  "chatTotal": "Total",
+  "chatAcceptAndPay": "Accept & pay",
+  "chatStatusSent": "Awaiting decision",
+  "chatStatusAccepted": "Accepted",
+  "chatStatusDeclined": "Declined",
+  "chatStatusWithdrawn": "Withdrawn",
+  "chatQuoteTitleLabel": "Title",
+  "chatQuoteTitleHint": "e.g. Boiler repair",
+  "chatQuoteDescriptionLabel": "Description (optional)",
+  "chatQuoteDescriptionHint": "What the work includes",
+  "chatQuoteHoursLabel": "Labour hours",
+  "chatQuoteRateLabel": "Hourly rate (€)",
+  "chatQuotePartsLabel": "Parts (€)",
+  "chatQuoteMaterialLabel": "Material (€)",
+  "chatQuoteFinalTotalNote": "The final total is calculated by Belwork when the quotation is sent.",
+  "chatCloseImage": "Close"
+}

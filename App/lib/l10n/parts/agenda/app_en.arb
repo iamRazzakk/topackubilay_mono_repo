@@ -1,0 +1,69 @@
+{
+  "@@locale": "en",
+  "agendaTitlePlanner": "Planner",
+  "agendaTitleAssigned": "Assigned deployment",
+  "agendaSegmentUpcoming": "Upcoming",
+  "agendaSegmentInProgress": "In progress",
+  "agendaSegmentReview": "Review",
+  "agendaSegmentDone": "Done",
+  "agendaEmptyUpcoming": "No upcoming jobs",
+  "agendaEmptyInProgress": "No in progress jobs",
+  "@agendaEmptyInProgress": {
+    "description": "Empty state of the \"In progress\" planner tab"
+  },
+  "agendaEmptyReview": "No review jobs",
+  "agendaEmptyDone": "No done jobs",
+  "agendaEmptyMessage": "Jobs will appear here as they move through this stage.",
+  "agendaStartJob": "Start job",
+  "agendaStartJobMessage": "Start \"{title}\" now? The customer will be notified that work has begun.",
+  "@agendaStartJobMessage": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "agendaStart": "Start",
+  "agendaJobStarted": "Job started",
+  "agendaMap": "Map",
+  "agendaChat": "Chat",
+  "agendaSubmitEvidence": "Submit evidence",
+  "agendaJobNotFound": "This job could not be found.",
+  "agendaMaxPhotos": "{count, plural, =1{You can add up to 1 photo.} other{You can add up to {count} photos.}}",
+  "@agendaMaxPhotos": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "agendaWaitUploads": "Please wait until all photos are uploaded.",
+  "agendaUploadsFailed": "Some photos failed to upload. Tap them to retry or remove them.",
+  "agendaEvidenceSubmitted": "Evidence submitted. The customer will review your work.",
+  "agendaEvidenceTitle": "Task evidence",
+  "agendaEvidenceLocked": "Evidence can only be submitted while the job is in progress.",
+  "agendaRevisionRequests": "Revision requests",
+  "agendaSubmittedReport": "Submitted report",
+  "agendaSummary": "Summary",
+  "agendaNote": "Note",
+  "agendaFormTitle": "End task & submit evidence",
+  "agendaSummaryHint": "What happened?",
+  "agendaNoteOptional": "Note (optional)",
+  "agendaNoteHint": "Anything the customer should know",
+  "agendaPhotos": "Photos",
+  "agendaUploadingProgress": "Uploading {uploading} of {total}…",
+  "@agendaUploadingProgress": {
+    "placeholders": {
+      "uploading": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "agendaSaveReport": "Save report",
+  "agendaAddPhoto": "Add",
+  "agendaTakePhoto": "Take a photo",
+  "agendaChooseGallery": "Choose from gallery"
+}

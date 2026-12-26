@@ -1,6 +1,7 @@
 import 'package:flutter/widgets.dart';
 import 'package:get/get.dart';
 
+import '../../../core/l10n/l10n.dart';
 import '../../../core/network/api_exception.dart';
 import '../../../core/services/link_service.dart';
 import '../../../core/utils/formatters.dart';
@@ -77,7 +78,7 @@ class EarningsController extends GetxController with WidgetsBindingObserver {
     try {
       final url = await _earnings.onboardingLink();
       if (url.isEmpty) {
-        Helpers.showError('Could not start payout setup. Please try again.');
+        Helpers.showError(l10n.profilePayoutSetupFailed);
         return;
       }
       _awaitingOnboarding = await _links.openUrl(url);
@@ -90,16 +91,18 @@ class EarningsController extends GetxController with WidgetsBindingObserver {
 
   Future<void> withdraw() async {
     final confirmed = await showConfirmDialog(
-      title: 'Withdraw earnings',
-      message:
-          'Transfer ${Formatters.euro(summary.value.pending)} to your payout account?',
-      confirmLabel: 'Withdraw',
+      title: l10n.profileWithdrawTitle,
+      message: l10n.profileWithdrawMessage(
+        Formatters.euro(summary.value.pending),
+      ),
+      confirmLabel: l10n.profileWithdrawConfirm,
+      cancelLabel: l10n.commonCancel,
     );
     if (!confirmed) return;
     isWithdrawing.value = true;
     try {
       await _earnings.withdraw();
-      Helpers.showSuccess('Withdrawal requested');
+      Helpers.showSuccess(l10n.profileWithdrawSuccess);
       await refreshAll();
     } on ApiException catch (error) {
       Helpers.showApiError(error);

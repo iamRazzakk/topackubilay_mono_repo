@@ -1,0 +1,8 @@
+{
+  "@@locale": "ar",
+  "notificationsTitle": "الإشعارات",
+  "notificationsMarkAllRead": "تحديد الكل كمقروء",
+  "notificationsEmptyTitle": "لا توجد إشعارات",
+  "notificationsEmptyMessage": "ستظهر هنا التحديثات حول مهامك ورسائلك.",
+  "notificationsDelete": "حذف"
+}

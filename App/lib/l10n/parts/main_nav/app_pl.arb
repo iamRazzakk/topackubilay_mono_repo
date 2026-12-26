@@ -1,0 +1,10 @@
+{
+  "@@locale": "pl",
+  "mainNavHome": "Start",
+  "mainNavManage": "Zarządzaj",
+  "mainNavPlanner": "Planer",
+  "mainNavAgenda": "Terminarz",
+  "mainNavActivity": "Aktywność",
+  "mainNavChat": "Czat",
+  "mainNavProfile": "Profil"
+}

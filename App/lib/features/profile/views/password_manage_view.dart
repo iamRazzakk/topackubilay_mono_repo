@@ -3,6 +3,7 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 
 import '../../../core/constants/app_colors.dart';
+import '../../../core/l10n/l10n.dart';
 import '../../../core/widgets/app_button.dart';
 import '../../../core/widgets/app_text_field.dart';
 import '../controllers/password_controller.dart';
@@ -16,7 +17,7 @@ class PasswordManageView extends GetView<PasswordController> {
     canPop: !controller.forced,
     child: Scaffold(
       appBar: AppBar(
-        title: const Text('Password'),
+        title: Text(l10n.profileMenuPassword),
         automaticallyImplyLeading: !controller.forced,
       ),
       body: SafeArea(
@@ -45,8 +46,7 @@ class PasswordManageView extends GetView<PasswordController> {
                           SizedBox(width: 10.w),
                           Expanded(
                             child: Text(
-                              'You signed in with a temporary password. Please choose a new password to continue. '
-                              'Enter the temporary password as your current password.',
+                              l10n.profileTempPasswordNotice,
                               style: TextStyle(
                                 fontSize: 13.sp,
                                 color: AppColors.textPrimary,
@@ -61,8 +61,8 @@ class PasswordManageView extends GetView<PasswordController> {
                   ],
                   AppTextField(
                     controller: controller.currentController,
-                    label: 'Current password',
-                    hint: 'Enter your current password',
+                    label: l10n.profileCurrentPassword,
+                    hint: l10n.profileCurrentPasswordHint,
                     prefixIcon: Icons.lock_outline_rounded,
                     isPassword: true,
                     textInputAction: TextInputAction.next,
@@ -73,8 +73,8 @@ class PasswordManageView extends GetView<PasswordController> {
                   SizedBox(height: 14.h),
                   AppTextField(
                     controller: controller.newController,
-                    label: 'New password',
-                    hint: 'At least 8 characters',
+                    label: l10n.profileNewPassword,
+                    hint: l10n.profileNewPasswordHint,
                     prefixIcon: Icons.lock_reset_rounded,
                     isPassword: true,
                     textInputAction: TextInputAction.next,
@@ -85,8 +85,8 @@ class PasswordManageView extends GetView<PasswordController> {
                   SizedBox(height: 14.h),
                   AppTextField(
                     controller: controller.confirmController,
-                    label: 'Confirm new password',
-                    hint: 'Repeat the new password',
+                    label: l10n.profileConfirmNewPassword,
+                    hint: l10n.profileConfirmNewPasswordHint,
                     prefixIcon: Icons.lock_reset_rounded,
                     isPassword: true,
                     textInputAction: TextInputAction.done,
@@ -95,7 +95,7 @@ class PasswordManageView extends GetView<PasswordController> {
                   ),
                   SizedBox(height: 28.h),
                   AppButton(
-                    label: 'Update password',
+                    label: l10n.profileUpdatePassword,
                     isLoading: controller.isSaving.value,
                     onPressed: controller.submit,
                   ),

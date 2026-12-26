@@ -1,0 +1,11 @@
+{
+  "@@locale": "es",
+  "errorNoInternetTitle": "Sin conexión a Internet",
+  "errorNoInternetMessage": "Sin conexión a Internet. Compruebe su red e inténtelo de nuevo.",
+  "errorRetry": "Reintentar",
+  "errorGoHome": "Ir al inicio",
+  "errorNoDataTitle": "¡Vaya!",
+  "errorNoDataMessage": "Aún no hay datos aquí.",
+  "errorNotFoundTitle": "No encontramos esta página",
+  "errorNotFoundMessage": "La página que busca se ha movido o ya no existe."
+}

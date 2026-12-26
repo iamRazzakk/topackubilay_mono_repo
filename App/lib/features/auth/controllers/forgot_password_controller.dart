@@ -4,6 +4,7 @@ import 'package:flutter/widgets.dart';
 import 'package:get/get.dart';
 
 import '../../../app/routes/app_routes.dart';
+import '../../../core/l10n/l10n.dart';
 import '../../../core/network/api_exception.dart';
 import '../../../core/utils/helpers.dart';
 import '../../../data/repositories/auth_repository.dart';
@@ -34,7 +35,7 @@ class ForgotPasswordController extends GetxController {
       await _auth.forgotPassword(emailController.text.trim());
       _startCountdown();
       if (resend) {
-        Helpers.showSuccess('A new code was sent to your email.');
+        Helpers.showSuccess(l10n.authCodeResent);
       } else {
         Get.toNamed(Routes.OTP);
       }
@@ -57,7 +58,7 @@ class ForgotPasswordController extends GetxController {
         newPassword: passwordController.text,
       );
       Get.offAllNamed(Routes.LOGIN);
-      Helpers.showSuccess('Password updated. Sign in with your new password.');
+      Helpers.showSuccess(l10n.authPasswordUpdated);
     } on ApiException catch (error) {
       fieldErrors
         ..clear()

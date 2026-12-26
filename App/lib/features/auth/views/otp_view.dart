@@ -3,6 +3,7 @@ import 'package:flutter/services.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 
+import '../../../core/l10n/l10n.dart';
 import '../../../core/utils/validators.dart';
 import '../../../core/widgets/app_button.dart';
 import '../../../core/widgets/app_text_field.dart';
@@ -14,9 +15,10 @@ class OtpView extends GetView<ForgotPasswordController> {
 
   @override
   Widget build(BuildContext context) => AuthScaffold(
-    title: 'Reset password',
-    subtitle:
-        'Enter the code sent to ${controller.emailController.text.trim()} and choose a new password.',
+    title: l10n.authResetPasswordTitle,
+    subtitle: l10n.authResetPasswordSubtitle(
+      controller.emailController.text.trim(),
+    ),
     showBack: true,
     children: [
       Form(
@@ -27,7 +29,7 @@ class OtpView extends GetView<ForgotPasswordController> {
             children: [
               AppTextField(
                 controller: controller.codeController,
-                label: 'Verification code',
+                label: l10n.authVerificationCode,
                 hint: '123456',
                 prefixIcon: Icons.pin_outlined,
                 keyboardType: TextInputType.number,
@@ -39,7 +41,7 @@ class OtpView extends GetView<ForgotPasswordController> {
               SizedBox(height: 8.h),
               AppTextField(
                 controller: controller.passwordController,
-                label: 'New password',
+                label: l10n.authNewPassword,
                 prefixIcon: Icons.lock_outline_rounded,
                 isPassword: true,
                 validator: Validators.password,
@@ -48,7 +50,7 @@ class OtpView extends GetView<ForgotPasswordController> {
               SizedBox(height: 14.h),
               AppTextField(
                 controller: controller.confirmController,
-                label: 'Confirm new password',
+                label: l10n.authConfirmNewPassword,
                 prefixIcon: Icons.lock_outline_rounded,
                 isPassword: true,
                 validator: (value) => Validators.confirmPassword(
@@ -63,7 +65,7 @@ class OtpView extends GetView<ForgotPasswordController> {
       SizedBox(height: 24.h),
       Obx(
         () => AppButton(
-          label: 'Reset password',
+          label: l10n.authResetPasswordTitle,
           isLoading: controller.isResetting.value,
           onPressed: controller.resetPassword,
         ),
@@ -76,7 +78,7 @@ class OtpView extends GetView<ForgotPasswordController> {
               ? null
               : () => controller.sendCode(resend: true),
           child: Text(
-            seconds > 0 ? 'Resend code in ${seconds}s' : 'Resend code',
+            seconds > 0 ? l10n.authResendCodeIn(seconds) : l10n.authResendCode,
           ),
         );
       }),

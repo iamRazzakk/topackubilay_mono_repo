@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 
+import '../../../core/l10n/l10n.dart';
 import '../../../core/constants/app_colors.dart';
 import '../../../core/widgets/app_shimmer.dart';
 import '../../../core/widgets/empty_state.dart';
@@ -16,7 +17,7 @@ class CategoriesView extends GetView<HomeController> {
   @override
   Widget build(BuildContext context) => Scaffold(
     backgroundColor: AppColors.background,
-    appBar: AppBar(title: const Text('All services')),
+    appBar: AppBar(title: Text(l10n.homeAllServices)),
     body: Column(
       children: [
         Padding(
@@ -25,7 +26,7 @@ class CategoriesView extends GetView<HomeController> {
             onChanged: (value) => controller.categoryQuery.value = value,
             textInputAction: TextInputAction.search,
             decoration: InputDecoration(
-              hintText: 'Search services',
+              hintText: l10n.homeSearchServices,
               prefixIcon: const Icon(Icons.search_rounded),
               filled: true,
               fillColor: AppColors.surface,
@@ -48,13 +49,13 @@ class CategoriesView extends GetView<HomeController> {
               state: controller.state,
               onRetry: controller.load,
               skeleton: const _GridSkeleton(),
-              empty: const EmptyState(title: 'No services yet'),
+              empty: EmptyState(title: l10n.homeNoServices),
               builder: (_) => Obx(() {
                 final categories = controller.filteredCategories;
                 if (categories.isEmpty) {
-                  return const EmptyState(
-                    title: 'No matching services',
-                    message: 'Try another search term.',
+                  return EmptyState(
+                    title: l10n.homeNoMatchingServices,
+                    message: l10n.homeTryAnotherSearch,
                   );
                 }
                 return GridView.builder(

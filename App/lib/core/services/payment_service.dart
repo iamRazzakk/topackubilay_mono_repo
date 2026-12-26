@@ -3,6 +3,7 @@ import 'package:flutter_stripe/flutter_stripe.dart';
 
 import '../config/app_config.dart';
 import '../constants/app_colors.dart';
+import '../l10n/l10n.dart';
 
 /// What the PaymentSheet needs (from `POST /jobs/:id/payment` or quotation accept).
 class PaymentSheetRequest {
@@ -40,7 +41,7 @@ class StripePaymentService implements PaymentService {
   Future<PaymentResult> present(PaymentSheetRequest request) async {
     final key = (request.publishableKey?.isNotEmpty ?? false) ? request.publishableKey! : AppConfig.stripePublishableKey;
     if (key.isEmpty || request.clientSecret.isEmpty) {
-      return const PaymentResult(PaymentOutcome.failed, 'Payments are not configured yet. Please try again later.');
+      return PaymentResult(PaymentOutcome.failed, l10n.corePaymentsNotConfigured);
     }
     try {
       if (_configuredKey != key) {
@@ -62,10 +63,10 @@ class StripePaymentService implements PaymentService {
       return const PaymentResult(PaymentOutcome.completed);
     } on StripeException catch (error) {
       if (error.error.code == FailureCode.Canceled) return const PaymentResult(PaymentOutcome.cancelled);
-      return PaymentResult(PaymentOutcome.failed, error.error.localizedMessage ?? error.error.message ?? 'Payment failed.');
+      return PaymentResult(PaymentOutcome.failed, error.error.localizedMessage ?? error.error.message ?? l10n.corePaymentFailed);
     } catch (error) {
       debugPrint('Payment error: $error');
-      return const PaymentResult(PaymentOutcome.failed, 'Payment failed. Please try again.');
+      return PaymentResult(PaymentOutcome.failed, l10n.corePaymentFailedRetry);
     }
   }
 }

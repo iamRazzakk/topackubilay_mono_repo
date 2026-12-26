@@ -1,3 +1,4 @@
+import '../../core/l10n/l10n.dart';
 import '../../core/network/api_response.dart';
 import 'common_models.dart';
 import 'quotation_model.dart';
@@ -66,7 +67,7 @@ class AssetModel {
   final DateTime? createdAt;
 
   bool get isDispatch => kind == 'dispatch';
-  String get kindLabel => isDispatch ? 'Dispatch' : 'Annual recurring';
+  String get kindLabel => isDispatch ? l10n.modelsAssetDispatch : l10n.modelsAssetAnnualRecurring;
 }
 
 /// Body for create / update.

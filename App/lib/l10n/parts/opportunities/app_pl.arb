@@ -1,0 +1,15 @@
+{
+  "@@locale": "pl",
+  "opportunitiesHello": "Cześć",
+  "opportunitiesHelloName": "Cześć, {name}",
+  "opportunitiesSubtitle": "Okazje na mojej trasie",
+  "opportunitiesNotifications": "Powiadomienia",
+  "opportunitiesFilterAll": "Wszystkie",
+  "opportunitiesAnnualRecurring": "Coroczne",
+  "opportunitiesDispatch": "Zgłoszenie",
+  "opportunitiesEmptyTitle": "Brak okazji w tej chwili",
+  "opportunitiesEmptyMessage": "Nowe zgłoszenia w pobliżu Twojej trasy pojawią się tutaj.",
+  "opportunitiesUrgencyLow": "Niska",
+  "opportunitiesUrgencyMedium": "Średnia",
+  "opportunitiesUrgencyHigh": "Wysoka"
+}

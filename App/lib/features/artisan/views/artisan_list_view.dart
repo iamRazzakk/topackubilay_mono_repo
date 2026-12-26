@@ -3,6 +3,7 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 
 import '../../../core/constants/app_colors.dart';
+import '../../../core/l10n/l10n.dart';
 import '../../../core/widgets/empty_state.dart';
 import '../../../core/widgets/paged_list_view.dart';
 import '../../../data/models/artisan_models.dart';
@@ -26,19 +27,19 @@ class ArtisanListView extends GetView<ArtisanListController> {
             return Row(
               children: [
                 _FilterChip(
-                  label: 'All',
+                  label: l10n.artisanFilterAll,
                   selected: selected == null,
                   onTap: () => controller.setType(null),
                 ),
                 SizedBox(width: 8.w),
                 _FilterChip(
-                  label: 'Technicians',
+                  label: l10n.artisanFilterTechnicians,
                   selected: selected == 'technician',
                   onTap: () => controller.setType('technician'),
                 ),
                 SizedBox(width: 8.w),
                 _FilterChip(
-                  label: 'Companies',
+                  label: l10n.artisanFilterCompanies,
                   selected: selected == 'company',
                   onTap: () => controller.setType('company'),
                 ),
@@ -49,9 +50,9 @@ class ArtisanListView extends GetView<ArtisanListController> {
         Expanded(
           child: PagedListView<ArtisanModel>(
             list: controller.list,
-            empty: const EmptyState(
-              title: 'No artisans found',
-              message: 'No technicians or companies are available here yet.',
+            empty: EmptyState(
+              title: l10n.artisanEmptyTitle,
+              message: l10n.artisanEmptyMessage,
             ),
             itemBuilder: (_, artisan, _) => Obx(
               () => ArtisanCard(

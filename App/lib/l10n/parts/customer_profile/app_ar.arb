@@ -1,0 +1,10 @@
+{
+  "@@locale": "ar",
+  "customerProfileTitle": "ملف العميل",
+  "customerProfileFallbackName": "عميل",
+  "customerProfileReviewsHeading": "تقييمات حول هذا العميل",
+  "customerProfileEmptyTitle": "لا توجد تقييمات بعد",
+  "customerProfileEmptyMessage": "لم يقيّم مقدمو الخدمة الآخرون هذا العميل بعد.",
+  "customerProfileChatQuote": "محادثة وإرسال عرض سعر",
+  "customerProfileNoRatings": "لا توجد تقييمات"
+}

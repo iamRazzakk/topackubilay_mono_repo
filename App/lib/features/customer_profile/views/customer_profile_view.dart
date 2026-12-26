@@ -3,6 +3,7 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 
 import '../../../core/constants/app_colors.dart';
+import '../../../core/l10n/l10n.dart';
 import '../../../core/utils/formatters.dart';
 import '../../../core/widgets/app_button.dart';
 import '../../../core/widgets/app_network_image.dart';
@@ -17,7 +18,7 @@ class CustomerProfileView extends GetView<CustomerProfileController> {
   @override
   Widget build(BuildContext context) => Scaffold(
     backgroundColor: AppColors.background,
-    appBar: AppBar(title: const Text('Customer profile')),
+    appBar: AppBar(title: Text(l10n.customerProfileTitle)),
     body: Column(
       children: [
         _Header(controller: controller),
@@ -26,7 +27,7 @@ class CustomerProfileView extends GetView<CustomerProfileController> {
           child: Row(
             children: [
               Text(
-                'Reviews about this customer',
+                l10n.customerProfileReviewsHeading,
                 style: TextStyle(fontSize: 15.sp, fontWeight: FontWeight.w600),
               ),
               const Spacer(),
@@ -45,9 +46,9 @@ class CustomerProfileView extends GetView<CustomerProfileController> {
         Expanded(
           child: PagedListView(
             list: controller.reviews,
-            empty: const EmptyState(
-              title: 'No reviews yet',
-              message: 'Other providers have not reviewed this customer.',
+            empty: EmptyState(
+              title: l10n.customerProfileEmptyTitle,
+              message: l10n.customerProfileEmptyMessage,
             ),
             itemBuilder: (_, review, _) => CustomerReviewTile(review: review),
           ),
@@ -59,7 +60,7 @@ class CustomerProfileView extends GetView<CustomerProfileController> {
         padding: EdgeInsets.fromLTRB(16.w, 8.h, 16.w, 12.h),
         child: Obx(
           () => AppButton(
-            label: 'Chat & send quote',
+            label: l10n.customerProfileChatQuote,
             icon: Icons.chat_bubble_outline_rounded,
             isLoading: controller.isStartingChat.value,
             onPressed: controller.chat,
@@ -107,7 +108,7 @@ class _Header extends StatelessWidget {
                     SizedBox(width: 6.w),
                     Text(
                       count == 0
-                          ? 'No ratings'
+                          ? l10n.customerProfileNoRatings
                           : '${Formatters.rating(average)} ($count)',
                       style: TextStyle(
                         fontSize: 13.sp,

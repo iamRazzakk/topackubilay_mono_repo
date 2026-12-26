@@ -7,6 +7,7 @@ import '../../../../core/utils/formatters.dart';
 import '../../../../core/widgets/app_button.dart';
 import '../../../../core/widgets/app_text_field.dart';
 import '../../controllers/chat_controller.dart';
+import '../../../../core/l10n/l10n.dart';
 
 /// Bottom sheet form for a technician to send a Devis.
 class QuotationSheet extends GetView<ChatController> {
@@ -47,14 +48,14 @@ class QuotationSheet extends GetView<ChatController> {
               ),
               SizedBox(height: 14.h),
               Text(
-                'Send quotation',
+                l10n.chatSendQuotation,
                 style: TextStyle(fontSize: 18.sp, fontWeight: FontWeight.w600),
               ),
               SizedBox(height: 16.h),
               AppTextField(
                 controller: controller.quoteTitle,
-                label: 'Title',
-                hint: 'e.g. Boiler repair',
+                label: l10n.chatQuoteTitleLabel,
+                hint: l10n.chatQuoteTitleHint,
                 validator: controller.validateTitle,
                 textInputAction: TextInputAction.next,
                 textCapitalization: TextCapitalization.sentences,
@@ -62,8 +63,8 @@ class QuotationSheet extends GetView<ChatController> {
               SizedBox(height: 12.h),
               AppTextField(
                 controller: controller.quoteDescription,
-                label: 'Description (optional)',
-                hint: 'What the work includes',
+                label: l10n.chatQuoteDescriptionLabel,
+                hint: l10n.chatQuoteDescriptionHint,
                 maxLines: 3,
                 textCapitalization: TextCapitalization.sentences,
               ),
@@ -74,7 +75,7 @@ class QuotationSheet extends GetView<ChatController> {
                   Expanded(
                     child: AppTextField(
                       controller: controller.quoteHours,
-                      label: 'Labour hours',
+                      label: l10n.chatQuoteHoursLabel,
                       hint: '2',
                       keyboardType: _number,
                       validator: controller.validateHours,
@@ -85,7 +86,7 @@ class QuotationSheet extends GetView<ChatController> {
                   Expanded(
                     child: AppTextField(
                       controller: controller.quoteRate,
-                      label: 'Hourly rate (€)',
+                      label: l10n.chatQuoteRateLabel,
                       hint: '65',
                       keyboardType: _number,
                       validator: controller.validateRate,
@@ -101,7 +102,7 @@ class QuotationSheet extends GetView<ChatController> {
                   Expanded(
                     child: AppTextField(
                       controller: controller.quoteParts,
-                      label: 'Parts (€)',
+                      label: l10n.chatQuotePartsLabel,
                       hint: '0',
                       keyboardType: _number,
                       validator: controller.validateOptionalAmount,
@@ -112,7 +113,7 @@ class QuotationSheet extends GetView<ChatController> {
                   Expanded(
                     child: AppTextField(
                       controller: controller.quoteMaterial,
-                      label: 'Material (€)',
+                      label: l10n.chatQuoteMaterialLabel,
                       hint: '0',
                       keyboardType: _number,
                       validator: controller.validateOptionalAmount,
@@ -123,7 +124,7 @@ class QuotationSheet extends GetView<ChatController> {
               ),
               SizedBox(height: 14.h),
               Text(
-                'VAT',
+                l10n.chatVat,
                 style: TextStyle(
                   fontSize: 13.sp,
                   fontWeight: FontWeight.w500,
@@ -136,7 +137,7 @@ class QuotationSheet extends GetView<ChatController> {
                   children: [
                     for (final rate in const [6, 21]) ...[
                       ChoiceChip(
-                        label: Text('$rate%'),
+                        label: Text(l10n.chatPercent(rate)),
                         selected: controller.quoteVat.value == rate,
                         onSelected: (_) => controller.setVat(rate),
                         selectedColor: AppColors.primarySoft,
@@ -164,10 +165,10 @@ class QuotationSheet extends GetView<ChatController> {
                   ),
                   child: Column(
                     children: [
-                      _line('Labour', Formatters.euro(draft.laborTotal)),
-                      _line('Subtotal', Formatters.euro(draft.subtotal)),
+                      _line(l10n.chatLabour, Formatters.euro(draft.laborTotal)),
+                      _line(l10n.chatSubtotal, Formatters.euro(draft.subtotal)),
                       _line(
-                        'VAT ${draft.vatRate}%',
+                        l10n.chatVatRate('${draft.vatRate}'),
                         Formatters.euro(draft.vatAmount),
                       ),
                       Divider(height: 14.h, color: AppColors.divider),
@@ -175,7 +176,7 @@ class QuotationSheet extends GetView<ChatController> {
                         children: [
                           Expanded(
                             child: Text(
-                              'Total',
+                              l10n.chatTotal,
                               style: TextStyle(
                                 fontSize: 14.sp,
                                 fontWeight: FontWeight.w600,
@@ -194,7 +195,7 @@ class QuotationSheet extends GetView<ChatController> {
                       ),
                       SizedBox(height: 4.h),
                       Text(
-                        'The final total is calculated by Belwork when the quotation is sent.',
+                        l10n.chatQuoteFinalTotalNote,
                         style: TextStyle(
                           fontSize: 11.sp,
                           color: AppColors.textMuted,
@@ -207,7 +208,7 @@ class QuotationSheet extends GetView<ChatController> {
               SizedBox(height: 16.h),
               Obx(
                 () => AppButton(
-                  label: 'Send quotation',
+                  label: l10n.chatSendQuotation,
                   icon: Icons.send_rounded,
                   isLoading: controller.isSendingQuote.value,
                   onPressed: controller.submitQuotation,

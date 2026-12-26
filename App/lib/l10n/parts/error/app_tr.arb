@@ -1,0 +1,11 @@
+{
+  "@@locale": "tr",
+  "errorNoInternetTitle": "İnternet bağlantısı yok",
+  "errorNoInternetMessage": "İnternet bağlantısı yok. Ağınızı kontrol edip tekrar deneyin.",
+  "errorRetry": "Tekrar dene",
+  "errorGoHome": "Ana sayfaya git",
+  "errorNoDataTitle": "Hay aksi!",
+  "errorNoDataMessage": "Burada henüz veri yok.",
+  "errorNotFoundTitle": "Bu sayfayı bulamıyoruz",
+  "errorNotFoundMessage": "Aradığınız sayfa taşınmış veya artık mevcut değil."
+}

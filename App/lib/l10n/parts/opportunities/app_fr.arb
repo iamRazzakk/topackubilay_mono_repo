@@ -1,0 +1,15 @@
+{
+  "@@locale": "fr",
+  "opportunitiesHello": "Bonjour",
+  "opportunitiesHelloName": "Bonjour, {name}",
+  "opportunitiesSubtitle": "Opportunités sur mon trajet",
+  "opportunitiesNotifications": "Notifications",
+  "opportunitiesFilterAll": "Tout",
+  "opportunitiesAnnualRecurring": "Récurrent annuel",
+  "opportunitiesDispatch": "Intervention",
+  "opportunitiesEmptyTitle": "Aucune opportunité pour le moment",
+  "opportunitiesEmptyMessage": "Les nouvelles demandes proches de votre trajet apparaîtront ici.",
+  "opportunitiesUrgencyLow": "Faible",
+  "opportunitiesUrgencyMedium": "Moyenne",
+  "opportunitiesUrgencyHigh": "Élevée"
+}

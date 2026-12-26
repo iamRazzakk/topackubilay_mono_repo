@@ -1,0 +1,15 @@
+{
+  "@@locale": "bg",
+  "opportunitiesHello": "Здравейте",
+  "opportunitiesHelloName": "Здравейте, {name}",
+  "opportunitiesSubtitle": "Възможности по маршрута ми",
+  "opportunitiesNotifications": "Известия",
+  "opportunitiesFilterAll": "Всички",
+  "opportunitiesAnnualRecurring": "Ежегодно",
+  "opportunitiesDispatch": "Повикване",
+  "opportunitiesEmptyTitle": "В момента няма възможности",
+  "opportunitiesEmptyMessage": "Новите заявки близо до маршрута ви ще се появят тук.",
+  "opportunitiesUrgencyLow": "Ниска",
+  "opportunitiesUrgencyMedium": "Средна",
+  "opportunitiesUrgencyHigh": "Висока"
+}

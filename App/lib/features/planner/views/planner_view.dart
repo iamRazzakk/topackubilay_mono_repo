@@ -3,6 +3,7 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 
 import '../../../core/constants/app_colors.dart';
+import '../../../core/l10n/l10n.dart';
 import '../../../core/utils/formatters.dart';
 import '../../../core/widgets/app_network_image.dart';
 import '../../../core/widgets/app_shimmer.dart';
@@ -21,7 +22,7 @@ class PlannerView extends GetView<PlannerController> {
   Widget build(BuildContext context) => Scaffold(
     backgroundColor: AppColors.background,
     appBar: AppBar(
-      title: const Text('Planner'),
+      title: Text(l10n.plannerTitle),
       centerTitle: false,
       automaticallyImplyLeading: false,
     ),
@@ -31,17 +32,16 @@ class PlannerView extends GetView<PlannerController> {
       backgroundColor: AppColors.primary,
       foregroundColor: Colors.white,
       icon: const Icon(Icons.add_rounded),
-      label: const Text('Add asset'),
+      label: Text(l10n.plannerAddAsset),
     ),
     body: PagedListView<AssetModel>(
       list: controller.assets,
       padding: EdgeInsets.fromLTRB(16.w, 16.h, 16.w, 96.h),
       skeleton: const _PlannerSkeleton(),
       empty: EmptyState(
-        title: 'No assets yet',
-        message:
-            'Add your boiler, roof or any equipment to plan inspections and receive offers.',
-        actionLabel: 'Add asset',
+        title: l10n.plannerEmptyTitle,
+        message: l10n.plannerEmptyMessage,
+        actionLabel: l10n.plannerAddAsset,
         onAction: controller.addAsset,
       ),
       itemBuilder: (_, asset, _) => _AssetCard(asset: asset),
@@ -117,7 +117,7 @@ class _AssetCard extends GetView<PlannerController> {
                     ),
                     SizedBox(height: 4.h),
                     Text(
-                      asset.category?.name ?? 'Uncategorised',
+                      asset.category?.name ?? l10n.plannerUncategorised,
                       style: TextStyle(
                         fontSize: 13.sp,
                         color: AppColors.textSecondary,
@@ -129,12 +129,12 @@ class _AssetCard extends GetView<PlannerController> {
                       runSpacing: 6.h,
                       children: [
                         TagChip(
-                          label: '${urgencyLabel(asset.urgency)} urgency',
+                          label: urgencyTagLabel(asset.urgency),
                           color: urgencyColor,
                           icon: Icons.circle,
                         ),
                         TagChip(
-                          label: asset.kindLabel,
+                          label: assetKindLabel(asset.isDispatch),
                           color: AppColors.info,
                           icon: asset.isDispatch
                               ? Icons.flash_on_rounded

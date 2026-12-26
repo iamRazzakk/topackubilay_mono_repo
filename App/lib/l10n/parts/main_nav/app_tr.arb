@@ -1,0 +1,10 @@
+{
+  "@@locale": "tr",
+  "mainNavHome": "Ana sayfa",
+  "mainNavManage": "Yönet",
+  "mainNavPlanner": "Planlayıcı",
+  "mainNavAgenda": "Ajanda",
+  "mainNavActivity": "Etkinlik",
+  "mainNavChat": "Sohbet",
+  "mainNavProfile": "Profil"
+}

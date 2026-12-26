@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 
+import '../../../core/l10n/l10n.dart';
 import '../../../core/constants/app_colors.dart';
 import '../../../core/utils/validators.dart';
 import '../../../core/widgets/app_button.dart';
@@ -16,10 +17,10 @@ class RegisterView extends GetView<RegisterController> {
   Widget build(BuildContext context) {
     final technician = controller.isTechnician;
     return AuthScaffold(
-      title: 'Create an account',
+      title: l10n.authRegisterTitle,
       subtitle: technician
-          ? 'Technician account — reviewed by our team before activation'
-          : 'Customer account',
+          ? l10n.authRegisterTechnicianSubtitle
+          : l10n.authRegisterCustomerSubtitle,
       showBack: true,
       showLogo: false,
       children: [
@@ -32,7 +33,7 @@ class RegisterView extends GetView<RegisterController> {
               children: [
                 AppTextField(
                   controller: controller.emailController,
-                  label: technician ? 'Corporate email' : 'Email',
+                  label: technician ? l10n.authCorporateEmail : l10n.authEmail,
                   hint: 'you@example.com',
                   prefixIcon: Icons.mail_outline_rounded,
                   keyboardType: TextInputType.emailAddress,
@@ -43,8 +44,8 @@ class RegisterView extends GetView<RegisterController> {
                 SizedBox(height: 14.h),
                 AppTextField(
                   controller: controller.nameController,
-                  label: 'Full name',
-                  hint: 'Jane Doe',
+                  label: l10n.authFullName,
+                  hint: l10n.authFullNameHint,
                   prefixIcon: Icons.person_outline_rounded,
                   textCapitalization: TextCapitalization.words,
                   textInputAction: TextInputAction.next,
@@ -55,7 +56,7 @@ class RegisterView extends GetView<RegisterController> {
                   SizedBox(height: 14.h),
                   AppTextField(
                     controller: controller.vatController,
-                    label: 'Corporate VAT',
+                    label: l10n.authCorporateVat,
                     hint: 'BE0123456789',
                     prefixIcon: Icons.badge_outlined,
                     textCapitalization: TextCapitalization.characters,
@@ -65,7 +66,7 @@ class RegisterView extends GetView<RegisterController> {
                   ),
                   SizedBox(height: 14.h),
                   Text(
-                    'CBE security requirement',
+                    l10n.authCbeRequirement,
                     style: TextStyle(
                       fontSize: 13.sp,
                       fontWeight: FontWeight.w500,
@@ -98,7 +99,7 @@ class RegisterView extends GetView<RegisterController> {
                           Expanded(
                             child: Text(
                               controller.cbeFileName.value ??
-                                  'Upload CBE document (PDF or image, max 10 MB)',
+                                  l10n.authCbeUpload,
                               overflow: TextOverflow.ellipsis,
                               style: TextStyle(fontSize: 13.sp),
                             ),
@@ -109,9 +110,9 @@ class RegisterView extends GetView<RegisterController> {
                   ),
                   if (controller.cbeMissing.value)
                     Padding(
-                      padding: EdgeInsets.only(top: 6.h, left: 12.w),
+                      padding: EdgeInsetsDirectional.only(top: 6.h, start: 12.w),
                       child: Text(
-                        'The CBE document is required',
+                        l10n.authCbeRequired,
                         style: TextStyle(
                           fontSize: 12.sp,
                           color: AppColors.danger,
@@ -122,8 +123,8 @@ class RegisterView extends GetView<RegisterController> {
                 SizedBox(height: 14.h),
                 AppTextField(
                   controller: controller.passwordController,
-                  label: 'Password',
-                  hint: 'At least 8 characters',
+                  label: l10n.authPassword,
+                  hint: l10n.authPasswordHint,
                   prefixIcon: Icons.lock_outline_rounded,
                   isPassword: true,
                   textInputAction: TextInputAction.next,
@@ -133,8 +134,8 @@ class RegisterView extends GetView<RegisterController> {
                 SizedBox(height: 14.h),
                 AppTextField(
                   controller: controller.confirmController,
-                  label: 'Confirm password',
-                  hint: 'Repeat your password',
+                  label: l10n.authConfirmPassword,
+                  hint: l10n.authConfirmPasswordHint,
                   prefixIcon: Icons.lock_outline_rounded,
                   isPassword: true,
                   textInputAction: TextInputAction.done,
@@ -150,15 +151,15 @@ class RegisterView extends GetView<RegisterController> {
         SizedBox(height: 24.h),
         Obx(
           () => AppButton(
-            label: 'Create An Account',
+            label: l10n.authCreateAccountButton,
             isLoading: controller.isLoading.value,
             onPressed: controller.register,
           ),
         ),
         SizedBox(height: 8.h),
         AuthSwitchLine(
-          question: 'Already have an account?',
-          action: 'Sign in',
+          question: l10n.authHaveAccount,
+          action: l10n.authSignIn,
           onTap: () => Get.back(),
         ),
       ],

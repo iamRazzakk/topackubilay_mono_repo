@@ -10,6 +10,7 @@ import '../../../core/widgets/state_view.dart';
 import '../controllers/chat_controller.dart';
 import 'widgets/chat_input_bar.dart';
 import 'widgets/message_bubble.dart';
+import '../../../core/l10n/l10n.dart';
 
 /// Route `CHAT_CONVERSATION`, arguments `{'conversationId': String, 'title'?: String}`.
 class ChatConversationView extends GetView<ChatController> {
@@ -24,7 +25,7 @@ class ChatConversationView extends GetView<ChatController> {
         final conversation = controller.conversation.value;
         final name = controller.headerTitle;
         final subtitle = controller.otherIsTyping.value
-            ? 'typing…'
+            ? l10n.chatTyping
             : [
                 if ((conversation?.title ?? '').isNotEmpty) conversation!.title,
                 if ((conversation?.category ?? '').isNotEmpty &&
@@ -45,7 +46,7 @@ class ChatConversationView extends GetView<ChatController> {
                 mainAxisSize: MainAxisSize.min,
                 children: [
                   Text(
-                    name.isEmpty ? 'Conversation' : name,
+                    name.isEmpty ? l10n.chatConversationFallback : name,
                     maxLines: 1,
                     overflow: TextOverflow.ellipsis,
                     style: TextStyle(
@@ -138,12 +139,12 @@ class _EmptyConversation extends StatelessWidget {
           ),
           SizedBox(height: 12.h),
           Text(
-            'No messages yet',
+            l10n.chatNoMessagesYet,
             style: TextStyle(fontSize: 15.sp, fontWeight: FontWeight.w600),
           ),
           SizedBox(height: 4.h),
           Text(
-            'Say hello to start the conversation.',
+            l10n.chatEmptyMessage,
             textAlign: TextAlign.center,
             style: TextStyle(fontSize: 13.sp, color: AppColors.textSecondary),
           ),
@@ -165,7 +166,9 @@ class _MessagesSkeleton extends StatelessWidget {
       children: [
         for (var i = 0; i < 8; i++)
           Align(
-            alignment: i.isEven ? Alignment.centerRight : Alignment.centerLeft,
+            alignment: i.isEven
+                ? AlignmentDirectional.centerEnd
+                : AlignmentDirectional.centerStart,
             child: Padding(
               padding: EdgeInsets.only(top: 12.h),
               child: SkeletonBox(

@@ -1,0 +1,15 @@
+{
+  "@@locale": "de",
+  "opportunitiesHello": "Hallo",
+  "opportunitiesHelloName": "Hallo, {name}",
+  "opportunitiesSubtitle": "Chancen auf meiner Route",
+  "opportunitiesNotifications": "Benachrichtigungen",
+  "opportunitiesFilterAll": "Alle",
+  "opportunitiesAnnualRecurring": "Jährlich wiederkehrend",
+  "opportunitiesDispatch": "Einsatz",
+  "opportunitiesEmptyTitle": "Derzeit keine Chancen",
+  "opportunitiesEmptyMessage": "Neue Anfragen in der Nähe Ihrer Route erscheinen hier.",
+  "opportunitiesUrgencyLow": "Niedrig",
+  "opportunitiesUrgencyMedium": "Mittel",
+  "opportunitiesUrgencyHigh": "Hoch"
+}

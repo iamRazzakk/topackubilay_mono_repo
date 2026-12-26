@@ -5,6 +5,7 @@ import 'package:get/get.dart';
 import '../../../../core/constants/app_colors.dart';
 import '../../controllers/chat_controller.dart';
 import 'quotation_sheet.dart';
+import '../../../../core/l10n/l10n.dart';
 
 class ChatInputBar extends GetView<ChatController> {
   const ChatInputBar({super.key});
@@ -35,7 +36,7 @@ class ChatInputBar extends GetView<ChatController> {
                   Icons.photo_library_outlined,
                   color: AppColors.primary,
                 ),
-                title: const Text('Photo library'),
+                title: Text(l10n.chatPhotoLibrary),
                 onTap: () {
                   Get.back<void>();
                   controller.sendPhoto();
@@ -46,7 +47,7 @@ class ChatInputBar extends GetView<ChatController> {
                   Icons.photo_camera_outlined,
                   color: AppColors.primary,
                 ),
-                title: const Text('Take a photo'),
+                title: Text(l10n.chatTakePhoto),
                 onTap: () {
                   Get.back<void>();
                   controller.sendPhoto(fromCamera: true);
@@ -86,7 +87,7 @@ class ChatInputBar extends GetView<ChatController> {
                     ),
                   )
                 : IconButton(
-                    tooltip: 'Attach photo',
+                    tooltip: l10n.chatAttachPhoto,
                     onPressed: _chooseAttachment,
                     icon: const Icon(
                       Icons.attach_file_rounded,
@@ -96,7 +97,7 @@ class ChatInputBar extends GetView<ChatController> {
           ),
           if (controller.isTechnician)
             IconButton(
-              tooltip: 'Send quotation',
+              tooltip: l10n.chatSendQuotation,
               onPressed: _openQuotationSheet,
               icon: const Icon(
                 Icons.request_quote_outlined,
@@ -111,7 +112,7 @@ class ChatInputBar extends GetView<ChatController> {
               textCapitalization: TextCapitalization.sentences,
               style: TextStyle(fontSize: 14.sp),
               decoration: InputDecoration(
-                hintText: 'Write a message…',
+                hintText: l10n.chatMessageHint,
                 isDense: true,
                 filled: true,
                 fillColor: AppColors.background,

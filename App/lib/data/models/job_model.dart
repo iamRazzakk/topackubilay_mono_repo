@@ -1,3 +1,4 @@
+import '../../core/l10n/l10n.dart';
 import '../../core/network/api_response.dart';
 import 'common_models.dart';
 
@@ -17,16 +18,16 @@ class JobStatus {
   static const cancelled = 'CANCELLED';
 
   static String label(String status) => switch (status) {
-        awaitingPayment => 'Awaiting payment',
-        escrowFunded => 'Escrow funded',
-        assigned => 'Assigned',
-        inProgress => 'In progress',
-        evidenceSubmitted => 'Evidence submitted',
-        completed => 'Completed',
-        paidOut => 'Paid out',
-        disputed => 'Disputed',
-        refunded => 'Refunded',
-        cancelled => 'Cancelled',
+        awaitingPayment => l10n.modelsJobAwaitingPayment,
+        escrowFunded => l10n.modelsJobEscrowFunded,
+        assigned => l10n.modelsJobAssigned,
+        inProgress => l10n.modelsJobInProgress,
+        evidenceSubmitted => l10n.modelsJobEvidenceSubmitted,
+        completed => l10n.modelsJobCompleted,
+        paidOut => l10n.modelsJobPaidOut,
+        disputed => l10n.modelsJobDisputed,
+        refunded => l10n.modelsJobRefunded,
+        cancelled => l10n.modelsJobCancelled,
         _ => status,
       };
 }

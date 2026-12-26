@@ -1,0 +1,8 @@
+{
+  "@@locale": "fr",
+  "notificationsTitle": "Notifications",
+  "notificationsMarkAllRead": "Tout marquer comme lu",
+  "notificationsEmptyTitle": "Aucune notification",
+  "notificationsEmptyMessage": "Les mises à jour de vos missions et messages apparaîtront ici.",
+  "notificationsDelete": "Supprimer"
+}

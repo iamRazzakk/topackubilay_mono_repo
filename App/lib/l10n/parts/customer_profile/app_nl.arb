@@ -1,0 +1,10 @@
+{
+  "@@locale": "nl",
+  "customerProfileTitle": "Klantprofiel",
+  "customerProfileFallbackName": "Klant",
+  "customerProfileReviewsHeading": "Beoordelingen over deze klant",
+  "customerProfileEmptyTitle": "Nog geen beoordelingen",
+  "customerProfileEmptyMessage": "Andere vakmensen hebben deze klant nog niet beoordeeld.",
+  "customerProfileChatQuote": "Chatten en offerte sturen",
+  "customerProfileNoRatings": "Geen scores"
+}

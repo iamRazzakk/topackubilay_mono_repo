@@ -1,0 +1,76 @@
+{
+  "@@locale": "en",
+  "manageTitle": "Manage",
+  "manageHoursTitle": "Working hours",
+  "manageHoursSubtitle": "When customers can book you",
+  "manageOpens": "Opens",
+  "manageCloses": "Closes",
+  "manageSaveHours": "Save hours",
+  "manageZoneTitle": "Dispatch zone",
+  "manageZoneSubtitle": "How far you travel for jobs",
+  "manageDistanceKm": "{km} km",
+  "@manageDistanceKm": {
+    "placeholders": {
+      "km": {
+        "type": "int"
+      }
+    }
+  },
+  "manageSaveZone": "Save zone",
+  "manageRouteTitle": "Route opportunities",
+  "manageRouteSubtitle": "Get offers for jobs along your route",
+  "manageRouteEnable": "Enable route opportunities",
+  "manageCategoriesTitle": "Categories",
+  "manageCategoriesSubtitle": "Trades you work in",
+  "manageNoCategories": "No categories available.",
+  "manageSaveCategories": "Save categories",
+  "manageServicesTitle": "Services",
+  "manageServicesSubtitle": "Priced services you offer",
+  "manageNoServices": "No services yet. Add your first service.",
+  "manageAddService": "Add service",
+  "manageEditService": "Edit service",
+  "manageLevelRegular": "Regular",
+  "manageLevelEmergency": "Emergency",
+  "manageEdit": "Edit",
+  "manageDelete": "Delete",
+  "manageDeleteServiceTitle": "Delete service",
+  "manageDeleteServiceMessage": "Remove \"{name}\" from your services?",
+  "@manageDeleteServiceMessage": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "manageVerificationTitle": "Verification",
+  "manageVerificationSubtitle": "VAT and CBE registration",
+  "manageVatLabel": "Corporate VAT",
+  "manageSaveVat": "Save VAT",
+  "manageCbeDocument": "CBE document",
+  "manageNoDocument": "No document uploaded",
+  "manageUploadNew": "Upload new",
+  "manageStatusVerified": "Verified",
+  "manageStatusBlocked": "Blocked",
+  "manageStatusRejected": "Rejected",
+  "manageStatusPending": "Pending",
+  "manageHoursInvalid": "Closing time must be after opening time.",
+  "manageHoursSaved": "Working hours saved",
+  "manageZoneSaved": "Dispatch zone saved",
+  "manageRouteSaved": "Route opportunities saved",
+  "manageSelectCategory": "Select at least one category.",
+  "manageCategoriesSaved": "Categories saved",
+  "manageServiceAdded": "Service added",
+  "manageServiceUpdated": "Service updated",
+  "manageServiceRemoved": "Service removed",
+  "manageVatRequired": "Corporate VAT is required.",
+  "manageVatSaved": "VAT number saved",
+  "manageFilePickerError": "Could not open the file picker.",
+  "manageCbeUploaded": "CBE document uploaded",
+  "manageFileReadError": "Could not read the selected file.",
+  "manageServiceName": "Service name",
+  "manageServiceNameHint": "e.g. Boiler maintenance",
+  "managePriceLabel": "Price (€)",
+  "managePrice": "Price",
+  "manageLevel": "Level",
+  "manageSaveChanges": "Save changes"
+}

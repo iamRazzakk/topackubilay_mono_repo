@@ -1,0 +1,11 @@
+{
+  "@@locale": "de",
+  "errorNoInternetTitle": "Keine Internetverbindung",
+  "errorNoInternetMessage": "Keine Internetverbindung. Prüfen Sie Ihr Netzwerk und versuchen Sie es erneut.",
+  "errorRetry": "Erneut versuchen",
+  "errorGoHome": "Zur Startseite",
+  "errorNoDataTitle": "Hoppla!",
+  "errorNoDataMessage": "Hier gibt es noch keine Daten.",
+  "errorNotFoundTitle": "Diese Seite wurde nicht gefunden",
+  "errorNotFoundMessage": "Die gesuchte Seite wurde verschoben oder existiert nicht mehr."
+}

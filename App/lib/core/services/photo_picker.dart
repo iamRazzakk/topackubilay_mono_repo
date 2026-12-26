@@ -1,6 +1,7 @@
 import 'package:flutter/services.dart';
 import 'package:image_picker/image_picker.dart';
 
+import '../l10n/l10n.dart';
 import '../utils/helpers.dart';
 
 /// Camera / gallery picks, resized for upload. Returns null when the user cancels.
@@ -38,8 +39,11 @@ class PhotoPicker {
 
   void _explain(PlatformException error, {required bool fromCamera}) {
     final denied = error.code.contains('denied') || error.code.contains('access');
-    Helpers.showError(denied
-        ? 'Allow ${fromCamera ? 'camera' : 'photo'} access in your phone settings to add pictures.'
-        : 'Could not open the ${fromCamera ? 'camera' : 'gallery'}.');
+    Helpers.showError(switch ((denied, fromCamera)) {
+      (true, true) => l10n.corePhotoCameraDenied,
+      (true, false) => l10n.corePhotoGalleryDenied,
+      (false, true) => l10n.corePhotoCameraFailed,
+      (false, false) => l10n.corePhotoGalleryFailed,
+    });
   }
 }

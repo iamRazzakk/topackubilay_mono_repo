@@ -3,6 +3,7 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 
 import '../../../core/constants/app_colors.dart';
+import '../../../core/l10n/l10n.dart';
 import '../../../core/utils/formatters.dart';
 import '../../../core/utils/view_state.dart';
 import '../../../core/widgets/app_button.dart';
@@ -19,7 +20,7 @@ class PayoutHistoryView extends GetView<EarningsController> {
 
   @override
   Widget build(BuildContext context) => Scaffold(
-    appBar: AppBar(title: const Text('Payout history')),
+    appBar: AppBar(title: Text(l10n.profileMenuPayoutHistory)),
     body: Column(
       children: [
         Padding(
@@ -28,18 +29,18 @@ class PayoutHistoryView extends GetView<EarningsController> {
         ),
         Padding(
           padding: EdgeInsets.fromLTRB(16.w, 20.h, 16.w, 0),
-          child: const Align(
-            alignment: Alignment.centerLeft,
-            child: SectionTitle('Payouts'),
+          child: Align(
+            alignment: AlignmentDirectional.centerStart,
+            child: SectionTitle(l10n.profilePayouts),
           ),
         ),
         Expanded(
           child: PagedListView<PayoutModel>(
             list: controller.payouts,
             padding: EdgeInsets.fromLTRB(16.w, 0, 16.w, 16.w),
-            empty: const EmptyState(
-              title: 'No payouts yet',
-              message: 'Your payouts will be listed here.',
+            empty: EmptyState(
+              title: l10n.profilePayoutsEmptyTitle,
+              message: l10n.profilePayoutsEmptyMessage,
             ),
             itemBuilder: (_, payout, _) => _PayoutTile(payout: payout),
           ),
@@ -96,10 +97,9 @@ class _SummarySection extends StatelessWidget {
               children: [
                 Expanded(
                   child: _StatCard(
-                    label: 'Net earning',
+                    label: l10n.profileNetEarning,
                     value: Formatters.euro(summary.netEarning),
-                    caption:
-                        '${summary.paidJobs} paid job${summary.paidJobs == 1 ? '' : 's'}',
+                    caption: l10n.profilePaidJobs(summary.paidJobs),
                     color: AppColors.success,
                     icon: Icons.account_balance_wallet_outlined,
                   ),
@@ -107,10 +107,9 @@ class _SummarySection extends StatelessWidget {
                 SizedBox(width: 12.w),
                 Expanded(
                   child: _StatCard(
-                    label: 'Pending',
+                    label: l10n.profilePending,
                     value: Formatters.euro(summary.pending),
-                    caption:
-                        '${summary.pendingJobs} pending job${summary.pendingJobs == 1 ? '' : 's'}',
+                    caption: l10n.profilePendingJobs(summary.pendingJobs),
                     color: AppColors.warning,
                     icon: Icons.schedule_rounded,
                   ),
@@ -125,21 +124,23 @@ class _SummarySection extends StatelessWidget {
                 borderColor: AppColors.info.withValues(alpha: 0.4),
                 child: Text(
                   controller.connect.value.hasAccount
-                      ? 'Finish setting up your payout account to receive your earnings.'
-                      : 'Set up a payout account to receive your earnings.',
+                      ? l10n.profilePayoutFinishSetup
+                      : l10n.profilePayoutStartSetup,
                   style: TextStyle(fontSize: 13.sp, height: 1.4),
                 ),
               ),
               SizedBox(height: 12.h),
               AppButton(
-                label: 'Set up payouts',
+                label: l10n.profileSetUpPayouts,
                 icon: Icons.account_balance_outlined,
                 isLoading: controller.isOpeningOnboarding.value,
                 onPressed: controller.setUpPayouts,
               ),
             ] else if (controller.canWithdraw)
               AppButton(
-                label: 'Withdraw ${Formatters.euro(summary.pending)}',
+                label: l10n.profileWithdrawAmount(
+                  Formatters.euro(summary.pending),
+                ),
                 icon: Icons.south_rounded,
                 isLoading: controller.isWithdrawing.value,
                 onPressed: controller.withdraw,
@@ -184,7 +185,7 @@ class _StatCard extends StatelessWidget {
         SizedBox(height: 8.h),
         FittedBox(
           fit: BoxFit.scaleDown,
-          alignment: Alignment.centerLeft,
+          alignment: AlignmentDirectional.centerStart,
           child: Text(
             value,
             style: TextStyle(fontSize: 20.sp, fontWeight: FontWeight.w800),
@@ -236,7 +237,7 @@ class _PayoutTile extends StatelessWidget {
                 [
                   Formatters.date(payout.createdAt),
                   if ((payout.method ?? '').isNotEmpty)
-                    humanize(payout.method!),
+                    payoutMethodLabel(payout.method!),
                 ].join(' · '),
                 style: TextStyle(
                   fontSize: 12.sp,
@@ -247,7 +248,7 @@ class _PayoutTile extends StatelessWidget {
           ),
         ),
         StatusChip(
-          label: humanize(payout.status),
+          label: statusLabel(payout.status),
           color: StatusChip.colorFor(payout.status),
         ),
       ],

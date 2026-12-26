@@ -3,6 +3,7 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 
 import '../../../core/constants/app_colors.dart';
+import '../../../core/l10n/l10n.dart';
 import '../../../core/utils/formatters.dart';
 import '../../../core/utils/validators.dart';
 import '../../../core/widgets/app_button.dart';
@@ -20,7 +21,7 @@ class TaskEvidenceSubmitView extends GetView<TaskEvidenceSubmitController> {
   @override
   Widget build(BuildContext context) => Scaffold(
     backgroundColor: AppColors.background,
-    appBar: AppBar(title: const Text('Task evidence')),
+    appBar: AppBar(title: Text(l10n.agendaEvidenceTitle)),
     body: StateView(
       state: controller.state,
       onRetry: controller.load,
@@ -59,7 +60,7 @@ class TaskEvidenceSubmitView extends GetView<TaskEvidenceSubmitController> {
                       SizedBox(width: 10.w),
                       Expanded(
                         child: Text(
-                          'Evidence can only be submitted while the job is in progress.',
+                          l10n.agendaEvidenceLocked,
                           style: TextStyle(
                             fontSize: 13.sp,
                             color: AppColors.textSecondary,
@@ -129,7 +130,7 @@ class TaskEvidenceSubmitView extends GetView<TaskEvidenceSubmitController> {
             Icon(Icons.replay_rounded, size: 18.sp, color: AppColors.warning),
             SizedBox(width: 8.w),
             Text(
-              'Revision requests',
+              l10n.agendaRevisionRequests,
               style: TextStyle(
                 fontSize: 14.sp,
                 fontWeight: FontWeight.w600,
@@ -161,7 +162,7 @@ class TaskEvidenceSubmitView extends GetView<TaskEvidenceSubmitController> {
         Row(
           children: [
             Text(
-              'Submitted report',
+              l10n.agendaSubmittedReport,
               style: TextStyle(
                 fontSize: 14.sp,
                 fontWeight: FontWeight.w600,
@@ -178,7 +179,7 @@ class TaskEvidenceSubmitView extends GetView<TaskEvidenceSubmitController> {
         if ((evidence.summary ?? '').isNotEmpty) ...[
           SizedBox(height: 8.h),
           Text(
-            'Summary',
+            l10n.agendaSummary,
             style: TextStyle(fontSize: 12.sp, color: AppColors.textSecondary),
           ),
           Text(
@@ -189,7 +190,7 @@ class TaskEvidenceSubmitView extends GetView<TaskEvidenceSubmitController> {
         if ((evidence.note ?? '').isNotEmpty) ...[
           SizedBox(height: 8.h),
           Text(
-            'Note',
+            l10n.agendaNote,
             style: TextStyle(fontSize: 12.sp, color: AppColors.textSecondary),
           ),
           Text(
@@ -225,7 +226,7 @@ class TaskEvidenceSubmitView extends GetView<TaskEvidenceSubmitController> {
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             Text(
-              'End task & submit evidence',
+              l10n.agendaFormTitle,
               style: TextStyle(
                 fontSize: 15.sp,
                 fontWeight: FontWeight.w600,
@@ -235,20 +236,21 @@ class TaskEvidenceSubmitView extends GetView<TaskEvidenceSubmitController> {
             SizedBox(height: 14.h),
             AppTextField(
               controller: controller.summaryController,
-              label: 'Summary',
-              hint: 'What happened?',
+              label: l10n.agendaSummary,
+              hint: l10n.agendaSummaryHint,
               maxLines: 4,
               minLines: 3,
               maxLength: 2000,
               textCapitalization: TextCapitalization.sentences,
               errorText: controller.fieldErrors['summary'],
-              validator: (value) => Validators.required(value, 'Summary'),
+              validator: (value) =>
+                  Validators.required(value, l10n.agendaSummary),
             ),
             SizedBox(height: 10.h),
             AppTextField(
               controller: controller.noteController,
-              label: 'Note (optional)',
-              hint: 'Anything the customer should know',
+              label: l10n.agendaNoteOptional,
+              hint: l10n.agendaNoteHint,
               maxLines: 3,
               minLines: 2,
               maxLength: 2000,
@@ -259,7 +261,7 @@ class TaskEvidenceSubmitView extends GetView<TaskEvidenceSubmitController> {
             Row(
               children: [
                 Text(
-                  'Photos',
+                  l10n.agendaPhotos,
                   style: TextStyle(
                     fontSize: 13.sp,
                     fontWeight: FontWeight.w500,
@@ -269,7 +271,7 @@ class TaskEvidenceSubmitView extends GetView<TaskEvidenceSubmitController> {
                 const Spacer(),
                 Text(
                   uploading > 0
-                      ? 'Uploading $uploading of ${photos.length}…'
+                      ? l10n.agendaUploadingProgress(uploading, photos.length)
                       : '${photos.length}/${TaskEvidenceSubmitController.maxPhotos}',
                   style: TextStyle(fontSize: 12.sp, color: AppColors.textMuted),
                 ),
@@ -290,7 +292,7 @@ class TaskEvidenceSubmitView extends GetView<TaskEvidenceSubmitController> {
             ),
             SizedBox(height: 20.h),
             AppButton(
-              label: 'Save report',
+              label: l10n.agendaSaveReport,
               isLoading: controller.isSubmitting.value,
               onPressed: uploading > 0 ? null : controller.submit,
             ),
@@ -333,9 +335,9 @@ class TaskEvidenceSubmitView extends GetView<TaskEvidenceSubmitController> {
             ),
           ),
         if (!photo.isUploading)
-          Positioned(
+          PositionedDirectional(
             top: 2,
-            right: 2,
+            end: 2,
             child: GestureDetector(
               onTap: () => controller.removePhoto(photo),
               child: Container(
@@ -375,7 +377,7 @@ class TaskEvidenceSubmitView extends GetView<TaskEvidenceSubmitController> {
           ),
           SizedBox(height: 2.h),
           Text(
-            'Add',
+            l10n.agendaAddPhoto,
             style: TextStyle(
               fontSize: 11.sp,
               color: AppColors.primary,
@@ -403,7 +405,7 @@ class TaskEvidenceSubmitView extends GetView<TaskEvidenceSubmitController> {
               Icons.photo_camera_outlined,
               color: AppColors.primary,
             ),
-            title: const Text('Take a photo'),
+            title: Text(l10n.agendaTakePhoto),
             onTap: () {
               Navigator.pop(sheetContext);
               controller.addFromCamera();
@@ -414,7 +416,7 @@ class TaskEvidenceSubmitView extends GetView<TaskEvidenceSubmitController> {
               Icons.photo_library_outlined,
               color: AppColors.primary,
             ),
-            title: const Text('Choose from gallery'),
+            title: Text(l10n.agendaChooseGallery),
             onTap: () {
               Navigator.pop(sheetContext);
               controller.addFromGallery();

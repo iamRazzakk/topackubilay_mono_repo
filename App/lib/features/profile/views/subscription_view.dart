@@ -3,6 +3,7 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 
 import '../../../core/constants/app_colors.dart';
+import '../../../core/l10n/l10n.dart';
 import '../../../core/utils/formatters.dart';
 import '../../../core/widgets/app_button.dart';
 import '../../../core/widgets/app_shimmer.dart';
@@ -16,7 +17,7 @@ class SubscriptionView extends GetView<SubscriptionController> {
 
   @override
   Widget build(BuildContext context) => Scaffold(
-    appBar: AppBar(title: const Text('Subscription')),
+    appBar: AppBar(title: Text(l10n.profileMenuSubscription)),
     body: RefreshIndicator(
       onRefresh: () => controller.load(refresh: true),
       child: StateView(
@@ -57,7 +58,7 @@ class SubscriptionView extends GetView<SubscriptionController> {
                       SizedBox(width: 10.w),
                       Expanded(
                         child: Text(
-                          'Subscriptions are not available right now. All features are free to use.',
+                          l10n.profileSubscriptionsUnavailable,
                           style: TextStyle(fontSize: 13.sp, height: 1.4),
                         ),
                       ),
@@ -70,10 +71,10 @@ class SubscriptionView extends GetView<SubscriptionController> {
                 _CurrentPlanCard(mine: mine, controller: controller),
               if (mine == null || mine.enabled) ...[
                 SizedBox(height: 20.h),
-                const SectionTitle('Plans'),
+                SectionTitle(l10n.profilePlans),
                 if (controller.packages.isEmpty)
                   Text(
-                    'No plans available.',
+                    l10n.profileNoPlans,
                     style: TextStyle(
                       fontSize: 13.sp,
                       color: AppColors.textSecondary,
@@ -124,14 +125,17 @@ class _CurrentPlanCard extends StatelessWidget {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Text(
-                      'Current plan',
+                      l10n.profileCurrentPlan,
                       style: TextStyle(
                         fontSize: 12.sp,
                         color: AppColors.textSecondary,
                       ),
                     ),
                     Text(
-                      mine.packageName ?? (mine.premium ? 'Premium' : 'Free'),
+                      mine.packageName ??
+                          (mine.premium
+                              ? l10n.profilePlanPremium
+                              : l10n.profilePlanFree),
                       style: TextStyle(
                         fontSize: 17.sp,
                         fontWeight: FontWeight.w700,
@@ -142,7 +146,7 @@ class _CurrentPlanCard extends StatelessWidget {
               ),
               if (mine.status != null)
                 StatusChip(
-                  label: humanize(mine.status!),
+                  label: statusLabel(mine.status!),
                   color: StatusChip.colorFor(mine.status!),
                 ),
             ],
@@ -151,8 +155,10 @@ class _CurrentPlanCard extends StatelessWidget {
             SizedBox(height: 12.h),
             Text(
               mine.cancelAtPeriodEnd
-                  ? 'Ends on ${Formatters.date(mine.currentPeriodEnd)} (will not renew)'
-                  : 'Renews on ${Formatters.date(mine.currentPeriodEnd)}',
+                  ? l10n.profileEndsOn(Formatters.date(mine.currentPeriodEnd))
+                  : l10n.profileRenewsOn(
+                      Formatters.date(mine.currentPeriodEnd),
+                    ),
               style: TextStyle(
                 fontSize: 13.sp,
                 color: mine.cancelAtPeriodEnd
@@ -166,9 +172,10 @@ class _CurrentPlanCard extends StatelessWidget {
             SizedBox(height: 8.h),
             Text(
               [
-                if (mine.maxAssets != null) 'Up to ${mine.maxAssets} assets',
+                if (mine.maxAssets != null)
+                  l10n.profileUpToAssets(mine.maxAssets!),
                 if (mine.dailyMessages != null)
-                  '${mine.dailyMessages} messages per day',
+                  l10n.profileMessagesPerDay(mine.dailyMessages!),
               ].join(' · '),
               style: TextStyle(fontSize: 12.sp, color: AppColors.textSecondary),
             ),
@@ -180,7 +187,7 @@ class _CurrentPlanCard extends StatelessWidget {
             SizedBox(height: 14.h),
             Obx(
               () => AppButton(
-                label: 'Cancel subscription',
+                label: l10n.profileCancelSubscription,
                 variant: AppButtonVariant.outline,
                 height: 44.h,
                 isLoading: controller.isCancelling.value,
@@ -221,7 +228,10 @@ class _PackageCard extends StatelessWidget {
                 ),
               ),
               if (isCurrent)
-                const StatusChip(label: 'Current', color: AppColors.primary),
+                StatusChip(
+                  label: l10n.profileStatusCurrent,
+                  color: AppColors.primary,
+                ),
             ],
           ),
           SizedBox(height: 6.h),
@@ -230,7 +240,7 @@ class _PackageCard extends StatelessWidget {
               children: [
                 TextSpan(
                   text: package.isFree
-                      ? 'Free'
+                      ? l10n.profilePlanFree
                       : Formatters.euro(package.price, compact: true),
                   style: TextStyle(
                     fontSize: 24.sp,
@@ -240,7 +250,8 @@ class _PackageCard extends StatelessWidget {
                 ),
                 if (!package.isFree)
                   TextSpan(
-                    text: ' / ${package.periodLabel}',
+                    text:
+                        ' / ${package.durationMonths == 1 ? l10n.profilePeriodMonth : l10n.profilePeriodMonths(package.durationMonths)}',
                     style: TextStyle(
                       fontSize: 13.sp,
                       color: AppColors.textSecondary,
@@ -253,7 +264,7 @@ class _PackageCard extends StatelessWidget {
             SizedBox(height: 10.h),
             for (final feature in package.features)
               Padding(
-                padding: EdgeInsets.only(bottom: 6.h),
+                padding: EdgeInsetsDirectional.only(bottom: 6.h),
                 child: Row(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
@@ -276,7 +287,7 @@ class _PackageCard extends StatelessWidget {
           if (!isCurrent && !package.isFree) ...[
             SizedBox(height: 10.h),
             AppButton(
-              label: 'Subscribe',
+              label: l10n.profileSubscribe,
               height: 44.h,
               isLoading: busy == package.id,
               onPressed: busy == null

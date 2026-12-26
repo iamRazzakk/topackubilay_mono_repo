@@ -1,0 +1,10 @@
+{
+  "@@locale": "bg",
+  "customerProfileTitle": "Профил на клиента",
+  "customerProfileFallbackName": "Клиент",
+  "customerProfileReviewsHeading": "Отзиви за този клиент",
+  "customerProfileEmptyTitle": "Все още няма отзиви",
+  "customerProfileEmptyMessage": "Други изпълнители още не са оценили този клиент.",
+  "customerProfileChatQuote": "Чат и изпращане на оферта",
+  "customerProfileNoRatings": "Няма оценки"
+}

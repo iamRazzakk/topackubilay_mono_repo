@@ -1,0 +1,8 @@
+{
+  "@@locale": "uk",
+  "notificationsTitle": "Сповіщення",
+  "notificationsMarkAllRead": "Позначити все як прочитане",
+  "notificationsEmptyTitle": "Немає сповіщень",
+  "notificationsEmptyMessage": "Тут з'являтимуться оновлення щодо ваших замовлень і повідомлень.",
+  "notificationsDelete": "Видалити"
+}

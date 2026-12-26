@@ -1,0 +1,8 @@
+{
+  "@@locale": "pl",
+  "notificationsTitle": "Powiadomienia",
+  "notificationsMarkAllRead": "Oznacz wszystkie jako przeczytane",
+  "notificationsEmptyTitle": "Brak powiadomień",
+  "notificationsEmptyMessage": "Tutaj pojawią się informacje o Twoich zleceniach i wiadomościach.",
+  "notificationsDelete": "Usuń"
+}

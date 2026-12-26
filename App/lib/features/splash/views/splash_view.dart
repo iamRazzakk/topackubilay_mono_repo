@@ -2,8 +2,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 
+import '../../../core/l10n/l10n.dart';
 import '../../../core/constants/app_colors.dart';
-import '../../../core/constants/app_strings.dart';
 import '../../../core/widgets/belwork_logo.dart';
 import '../controllers/splash_controller.dart';
 
@@ -19,7 +19,7 @@ class SplashView extends GetView<SplashController> {
           BelworkLogo(height: 72.h),
           SizedBox(height: 14.h),
           Text(
-            AppStrings.tagline,
+            l10n.splashTagline,
             style: TextStyle(fontSize: 13.sp, color: AppColors.textSecondary),
           ),
           SizedBox(height: 40.h),

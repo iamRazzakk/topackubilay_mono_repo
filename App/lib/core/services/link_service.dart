@@ -1,6 +1,7 @@
 import 'package:get/get.dart';
 import 'package:url_launcher/url_launcher.dart';
 
+import '../l10n/l10n.dart';
 import '../utils/helpers.dart';
 
 /// Opens URLs, phone calls, e-mail and maps outside the app.
@@ -23,10 +24,10 @@ class LinkService extends GetxService {
     if (uri == null) return false;
     try {
       final opened = await launchUrl(uri, mode: LaunchMode.externalApplication);
-      if (!opened) Helpers.showError('Could not open ${uri.scheme == 'tel' ? 'the phone app' : 'the link'}.');
+      if (!opened) Helpers.showError(uri.scheme == 'tel' ? l10n.coreLinkPhoneFailed : l10n.coreLinkFailed);
       return opened;
     } catch (_) {
-      Helpers.showError('Could not open the link.');
+      Helpers.showError(l10n.coreLinkFailed);
       return false;
     }
   }

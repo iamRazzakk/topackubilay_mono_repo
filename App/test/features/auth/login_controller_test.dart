@@ -189,7 +189,7 @@ void main() {
   testWidgets('offline → "No connection" snackbar', (tester) async {
     await open(tester);
     when(() => auth.login(email: any(named: 'email'), password: any(named: 'password')))
-        .thenThrow(const ApiException(AppStrings.noInternet, isNetwork: true));
+        .thenThrow(ApiException(AppStrings.noInternet, isNetwork: true));
     await fill(tester);
 
     await controller.login();
@@ -203,7 +203,7 @@ void main() {
   testWidgets('can retry after a network error', (tester) async {
     await open(tester);
     when(() => auth.login(email: any(named: 'email'), password: any(named: 'password')))
-        .thenThrow(const ApiException(AppStrings.noInternet, isNetwork: true));
+        .thenThrow(ApiException(AppStrings.noInternet, isNetwork: true));
     await fill(tester);
     await controller.login();
     await pumpTransitions(tester);

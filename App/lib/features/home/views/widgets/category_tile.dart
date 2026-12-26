@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
+import '../../../../core/l10n/l10n.dart';
 import '../../../../core/constants/app_colors.dart';
 import '../../../../core/utils/formatters.dart';
 import '../../../../core/widgets/app_network_image.dart';
@@ -47,7 +48,7 @@ class CategoryTile extends StatelessWidget {
                 if (category.startingRate != null) ...[
                   SizedBox(height: 2.h),
                   Text(
-                    'Rates from ${Formatters.hourly(category.startingRate)}',
+                    l10n.homeRatesFrom(Formatters.hourly(category.startingRate)),
                     maxLines: 1,
                     overflow: TextOverflow.ellipsis,
                     style: TextStyle(

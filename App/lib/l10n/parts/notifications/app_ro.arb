@@ -1,0 +1,8 @@
+{
+  "@@locale": "ro",
+  "notificationsTitle": "Notificări",
+  "notificationsMarkAllRead": "Marchează toate ca citite",
+  "notificationsEmptyTitle": "Nicio notificare",
+  "notificationsEmptyMessage": "Noutățile despre lucrările și mesajele dvs. vor apărea aici.",
+  "notificationsDelete": "Șterge"
+}

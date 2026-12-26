@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 
+import '../../../core/l10n/l10n.dart';
 import '../../../core/constants/app_colors.dart';
 import '../../../core/widgets/app_network_image.dart';
 import '../../../core/widgets/app_shimmer.dart';
@@ -41,7 +42,7 @@ class HomeView extends GetView<HomeController> {
                     ),
                     SizedBox(height: 12.h),
                     Text(
-                      'No services yet',
+                      l10n.homeNoServices,
                       textAlign: TextAlign.center,
                       style: TextStyle(
                         fontSize: 16.sp,
@@ -51,7 +52,7 @@ class HomeView extends GetView<HomeController> {
                     ),
                     SizedBox(height: 4.h),
                     Text(
-                      'Categories and artisans will appear here.',
+                      l10n.homeEmptyMessage,
                       textAlign: TextAlign.center,
                       style: TextStyle(
                         fontSize: 13.sp,
@@ -77,14 +78,14 @@ class _Header extends StatelessWidget {
 
   String get _greeting {
     final hour = DateTime.now().hour;
-    if (hour < 12) return 'Good morning';
-    if (hour < 18) return 'Good afternoon';
-    return 'Good evening';
+    if (hour < 12) return l10n.homeGoodMorning;
+    if (hour < 18) return l10n.homeGoodAfternoon;
+    return l10n.homeGoodEvening;
   }
 
   @override
   Widget build(BuildContext context) => Padding(
-    padding: EdgeInsets.fromLTRB(16.w, 12.h, 8.w, 8.h),
+    padding: EdgeInsetsDirectional.fromSTEB(16.w, 12.h, 8.w, 8.h),
     child: Obx(() {
       final name = controller.firstName;
       return Row(
@@ -103,7 +104,7 @@ class _Header extends StatelessWidget {
                   ),
                 ),
                 Text(
-                  name.isEmpty ? 'Welcome' : 'Hi, $name',
+                  name.isEmpty ? l10n.homeWelcome : l10n.homeHiName(name),
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,
                   style: TextStyle(
@@ -117,7 +118,7 @@ class _Header extends StatelessWidget {
           ),
           IconButton(
             onPressed: controller.openNotifications,
-            tooltip: 'Notifications',
+            tooltip: l10n.homeNotifications,
             icon: Badge(
               isLabelVisible: controller.unreadNotifications.value > 0,
               label: Text(
@@ -156,8 +157,8 @@ class _HomeContent extends StatelessWidget {
         if (categories.isNotEmpty) ...[
           SizedBox(height: 24.h),
           _SectionTitle(
-            title: 'Service categories',
-            action: 'See all',
+            title: l10n.homeServiceCategories,
+            action: l10n.homeSeeAll,
             onAction: controller.openAllCategories,
           ),
           SizedBox(height: 12.h),
@@ -180,8 +181,8 @@ class _HomeContent extends StatelessWidget {
         if (artisans.isNotEmpty) ...[
           SizedBox(height: 24.h),
           _SectionTitle(
-            title: 'Recommended artisans',
-            action: 'View all',
+            title: l10n.homeRecommendedArtisans,
+            action: l10n.homeViewAll,
             onAction: controller.openArtisans,
           ),
           SizedBox(height: 12.h),
@@ -190,7 +191,7 @@ class _HomeContent extends StatelessWidget {
               artisan: artisan,
               onTap: () => controller.openArtisan(artisan),
               onChat: () => controller.openArtisan(artisan),
-              chatLabel: 'Inquire quote',
+              chatLabel: l10n.homeInquireQuote,
             ),
             SizedBox(height: 12.h),
           ],
@@ -257,8 +258,8 @@ class _DispatchCard extends StatelessWidget {
           borderRadius: BorderRadius.circular(16.r),
           gradient: const LinearGradient(
             colors: [AppColors.primary, AppColors.primaryDark],
-            begin: Alignment.topLeft,
-            end: Alignment.bottomRight,
+            begin: AlignmentDirectional.topStart,
+            end: AlignmentDirectional.bottomEnd,
           ),
         ),
         child: Row(
@@ -277,7 +278,7 @@ class _DispatchCard extends StatelessWidget {
                       borderRadius: BorderRadius.circular(20.r),
                     ),
                     child: Text(
-                      '24/7 SERVICE',
+                      l10n.homeService247,
                       style: TextStyle(
                         fontSize: 10.sp,
                         fontWeight: FontWeight.w700,
@@ -288,7 +289,7 @@ class _DispatchCard extends StatelessWidget {
                   ),
                   SizedBox(height: 8.h),
                   Text(
-                    'Need urgent help?',
+                    l10n.homeUrgentHelp,
                     style: TextStyle(
                       fontSize: 18.sp,
                       fontWeight: FontWeight.w700,
@@ -297,7 +298,7 @@ class _DispatchCard extends StatelessWidget {
                   ),
                   SizedBox(height: 4.h),
                   Text(
-                    'Send an SOS dispatch and nearby artisans will respond.',
+                    l10n.homeSosMessage,
                     style: TextStyle(
                       fontSize: 12.sp,
                       color: Colors.white.withValues(alpha: 0.9),
@@ -314,7 +315,7 @@ class _DispatchCard extends StatelessWidget {
                       borderRadius: BorderRadius.circular(10.r),
                     ),
                     child: Text(
-                      'Request dispatch',
+                      l10n.homeRequestDispatch,
                       style: TextStyle(
                         fontSize: 13.sp,
                         fontWeight: FontWeight.w600,

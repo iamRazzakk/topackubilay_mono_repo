@@ -1,0 +1,132 @@
+{
+  "@@locale": "en",
+  "coreAppTagline": "Connecting skills, building trust",
+  "coreGenericError": "Something went wrong. Please try again.",
+  "coreNoInternet": "No internet connection. Check your network and try again.",
+  "coreSessionExpired": "Your session has expired. Please sign in again.",
+  "coreRetry": "Retry",
+  "coreGoHome": "Go To Home",
+  "coreSubmit": "Submit",
+  "coreSeeAll": "See all",
+  "coreConfirm": "Confirm",
+  "coreAppealFalseReview": "False Review",
+  "coreAppealAbuse": "Abuse",
+  "coreAppealOffTopic": "Off Topic",
+  "coreAppealMisleading": "Misleading",
+  "coreAppealPolicyViolation": "Policy Violation",
+  "coreAppealSpam": "Spam",
+  "coreAppealMistake": "Mistake",
+  "coreAppealOther": "Other",
+  "coreNoConnectionTitle": "No connection",
+  "@coreNoConnectionTitle": {
+    "description": "Snackbar title for network errors"
+  },
+  "coreErrorNoInternetTitle": "No internet connection",
+  "coreErrorTitle": "Something went wrong",
+  "coreEmptyTitle": "Nothing here yet",
+  "coreFieldRequired": "This field is required",
+  "coreValidationLabelRequired": "{label} is required",
+  "@coreValidationLabelRequired": {
+    "placeholders": {
+      "label": {
+        "type": "String"
+      }
+    }
+  },
+  "coreValidationEmailRequired": "Email is required",
+  "coreValidationEmailInvalid": "Enter a valid email address",
+  "coreValidationPasswordRequired": "Password is required",
+  "coreValidationMinChars": "{count, plural, other{Use at least {count} characters}}",
+  "@coreValidationMinChars": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "coreValidationMaxChars": "{count, plural, other{Use at most {count} characters}}",
+  "@coreValidationMaxChars": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "coreValidationConfirmPassword": "Confirm your password",
+  "coreValidationPasswordsMismatch": "Passwords do not match",
+  "coreValidationFullNameRequired": "Full name is required",
+  "coreValidationFullNameShort": "Enter your full name",
+  "coreValidationVatRequired": "Corporate VAT is required",
+  "coreValidationVatInvalid": "Enter a valid VAT number, e.g. BE0123456789",
+  "coreValidationPhoneRequired": "Phone number is required",
+  "coreValidationPhoneInvalid": "Enter a valid phone number",
+  "coreValidationValue": "Value",
+  "coreValidationNumberInvalid": "Enter a number",
+  "coreValidationMin": "{label} must be at least {min}",
+  "@coreValidationMin": {
+    "placeholders": {
+      "label": {
+        "type": "String"
+      },
+      "min": {
+        "type": "String"
+      }
+    }
+  },
+  "coreValidationMax": "{label} must be at most {max}",
+  "@coreValidationMax": {
+    "placeholders": {
+      "label": {
+        "type": "String"
+      },
+      "max": {
+        "type": "String"
+      }
+    }
+  },
+  "coreValidationOtp": "Enter the 6-digit code",
+  "corePaymentsNotConfigured": "Payments are not configured yet. Please try again later.",
+  "corePaymentFailed": "Payment failed.",
+  "corePaymentFailedRetry": "Payment failed. Please try again.",
+  "corePaymentNotStarted": "Payment could not be started. Try again from the job.",
+  "corePhotoCameraDenied": "Allow camera access in your phone settings to add pictures.",
+  "corePhotoGalleryDenied": "Allow photo access in your phone settings to add pictures.",
+  "corePhotoCameraFailed": "Could not open the camera.",
+  "corePhotoGalleryFailed": "Could not open the gallery.",
+  "coreLinkPhoneFailed": "Could not open the phone app.",
+  "coreLinkFailed": "Could not open the link.",
+  "coreHourly": "{amount}/hr",
+  "@coreHourly": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "coreYesterday": "Yesterday",
+  "coreJustNow": "Just now",
+  "coreMinutesAgo": "{count, plural, other{{count} min ago}}",
+  "@coreMinutesAgo": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "coreHoursAgo": "{count, plural, other{{count} h ago}}",
+  "@coreHoursAgo": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "coreDaysAgo": "{count, plural, =1{1 day ago} other{{count} days ago}}",
+  "@coreDaysAgo": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  }
+}

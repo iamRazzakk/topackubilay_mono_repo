@@ -3,6 +3,7 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 
 import '../../../../core/constants/app_colors.dart';
+import '../../../../core/l10n/l10n.dart';
 import '../../../../core/utils/formatters.dart';
 import '../../../../core/utils/view_state.dart';
 import '../../../../core/widgets/app_button.dart';
@@ -56,7 +57,7 @@ class AssetSheet extends GetView<PlannerController> {
                 ),
               ),
               IconButton(
-                tooltip: 'Edit',
+                tooltip: l10n.plannerEdit,
                 onPressed: () => controller.edit(asset),
                 icon: const Icon(
                   Icons.edit_outlined,
@@ -65,7 +66,7 @@ class AssetSheet extends GetView<PlannerController> {
               ),
               Obx(
                 () => IconButton(
-                  tooltip: 'Delete',
+                  tooltip: l10n.plannerDelete,
                   onPressed: controller.isDeleting.value
                       ? null
                       : () => controller.delete(asset),
@@ -82,11 +83,14 @@ class AssetSheet extends GetView<PlannerController> {
             runSpacing: 6.h,
             children: [
               TagChip(
-                label: '${urgencyLabel(asset.urgency)} urgency',
+                label: urgencyTagLabel(asset.urgency),
                 color: AppColors.urgency(asset.urgency),
                 icon: Icons.circle,
               ),
-              TagChip(label: asset.kindLabel, color: AppColors.info),
+              TagChip(
+                label: assetKindLabel(asset.isDispatch),
+                color: AppColors.info,
+              ),
               if (asset.category != null)
                 TagChip(
                   label: asset.category!.name,
@@ -119,27 +123,25 @@ class AssetSheet extends GetView<PlannerController> {
               children: [
                 if (asset.targetInspectionDate != null)
                   _Row(
-                    label: 'Target date',
+                    label: l10n.plannerTargetDate,
                     value: Formatters.date(asset.targetInspectionDate),
                   ),
                 if (!asset.isDispatch && asset.month != null)
                   _Row(
-                    label: 'Every year on',
+                    label: l10n.plannerEveryYearOn,
                     value:
                         '${asset.day ?? 1} ${Formatters.monthName(asset.month!)}',
                   ),
                 if (asset.address?.isNotEmpty ?? false)
-                  _Row(label: 'Address', value: asset.address!),
+                  _Row(label: l10n.plannerAddress, value: asset.address!),
                 _Row(
-                  label: 'Status',
-                  value:
-                      asset.status.replaceAll('_', ' ').capitalizeFirst ??
-                      asset.status,
+                  label: l10n.plannerStatus,
+                  value: assetStatusLabel(asset.status),
                 ),
                 if (asset.description?.isNotEmpty ?? false) ...[
                   const Divider(color: AppColors.divider),
                   Align(
-                    alignment: Alignment.centerLeft,
+                    alignment: AlignmentDirectional.centerStart,
                     child: Text(
                       asset.description!,
                       style: TextStyle(fontSize: 13.sp, height: 1.4),
@@ -151,7 +153,7 @@ class AssetSheet extends GetView<PlannerController> {
           ),
           SizedBox(height: 20.h),
           Text(
-            'Offers',
+            l10n.plannerOffers,
             style: TextStyle(fontSize: 16.sp, fontWeight: FontWeight.w700),
           ),
           SizedBox(height: 10.h),
@@ -168,8 +170,7 @@ class AssetSheet extends GetView<PlannerController> {
               ),
               ViewStatus.empty => _Message(
                 icon: Icons.inbox_outlined,
-                text:
-                    'No offers yet. Providers near you will send a Devis soon.',
+                text: l10n.plannerNoOffers,
               ),
               ViewStatus.error => Column(
                 children: [
@@ -179,7 +180,7 @@ class AssetSheet extends GetView<PlannerController> {
                   ),
                   TextButton(
                     onPressed: () => controller.loadOffers(asset.id),
-                    child: const Text('Retry'),
+                    child: Text(l10n.plannerRetry),
                   ),
                 ],
               ),
@@ -288,20 +289,28 @@ class _OfferCard extends GetView<PlannerController> {
           ],
           SizedBox(height: 8.h),
           _Row(
-            label:
-                'Labour (${quotation.laborHours.toStringAsFixed(1)} h × ${Formatters.hourly(quotation.hourlyRate)})',
+            label: l10n.plannerLabour(
+              quotation.laborHours.toStringAsFixed(1),
+              Formatters.hourly(quotation.hourlyRate),
+            ),
             value: Formatters.euro(quotation.laborTotal),
           ),
           if (quotation.partsPrice > 0)
-            _Row(label: 'Parts', value: Formatters.euro(quotation.partsPrice)),
+            _Row(
+              label: l10n.plannerParts,
+              value: Formatters.euro(quotation.partsPrice),
+            ),
           if (quotation.materialCost > 0)
             _Row(
-              label: 'Materials',
+              label: l10n.plannerMaterials,
               value: Formatters.euro(quotation.materialCost),
             ),
-          _Row(label: 'Subtotal', value: Formatters.euro(quotation.subtotal)),
           _Row(
-            label: 'VAT ${quotation.vatRate.toStringAsFixed(0)}%',
+            label: l10n.plannerSubtotal,
+            value: Formatters.euro(quotation.subtotal),
+          ),
+          _Row(
+            label: l10n.plannerVat(quotation.vatRate.toStringAsFixed(0)),
             value: Formatters.euro(quotation.vatAmount),
           ),
           SizedBox(height: 12.h),
@@ -310,7 +319,7 @@ class _OfferCard extends GetView<PlannerController> {
               children: [
                 Expanded(
                   child: AppButton(
-                    label: 'Chat',
+                    label: l10n.plannerChat,
                     icon: Icons.chat_bubble_outline_rounded,
                     variant: AppButtonVariant.outline,
                     height: 44.h,
@@ -322,7 +331,7 @@ class _OfferCard extends GetView<PlannerController> {
                   flex: 2,
                   child: Obx(
                     () => AppButton(
-                      label: 'Accept & pay',
+                      label: l10n.plannerAcceptPay,
                       height: 44.h,
                       isLoading:
                           controller.acceptingQuotationId.value == quotation.id,
@@ -338,7 +347,7 @@ class _OfferCard extends GetView<PlannerController> {
             Row(
               children: [
                 TagChip(
-                  label: quotation.statusLabel,
+                  label: quotationStatusLabel(quotation.status),
                   color: quotation.isAccepted
                       ? AppColors.success
                       : AppColors.textSecondary,
@@ -347,7 +356,7 @@ class _OfferCard extends GetView<PlannerController> {
                 TextButton.icon(
                   onPressed: () => controller.chat(offer),
                   icon: const Icon(Icons.chat_bubble_outline_rounded, size: 18),
-                  label: const Text('Chat'),
+                  label: Text(l10n.plannerChat),
                 ),
               ],
             ),

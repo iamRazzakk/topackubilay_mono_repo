@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
+import '../../../core/l10n/l10n.dart';
 import '../../../core/network/api_exception.dart';
 import '../../../core/services/session_service.dart';
 import '../../../core/services/storage_service.dart';
@@ -33,13 +34,15 @@ class PasswordController extends GetxController {
   }
 
   String? validateCurrentPassword(String? value) =>
-      Validators.required(value, 'Current password');
+      (value == null || value.trim().isEmpty)
+      ? l10n.profileCurrentPasswordRequired
+      : null;
 
   String? validatePassword(String? value) {
     final error = Validators.password(value);
     if (error != null) return error;
     if (value == currentController.text) {
-      return 'Choose a password different from the current one';
+      return l10n.profilePasswordSameAsCurrent;
     }
     return null;
   }
@@ -63,7 +66,7 @@ class PasswordController extends GetxController {
       );
       await _session.updateUser(session.user);
       Get.back();
-      Helpers.showSuccess('Your password has been changed');
+      Helpers.showSuccess(l10n.profilePasswordChanged);
     } on ApiException catch (error) {
       if (error.fieldErrors.isNotEmpty) {
         fieldErrors

@@ -1,6 +1,7 @@
 import 'package:get/get.dart';
 
 import '../../../app/routes/auth_flow.dart';
+import '../../../core/l10n/l10n.dart';
 import '../../../core/network/api_exception.dart';
 import '../../../core/services/session_service.dart';
 import '../../../core/utils/helpers.dart';
@@ -41,12 +42,12 @@ class PendingApprovalController extends GetxController {
       await _session.updateUser(fresh);
       if (!fresh.isPendingTechnician) {
         AuthFlow.goHome(fresh);
-        Helpers.showSuccess('Your account is approved. Welcome!');
+        Helpers.showSuccess(l10n.authAccountApproved);
       } else {
         Helpers.showInfo(
           fresh.status == UserStatus.rejected
-              ? 'Your application was rejected.'
-              : 'Your account is still under review.',
+              ? l10n.authApplicationRejectedInfo
+              : l10n.authStillUnderReview,
         );
         _loadReason();
       }

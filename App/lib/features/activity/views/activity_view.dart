@@ -3,6 +3,7 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 
 import '../../../core/constants/app_colors.dart';
+import '../../../core/l10n/l10n.dart';
 import '../../../core/utils/formatters.dart';
 import '../../../core/widgets/app_button.dart';
 import '../../../core/widgets/app_network_image.dart';
@@ -21,7 +22,7 @@ class ActivityView extends GetView<ActivityController> {
   Widget build(BuildContext context) => Scaffold(
     backgroundColor: AppColors.background,
     appBar: AppBar(
-      title: const Text('Activity'),
+      title: Text(l10n.activityTitle),
       centerTitle: false,
       automaticallyImplyLeading: false,
     ),
@@ -66,10 +67,9 @@ class ActivityView extends GetView<ActivityController> {
           child: PagedListView<JobModel>(
             list: controller.jobs,
             skeleton: const _ActivitySkeleton(),
-            empty: const EmptyState(
-              title: 'No jobs yet',
-              message:
-                  'Accept a Devis from a provider and your jobs will appear here.',
+            empty: EmptyState(
+              title: l10n.activityEmptyTitle,
+              message: l10n.activityEmptyMessage,
             ),
             itemBuilder: (_, job, _) => _JobCard(job: job),
           ),
@@ -129,7 +129,7 @@ class _JobCard extends GetView<ActivityController> {
                 SizedBox(width: 8.w),
                 Expanded(
                   child: Text(
-                    job.contractor?.name ?? 'Provider',
+                    job.contractor?.name ?? l10n.activityProvider,
                     overflow: TextOverflow.ellipsis,
                     style: TextStyle(
                       fontSize: 13.sp,
@@ -157,7 +157,7 @@ class _JobCard extends GetView<ActivityController> {
               SizedBox(height: 14.h),
               Obx(
                 () => AppButton(
-                  label: 'Pay now',
+                  label: l10n.activityPayNow,
                   icon: Icons.lock_outline_rounded,
                   height: 44.h,
                   isLoading: controller.payingJobId.value == job.id,

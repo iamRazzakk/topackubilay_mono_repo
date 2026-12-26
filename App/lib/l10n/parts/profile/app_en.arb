@@ -1,0 +1,266 @@
+{
+  "@@locale": "en",
+  "profileTitle": "Profile",
+  "profileMenuEditProfile": "Edit profile",
+  "profileMenuPassword": "Password",
+  "profileMenuMyRating": "My rating",
+  "profileMenuSubscription": "Subscription",
+  "profileMenuPayoutHistory": "Payout history",
+  "profileMenuRegionalSubsidy": "Regional subsidy",
+  "profileMenuPrivacy": "Privacy & policies",
+  "profileMenuDeleteAccount": "Delete account",
+  "profileLogOut": "Log out",
+  "profileLogOutConfirm": "Are you sure you want to log out?",
+  "profileDeleteDialogTitle": "Delete account?",
+  "profileDeleteDialogMessage": "This cannot be undone. Your account and personal data will be permanently removed.",
+  "profileDeleteConfirmButton": "Delete",
+  "profileDeleteSuccess": "Your account has been deleted",
+  "profileDeleteBeforeContinue": "Before you continue",
+  "profileDeleteWarningProfile": "Your profile, photos and personal details will be permanently removed.",
+  "profileDeleteWarningHistory": "Your job history, quotations and messages will no longer be accessible.",
+  "profileDeleteWarningSubscription": "Any active subscription will be cancelled.",
+  "profileDeleteWarningPending": "Pending payouts or open jobs may prevent deletion until they are settled.",
+  "profileDeleteWarningUndone": "This action cannot be undone.",
+  "profileDeleteTypeToConfirm": "Type {word} to confirm",
+  "@profileDeleteTypeToConfirm": {
+    "description": "Label of the confirmation field; {word} is the literal word to type (DELETE), not translated",
+    "placeholders": {
+      "word": {
+        "type": "String"
+      }
+    }
+  },
+  "profileDeleteMyAccount": "Delete my account",
+  "profilePayoutSetupFailed": "Could not start payout setup. Please try again.",
+  "profileWithdrawTitle": "Withdraw earnings",
+  "profileWithdrawMessage": "Transfer {amount} to your payout account?",
+  "@profileWithdrawMessage": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "profileWithdrawConfirm": "Withdraw",
+  "profileWithdrawSuccess": "Withdrawal requested",
+  "profileWithdrawAmount": "Withdraw {amount}",
+  "@profileWithdrawAmount": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "profilePayouts": "Payouts",
+  "profilePayoutsEmptyTitle": "No payouts yet",
+  "profilePayoutsEmptyMessage": "Your payouts will be listed here.",
+  "profileNetEarning": "Net earning",
+  "profilePending": "Pending",
+  "profilePaidJobs": "{count, plural, =1{1 paid job} other{{count} paid jobs}}",
+  "@profilePaidJobs": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "profilePendingJobs": "{count, plural, =1{1 pending job} other{{count} pending jobs}}",
+  "@profilePendingJobs": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "profilePayoutFinishSetup": "Finish setting up your payout account to receive your earnings.",
+  "profilePayoutStartSetup": "Set up a payout account to receive your earnings.",
+  "profileSetUpPayouts": "Set up payouts",
+  "profileMethodStandard": "Standard",
+  "profileMethodInstant": "Instant",
+  "profileStatusActive": "Active",
+  "profileStatusTrialing": "Trialing",
+  "profileStatusPastDue": "Past due",
+  "profileStatusCanceled": "Canceled",
+  "profileStatusIncomplete": "Incomplete",
+  "profileStatusUnpaid": "Unpaid",
+  "profileStatusPaid": "Paid",
+  "profileStatusInTransit": "In transit",
+  "profileStatusFailed": "Failed",
+  "profileStatusProcessing": "Processing",
+  "profileStatusCompleted": "Completed",
+  "profileStatusSucceeded": "Succeeded",
+  "profileMaxChars": "Use at most {max} characters",
+  "@profileMaxChars": {
+    "placeholders": {
+      "max": {
+        "type": "int"
+      }
+    }
+  },
+  "profilePhotoUpdated": "Profile photo updated",
+  "profilePhotoUploadFailed": "Could not upload the photo. Please try again.",
+  "profileUpdated": "Profile updated",
+  "profileTakePhoto": "Take a photo",
+  "profileChooseFromGallery": "Choose from gallery",
+  "profileFullName": "Full name",
+  "profileFullNameHint": "Your full name",
+  "profilePhone": "Phone",
+  "profileAddress": "Address",
+  "profileAddressHint": "Street, number, city",
+  "profileBio": "Bio",
+  "profileBioHint": "Tell people a little about yourself",
+  "profileSaveChanges": "Save changes",
+  "profileChooseReason": "Choose a reason",
+  "profileAppealSubmitted": "Your appeal has been submitted",
+  "profileAppealReview": "Appeal review",
+  "profileAppealSheetSubtitle": "Tell us why this review should be checked by our team.",
+  "profileReason": "Reason",
+  "profileDescriptionOptional": "Description (optional)",
+  "profileDescriptionHint": "Add details for the moderator",
+  "profileSubmitAppeal": "Submit appeal",
+  "profileAppeals": "Appeals",
+  "profileAppealAction": "Appeal",
+  "profileAppealStatusChip": "Appeal: {status}",
+  "@profileAppealStatusChip": {
+    "placeholders": {
+      "status": {
+        "type": "String"
+      }
+    }
+  },
+  "profileReviewCount": "{count, plural, =1{1 review} other{{count} reviews}}",
+  "@profileReviewCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "profileReviewsEmptyTitle": "No reviews yet",
+  "profileReviewsEmptyMessage": "Reviews from completed jobs appear here.",
+  "profileAppealStatusOpen": "Under review",
+  "profileAppealStatusRemoved": "Review removed",
+  "profileAppealStatusDismissed": "Dismissed",
+  "profileReasonFalseReview": "False Review",
+  "profileReasonAbuse": "Abuse",
+  "profileReasonOffTopic": "Off Topic",
+  "profileReasonMisleading": "Misleading",
+  "profileReasonPolicyViolation": "Policy Violation",
+  "profileReasonSpam": "Spam",
+  "profileReasonMistake": "Mistake",
+  "profileReasonOther": "Other",
+  "profileAppealStatusTitle": "Appeal status",
+  "profileAppealsEmptyTitle": "No appeals",
+  "profileAppealsEmptyMessage": "Appeals you send about reviews appear here.",
+  "profileReviewLabel": "Review",
+  "profileReviewWithCode": "Review {code}",
+  "@profileReviewWithCode": {
+    "placeholders": {
+      "code": {
+        "type": "String"
+      }
+    }
+  },
+  "profileCurrentPasswordRequired": "Current password is required",
+  "profilePasswordSameAsCurrent": "Choose a password different from the current one",
+  "profilePasswordChanged": "Your password has been changed",
+  "profileTempPasswordNotice": "You signed in with a temporary password. Please choose a new password to continue. Enter the temporary password as your current password.",
+  "profileCurrentPassword": "Current password",
+  "profileCurrentPasswordHint": "Enter your current password",
+  "profileNewPassword": "New password",
+  "profileNewPasswordHint": "At least 8 characters",
+  "profileConfirmNewPassword": "Confirm new password",
+  "profileConfirmNewPasswordHint": "Repeat the new password",
+  "profileUpdatePassword": "Update password",
+  "profileNoPolicy": "No policy published yet",
+  "profilePrivacyPolicy": "Privacy policy",
+  "profileLastUpdated": "Last updated {date}",
+  "@profileLastUpdated": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "profileRegionAll": "All",
+  "profileRegionBrussels": "Brussels",
+  "profileRegionFlanders": "Flanders",
+  "profileRegionWallonia": "Wallonia",
+  "profileSubsidiesEmptyTitle": "No subsidies found",
+  "profileSubsidiesEmptyMessage": "Try another region.",
+  "profileUpTo": "Up to {amount}",
+  "@profileUpTo": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "profileLearnMore": "Learn more",
+  "profileSubscribedTo": "You are now subscribed to {name}",
+  "@profileSubscribedTo": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "profilePaymentCancelled": "Payment cancelled",
+  "profilePaymentFailed": "Payment failed. Please try again.",
+  "profileCancelSubscription": "Cancel subscription",
+  "profileCancelSubscriptionMessage": "Your plan stays active until the end of the current period, then it will not renew.",
+  "profileKeepPlan": "Keep plan",
+  "profileSubscriptionEnding": "Your subscription will end at the end of the period",
+  "profileSubscriptionsUnavailable": "Subscriptions are not available right now. All features are free to use.",
+  "profilePlans": "Plans",
+  "profileNoPlans": "No plans available.",
+  "profileCurrentPlan": "Current plan",
+  "profilePlanPremium": "Premium",
+  "profilePlanFree": "Free",
+  "profileEndsOn": "Ends on {date} (will not renew)",
+  "@profileEndsOn": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "profileRenewsOn": "Renews on {date}",
+  "@profileRenewsOn": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "profileUpToAssets": "{count, plural, other{Up to {count} assets}}",
+  "@profileUpToAssets": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "profileMessagesPerDay": "{count, plural, other{{count} messages per day}}",
+  "@profileMessagesPerDay": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "profileStatusCurrent": "Current",
+  "profileSubscribe": "Subscribe",
+  "profilePeriodMonth": "month",
+  "@profilePeriodMonth": {
+    "description": "Billing period after the price, e.g. \"€9 / month\""
+  },
+  "profilePeriodMonths": "{count, plural, other{{count} months}}",
+  "@profilePeriodMonths": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  }
+}

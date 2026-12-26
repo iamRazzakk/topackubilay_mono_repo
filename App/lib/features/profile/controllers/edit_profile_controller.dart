@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
+import '../../../core/l10n/l10n.dart';
 import '../../../core/network/api_exception.dart';
 import '../../../core/services/photo_picker.dart';
 import '../../../core/services/session_service.dart';
@@ -43,7 +44,7 @@ class EditProfileController extends GetxController {
   String? validatePhone(String? value) => Validators.phone(value);
 
   String? validateBio(String? value) =>
-      (value ?? '').length > 500 ? 'Use at most 500 characters' : null;
+      (value ?? '').length > 500 ? l10n.profileMaxChars(500) : null;
 
   Future<void> changeAvatar({required bool fromCamera}) async {
     final file = await _picker.pick(fromCamera: fromCamera);
@@ -56,11 +57,11 @@ class EditProfileController extends GetxController {
         fileName: file.name,
       );
       await _session.updateUser(await _profile.update(avatarKey: uploaded.key));
-      Helpers.showSuccess('Profile photo updated');
+      Helpers.showSuccess(l10n.profilePhotoUpdated);
     } on ApiException catch (error) {
       Helpers.showApiError(error);
     } catch (_) {
-      Helpers.showError('Could not upload the photo. Please try again.');
+      Helpers.showError(l10n.profilePhotoUploadFailed);
     } finally {
       isUploadingAvatar.value = false;
     }
@@ -80,7 +81,7 @@ class EditProfileController extends GetxController {
       );
       await _session.updateUser(updated);
       Get.back();
-      Helpers.showSuccess('Profile updated');
+      Helpers.showSuccess(l10n.profileUpdated);
     } on ApiException catch (error) {
       if (error.fieldErrors.isNotEmpty) {
         fieldErrors

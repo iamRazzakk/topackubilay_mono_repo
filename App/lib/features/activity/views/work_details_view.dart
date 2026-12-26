@@ -3,6 +3,7 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 
 import '../../../core/constants/app_colors.dart';
+import '../../../core/l10n/l10n.dart';
 import '../../../core/utils/formatters.dart';
 import '../../../core/widgets/app_button.dart';
 import '../../../core/widgets/app_network_image.dart';
@@ -20,7 +21,7 @@ class WorkDetailsView extends GetView<WorkDetailsController> {
   @override
   Widget build(BuildContext context) => Scaffold(
     backgroundColor: AppColors.background,
-    appBar: AppBar(title: const Text('Work details')),
+    appBar: AppBar(title: Text(l10n.activityWorkDetailsTitle)),
     body: StateView(
       state: controller.state,
       onRetry: controller.load,
@@ -36,20 +37,20 @@ class WorkDetailsView extends GetView<WorkDetailsController> {
               _Header(job: job),
               SizedBox(height: 12.h),
               SectionCard(
-                title: 'Amount',
+                title: l10n.activityAmount,
                 child: Column(
                   children: [
                     InfoRow(
-                      label: 'Subtotal',
+                      label: l10n.activitySubtotal,
                       value: Formatters.euro(job.amounts.subtotal),
                     ),
                     InfoRow(
-                      label: 'VAT',
+                      label: l10n.activityVat,
                       value: Formatters.euro(job.amounts.vat),
                     ),
                     const Divider(color: AppColors.divider),
                     InfoRow(
-                      label: 'Total',
+                      label: l10n.activityTotal,
                       value: Formatters.euro(job.amounts.total),
                       bold: true,
                     ),
@@ -59,7 +60,7 @@ class WorkDetailsView extends GetView<WorkDetailsController> {
               if (job.tracker.isNotEmpty) ...[
                 SizedBox(height: 12.h),
                 SectionCard(
-                  title: 'Escrow tracker',
+                  title: l10n.activityEscrowTracker,
                   child: VerticalTracker(steps: job.tracker),
                 ),
               ],
@@ -78,7 +79,7 @@ class WorkDetailsView extends GetView<WorkDetailsController> {
       if (job.isAwaitingPayment) ...[
         Obx(
           () => AppButton(
-            label: 'Pay ${Formatters.euro(job.amounts.total)}',
+            label: l10n.activityPayAmount(Formatters.euro(job.amounts.total)),
             icon: Icons.lock_outline_rounded,
             isLoading: controller.isPaying.value,
             onPressed: controller.pay,
@@ -87,7 +88,7 @@ class WorkDetailsView extends GetView<WorkDetailsController> {
         gap,
         Obx(
           () => AppButton(
-            label: 'Cancel job',
+            label: l10n.activityCancelJob,
             variant: AppButtonVariant.outline,
             isLoading: controller.isCancelling.value,
             onPressed: controller.cancel,
@@ -97,7 +98,7 @@ class WorkDetailsView extends GetView<WorkDetailsController> {
       ],
       if (job.isEvidenceSubmitted) ...[
         AppButton(
-          label: 'Review evidence',
+          label: l10n.activityReviewEvidence,
           icon: Icons.fact_check_outlined,
           onPressed: controller.reviewEvidence,
         ),
@@ -105,7 +106,7 @@ class WorkDetailsView extends GetView<WorkDetailsController> {
       ],
       if (job.canReview) ...[
         AppButton(
-          label: 'Leave a review',
+          label: l10n.activityLeaveReview,
           icon: Icons.star_outline_rounded,
           variant: AppButtonVariant.outline,
           onPressed: () =>
@@ -116,7 +117,7 @@ class WorkDetailsView extends GetView<WorkDetailsController> {
       if (job.invoiceAvailable) ...[
         Obx(
           () => AppButton(
-            label: 'Download invoice',
+            label: l10n.activityDownloadInvoice,
             icon: Icons.receipt_long_outlined,
             variant: AppButtonVariant.outline,
             isLoading: controller.isLoadingInvoice.value,
@@ -127,7 +128,7 @@ class WorkDetailsView extends GetView<WorkDetailsController> {
       ],
       if (job.conversationId != null)
         AppButton(
-          label: 'Open chat',
+          label: l10n.activityOpenChat,
           icon: Icons.chat_bubble_outline_rounded,
           variant: AppButtonVariant.text,
           onPressed: controller.openChat,
@@ -193,7 +194,7 @@ class _Header extends StatelessWidget {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Text(
-                    job.contractor?.name ?? 'Provider',
+                    job.contractor?.name ?? l10n.activityProvider,
                     style: TextStyle(
                       fontSize: 14.sp,
                       fontWeight: FontWeight.w600,
@@ -214,17 +215,23 @@ class _Header extends StatelessWidget {
         ),
         SizedBox(height: 10.h),
         if (job.category != null)
-          InfoRow(label: 'Category', value: job.category!),
+          InfoRow(label: l10n.activityCategory, value: job.category!),
         if (job.address != null && job.address!.isNotEmpty)
-          InfoRow(label: 'Address', value: job.address!),
+          InfoRow(label: l10n.activityAddress, value: job.address!),
         if (job.scheduledFor != null)
           InfoRow(
-            label: 'Scheduled',
+            label: l10n.activityScheduled,
             value: Formatters.dateTime(job.scheduledFor),
           ),
-        InfoRow(label: 'Created', value: Formatters.date(job.createdAt)),
+        InfoRow(
+          label: l10n.activityCreated,
+          value: Formatters.date(job.createdAt),
+        ),
         if (job.completedAt != null)
-          InfoRow(label: 'Completed', value: Formatters.date(job.completedAt)),
+          InfoRow(
+            label: l10n.activityCompletedOn,
+            value: Formatters.date(job.completedAt),
+          ),
       ],
     ),
   );

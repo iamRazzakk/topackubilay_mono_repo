@@ -1,0 +1,10 @@
+{
+  "@@locale": "ro",
+  "customerProfileTitle": "Profilul clientului",
+  "customerProfileFallbackName": "Client",
+  "customerProfileReviewsHeading": "Recenzii despre acest client",
+  "customerProfileEmptyTitle": "Nicio recenzie încă",
+  "customerProfileEmptyMessage": "Alți prestatori nu au evaluat încă acest client.",
+  "customerProfileChatQuote": "Chat și trimiteți deviz",
+  "customerProfileNoRatings": "Nicio notă"
+}

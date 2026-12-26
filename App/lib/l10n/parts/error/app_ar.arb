@@ -1,0 +1,11 @@
+{
+  "@@locale": "ar",
+  "errorNoInternetTitle": "لا يوجد اتصال بالإنترنت",
+  "errorNoInternetMessage": "لا يوجد اتصال بالإنترنت. تحقق من شبكتك وحاول مرة أخرى.",
+  "errorRetry": "إعادة المحاولة",
+  "errorGoHome": "العودة إلى الرئيسية",
+  "errorNoDataTitle": "عذرًا!",
+  "errorNoDataMessage": "لا توجد بيانات هنا بعد.",
+  "errorNotFoundTitle": "تعذّر العثور على هذه الصفحة",
+  "errorNotFoundMessage": "الصفحة التي تبحث عنها نُقلت أو لم تعد موجودة."
+}

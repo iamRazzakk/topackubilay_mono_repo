@@ -1,0 +1,11 @@
+{
+  "@@locale": "fr",
+  "errorNoInternetTitle": "Pas de connexion Internet",
+  "errorNoInternetMessage": "Pas de connexion Internet. Vérifiez votre réseau et réessayez.",
+  "errorRetry": "Réessayer",
+  "errorGoHome": "Aller à l'accueil",
+  "errorNoDataTitle": "Oups !",
+  "errorNoDataMessage": "Aucune donnée pour le moment.",
+  "errorNotFoundTitle": "Page introuvable",
+  "errorNotFoundMessage": "La page que vous recherchez a été déplacée ou n'existe plus."
+}

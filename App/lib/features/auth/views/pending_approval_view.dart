@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 
+import '../../../core/l10n/l10n.dart';
 import '../../../core/constants/app_colors.dart';
 import '../../../core/widgets/app_button.dart';
 import '../controllers/pending_approval_controller.dart';
@@ -35,15 +36,18 @@ class PendingApprovalView extends GetView<PendingApprovalController> {
               ),
               SizedBox(height: 28.h),
               Text(
-                rejected ? 'Application rejected' : 'Account under review',
+                rejected
+                    ? l10n.authApplicationRejected
+                    : l10n.authAccountUnderReview,
                 style: TextStyle(fontSize: 21.sp, fontWeight: FontWeight.w700),
               ),
               SizedBox(height: 10.h),
               Text(
                 rejected
-                    ? 'Your technician application was not approved.'
-                    : 'Thanks for signing up, ${controller.user?.firstName ?? ''}! Our team is checking your VAT and CBE document. '
-                          'You can use Belwork as soon as your account is approved.',
+                    ? l10n.authApplicationNotApproved
+                    : l10n.authUnderReviewMessage(
+                        controller.user?.firstName ?? '',
+                      ),
                 textAlign: TextAlign.center,
                 style: TextStyle(
                   fontSize: 14.sp,
@@ -64,7 +68,7 @@ class PendingApprovalView extends GetView<PendingApprovalController> {
                     borderRadius: BorderRadius.circular(12.r),
                   ),
                   child: Text(
-                    'Reason: $reason',
+                    l10n.authRejectionReason(reason),
                     style: TextStyle(fontSize: 13.sp),
                   ),
                 );
@@ -72,14 +76,14 @@ class PendingApprovalView extends GetView<PendingApprovalController> {
               const Spacer(),
               Obx(
                 () => AppButton(
-                  label: 'Check status',
+                  label: l10n.authCheckStatus,
                   isLoading: controller.isChecking.value,
                   onPressed: controller.checkStatus,
                 ),
               ),
               SizedBox(height: 10.h),
               AppButton(
-                label: 'Log out',
+                label: l10n.authLogOut,
                 variant: AppButtonVariant.outline,
                 onPressed: controller.logout,
               ),

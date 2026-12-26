@@ -1,0 +1,11 @@
+{
+  "@@locale": "bg",
+  "errorNoInternetTitle": "Няма връзка с интернет",
+  "errorNoInternetMessage": "Няма връзка с интернет. Проверете мрежата си и опитайте отново.",
+  "errorRetry": "Опитай отново",
+  "errorGoHome": "Към началото",
+  "errorNoDataTitle": "Опа!",
+  "errorNoDataMessage": "Тук все още няма данни.",
+  "errorNotFoundTitle": "Не можем да намерим тази страница",
+  "errorNotFoundMessage": "Страницата, която търсите, е преместена или вече не съществува."
+}

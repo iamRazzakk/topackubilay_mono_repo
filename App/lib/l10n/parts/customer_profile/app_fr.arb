@@ -1,0 +1,10 @@
+{
+  "@@locale": "fr",
+  "customerProfileTitle": "Profil du client",
+  "customerProfileFallbackName": "Client",
+  "customerProfileReviewsHeading": "Avis sur ce client",
+  "customerProfileEmptyTitle": "Aucun avis pour le moment",
+  "customerProfileEmptyMessage": "Les autres prestataires n'ont pas encore évalué ce client.",
+  "customerProfileChatQuote": "Discuter et envoyer un devis",
+  "customerProfileNoRatings": "Aucune note"
+}

@@ -1,0 +1,10 @@
+{
+  "@@locale": "es",
+  "customerProfileTitle": "Perfil del cliente",
+  "customerProfileFallbackName": "Cliente",
+  "customerProfileReviewsHeading": "Reseñas sobre este cliente",
+  "customerProfileEmptyTitle": "Aún no hay reseñas",
+  "customerProfileEmptyMessage": "Otros profesionales aún no han valorado a este cliente.",
+  "customerProfileChatQuote": "Chatear y enviar presupuesto",
+  "customerProfileNoRatings": "Sin valoraciones"
+}

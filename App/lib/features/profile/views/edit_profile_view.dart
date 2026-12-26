@@ -3,6 +3,7 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 
 import '../../../core/constants/app_colors.dart';
+import '../../../core/l10n/l10n.dart';
 import '../../../core/widgets/app_button.dart';
 import '../../../core/widgets/app_network_image.dart';
 import '../../../core/widgets/app_text_field.dart';
@@ -27,7 +28,7 @@ class EditProfileView extends GetView<EditProfileController> {
                 Icons.photo_camera_outlined,
                 color: AppColors.primary,
               ),
-              title: const Text('Take a photo'),
+              title: Text(l10n.profileTakePhoto),
               onTap: () {
                 Navigator.of(sheet).pop();
                 controller.changeAvatar(fromCamera: true);
@@ -38,7 +39,7 @@ class EditProfileView extends GetView<EditProfileController> {
                 Icons.photo_library_outlined,
                 color: AppColors.primary,
               ),
-              title: const Text('Choose from gallery'),
+              title: Text(l10n.profileChooseFromGallery),
               onTap: () {
                 Navigator.of(sheet).pop();
                 controller.changeAvatar(fromCamera: false);
@@ -52,7 +53,7 @@ class EditProfileView extends GetView<EditProfileController> {
 
   @override
   Widget build(BuildContext context) => Scaffold(
-    appBar: AppBar(title: const Text('Edit profile')),
+    appBar: AppBar(title: Text(l10n.profileMenuEditProfile)),
     body: SafeArea(
       child: SingleChildScrollView(
         padding: EdgeInsets.all(16.w),
@@ -94,8 +95,8 @@ class EditProfileView extends GetView<EditProfileController> {
                               ),
                             ),
                           ),
-                        Positioned(
-                          right: 0,
+                        PositionedDirectional(
+                          end: 0,
                           bottom: 0,
                           child: Container(
                             padding: EdgeInsets.all(6.r),
@@ -118,8 +119,8 @@ class EditProfileView extends GetView<EditProfileController> {
                 SizedBox(height: 24.h),
                 AppTextField(
                   controller: controller.nameController,
-                  label: 'Full name',
-                  hint: 'Your full name',
+                  label: l10n.profileFullName,
+                  hint: l10n.profileFullNameHint,
                   prefixIcon: Icons.person_outline_rounded,
                   textCapitalization: TextCapitalization.words,
                   textInputAction: TextInputAction.next,
@@ -129,7 +130,7 @@ class EditProfileView extends GetView<EditProfileController> {
                 SizedBox(height: 14.h),
                 AppTextField(
                   controller: controller.phoneController,
-                  label: 'Phone',
+                  label: l10n.profilePhone,
                   hint: '+32 470 12 34 56',
                   prefixIcon: Icons.phone_outlined,
                   keyboardType: TextInputType.phone,
@@ -140,8 +141,8 @@ class EditProfileView extends GetView<EditProfileController> {
                 SizedBox(height: 14.h),
                 AppTextField(
                   controller: controller.addressController,
-                  label: 'Address',
-                  hint: 'Street, number, city',
+                  label: l10n.profileAddress,
+                  hint: l10n.profileAddressHint,
                   prefixIcon: Icons.location_on_outlined,
                   keyboardType: TextInputType.streetAddress,
                   textInputAction: TextInputAction.next,
@@ -150,8 +151,8 @@ class EditProfileView extends GetView<EditProfileController> {
                 SizedBox(height: 14.h),
                 AppTextField(
                   controller: controller.bioController,
-                  label: 'Bio',
-                  hint: 'Tell people a little about yourself',
+                  label: l10n.profileBio,
+                  hint: l10n.profileBioHint,
                   maxLines: 4,
                   minLines: 3,
                   maxLength: 500,
@@ -162,7 +163,7 @@ class EditProfileView extends GetView<EditProfileController> {
                 ),
                 SizedBox(height: 24.h),
                 AppButton(
-                  label: 'Save changes',
+                  label: l10n.profileSaveChanges,
                   isLoading: controller.isSaving.value,
                   onPressed: controller.save,
                 ),

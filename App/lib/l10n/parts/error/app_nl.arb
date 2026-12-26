@@ -1,0 +1,11 @@
+{
+  "@@locale": "nl",
+  "errorNoInternetTitle": "Geen internetverbinding",
+  "errorNoInternetMessage": "Geen internetverbinding. Controleer uw netwerk en probeer het opnieuw.",
+  "errorRetry": "Opnieuw proberen",
+  "errorGoHome": "Naar startpagina",
+  "errorNoDataTitle": "Oeps!",
+  "errorNoDataMessage": "Hier zijn nog geen gegevens.",
+  "errorNotFoundTitle": "We kunnen deze pagina niet vinden",
+  "errorNotFoundMessage": "De pagina die u zoekt is verplaatst of bestaat niet meer."
+}

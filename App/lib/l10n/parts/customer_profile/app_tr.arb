@@ -1,0 +1,10 @@
+{
+  "@@locale": "tr",
+  "customerProfileTitle": "Müşteri profili",
+  "customerProfileFallbackName": "Müşteri",
+  "customerProfileReviewsHeading": "Bu müşteri hakkındaki değerlendirmeler",
+  "customerProfileEmptyTitle": "Henüz değerlendirme yok",
+  "customerProfileEmptyMessage": "Diğer hizmet sağlayıcılar bu müşteriyi henüz değerlendirmedi.",
+  "customerProfileChatQuote": "Sohbet et ve teklif gönder",
+  "customerProfileNoRatings": "Puan yok"
+}

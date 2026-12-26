@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 import '../../../../core/constants/app_colors.dart';
+import '../../../../core/l10n/l10n.dart';
 import '../../../../core/utils/formatters.dart';
 import '../../../../core/widgets/app_network_image.dart';
 import '../../../../core/widgets/app_shimmer.dart';
@@ -90,19 +91,22 @@ class ArtisanCard extends StatelessWidget {
     required this.onTap,
     this.onChat,
     this.isChatLoading = false,
-    this.chatLabel = 'Chat',
+    this.chatLabel,
   });
 
   final ArtisanModel artisan;
   final VoidCallback onTap;
   final VoidCallback? onChat;
   final bool isChatLoading;
-  final String chatLabel;
+
+  /// Defaults to "Chat" in the current language.
+  final String? chatLabel;
 
   @override
   Widget build(BuildContext context) {
     final meta = <String>[
-      if (artisan.completedJobs > 0) '${artisan.completedJobs} jobs',
+      if (artisan.completedJobs > 0)
+        l10n.artisanJobsCount(artisan.completedJobs),
       if (artisan.distanceKm != null) Formatters.distance(artisan.distanceKm),
     ];
     return Material(
@@ -144,7 +148,7 @@ class ArtisanCard extends StatelessWidget {
                     SizedBox(height: 2.h),
                     Text(
                       artisan.type == 'company'
-                          ? '${artisan.categoryLabel} · Company'
+                          ? l10n.artisanCategoryCompany(artisan.categoryLabel)
                           : artisan.categoryLabel,
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,
@@ -164,7 +168,9 @@ class ArtisanCard extends StatelessWidget {
                         if (artisan.priceFrom != null) ...[
                           SizedBox(width: 10.w),
                           Text(
-                            'From ${Formatters.hourly(artisan.priceFrom)}',
+                            l10n.artisanPriceFrom(
+                              Formatters.hourly(artisan.priceFrom),
+                            ),
                             style: TextStyle(
                               fontSize: 12.sp,
                               fontWeight: FontWeight.w600,
@@ -211,7 +217,7 @@ class ArtisanCard extends StatelessWidget {
                             ),
                           )
                         : Text(
-                            chatLabel,
+                            chatLabel ?? l10n.artisanChat,
                             style: TextStyle(
                               fontSize: 12.sp,
                               fontWeight: FontWeight.w600,

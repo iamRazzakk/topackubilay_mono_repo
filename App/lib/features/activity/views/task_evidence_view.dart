@@ -3,6 +3,7 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 
 import '../../../core/constants/app_colors.dart';
+import '../../../core/l10n/l10n.dart';
 import '../../../core/utils/formatters.dart';
 import '../../../core/widgets/app_button.dart';
 import '../../../core/widgets/app_network_image.dart';
@@ -19,7 +20,7 @@ class TaskEvidenceView extends GetView<TaskEvidenceController> {
   @override
   Widget build(BuildContext context) => Scaffold(
     backgroundColor: AppColors.background,
-    appBar: AppBar(title: const Text('Task evidence')),
+    appBar: AppBar(title: Text(l10n.activityTaskEvidenceTitle)),
     body: StateView(
       state: controller.state,
       onRetry: controller.load,
@@ -39,7 +40,7 @@ class TaskEvidenceView extends GetView<TaskEvidenceController> {
               ),
               SizedBox(height: 4.h),
               Text(
-                '${job.code} · ${job.contractor?.name ?? 'Provider'}',
+                '${job.code} · ${job.contractor?.name ?? l10n.activityProvider}',
                 style: TextStyle(
                   fontSize: 13.sp,
                   color: AppColors.textSecondary,
@@ -47,29 +48,29 @@ class TaskEvidenceView extends GetView<TaskEvidenceController> {
               ),
               SizedBox(height: 16.h),
               if (evidence == null)
-                const SectionCard(
-                  title: 'Evidence',
-                  child: Text('No evidence has been submitted yet.'),
+                SectionCard(
+                  title: l10n.activityEvidence,
+                  child: Text(l10n.activityNoEvidence),
                 )
               else ...[
                 if (evidence.photos.isNotEmpty)
                   _Photos(photos: evidence.photos),
                 SizedBox(height: 12.h),
                 SectionCard(
-                  title: 'Work summary',
+                  title: l10n.activityWorkSummary,
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       Text(
                         (evidence.summary?.isNotEmpty ?? false)
                             ? evidence.summary!
-                            : 'No summary provided.',
+                            : l10n.activityNoSummary,
                         style: TextStyle(fontSize: 14.sp, height: 1.4),
                       ),
                       if (evidence.note?.isNotEmpty ?? false) ...[
                         SizedBox(height: 12.h),
                         Text(
-                          'Note',
+                          l10n.activityNote,
                           style: TextStyle(
                             fontSize: 12.sp,
                             fontWeight: FontWeight.w600,
@@ -84,7 +85,9 @@ class TaskEvidenceView extends GetView<TaskEvidenceController> {
                       ],
                       SizedBox(height: 10.h),
                       Text(
-                        'Submitted ${Formatters.dateTime(evidence.submittedAt)}',
+                        l10n.activitySubmittedAt(
+                          Formatters.dateTime(evidence.submittedAt),
+                        ),
                         style: TextStyle(
                           fontSize: 11.sp,
                           color: AppColors.textMuted,
@@ -97,7 +100,7 @@ class TaskEvidenceView extends GetView<TaskEvidenceController> {
               if (job.revisions.isNotEmpty) ...[
                 SizedBox(height: 12.h),
                 SectionCard(
-                  title: 'Revision history',
+                  title: l10n.activityRevisionHistory,
                   child: _Revisions(revisions: job.revisions),
                 ),
               ],
@@ -105,7 +108,7 @@ class TaskEvidenceView extends GetView<TaskEvidenceController> {
                 SizedBox(height: 20.h),
                 Obx(
                   () => AppButton(
-                    label: 'Validate & release payment',
+                    label: l10n.activityValidateButton,
                     icon: Icons.verified_outlined,
                     isLoading: controller.isValidating.value,
                     onPressed: controller.validateWork,
@@ -114,7 +117,7 @@ class TaskEvidenceView extends GetView<TaskEvidenceController> {
                 SizedBox(height: 10.h),
                 Obx(
                   () => AppButton(
-                    label: 'Request revision',
+                    label: l10n.activityRequestRevision,
                     variant: AppButtonVariant.outline,
                     isLoading: controller.isRevising.value,
                     onPressed: controller.requestRevision,
@@ -123,7 +126,7 @@ class TaskEvidenceView extends GetView<TaskEvidenceController> {
                 SizedBox(height: 10.h),
                 Obx(
                   () => AppButton(
-                    label: 'Open dispute',
+                    label: l10n.activityOpenDispute,
                     variant: AppButtonVariant.text,
                     isLoading: controller.isDisputing.value,
                     onPressed: controller.openDispute,

@@ -3,6 +3,7 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 
 import '../../../../core/constants/app_colors.dart';
+import '../../../../core/l10n/l10n.dart';
 import '../../../../core/utils/formatters.dart';
 import '../../../../core/widgets/app_network_image.dart';
 import '../../../../data/models/job_model.dart';
@@ -24,6 +25,21 @@ Color jobStatusColor(String status) => switch (status) {
   _ => AppColors.textSecondary,
 };
 
+/// Translated label for a job status (unknown values are shown as is).
+String jobStatusLabel(String status) => switch (status) {
+  JobStatus.awaitingPayment => l10n.activityStatusAwaitingPayment,
+  JobStatus.escrowFunded => l10n.activityStatusEscrowFunded,
+  JobStatus.assigned => l10n.activityStatusAssigned,
+  JobStatus.inProgress => l10n.activityStatusInProgress,
+  JobStatus.evidenceSubmitted => l10n.activityStatusEvidenceSubmitted,
+  JobStatus.completed => l10n.activityStatusCompleted,
+  JobStatus.paidOut => l10n.activityStatusPaidOut,
+  JobStatus.disputed => l10n.activityStatusDisputed,
+  JobStatus.refunded => l10n.activityStatusRefunded,
+  JobStatus.cancelled => l10n.activityStatusCancelled,
+  _ => status,
+};
+
 class JobStatusChip extends StatelessWidget {
   const JobStatusChip({super.key, required this.status});
 
@@ -39,7 +55,7 @@ class JobStatusChip extends StatelessWidget {
         borderRadius: BorderRadius.circular(20.r),
       ),
       child: Text(
-        JobStatus.label(status),
+        jobStatusLabel(status),
         style: TextStyle(
           fontSize: 11.sp,
           fontWeight: FontWeight.w600,
@@ -97,7 +113,11 @@ class CompactTracker extends StatelessWidget {
         ),
         SizedBox(height: 6.h),
         Text(
-          'Step ${current < 0 ? 1 : current + 1} of ${steps.length} · $label',
+          l10n.activityStepOf(
+            current < 0 ? 1 : current + 1,
+            steps.length,
+            label,
+          ),
           style: TextStyle(fontSize: 11.sp, color: AppColors.textSecondary),
         ),
       ],
@@ -284,7 +304,7 @@ void openPhotoViewer(List<String> urls, int initialIndex) {
           ),
           SafeArea(
             child: Align(
-              alignment: Alignment.topRight,
+              alignment: AlignmentDirectional.topEnd,
               child: IconButton(
                 onPressed: Get.back,
                 icon: const Icon(Icons.close_rounded, color: Colors.white),

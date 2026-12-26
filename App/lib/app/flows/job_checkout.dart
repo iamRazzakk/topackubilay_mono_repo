@@ -1,5 +1,6 @@
 import '../../core/network/api_client.dart';
 import '../../core/network/api_exception.dart';
+import '../../core/l10n/l10n.dart';
 import '../../core/services/payment_service.dart';
 import '../../data/models/job_model.dart';
 import '../../data/repositories/job_repository.dart';
@@ -45,7 +46,7 @@ class JobCheckout {
     if (params == null) {
       return CheckoutResult(
         job: accepted.job,
-        payment: PaymentResult(PaymentOutcome.failed, accepted.paymentError ?? 'Payment could not be started. Try again from the job.'),
+        payment: PaymentResult(PaymentOutcome.failed, accepted.paymentError ?? l10n.corePaymentNotStarted),
       );
     }
     return _finish(accepted.job, await _present(params));

@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 import '../../../../core/constants/app_colors.dart';
+import '../../../../core/l10n/l10n.dart';
 import '../../../../core/utils/formatters.dart';
 import '../../../../core/widgets/app_network_image.dart';
 import '../../../../data/models/asset_model.dart';
@@ -40,8 +41,8 @@ class OpportunityCard extends StatelessWidget {
                   width: 5.w,
                   decoration: BoxDecoration(
                     color: urgency,
-                    borderRadius: BorderRadius.horizontal(
-                      left: Radius.circular(14.r),
+                    borderRadius: BorderRadiusDirectional.horizontal(
+                      start: Radius.circular(14.r),
                     ),
                   ),
                 ),
@@ -69,13 +70,13 @@ class OpportunityCard extends StatelessWidget {
                                     children: [
                                       _Tag(
                                         label: o.isDispatch
-                                            ? 'Dispatch'
-                                            : 'Annual recurring',
+                                            ? l10n.opportunitiesDispatch
+                                            : l10n.opportunitiesAnnualRecurring,
                                         color: AppColors.primary,
                                       ),
                                       SizedBox(width: 6.w),
                                       _Tag(
-                                        label: _capitalize(o.urgency),
+                                        label: _urgencyLabel(o.urgency),
                                         color: urgency,
                                       ),
                                     ],
@@ -134,8 +135,8 @@ class OpportunityCard extends StatelessWidget {
                                   size: 28.r,
                                 ),
                                 if (o.customer.isOnline)
-                                  Positioned(
-                                    right: -1,
+                                  PositionedDirectional(
+                                    end: -1,
                                     bottom: -1,
                                     child: Container(
                                       width: 10.r,
@@ -227,5 +228,11 @@ class _Info extends StatelessWidget {
   );
 }
 
-String _capitalize(String value) =>
-    value.isEmpty ? value : '${value[0].toUpperCase()}${value.substring(1)}';
+/// Translated urgency level; unknown values are shown capitalised.
+String _urgencyLabel(String value) => switch (value) {
+  'low' => l10n.opportunitiesUrgencyLow,
+  'medium' => l10n.opportunitiesUrgencyMedium,
+  'high' => l10n.opportunitiesUrgencyHigh,
+  '' => value,
+  _ => '${value[0].toUpperCase()}${value.substring(1)}',
+};

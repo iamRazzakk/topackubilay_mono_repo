@@ -1,0 +1,113 @@
+{
+  "@@locale": "en",
+  "plannerTitle": "Planner",
+  "plannerAddAsset": "Add asset",
+  "plannerEditAsset": "Edit asset",
+  "plannerEmptyTitle": "No assets yet",
+  "plannerEmptyMessage": "Add your boiler, roof or any equipment to plan inspections and receive offers.",
+  "plannerUncategorised": "Uncategorised",
+  "plannerUrgency": "Urgency",
+  "plannerUrgencyHigh": "High",
+  "plannerUrgencyMedium": "Medium",
+  "plannerUrgencyLow": "Low",
+  "plannerUrgencyHighTag": "High urgency",
+  "plannerUrgencyMediumTag": "Medium urgency",
+  "plannerUrgencyLowTag": "Low urgency",
+  "plannerKindAnnualRecurring": "Annual recurring",
+  "plannerKindAnnual": "Annual",
+  "plannerKindDispatch": "Dispatch",
+  "plannerOffersCount": "{count, plural, =1{1 offer} other{{count} offers}}",
+  "@plannerOffersCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "plannerAssetName": "Asset name",
+  "plannerAssetNameRequired": "Asset name is required",
+  "plannerAssetNameHint": "e.g. Gas boiler, Roof, Heat pump",
+  "plannerType": "Type",
+  "plannerAnnualHelp": "Yearly inspection: we remind you and providers before the date.",
+  "plannerDispatchHelp": "One-off request: providers near you are notified now.",
+  "plannerMonth": "Month",
+  "plannerDay": "Day",
+  "plannerChooseMonth": "Choose a month",
+  "plannerChooseDay": "Choose a day",
+  "plannerCategory": "Category",
+  "plannerChooseCategory": "Choose a category",
+  "plannerCategoriesError": "Could not load categories.",
+  "plannerRetry": "Retry",
+  "plannerDescription": "Description",
+  "plannerDescriptionHint": "Brand, model, age, what needs to be done...",
+  "plannerAddress": "Address",
+  "plannerAddressHint": "Street, number, postcode, city",
+  "plannerPhotos": "Photos",
+  "plannerAddPhoto": "Add",
+  "plannerSaveChanges": "Save changes",
+  "plannerMaxPhotos": "You can add up to {max} photos.",
+  "@plannerMaxPhotos": {
+    "placeholders": {
+      "max": {
+        "type": "int"
+      }
+    }
+  },
+  "plannerAssetUpdated": "Asset updated.",
+  "plannerAssetAdded": "Asset added. Providers near you can now send offers.",
+  "plannerPaymentConfirming": "Payment received. Stripe is confirming it; your job will update in a moment.",
+  "plannerPaidMessage": "Offer accepted and paid. The money is held in escrow until you validate the work.",
+  "plannerPaidTitle": "Paid",
+  "plannerPaymentCancelled": "Offer accepted. Payment was cancelled; you can pay later from Activity.",
+  "plannerPaymentFailedMessage": "Payment failed. You can retry from Activity.",
+  "plannerPaymentFailedTitle": "Payment failed",
+  "plannerNoConversation": "No conversation is linked to this offer.",
+  "plannerDeleteTitle": "Delete asset?",
+  "plannerDeleteMessage": "\"{name}\" and its open requests will be removed.",
+  "@plannerDeleteMessage": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "plannerDelete": "Delete",
+  "plannerAssetDeleted": "Asset deleted.",
+  "plannerEdit": "Edit",
+  "plannerTargetDate": "Target date",
+  "plannerEveryYearOn": "Every year on",
+  "plannerStatus": "Status",
+  "plannerStatusOpen": "Open",
+  "plannerStatusInProgress": "In progress",
+  "plannerStatusClosed": "Closed",
+  "plannerOffers": "Offers",
+  "plannerNoOffers": "No offers yet. Providers near you will send a Devis soon.",
+  "plannerLabour": "Labour ({hours} h × {rate})",
+  "@plannerLabour": {
+    "placeholders": {
+      "hours": {
+        "type": "String"
+      },
+      "rate": {
+        "type": "String"
+      }
+    }
+  },
+  "plannerParts": "Parts",
+  "plannerMaterials": "Materials",
+  "plannerSubtotal": "Subtotal",
+  "plannerVat": "VAT {rate}%",
+  "@plannerVat": {
+    "placeholders": {
+      "rate": {
+        "type": "String"
+      }
+    }
+  },
+  "plannerChat": "Chat",
+  "plannerAcceptPay": "Accept & pay",
+  "plannerQuoteAwaiting": "Awaiting decision",
+  "plannerQuoteAccepted": "Accepted",
+  "plannerQuoteDeclined": "Declined",
+  "plannerQuoteWithdrawn": "Withdrawn"
+}

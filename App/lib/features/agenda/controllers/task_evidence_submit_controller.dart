@@ -4,6 +4,7 @@ import 'package:flutter/widgets.dart';
 import 'package:get/get.dart';
 import 'package:image_picker/image_picker.dart';
 
+import '../../../core/l10n/l10n.dart';
 import '../../../core/network/api_exception.dart';
 import '../../../core/services/photo_picker.dart';
 import '../../../core/utils/helpers.dart';
@@ -65,7 +66,7 @@ class TaskEvidenceSubmitController extends GetxController {
   }
 
   Future<void> load({bool refresh = false}) => state.run(() async {
-    if (jobId.isEmpty) throw const ApiException('This job could not be found.');
+    if (jobId.isEmpty) throw ApiException(l10n.agendaJobNotFound);
     job.value = await _jobs.get(jobId);
     return false;
   }, silent: refresh);
@@ -84,7 +85,7 @@ class TaskEvidenceSubmitController extends GetxController {
 
   bool _hasRoom() {
     if (photos.length < maxPhotos) return true;
-    Helpers.showInfo('You can add up to $maxPhotos photos.');
+    Helpers.showInfo(l10n.agendaMaxPhotos(maxPhotos));
     return false;
   }
 
@@ -133,13 +134,11 @@ class TaskEvidenceSubmitController extends GetxController {
     fieldErrors.clear();
     if (!formKey.currentState!.validate()) return;
     if (uploadingCount > 0) {
-      Helpers.showInfo('Please wait until all photos are uploaded.');
+      Helpers.showInfo(l10n.agendaWaitUploads);
       return;
     }
     if (photos.any((photo) => photo.failed)) {
-      Helpers.showError(
-        'Some photos failed to upload. Tap them to retry or remove them.',
-      );
+      Helpers.showError(l10n.agendaUploadsFailed);
       return;
     }
     isSubmitting.value = true;
@@ -152,9 +151,7 @@ class TaskEvidenceSubmitController extends GetxController {
         photoKeys: [for (final photo in photos) ?photo.key],
       );
       Get.back(result: true);
-      Helpers.showSuccess(
-        'Evidence submitted. The customer will review your work.',
-      );
+      Helpers.showSuccess(l10n.agendaEvidenceSubmitted);
     } on ApiException catch (error) {
       fieldErrors
         ..clear()

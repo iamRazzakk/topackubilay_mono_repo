@@ -4,6 +4,7 @@ import 'package:get/get.dart';
 
 import '../../../app/flows/job_checkout.dart';
 import '../../../app/routes/app_routes.dart';
+import '../../../core/l10n/l10n.dart';
 import '../../../core/network/api_exception.dart';
 import '../../../core/network/api_response.dart';
 import '../../../core/services/link_service.dart';
@@ -38,7 +39,7 @@ class WorkDetailsController extends GetxController {
     final args = Get.arguments;
     jobId = args is Map ? asString(args['jobId']) : '';
     if (jobId.isEmpty) {
-      state.fail('This job could not be found.');
+      state.fail(l10n.activityJobNotFound);
       return;
     }
     load();
@@ -77,18 +78,17 @@ class WorkDetailsController extends GetxController {
 
   Future<void> cancel() async {
     final confirmed = await showConfirmDialog(
-      title: 'Cancel this job?',
-      message:
-          'The job will be cancelled and the provider notified. This cannot be undone.',
-      confirmLabel: 'Cancel job',
-      cancelLabel: 'Keep',
+      title: l10n.activityCancelDialogTitle,
+      message: l10n.activityCancelDialogMessage,
+      confirmLabel: l10n.activityCancelJob,
+      cancelLabel: l10n.activityKeep,
       destructive: true,
     );
     if (!confirmed) return;
     isCancelling.value = true;
     try {
       job.value = await _jobs.cancel(jobId);
-      Helpers.showSuccess('The job was cancelled.');
+      Helpers.showSuccess(l10n.activityJobCancelled);
     } on ApiException catch (error) {
       Helpers.showApiError(error);
     } finally {
@@ -101,7 +101,7 @@ class WorkDetailsController extends GetxController {
     try {
       final invoice = await _jobs.invoice(jobId);
       final opened = await Get.find<LinkService>().openUrl(invoice.url);
-      if (!opened) Helpers.showError('Could not open the invoice.');
+      if (!opened) Helpers.showError(l10n.activityInvoiceOpenFailed);
     } on ApiException catch (error) {
       Helpers.showApiError(error);
     } finally {
@@ -113,7 +113,7 @@ class WorkDetailsController extends GetxController {
   Future<bool> submitReview(int rating, String text) async {
     try {
       await _reviews.create(jobId: jobId, rating: rating, text: text.trim());
-      Helpers.showSuccess('Thanks for your review!');
+      Helpers.showSuccess(l10n.activityReviewThanks);
       unawaited(load(refresh: true));
       return true;
     } on ApiException catch (error) {

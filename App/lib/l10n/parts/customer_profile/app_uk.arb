@@ -1,0 +1,10 @@
+{
+  "@@locale": "uk",
+  "customerProfileTitle": "Профіль клієнта",
+  "customerProfileFallbackName": "Клієнт",
+  "customerProfileReviewsHeading": "Відгуки про цього клієнта",
+  "customerProfileEmptyTitle": "Відгуків поки немає",
+  "customerProfileEmptyMessage": "Інші виконавці ще не оцінили цього клієнта.",
+  "customerProfileChatQuote": "Чат і надіслати кошторис",
+  "customerProfileNoRatings": "Немає оцінок"
+}

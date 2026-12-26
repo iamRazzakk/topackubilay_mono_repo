@@ -1,0 +1,8 @@
+{
+  "@@locale": "es",
+  "notificationsTitle": "Notificaciones",
+  "notificationsMarkAllRead": "Marcar todo como leído",
+  "notificationsEmptyTitle": "No hay notificaciones",
+  "notificationsEmptyMessage": "Las novedades sobre sus trabajos y mensajes aparecerán aquí.",
+  "notificationsDelete": "Eliminar"
+}

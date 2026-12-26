@@ -7,6 +7,7 @@ import '../../../core/widgets/empty_state.dart';
 import '../../../core/widgets/paged_list_view.dart';
 import '../controllers/notifications_controller.dart';
 import 'widgets/notification_tile.dart';
+import '../../../core/l10n/l10n.dart';
 
 class NotificationsView extends GetView<NotificationsController> {
   const NotificationsView({super.key});
@@ -15,7 +16,7 @@ class NotificationsView extends GetView<NotificationsController> {
   Widget build(BuildContext context) => Scaffold(
     backgroundColor: AppColors.background,
     appBar: AppBar(
-      title: const Text('Notifications'),
+      title: Text(l10n.notificationsTitle),
       actions: [
         Obx(
           () => TextButton(
@@ -24,28 +25,32 @@ class NotificationsView extends GetView<NotificationsController> {
                     controller.isMarkingAll.value
                 ? null
                 : controller.markAllRead,
-            child: const Text('Mark all read'),
+            child: Text(l10n.notificationsMarkAllRead),
           ),
         ),
       ],
     ),
     body: PagedListView(
       list: controller.list,
-      empty: const EmptyState(
-        title: 'No notifications',
-        message: 'Updates about your jobs and messages will appear here.',
+      empty: EmptyState(
+        title: l10n.notificationsEmptyTitle,
+        message: l10n.notificationsEmptyMessage,
       ),
       itemBuilder: (_, notification, _) => Dismissible(
         key: ValueKey(notification.id),
         direction: DismissDirection.endToStart,
         background: Container(
-          alignment: Alignment.centerRight,
-          padding: EdgeInsets.only(right: 20.w),
+          alignment: AlignmentDirectional.centerEnd,
+          padding: EdgeInsetsDirectional.only(end: 20.w),
           decoration: BoxDecoration(
             color: AppColors.danger,
             borderRadius: BorderRadius.circular(14.r),
           ),
-          child: const Icon(Icons.delete_outline_rounded, color: Colors.white),
+          child: Icon(
+            Icons.delete_outline_rounded,
+            color: Colors.white,
+            semanticLabel: l10n.notificationsDelete,
+          ),
         ),
         onDismissed: (_) => controller.delete(notification),
         child: NotificationTile(

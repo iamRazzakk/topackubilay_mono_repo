@@ -2,10 +2,10 @@ import 'package:flutter/widgets.dart';
 import 'package:get/get.dart';
 import 'package:image_picker/image_picker.dart';
 
+import '../../../core/l10n/l10n.dart';
 import '../../../core/network/api_exception.dart';
 import '../../../core/services/photo_picker.dart';
 import '../../../core/utils/helpers.dart';
-import '../../../core/utils/validators.dart';
 import '../../../core/utils/view_state.dart';
 import '../../../data/models/asset_model.dart';
 import '../../../data/models/service_category_model.dart';
@@ -114,14 +114,15 @@ class AssetFormController extends GetxController {
   });
 
   // Validators
-  String? validateName(String? value) =>
-      Validators.required(value, 'Asset name');
+  String? validateName(String? value) => (value == null || value.trim().isEmpty)
+      ? l10n.plannerAssetNameRequired
+      : null;
   String? validateCategory(ServiceCategoryModel? value) =>
-      value == null ? 'Choose a category' : null;
+      value == null ? l10n.plannerChooseCategory : null;
   String? validateMonth(int? value) =>
-      isAnnual && value == null ? 'Choose a month' : null;
+      isAnnual && value == null ? l10n.plannerChooseMonth : null;
   String? validateDay(int? value) =>
-      isAnnual && value == null ? 'Choose a day' : null;
+      isAnnual && value == null ? l10n.plannerChooseDay : null;
 
   void setKind(String value) => kind.value = value;
 
@@ -133,7 +134,7 @@ class AssetFormController extends GetxController {
   Future<void> addPhotos() async {
     final remaining = maxPhotos - photoCount;
     if (remaining <= 0) {
-      Helpers.showInfo('You can add up to $maxPhotos photos.');
+      Helpers.showInfo(l10n.plannerMaxPhotos(maxPhotos));
       return;
     }
     final picked = await _picker.pickMany(limit: remaining);
@@ -180,9 +181,7 @@ class AssetFormController extends GetxController {
       }
       Get.back(result: true);
       Helpers.showSuccess(
-        isEditing
-            ? 'Asset updated.'
-            : 'Asset added. Providers near you can now send offers.',
+        isEditing ? l10n.plannerAssetUpdated : l10n.plannerAssetAdded,
       );
     } on ApiException catch (error) {
       for (final field in ['name', 'description', 'address']) {

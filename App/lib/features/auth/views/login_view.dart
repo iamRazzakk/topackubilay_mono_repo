@@ -3,6 +3,7 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 
 import '../../../app/routes/app_routes.dart';
+import '../../../core/l10n/l10n.dart';
 import '../../../core/constants/app_colors.dart';
 import '../../../core/utils/validators.dart';
 import '../../../core/widgets/app_button.dart';
@@ -15,8 +16,8 @@ class LoginView extends GetView<LoginController> {
 
   @override
   Widget build(BuildContext context) => AuthScaffold(
-    title: 'Welcome back',
-    subtitle: 'Sign in to continue',
+    title: l10n.authLoginTitle,
+    subtitle: l10n.authLoginSubtitle,
     children: [
       Form(
         key: controller.formKey,
@@ -27,7 +28,7 @@ class LoginView extends GetView<LoginController> {
               children: [
                 AppTextField(
                   controller: controller.emailController,
-                  label: 'Email',
+                  label: l10n.authEmail,
                   hint: 'you@example.com',
                   prefixIcon: Icons.mail_outline_rounded,
                   keyboardType: TextInputType.emailAddress,
@@ -39,13 +40,13 @@ class LoginView extends GetView<LoginController> {
                 SizedBox(height: 14.h),
                 AppTextField(
                   controller: controller.passwordController,
-                  label: 'Password',
+                  label: l10n.authPassword,
                   hint: '••••••••',
                   prefixIcon: Icons.lock_outline_rounded,
                   isPassword: true,
                   textInputAction: TextInputAction.done,
                   autofillHints: const [AutofillHints.password],
-                  validator: (value) => Validators.required(value, 'Password'),
+                  validator: (value) => Validators.required(value, l10n.authPassword),
                   errorText: controller.fieldErrors['password'],
                   onSubmitted: (_) => controller.login(),
                 ),
@@ -65,32 +66,32 @@ class LoginView extends GetView<LoginController> {
                   controller.rememberMe.value = value ?? false,
             ),
           ),
-          Text('Remember me', style: TextStyle(fontSize: 13.sp)),
+          Text(l10n.authRememberMe, style: TextStyle(fontSize: 13.sp)),
           const Spacer(),
           TextButton(
             onPressed: () => Get.toNamed(Routes.FORGOT_PASSWORD),
-            child: const Text('Forgot password?'),
+            child: Text(l10n.authForgotPasswordTitle),
           ),
         ],
       ),
       SizedBox(height: 12.h),
       Obx(
         () => AppButton(
-          label: 'Sign in',
+          label: l10n.authSignIn,
           isLoading: controller.isLoading.value,
           onPressed: controller.login,
         ),
       ),
       SizedBox(height: 16.h),
       AuthSwitchLine(
-        question: "Don't have an account?",
-        action: 'Sign up',
+        question: l10n.authNoAccount,
+        action: l10n.authSignUp,
         onTap: () => Get.toNamed(Routes.CHOOSE_ROLE),
       ),
       TextButton(
         onPressed: () => Get.toNamed(Routes.PRIVACY_POLICIES),
         child: Text(
-          'Privacy & policies',
+          l10n.authPrivacyPolicies,
           style: TextStyle(fontSize: 12.sp, color: AppColors.textMuted),
         ),
       ),

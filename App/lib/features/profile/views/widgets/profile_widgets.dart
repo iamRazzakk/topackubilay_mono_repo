@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 import '../../../../core/constants/app_colors.dart';
+import '../../../../core/l10n/l10n.dart';
 
 /// White card with a light border (14r radius).
 class ProfileCard extends StatelessWidget {
@@ -101,7 +102,7 @@ class SectionTitle extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => Padding(
-    padding: EdgeInsets.only(bottom: 10.h),
+    padding: EdgeInsetsDirectional.only(bottom: 10.h),
     child: Text(
       text,
       style: TextStyle(
@@ -118,3 +119,61 @@ String humanize(String value) {
   final text = value.replaceAll('_', ' ');
   return text[0].toUpperCase() + text.substring(1);
 }
+
+/// Translated label for an API status (subscriptions, payouts); unknown values are humanized.
+String statusLabel(String status) => switch (status) {
+  'active' => l10n.profileStatusActive,
+  'trialing' => l10n.profileStatusTrialing,
+  'past_due' => l10n.profileStatusPastDue,
+  'canceled' || 'cancelled' => l10n.profileStatusCanceled,
+  'incomplete' => l10n.profileStatusIncomplete,
+  'unpaid' => l10n.profileStatusUnpaid,
+  'paid' => l10n.profileStatusPaid,
+  'pending' => l10n.profilePending,
+  'in_transit' => l10n.profileStatusInTransit,
+  'failed' => l10n.profileStatusFailed,
+  'processing' => l10n.profileStatusProcessing,
+  'completed' => l10n.profileStatusCompleted,
+  'succeeded' => l10n.profileStatusSucceeded,
+  _ => humanize(status),
+};
+
+/// Translated label for a payout method (`standard`, `instant`).
+String payoutMethodLabel(String method) => switch (method) {
+  'standard' => l10n.profileMethodStandard,
+  'instant' => l10n.profileMethodInstant,
+  _ => humanize(method),
+};
+
+/// Translated label for a review appeal status.
+String appealStatusLabel(String status) => switch (status) {
+  'open' => l10n.profileAppealStatusOpen,
+  'review_removed' => l10n.profileAppealStatusRemoved,
+  'dismissed' => l10n.profileAppealStatusDismissed,
+  _ => humanize(status),
+};
+
+/// API values of the appeal reasons, in display order.
+const appealReasonKeys = [
+  'false_review',
+  'abuse',
+  'off_topic',
+  'misleading',
+  'policy_violation',
+  'spam',
+  'mistake',
+  'other',
+];
+
+/// Translated label for an appeal reason (category).
+String appealReasonLabel(String category) => switch (category) {
+  'false_review' => l10n.profileReasonFalseReview,
+  'abuse' => l10n.profileReasonAbuse,
+  'off_topic' => l10n.profileReasonOffTopic,
+  'misleading' => l10n.profileReasonMisleading,
+  'policy_violation' => l10n.profileReasonPolicyViolation,
+  'spam' => l10n.profileReasonSpam,
+  'mistake' => l10n.profileReasonMistake,
+  'other' => l10n.profileReasonOther,
+  _ => humanize(category),
+};

@@ -1,0 +1,108 @@
+{
+  "@@locale": "en",
+  "activityTitle": "Activity",
+  "activityFilterAll": "All",
+  "activityFilterAwaitingPayment": "Awaiting payment",
+  "activityFilterInProgress": "In progress",
+  "activityFilterCompleted": "Completed",
+  "activityEmptyTitle": "No jobs yet",
+  "activityEmptyMessage": "Accept a Devis from a provider and your jobs will appear here.",
+  "activityProvider": "Provider",
+  "activityPayNow": "Pay now",
+  "activityPaymentProcessingMessage": "Payment received. Stripe is confirming it; your job will update in a moment.",
+  "activityPaymentProcessingTitle": "Processing",
+  "activityPaymentPaidMessage": "Payment received. The money is held safely in escrow.",
+  "activityPaymentPaidTitle": "Paid",
+  "activityPaymentCancelled": "Payment cancelled. You can pay later from Activity.",
+  "activityPaymentFailedMessage": "Payment failed. Please try again.",
+  "activityPaymentFailedTitle": "Payment failed",
+  "activityJobNotFound": "This job could not be found.",
+  "activityValidateDialogTitle": "Validate & release payment?",
+  "activityValidateDialogMessage": "The money held in escrow will be released to the provider. This cannot be undone.",
+  "activityReleasePayment": "Release payment",
+  "activityWorkValidated": "Work validated. The payment is released to the provider.",
+  "activityRevisionDialogTitle": "Request a revision",
+  "activityRevisionDialogHint": "Explain what still needs to be done",
+  "activitySend": "Send",
+  "activityRevisionRequested": "Revision requested. The provider has been notified.",
+  "activityDisputeDialogTitle": "Open a dispute",
+  "activityDisputeDialogHint": "Describe the problem (at least 3 characters)",
+  "activityOpenDispute": "Open dispute",
+  "activityDisputeTooShort": "Please describe the problem in at least 3 characters.",
+  "activityDisputeOpened": "Dispute opened. Our team will review it and contact you.",
+  "activityCancelDialogTitle": "Cancel this job?",
+  "activityCancelDialogMessage": "The job will be cancelled and the provider notified. This cannot be undone.",
+  "activityCancelJob": "Cancel job",
+  "activityKeep": "Keep",
+  "activityJobCancelled": "The job was cancelled.",
+  "activityInvoiceOpenFailed": "Could not open the invoice.",
+  "activityReviewThanks": "Thanks for your review!",
+  "activityTaskEvidenceTitle": "Task evidence",
+  "activityEvidence": "Evidence",
+  "activityNoEvidence": "No evidence has been submitted yet.",
+  "activityWorkSummary": "Work summary",
+  "activityNoSummary": "No summary provided.",
+  "activityNote": "Note",
+  "activitySubmittedAt": "Submitted {date}",
+  "@activitySubmittedAt": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "activityRevisionHistory": "Revision history",
+  "activityValidateButton": "Validate & release payment",
+  "activityRequestRevision": "Request revision",
+  "activityWorkDetailsTitle": "Work details",
+  "activityAmount": "Amount",
+  "activitySubtotal": "Subtotal",
+  "activityVat": "VAT",
+  "activityTotal": "Total",
+  "activityEscrowTracker": "Escrow tracker",
+  "activityPayAmount": "Pay {amount}",
+  "@activityPayAmount": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "activityReviewEvidence": "Review evidence",
+  "activityLeaveReview": "Leave a review",
+  "activityDownloadInvoice": "Download invoice",
+  "activityOpenChat": "Open chat",
+  "activityCategory": "Category",
+  "activityAddress": "Address",
+  "activityScheduled": "Scheduled",
+  "activityCreated": "Created",
+  "activityCompletedOn": "Completed",
+  "activityStepOf": "Step {step} of {total} · {label}",
+  "@activityStepOf": {
+    "placeholders": {
+      "step": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      },
+      "label": {
+        "type": "String"
+      }
+    }
+  },
+  "activityStatusAwaitingPayment": "Awaiting payment",
+  "activityStatusEscrowFunded": "Escrow funded",
+  "activityStatusAssigned": "Assigned",
+  "activityStatusInProgress": "In progress",
+  "activityStatusEvidenceSubmitted": "Evidence submitted",
+  "activityStatusCompleted": "Completed",
+  "activityStatusPaidOut": "Paid out",
+  "activityStatusDisputed": "Disputed",
+  "activityStatusRefunded": "Refunded",
+  "activityStatusCancelled": "Cancelled",
+  "activityRateTitle": "Rate the work",
+  "activityChooseRating": "Choose a rating",
+  "activityReviewHint": "Tell others about your experience (optional)",
+  "activitySubmit": "Submit"
+}

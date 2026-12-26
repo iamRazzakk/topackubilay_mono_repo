@@ -1,3 +1,4 @@
+import '../../core/l10n/l10n.dart';
 import '../../core/network/api_response.dart';
 
 enum UserRole {
@@ -21,11 +22,11 @@ enum UserRole {
       };
 
   String get label => switch (this) {
-        UserRole.customer => 'Customer',
-        UserRole.technician => 'Technician',
-        UserRole.employee => 'Employee',
-        UserRole.companyAdmin => 'Company admin',
-        UserRole.admin => 'Admin',
+        UserRole.customer => l10n.modelsRoleCustomer,
+        UserRole.technician => l10n.modelsRoleTechnician,
+        UserRole.employee => l10n.modelsRoleEmployee,
+        UserRole.companyAdmin => l10n.modelsRoleCompanyAdmin,
+        UserRole.admin => l10n.modelsRoleAdmin,
       };
 }
 

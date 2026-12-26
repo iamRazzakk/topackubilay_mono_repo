@@ -1,0 +1,15 @@
+{
+  "@@locale": "nl",
+  "opportunitiesHello": "Hallo",
+  "opportunitiesHelloName": "Hallo, {name}",
+  "opportunitiesSubtitle": "Kansen langs mijn route",
+  "opportunitiesNotifications": "Meldingen",
+  "opportunitiesFilterAll": "Alle",
+  "opportunitiesAnnualRecurring": "Jaarlijks terugkerend",
+  "opportunitiesDispatch": "Interventie",
+  "opportunitiesEmptyTitle": "Momenteel geen kansen",
+  "opportunitiesEmptyMessage": "Nieuwe aanvragen in de buurt van uw route verschijnen hier.",
+  "opportunitiesUrgencyLow": "Laag",
+  "opportunitiesUrgencyMedium": "Gemiddeld",
+  "opportunitiesUrgencyHigh": "Hoog"
+}

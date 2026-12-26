@@ -1,5 +1,442 @@
 {
   "@@locale": "en",
+  "activityTitle": "Activity",
+  "activityFilterAll": "All",
+  "activityFilterAwaitingPayment": "Awaiting payment",
+  "activityFilterInProgress": "In progress",
+  "activityFilterCompleted": "Completed",
+  "activityEmptyTitle": "No jobs yet",
+  "activityEmptyMessage": "Accept a Devis from a provider and your jobs will appear here.",
+  "activityProvider": "Provider",
+  "activityPayNow": "Pay now",
+  "activityPaymentProcessingMessage": "Payment received. Stripe is confirming it; your job will update in a moment.",
+  "activityPaymentProcessingTitle": "Processing",
+  "activityPaymentPaidMessage": "Payment received. The money is held safely in escrow.",
+  "activityPaymentPaidTitle": "Paid",
+  "activityPaymentCancelled": "Payment cancelled. You can pay later from Activity.",
+  "activityPaymentFailedMessage": "Payment failed. Please try again.",
+  "activityPaymentFailedTitle": "Payment failed",
+  "activityJobNotFound": "This job could not be found.",
+  "activityValidateDialogTitle": "Validate & release payment?",
+  "activityValidateDialogMessage": "The money held in escrow will be released to the provider. This cannot be undone.",
+  "activityReleasePayment": "Release payment",
+  "activityWorkValidated": "Work validated. The payment is released to the provider.",
+  "activityRevisionDialogTitle": "Request a revision",
+  "activityRevisionDialogHint": "Explain what still needs to be done",
+  "activitySend": "Send",
+  "activityRevisionRequested": "Revision requested. The provider has been notified.",
+  "activityDisputeDialogTitle": "Open a dispute",
+  "activityDisputeDialogHint": "Describe the problem (at least 3 characters)",
+  "activityOpenDispute": "Open dispute",
+  "activityDisputeTooShort": "Please describe the problem in at least 3 characters.",
+  "activityDisputeOpened": "Dispute opened. Our team will review it and contact you.",
+  "activityCancelDialogTitle": "Cancel this job?",
+  "activityCancelDialogMessage": "The job will be cancelled and the provider notified. This cannot be undone.",
+  "activityCancelJob": "Cancel job",
+  "activityKeep": "Keep",
+  "activityJobCancelled": "The job was cancelled.",
+  "activityInvoiceOpenFailed": "Could not open the invoice.",
+  "activityReviewThanks": "Thanks for your review!",
+  "activityTaskEvidenceTitle": "Task evidence",
+  "activityEvidence": "Evidence",
+  "activityNoEvidence": "No evidence has been submitted yet.",
+  "activityWorkSummary": "Work summary",
+  "activityNoSummary": "No summary provided.",
+  "activityNote": "Note",
+  "activitySubmittedAt": "Submitted {date}",
+  "@activitySubmittedAt": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "activityRevisionHistory": "Revision history",
+  "activityValidateButton": "Validate & release payment",
+  "activityRequestRevision": "Request revision",
+  "activityWorkDetailsTitle": "Work details",
+  "activityAmount": "Amount",
+  "activitySubtotal": "Subtotal",
+  "activityVat": "VAT",
+  "activityTotal": "Total",
+  "activityEscrowTracker": "Escrow tracker",
+  "activityPayAmount": "Pay {amount}",
+  "@activityPayAmount": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "activityReviewEvidence": "Review evidence",
+  "activityLeaveReview": "Leave a review",
+  "activityDownloadInvoice": "Download invoice",
+  "activityOpenChat": "Open chat",
+  "activityCategory": "Category",
+  "activityAddress": "Address",
+  "activityScheduled": "Scheduled",
+  "activityCreated": "Created",
+  "activityCompletedOn": "Completed",
+  "activityStepOf": "Step {step} of {total} · {label}",
+  "@activityStepOf": {
+    "placeholders": {
+      "step": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      },
+      "label": {
+        "type": "String"
+      }
+    }
+  },
+  "activityStatusAwaitingPayment": "Awaiting payment",
+  "activityStatusEscrowFunded": "Escrow funded",
+  "activityStatusAssigned": "Assigned",
+  "activityStatusInProgress": "In progress",
+  "activityStatusEvidenceSubmitted": "Evidence submitted",
+  "activityStatusCompleted": "Completed",
+  "activityStatusPaidOut": "Paid out",
+  "activityStatusDisputed": "Disputed",
+  "activityStatusRefunded": "Refunded",
+  "activityStatusCancelled": "Cancelled",
+  "activityRateTitle": "Rate the work",
+  "activityChooseRating": "Choose a rating",
+  "activityReviewHint": "Tell others about your experience (optional)",
+  "activitySubmit": "Submit",
+  "agendaTitlePlanner": "Planner",
+  "agendaTitleAssigned": "Assigned deployment",
+  "agendaSegmentUpcoming": "Upcoming",
+  "agendaSegmentInProgress": "In progress",
+  "agendaSegmentReview": "Review",
+  "agendaSegmentDone": "Done",
+  "agendaEmptyUpcoming": "No upcoming jobs",
+  "agendaEmptyInProgress": "No in progress jobs",
+  "@agendaEmptyInProgress": {
+    "description": "Empty state of the \"In progress\" planner tab"
+  },
+  "agendaEmptyReview": "No review jobs",
+  "agendaEmptyDone": "No done jobs",
+  "agendaEmptyMessage": "Jobs will appear here as they move through this stage.",
+  "agendaStartJob": "Start job",
+  "agendaStartJobMessage": "Start \"{title}\" now? The customer will be notified that work has begun.",
+  "@agendaStartJobMessage": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "agendaStart": "Start",
+  "agendaJobStarted": "Job started",
+  "agendaMap": "Map",
+  "agendaChat": "Chat",
+  "agendaSubmitEvidence": "Submit evidence",
+  "agendaJobNotFound": "This job could not be found.",
+  "agendaMaxPhotos": "{count, plural, =1{You can add up to 1 photo.} other{You can add up to {count} photos.}}",
+  "@agendaMaxPhotos": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "agendaWaitUploads": "Please wait until all photos are uploaded.",
+  "agendaUploadsFailed": "Some photos failed to upload. Tap them to retry or remove them.",
+  "agendaEvidenceSubmitted": "Evidence submitted. The customer will review your work.",
+  "agendaEvidenceTitle": "Task evidence",
+  "agendaEvidenceLocked": "Evidence can only be submitted while the job is in progress.",
+  "agendaRevisionRequests": "Revision requests",
+  "agendaSubmittedReport": "Submitted report",
+  "agendaSummary": "Summary",
+  "agendaNote": "Note",
+  "agendaFormTitle": "End task & submit evidence",
+  "agendaSummaryHint": "What happened?",
+  "agendaNoteOptional": "Note (optional)",
+  "agendaNoteHint": "Anything the customer should know",
+  "agendaPhotos": "Photos",
+  "agendaUploadingProgress": "Uploading {uploading} of {total}…",
+  "@agendaUploadingProgress": {
+    "placeholders": {
+      "uploading": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "agendaSaveReport": "Save report",
+  "agendaAddPhoto": "Add",
+  "agendaTakePhoto": "Take a photo",
+  "agendaChooseGallery": "Choose from gallery",
+  "artisanTitle": "Artisans",
+  "artisanFilterAll": "All",
+  "artisanFilterTechnicians": "Technicians",
+  "artisanFilterCompanies": "Companies",
+  "artisanEmptyTitle": "No artisans found",
+  "artisanEmptyMessage": "No technicians or companies are available here yet.",
+  "artisanChat": "Chat",
+  "artisanJobsCount": "{count, plural, =1{1 job} other{{count} jobs}}",
+  "@artisanJobsCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "artisanCategoryCompany": "{category} · Company",
+  "@artisanCategoryCompany": {
+    "placeholders": {
+      "category": {
+        "type": "String"
+      }
+    }
+  },
+  "artisanPriceFrom": "From {price}",
+  "@artisanPriceFrom": {
+    "placeholders": {
+      "price": {
+        "type": "String"
+      }
+    }
+  },
+  "artisanCompany": "Company",
+  "artisanTechnician": "Technician",
+  "artisanChatRequestQuote": "Chat & request quote",
+  "artisanNoProjects": "No projects yet",
+  "artisanNoReviews": "No reviews yet",
+  "artisanHoursAlways": "Always",
+  "artisanInQueue": "In queue",
+  "artisanProjectsDone": "Projects done",
+  "artisanOpenHours": "Open hours",
+  "artisanPriceFromLabel": "Price from",
+  "artisanDispatchZone": "Dispatch zone",
+  "artisanDistance": "Distance",
+  "artisanPhone": "Phone",
+  "artisanEmail": "Email",
+  "artisanTabServices": "Services",
+  "artisanTabOldProjects": "Old projects",
+  "artisanTabReviews": "Reviews",
+  "artisanNoServices": "No services listed",
+  "artisanEmergency": "Emergency",
+  "artisanRegular": "Regular",
+  "artisanFromLower": "from",
+  "artisanCompletedOn": "Completed {date}",
+  "@artisanCompletedOn": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "artisanViewDetails": "View details",
+  "artisanProjectDetails": "Project details",
+  "artisanProjectNotFound": "Project not found",
+  "artisanProjectUnavailable": "This project is no longer available.",
+  "artisanStart": "Start",
+  "artisanEnd": "End",
+  "artisanCustomerReview": "Customer review",
+  "artisanStatusCompleted": "Completed",
+  "artisanStatusPaidOut": "Paid out",
+  "artisanProfileUnavailable": "This profile is not available.",
+  "artisanClose": "Close",
+  "authChooseRoleTitle": "Choose your role",
+  "authChooseRoleSubtitle": "How will you use Belwork?",
+  "authRoleCustomer": "Customer",
+  "authRoleCustomerSubtitle": "Find trusted artisans",
+  "authRoleTechnician": "Technician",
+  "authRoleTechnicianSubtitle": "Get jobs near you",
+  "authForgotPasswordTitle": "Forgot password?",
+  "authForgotPasswordSubtitle": "Enter your email and we'll send you a 6-digit code.",
+  "authEmail": "Email",
+  "authSendCode": "Send code",
+  "authLoginTitle": "Welcome back",
+  "authLoginSubtitle": "Sign in to continue",
+  "authPassword": "Password",
+  "authRememberMe": "Remember me",
+  "authSignIn": "Sign in",
+  "authNoAccount": "Don't have an account?",
+  "authSignUp": "Sign up",
+  "authPrivacyPolicies": "Privacy & policies",
+  "authResetPasswordTitle": "Reset password",
+  "authResetPasswordSubtitle": "Enter the code sent to {email} and choose a new password.",
+  "@authResetPasswordSubtitle": {
+    "placeholders": {
+      "email": {
+        "type": "String"
+      }
+    }
+  },
+  "authVerificationCode": "Verification code",
+  "authNewPassword": "New password",
+  "authConfirmNewPassword": "Confirm new password",
+  "authResendCodeIn": "Resend code in {seconds}s",
+  "@authResendCodeIn": {
+    "placeholders": {
+      "seconds": {
+        "type": "int"
+      }
+    }
+  },
+  "authResendCode": "Resend code",
+  "authApplicationRejected": "Application rejected",
+  "authAccountUnderReview": "Account under review",
+  "authApplicationNotApproved": "Your technician application was not approved.",
+  "authUnderReviewMessage": "Thanks for signing up, {name}! Our team is checking your VAT and CBE document. You can use Belwork as soon as your account is approved.",
+  "@authUnderReviewMessage": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "authRejectionReason": "Reason: {reason}",
+  "@authRejectionReason": {
+    "placeholders": {
+      "reason": {
+        "type": "String"
+      }
+    }
+  },
+  "authCheckStatus": "Check status",
+  "authLogOut": "Log out",
+  "authRegisterTitle": "Create an account",
+  "authRegisterTechnicianSubtitle": "Technician account — reviewed by our team before activation",
+  "authRegisterCustomerSubtitle": "Customer account",
+  "authCorporateEmail": "Corporate email",
+  "authFullName": "Full name",
+  "authFullNameHint": "Jane Doe",
+  "authCorporateVat": "Corporate VAT",
+  "authCbeRequirement": "CBE security requirement",
+  "authCbeUpload": "Upload CBE document (PDF or image, max 10 MB)",
+  "authCbeRequired": "The CBE document is required",
+  "authPasswordHint": "At least 8 characters",
+  "authConfirmPassword": "Confirm password",
+  "authConfirmPasswordHint": "Repeat your password",
+  "authCreateAccountButton": "Create An Account",
+  "authHaveAccount": "Already have an account?",
+  "authCodeResent": "A new code was sent to your email.",
+  "authPasswordUpdated": "Password updated. Sign in with your new password.",
+  "authAccountApproved": "Your account is approved. Welcome!",
+  "authApplicationRejectedInfo": "Your application was rejected.",
+  "authStillUnderReview": "Your account is still under review.",
+  "authFileReadError": "Could not read this file. Try another one.",
+  "authFileTooLarge": "The file is too large (max 10 MB).",
+  "authCbeUploadFailed": "Account created, but the CBE document could not be uploaded: {error}",
+  "@authCbeUploadFailed": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "chatMessagesTitle": "Messages",
+  "chatListEmptyTitle": "No conversations yet",
+  "chatListEmptyMessage": "Your chats with customers and technicians will appear here.",
+  "chatTyping": "typing…",
+  "chatConversationFallback": "Conversation",
+  "chatNoMessagesYet": "No messages yet",
+  "chatEmptyMessage": "Say hello to start the conversation.",
+  "chatAttachment": "Attachment",
+  "chatPhoto": "Photo",
+  "chatPreviewQuotation": "Quotation: {title}",
+  "@chatPreviewQuotation": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "chatPhotoLibrary": "Photo library",
+  "chatTakePhoto": "Take a photo",
+  "chatAttachPhoto": "Attach photo",
+  "chatSendQuotation": "Send quotation",
+  "chatMessageHint": "Write a message…",
+  "chatFileCannotOpen": "This file cannot be opened.",
+  "chatPaymentConfirming": "Payment received. Stripe is confirming it; your job will update in a moment.",
+  "chatPaymentBooked": "Payment received. Your job is booked.",
+  "chatQuotationAcceptedPayLater": "Quotation accepted. You can finish the payment from your activity.",
+  "chatPaymentFailed": "Payment failed. Try again from your activity.",
+  "chatDeclineTitle": "Decline quotation?",
+  "chatDeclineMessage": "The technician will be told that you declined \"{title}\".",
+  "@chatDeclineMessage": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "chatDecline": "Decline",
+  "chatQuotationDeclined": "Quotation declined.",
+  "chatWithdrawTitle": "Withdraw quotation?",
+  "chatWithdrawMessage": "The customer will no longer be able to accept \"{title}\".",
+  "@chatWithdrawMessage": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "chatWithdraw": "Withdraw",
+  "chatQuotationWithdrawn": "Quotation withdrawn.",
+  "chatQuotationSent": "Quotation sent.",
+  "chatTitleRequired": "Title is required",
+  "chatHoursRequired": "Labour hours is required",
+  "chatHoursMin": "Labour hours must be at least 0.25",
+  "chatRateRequired": "Hourly rate is required",
+  "chatRateMin": "Hourly rate must be at least 0",
+  "chatAmountMin": "Amount must be at least 0",
+  "chatEnterNumber": "Enter a number",
+  "chatLabourLine": "Labour ({hours} h × {rate})",
+  "@chatLabourLine": {
+    "placeholders": {
+      "hours": {
+        "type": "String"
+      },
+      "rate": {
+        "type": "String"
+      }
+    }
+  },
+  "chatLabour": "Labour",
+  "chatParts": "Parts",
+  "chatMaterial": "Material",
+  "chatSubtotal": "Subtotal",
+  "chatVatRate": "VAT {rate}%",
+  "@chatVatRate": {
+    "placeholders": {
+      "rate": {
+        "type": "String"
+      }
+    }
+  },
+  "chatVat": "VAT",
+  "chatPercent": "{rate}%",
+  "@chatPercent": {
+    "placeholders": {
+      "rate": {
+        "type": "int"
+      }
+    }
+  },
+  "chatTotal": "Total",
+  "chatAcceptAndPay": "Accept & pay",
+  "chatStatusSent": "Awaiting decision",
+  "chatStatusAccepted": "Accepted",
+  "chatStatusDeclined": "Declined",
+  "chatStatusWithdrawn": "Withdrawn",
+  "chatQuoteTitleLabel": "Title",
+  "chatQuoteTitleHint": "e.g. Boiler repair",
+  "chatQuoteDescriptionLabel": "Description (optional)",
+  "chatQuoteDescriptionHint": "What the work includes",
+  "chatQuoteHoursLabel": "Labour hours",
+  "chatQuoteRateLabel": "Hourly rate (€)",
+  "chatQuotePartsLabel": "Parts (€)",
+  "chatQuoteMaterialLabel": "Material (€)",
+  "chatQuoteFinalTotalNote": "The final total is calculated by Belwork when the quotation is sent.",
+  "chatCloseImage": "Close",
   "commonContinue": "Continue",
   "commonCancel": "Cancel",
   "commonSave": "Save",
@@ -15,5 +452,700 @@
   "@languageMenu": {
     "description": "Profile menu item that opens the language picker"
   },
-  "languageSaved": "Language updated"
+  "languageSaved": "Language updated",
+  "coreAppTagline": "Connecting skills, building trust",
+  "coreGenericError": "Something went wrong. Please try again.",
+  "coreNoInternet": "No internet connection. Check your network and try again.",
+  "coreSessionExpired": "Your session has expired. Please sign in again.",
+  "coreRetry": "Retry",
+  "coreGoHome": "Go To Home",
+  "coreSubmit": "Submit",
+  "coreSeeAll": "See all",
+  "coreConfirm": "Confirm",
+  "coreAppealFalseReview": "False Review",
+  "coreAppealAbuse": "Abuse",
+  "coreAppealOffTopic": "Off Topic",
+  "coreAppealMisleading": "Misleading",
+  "coreAppealPolicyViolation": "Policy Violation",
+  "coreAppealSpam": "Spam",
+  "coreAppealMistake": "Mistake",
+  "coreAppealOther": "Other",
+  "coreNoConnectionTitle": "No connection",
+  "@coreNoConnectionTitle": {
+    "description": "Snackbar title for network errors"
+  },
+  "coreErrorNoInternetTitle": "No internet connection",
+  "coreErrorTitle": "Something went wrong",
+  "coreEmptyTitle": "Nothing here yet",
+  "coreFieldRequired": "This field is required",
+  "coreValidationLabelRequired": "{label} is required",
+  "@coreValidationLabelRequired": {
+    "placeholders": {
+      "label": {
+        "type": "String"
+      }
+    }
+  },
+  "coreValidationEmailRequired": "Email is required",
+  "coreValidationEmailInvalid": "Enter a valid email address",
+  "coreValidationPasswordRequired": "Password is required",
+  "coreValidationMinChars": "{count, plural, other{Use at least {count} characters}}",
+  "@coreValidationMinChars": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "coreValidationMaxChars": "{count, plural, other{Use at most {count} characters}}",
+  "@coreValidationMaxChars": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "coreValidationConfirmPassword": "Confirm your password",
+  "coreValidationPasswordsMismatch": "Passwords do not match",
+  "coreValidationFullNameRequired": "Full name is required",
+  "coreValidationFullNameShort": "Enter your full name",
+  "coreValidationVatRequired": "Corporate VAT is required",
+  "coreValidationVatInvalid": "Enter a valid VAT number, e.g. BE0123456789",
+  "coreValidationPhoneRequired": "Phone number is required",
+  "coreValidationPhoneInvalid": "Enter a valid phone number",
+  "coreValidationValue": "Value",
+  "coreValidationNumberInvalid": "Enter a number",
+  "coreValidationMin": "{label} must be at least {min}",
+  "@coreValidationMin": {
+    "placeholders": {
+      "label": {
+        "type": "String"
+      },
+      "min": {
+        "type": "String"
+      }
+    }
+  },
+  "coreValidationMax": "{label} must be at most {max}",
+  "@coreValidationMax": {
+    "placeholders": {
+      "label": {
+        "type": "String"
+      },
+      "max": {
+        "type": "String"
+      }
+    }
+  },
+  "coreValidationOtp": "Enter the 6-digit code",
+  "corePaymentsNotConfigured": "Payments are not configured yet. Please try again later.",
+  "corePaymentFailed": "Payment failed.",
+  "corePaymentFailedRetry": "Payment failed. Please try again.",
+  "corePaymentNotStarted": "Payment could not be started. Try again from the job.",
+  "corePhotoCameraDenied": "Allow camera access in your phone settings to add pictures.",
+  "corePhotoGalleryDenied": "Allow photo access in your phone settings to add pictures.",
+  "corePhotoCameraFailed": "Could not open the camera.",
+  "corePhotoGalleryFailed": "Could not open the gallery.",
+  "coreLinkPhoneFailed": "Could not open the phone app.",
+  "coreLinkFailed": "Could not open the link.",
+  "coreHourly": "{amount}/hr",
+  "@coreHourly": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "coreYesterday": "Yesterday",
+  "coreJustNow": "Just now",
+  "coreMinutesAgo": "{count, plural, other{{count} min ago}}",
+  "@coreMinutesAgo": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "coreHoursAgo": "{count, plural, other{{count} h ago}}",
+  "@coreHoursAgo": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "coreDaysAgo": "{count, plural, =1{1 day ago} other{{count} days ago}}",
+  "@coreDaysAgo": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "customerProfileTitle": "Customer profile",
+  "customerProfileFallbackName": "Customer",
+  "customerProfileReviewsHeading": "Reviews about this customer",
+  "customerProfileEmptyTitle": "No reviews yet",
+  "customerProfileEmptyMessage": "Other providers have not reviewed this customer.",
+  "customerProfileChatQuote": "Chat & send quote",
+  "customerProfileNoRatings": "No ratings",
+  "errorNoInternetTitle": "No Internet Connection",
+  "errorNoInternetMessage": "No internet connection. Check your network and try again.",
+  "errorRetry": "Retry",
+  "errorGoHome": "Go To Home",
+  "errorNoDataTitle": "Oops!",
+  "errorNoDataMessage": "No data found here yet.",
+  "errorNotFoundTitle": "We're Unable to Find This Page",
+  "errorNotFoundMessage": "The page you are looking for was moved or no longer exists.",
+  "homeAllServices": "All services",
+  "homeSearchServices": "Search services",
+  "homeNoServices": "No services yet",
+  "homeNoMatchingServices": "No matching services",
+  "homeTryAnotherSearch": "Try another search term.",
+  "homeEmptyMessage": "Categories and artisans will appear here.",
+  "homeGoodMorning": "Good morning",
+  "homeGoodAfternoon": "Good afternoon",
+  "homeGoodEvening": "Good evening",
+  "homeWelcome": "Welcome",
+  "homeHiName": "Hi, {name}",
+  "@homeHiName": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "homeNotifications": "Notifications",
+  "homeServiceCategories": "Service categories",
+  "homeSeeAll": "See all",
+  "homeRecommendedArtisans": "Recommended artisans",
+  "homeViewAll": "View all",
+  "homeInquireQuote": "Inquire quote",
+  "homeService247": "24/7 SERVICE",
+  "homeUrgentHelp": "Need urgent help?",
+  "homeSosMessage": "Send an SOS dispatch and nearby artisans will respond.",
+  "homeRequestDispatch": "Request dispatch",
+  "homeRatesFrom": "Rates from {rate}",
+  "@homeRatesFrom": {
+    "placeholders": {
+      "rate": {
+        "type": "String"
+      }
+    }
+  },
+  "mainNavHome": "Home",
+  "mainNavManage": "Manage",
+  "mainNavPlanner": "Planner",
+  "mainNavAgenda": "Agenda",
+  "mainNavActivity": "Activity",
+  "mainNavChat": "Chat",
+  "mainNavProfile": "Profile",
+  "manageTitle": "Manage",
+  "manageHoursTitle": "Working hours",
+  "manageHoursSubtitle": "When customers can book you",
+  "manageOpens": "Opens",
+  "manageCloses": "Closes",
+  "manageSaveHours": "Save hours",
+  "manageZoneTitle": "Dispatch zone",
+  "manageZoneSubtitle": "How far you travel for jobs",
+  "manageDistanceKm": "{km} km",
+  "@manageDistanceKm": {
+    "placeholders": {
+      "km": {
+        "type": "int"
+      }
+    }
+  },
+  "manageSaveZone": "Save zone",
+  "manageRouteTitle": "Route opportunities",
+  "manageRouteSubtitle": "Get offers for jobs along your route",
+  "manageRouteEnable": "Enable route opportunities",
+  "manageCategoriesTitle": "Categories",
+  "manageCategoriesSubtitle": "Trades you work in",
+  "manageNoCategories": "No categories available.",
+  "manageSaveCategories": "Save categories",
+  "manageServicesTitle": "Services",
+  "manageServicesSubtitle": "Priced services you offer",
+  "manageNoServices": "No services yet. Add your first service.",
+  "manageAddService": "Add service",
+  "manageEditService": "Edit service",
+  "manageLevelRegular": "Regular",
+  "manageLevelEmergency": "Emergency",
+  "manageEdit": "Edit",
+  "manageDelete": "Delete",
+  "manageDeleteServiceTitle": "Delete service",
+  "manageDeleteServiceMessage": "Remove \"{name}\" from your services?",
+  "@manageDeleteServiceMessage": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "manageVerificationTitle": "Verification",
+  "manageVerificationSubtitle": "VAT and CBE registration",
+  "manageVatLabel": "Corporate VAT",
+  "manageSaveVat": "Save VAT",
+  "manageCbeDocument": "CBE document",
+  "manageNoDocument": "No document uploaded",
+  "manageUploadNew": "Upload new",
+  "manageStatusVerified": "Verified",
+  "manageStatusBlocked": "Blocked",
+  "manageStatusRejected": "Rejected",
+  "manageStatusPending": "Pending",
+  "manageHoursInvalid": "Closing time must be after opening time.",
+  "manageHoursSaved": "Working hours saved",
+  "manageZoneSaved": "Dispatch zone saved",
+  "manageRouteSaved": "Route opportunities saved",
+  "manageSelectCategory": "Select at least one category.",
+  "manageCategoriesSaved": "Categories saved",
+  "manageServiceAdded": "Service added",
+  "manageServiceUpdated": "Service updated",
+  "manageServiceRemoved": "Service removed",
+  "manageVatRequired": "Corporate VAT is required.",
+  "manageVatSaved": "VAT number saved",
+  "manageFilePickerError": "Could not open the file picker.",
+  "manageCbeUploaded": "CBE document uploaded",
+  "manageFileReadError": "Could not read the selected file.",
+  "manageServiceName": "Service name",
+  "manageServiceNameHint": "e.g. Boiler maintenance",
+  "managePriceLabel": "Price (€)",
+  "managePrice": "Price",
+  "manageLevel": "Level",
+  "manageSaveChanges": "Save changes",
+  "modelsRoleCustomer": "Customer",
+  "modelsRoleTechnician": "Technician",
+  "modelsRoleEmployee": "Employee",
+  "modelsRoleCompanyAdmin": "Company admin",
+  "modelsRoleAdmin": "Admin",
+  "modelsJobAwaitingPayment": "Awaiting payment",
+  "modelsJobEscrowFunded": "Escrow funded",
+  "modelsJobAssigned": "Assigned",
+  "modelsJobInProgress": "In progress",
+  "modelsJobEvidenceSubmitted": "Evidence submitted",
+  "modelsJobCompleted": "Completed",
+  "modelsJobPaidOut": "Paid out",
+  "modelsJobDisputed": "Disputed",
+  "modelsJobRefunded": "Refunded",
+  "modelsJobCancelled": "Cancelled",
+  "modelsQuotationAwaitingDecision": "Awaiting decision",
+  "modelsQuotationAccepted": "Accepted",
+  "modelsQuotationDeclined": "Declined",
+  "modelsQuotationWithdrawn": "Withdrawn",
+  "modelsAppealUnderReview": "Under review",
+  "modelsAppealReviewRemoved": "Review removed",
+  "modelsAppealDismissed": "Dismissed",
+  "modelsAssetDispatch": "Dispatch",
+  "modelsAssetAnnualRecurring": "Annual recurring",
+  "modelsPeriodMonth": "month",
+  "@modelsPeriodMonth": {
+    "description": "Subscription price period, as in '€9 / month'"
+  },
+  "modelsPeriodMonths": "{count, plural, other{{count} months}}",
+  "@modelsPeriodMonths": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "modelsArtisanCompany": "Company",
+  "notificationsTitle": "Notifications",
+  "notificationsMarkAllRead": "Mark all read",
+  "notificationsEmptyTitle": "No notifications",
+  "notificationsEmptyMessage": "Updates about your jobs and messages will appear here.",
+  "notificationsDelete": "Delete",
+  "opportunitiesHello": "Hello",
+  "opportunitiesHelloName": "Hello, {name}",
+  "@opportunitiesHelloName": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "opportunitiesSubtitle": "Opportunities along my route",
+  "opportunitiesNotifications": "Notifications",
+  "opportunitiesFilterAll": "All",
+  "opportunitiesAnnualRecurring": "Annual recurring",
+  "opportunitiesDispatch": "Dispatch",
+  "opportunitiesEmptyTitle": "No opportunities right now",
+  "opportunitiesEmptyMessage": "New requests near your route will appear here.",
+  "opportunitiesUrgencyLow": "Low",
+  "opportunitiesUrgencyMedium": "Medium",
+  "opportunitiesUrgencyHigh": "High",
+  "plannerTitle": "Planner",
+  "plannerAddAsset": "Add asset",
+  "plannerEditAsset": "Edit asset",
+  "plannerEmptyTitle": "No assets yet",
+  "plannerEmptyMessage": "Add your boiler, roof or any equipment to plan inspections and receive offers.",
+  "plannerUncategorised": "Uncategorised",
+  "plannerUrgency": "Urgency",
+  "plannerUrgencyHigh": "High",
+  "plannerUrgencyMedium": "Medium",
+  "plannerUrgencyLow": "Low",
+  "plannerUrgencyHighTag": "High urgency",
+  "plannerUrgencyMediumTag": "Medium urgency",
+  "plannerUrgencyLowTag": "Low urgency",
+  "plannerKindAnnualRecurring": "Annual recurring",
+  "plannerKindAnnual": "Annual",
+  "plannerKindDispatch": "Dispatch",
+  "plannerOffersCount": "{count, plural, =1{1 offer} other{{count} offers}}",
+  "@plannerOffersCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "plannerAssetName": "Asset name",
+  "plannerAssetNameRequired": "Asset name is required",
+  "plannerAssetNameHint": "e.g. Gas boiler, Roof, Heat pump",
+  "plannerType": "Type",
+  "plannerAnnualHelp": "Yearly inspection: we remind you and providers before the date.",
+  "plannerDispatchHelp": "One-off request: providers near you are notified now.",
+  "plannerMonth": "Month",
+  "plannerDay": "Day",
+  "plannerChooseMonth": "Choose a month",
+  "plannerChooseDay": "Choose a day",
+  "plannerCategory": "Category",
+  "plannerChooseCategory": "Choose a category",
+  "plannerCategoriesError": "Could not load categories.",
+  "plannerRetry": "Retry",
+  "plannerDescription": "Description",
+  "plannerDescriptionHint": "Brand, model, age, what needs to be done...",
+  "plannerAddress": "Address",
+  "plannerAddressHint": "Street, number, postcode, city",
+  "plannerPhotos": "Photos",
+  "plannerAddPhoto": "Add",
+  "plannerSaveChanges": "Save changes",
+  "plannerMaxPhotos": "You can add up to {max} photos.",
+  "@plannerMaxPhotos": {
+    "placeholders": {
+      "max": {
+        "type": "int"
+      }
+    }
+  },
+  "plannerAssetUpdated": "Asset updated.",
+  "plannerAssetAdded": "Asset added. Providers near you can now send offers.",
+  "plannerPaymentConfirming": "Payment received. Stripe is confirming it; your job will update in a moment.",
+  "plannerPaidMessage": "Offer accepted and paid. The money is held in escrow until you validate the work.",
+  "plannerPaidTitle": "Paid",
+  "plannerPaymentCancelled": "Offer accepted. Payment was cancelled; you can pay later from Activity.",
+  "plannerPaymentFailedMessage": "Payment failed. You can retry from Activity.",
+  "plannerPaymentFailedTitle": "Payment failed",
+  "plannerNoConversation": "No conversation is linked to this offer.",
+  "plannerDeleteTitle": "Delete asset?",
+  "plannerDeleteMessage": "\"{name}\" and its open requests will be removed.",
+  "@plannerDeleteMessage": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "plannerDelete": "Delete",
+  "plannerAssetDeleted": "Asset deleted.",
+  "plannerEdit": "Edit",
+  "plannerTargetDate": "Target date",
+  "plannerEveryYearOn": "Every year on",
+  "plannerStatus": "Status",
+  "plannerStatusOpen": "Open",
+  "plannerStatusInProgress": "In progress",
+  "plannerStatusClosed": "Closed",
+  "plannerOffers": "Offers",
+  "plannerNoOffers": "No offers yet. Providers near you will send a Devis soon.",
+  "plannerLabour": "Labour ({hours} h × {rate})",
+  "@plannerLabour": {
+    "placeholders": {
+      "hours": {
+        "type": "String"
+      },
+      "rate": {
+        "type": "String"
+      }
+    }
+  },
+  "plannerParts": "Parts",
+  "plannerMaterials": "Materials",
+  "plannerSubtotal": "Subtotal",
+  "plannerVat": "VAT {rate}%",
+  "@plannerVat": {
+    "placeholders": {
+      "rate": {
+        "type": "String"
+      }
+    }
+  },
+  "plannerChat": "Chat",
+  "plannerAcceptPay": "Accept & pay",
+  "plannerQuoteAwaiting": "Awaiting decision",
+  "plannerQuoteAccepted": "Accepted",
+  "plannerQuoteDeclined": "Declined",
+  "plannerQuoteWithdrawn": "Withdrawn",
+  "profileTitle": "Profile",
+  "profileMenuEditProfile": "Edit profile",
+  "profileMenuPassword": "Password",
+  "profileMenuMyRating": "My rating",
+  "profileMenuSubscription": "Subscription",
+  "profileMenuPayoutHistory": "Payout history",
+  "profileMenuRegionalSubsidy": "Regional subsidy",
+  "profileMenuPrivacy": "Privacy & policies",
+  "profileMenuDeleteAccount": "Delete account",
+  "profileLogOut": "Log out",
+  "profileLogOutConfirm": "Are you sure you want to log out?",
+  "profileDeleteDialogTitle": "Delete account?",
+  "profileDeleteDialogMessage": "This cannot be undone. Your account and personal data will be permanently removed.",
+  "profileDeleteConfirmButton": "Delete",
+  "profileDeleteSuccess": "Your account has been deleted",
+  "profileDeleteBeforeContinue": "Before you continue",
+  "profileDeleteWarningProfile": "Your profile, photos and personal details will be permanently removed.",
+  "profileDeleteWarningHistory": "Your job history, quotations and messages will no longer be accessible.",
+  "profileDeleteWarningSubscription": "Any active subscription will be cancelled.",
+  "profileDeleteWarningPending": "Pending payouts or open jobs may prevent deletion until they are settled.",
+  "profileDeleteWarningUndone": "This action cannot be undone.",
+  "profileDeleteTypeToConfirm": "Type {word} to confirm",
+  "@profileDeleteTypeToConfirm": {
+    "description": "Label of the confirmation field; {word} is the literal word to type (DELETE), not translated",
+    "placeholders": {
+      "word": {
+        "type": "String"
+      }
+    }
+  },
+  "profileDeleteMyAccount": "Delete my account",
+  "profilePayoutSetupFailed": "Could not start payout setup. Please try again.",
+  "profileWithdrawTitle": "Withdraw earnings",
+  "profileWithdrawMessage": "Transfer {amount} to your payout account?",
+  "@profileWithdrawMessage": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "profileWithdrawConfirm": "Withdraw",
+  "profileWithdrawSuccess": "Withdrawal requested",
+  "profileWithdrawAmount": "Withdraw {amount}",
+  "@profileWithdrawAmount": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "profilePayouts": "Payouts",
+  "profilePayoutsEmptyTitle": "No payouts yet",
+  "profilePayoutsEmptyMessage": "Your payouts will be listed here.",
+  "profileNetEarning": "Net earning",
+  "profilePending": "Pending",
+  "profilePaidJobs": "{count, plural, =1{1 paid job} other{{count} paid jobs}}",
+  "@profilePaidJobs": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "profilePendingJobs": "{count, plural, =1{1 pending job} other{{count} pending jobs}}",
+  "@profilePendingJobs": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "profilePayoutFinishSetup": "Finish setting up your payout account to receive your earnings.",
+  "profilePayoutStartSetup": "Set up a payout account to receive your earnings.",
+  "profileSetUpPayouts": "Set up payouts",
+  "profileMethodStandard": "Standard",
+  "profileMethodInstant": "Instant",
+  "profileStatusActive": "Active",
+  "profileStatusTrialing": "Trialing",
+  "profileStatusPastDue": "Past due",
+  "profileStatusCanceled": "Canceled",
+  "profileStatusIncomplete": "Incomplete",
+  "profileStatusUnpaid": "Unpaid",
+  "profileStatusPaid": "Paid",
+  "profileStatusInTransit": "In transit",
+  "profileStatusFailed": "Failed",
+  "profileStatusProcessing": "Processing",
+  "profileStatusCompleted": "Completed",
+  "profileStatusSucceeded": "Succeeded",
+  "profileMaxChars": "Use at most {max} characters",
+  "@profileMaxChars": {
+    "placeholders": {
+      "max": {
+        "type": "int"
+      }
+    }
+  },
+  "profilePhotoUpdated": "Profile photo updated",
+  "profilePhotoUploadFailed": "Could not upload the photo. Please try again.",
+  "profileUpdated": "Profile updated",
+  "profileTakePhoto": "Take a photo",
+  "profileChooseFromGallery": "Choose from gallery",
+  "profileFullName": "Full name",
+  "profileFullNameHint": "Your full name",
+  "profilePhone": "Phone",
+  "profileAddress": "Address",
+  "profileAddressHint": "Street, number, city",
+  "profileBio": "Bio",
+  "profileBioHint": "Tell people a little about yourself",
+  "profileSaveChanges": "Save changes",
+  "profileChooseReason": "Choose a reason",
+  "profileAppealSubmitted": "Your appeal has been submitted",
+  "profileAppealReview": "Appeal review",
+  "profileAppealSheetSubtitle": "Tell us why this review should be checked by our team.",
+  "profileReason": "Reason",
+  "profileDescriptionOptional": "Description (optional)",
+  "profileDescriptionHint": "Add details for the moderator",
+  "profileSubmitAppeal": "Submit appeal",
+  "profileAppeals": "Appeals",
+  "profileAppealAction": "Appeal",
+  "profileAppealStatusChip": "Appeal: {status}",
+  "@profileAppealStatusChip": {
+    "placeholders": {
+      "status": {
+        "type": "String"
+      }
+    }
+  },
+  "profileReviewCount": "{count, plural, =1{1 review} other{{count} reviews}}",
+  "@profileReviewCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "profileReviewsEmptyTitle": "No reviews yet",
+  "profileReviewsEmptyMessage": "Reviews from completed jobs appear here.",
+  "profileAppealStatusOpen": "Under review",
+  "profileAppealStatusRemoved": "Review removed",
+  "profileAppealStatusDismissed": "Dismissed",
+  "profileReasonFalseReview": "False Review",
+  "profileReasonAbuse": "Abuse",
+  "profileReasonOffTopic": "Off Topic",
+  "profileReasonMisleading": "Misleading",
+  "profileReasonPolicyViolation": "Policy Violation",
+  "profileReasonSpam": "Spam",
+  "profileReasonMistake": "Mistake",
+  "profileReasonOther": "Other",
+  "profileAppealStatusTitle": "Appeal status",
+  "profileAppealsEmptyTitle": "No appeals",
+  "profileAppealsEmptyMessage": "Appeals you send about reviews appear here.",
+  "profileReviewLabel": "Review",
+  "profileReviewWithCode": "Review {code}",
+  "@profileReviewWithCode": {
+    "placeholders": {
+      "code": {
+        "type": "String"
+      }
+    }
+  },
+  "profileCurrentPasswordRequired": "Current password is required",
+  "profilePasswordSameAsCurrent": "Choose a password different from the current one",
+  "profilePasswordChanged": "Your password has been changed",
+  "profileTempPasswordNotice": "You signed in with a temporary password. Please choose a new password to continue. Enter the temporary password as your current password.",
+  "profileCurrentPassword": "Current password",
+  "profileCurrentPasswordHint": "Enter your current password",
+  "profileNewPassword": "New password",
+  "profileNewPasswordHint": "At least 8 characters",
+  "profileConfirmNewPassword": "Confirm new password",
+  "profileConfirmNewPasswordHint": "Repeat the new password",
+  "profileUpdatePassword": "Update password",
+  "profileNoPolicy": "No policy published yet",
+  "profilePrivacyPolicy": "Privacy policy",
+  "profileLastUpdated": "Last updated {date}",
+  "@profileLastUpdated": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "profileRegionAll": "All",
+  "profileRegionBrussels": "Brussels",
+  "profileRegionFlanders": "Flanders",
+  "profileRegionWallonia": "Wallonia",
+  "profileSubsidiesEmptyTitle": "No subsidies found",
+  "profileSubsidiesEmptyMessage": "Try another region.",
+  "profileUpTo": "Up to {amount}",
+  "@profileUpTo": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "profileLearnMore": "Learn more",
+  "profileSubscribedTo": "You are now subscribed to {name}",
+  "@profileSubscribedTo": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "profilePaymentCancelled": "Payment cancelled",
+  "profilePaymentFailed": "Payment failed. Please try again.",
+  "profileCancelSubscription": "Cancel subscription",
+  "profileCancelSubscriptionMessage": "Your plan stays active until the end of the current period, then it will not renew.",
+  "profileKeepPlan": "Keep plan",
+  "profileSubscriptionEnding": "Your subscription will end at the end of the period",
+  "profileSubscriptionsUnavailable": "Subscriptions are not available right now. All features are free to use.",
+  "profilePlans": "Plans",
+  "profileNoPlans": "No plans available.",
+  "profileCurrentPlan": "Current plan",
+  "profilePlanPremium": "Premium",
+  "profilePlanFree": "Free",
+  "profileEndsOn": "Ends on {date} (will not renew)",
+  "@profileEndsOn": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "profileRenewsOn": "Renews on {date}",
+  "@profileRenewsOn": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "profileUpToAssets": "{count, plural, other{Up to {count} assets}}",
+  "@profileUpToAssets": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "profileMessagesPerDay": "{count, plural, other{{count} messages per day}}",
+  "@profileMessagesPerDay": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "profileStatusCurrent": "Current",
+  "profileSubscribe": "Subscribe",
+  "profilePeriodMonth": "month",
+  "@profilePeriodMonth": {
+    "description": "Billing period after the price, e.g. \"€9 / month\""
+  },
+  "profilePeriodMonths": "{count, plural, other{{count} months}}",
+  "@profilePeriodMonths": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "splashTagline": "Connecting skills, building trust"
 }

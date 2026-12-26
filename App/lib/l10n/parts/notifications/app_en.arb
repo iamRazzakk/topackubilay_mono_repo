@@ -1,0 +1,8 @@
+{
+  "@@locale": "en",
+  "notificationsTitle": "Notifications",
+  "notificationsMarkAllRead": "Mark all read",
+  "notificationsEmptyTitle": "No notifications",
+  "notificationsEmptyMessage": "Updates about your jobs and messages will appear here.",
+  "notificationsDelete": "Delete"
+}

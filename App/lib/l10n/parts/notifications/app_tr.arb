@@ -1,0 +1,8 @@
+{
+  "@@locale": "tr",
+  "notificationsTitle": "Bildirimler",
+  "notificationsMarkAllRead": "Tümünü okundu işaretle",
+  "notificationsEmptyTitle": "Bildirim yok",
+  "notificationsEmptyMessage": "İşleriniz ve mesajlarınızla ilgili güncellemeler burada görünecek.",
+  "notificationsDelete": "Sil"
+}

@@ -3,6 +3,7 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:get/get.dart';
 
+import '../../../core/l10n/l10n.dart';
 import '../../../core/constants/app_assets.dart';
 import '../../../core/constants/app_colors.dart';
 import '../../../core/widgets/app_button.dart';
@@ -15,8 +16,8 @@ class ChooseRoleView extends GetView<RegisterController> {
 
   @override
   Widget build(BuildContext context) => AuthScaffold(
-    title: 'Choose your role',
-    subtitle: 'How will you use Belwork?',
+    title: l10n.authChooseRoleTitle,
+    subtitle: l10n.authChooseRoleSubtitle,
     showBack: true,
     children: [
       Obx(
@@ -25,8 +26,8 @@ class ChooseRoleView extends GetView<RegisterController> {
             Expanded(
               child: _RoleCard(
                 image: AppAssets.roleCustomer,
-                title: 'Customer',
-                subtitle: 'Find trusted artisans',
+                title: l10n.authRoleCustomer,
+                subtitle: l10n.authRoleCustomerSubtitle,
                 selected: controller.role.value == UserRole.customer,
                 onTap: () => controller.chooseRole(UserRole.customer),
               ),
@@ -35,8 +36,8 @@ class ChooseRoleView extends GetView<RegisterController> {
             Expanded(
               child: _RoleCard(
                 image: AppAssets.roleTechnician,
-                title: 'Technician',
-                subtitle: 'Get jobs near you',
+                title: l10n.authRoleTechnician,
+                subtitle: l10n.authRoleTechnicianSubtitle,
                 selected: controller.role.value == UserRole.technician,
                 onTap: () => controller.chooseRole(UserRole.technician),
               ),
@@ -45,7 +46,7 @@ class ChooseRoleView extends GetView<RegisterController> {
         ),
       ),
       SizedBox(height: 32.h),
-      AppButton(label: 'Continue', onPressed: controller.continueWithRole),
+      AppButton(label: l10n.commonContinue, onPressed: controller.continueWithRole),
     ],
   );
 }

@@ -3,6 +3,7 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 
 import '../../../core/constants/app_colors.dart';
+import '../../../core/l10n/l10n.dart';
 import '../../../core/utils/formatters.dart';
 import '../../../core/widgets/app_network_image.dart';
 import '../../../core/widgets/empty_state.dart';
@@ -19,11 +20,11 @@ class OldProjectDetailsView extends GetView<OldProjectDetailsController> {
     final project = controller.project;
     return Scaffold(
       backgroundColor: AppColors.background,
-      appBar: AppBar(title: const Text('Project details')),
+      appBar: AppBar(title: Text(l10n.artisanProjectDetails)),
       body: project == null
-          ? const EmptyState(
-              title: 'Project not found',
-              message: 'This project is no longer available.',
+          ? EmptyState(
+              title: l10n.artisanProjectNotFound,
+              message: l10n.artisanProjectUnavailable,
             )
           : ListView(
               padding: EdgeInsets.fromLTRB(16.w, 8.h, 16.w, 24.h),
@@ -67,7 +68,7 @@ class OldProjectDetailsView extends GetView<OldProjectDetailsController> {
                     children: [
                       Expanded(
                         child: _DateBlock(
-                          label: 'Start',
+                          label: l10n.artisanStart,
                           value: project.startedAt,
                         ),
                       ),
@@ -78,7 +79,7 @@ class OldProjectDetailsView extends GetView<OldProjectDetailsController> {
                       ),
                       Expanded(
                         child: _DateBlock(
-                          label: 'End',
+                          label: l10n.artisanEnd,
                           value: project.completedAt,
                         ),
                       ),
@@ -95,7 +96,7 @@ class OldProjectDetailsView extends GetView<OldProjectDetailsController> {
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
                         Text(
-                          'Customer review',
+                          l10n.artisanCustomerReview,
                           style: TextStyle(
                             fontSize: 14.sp,
                             fontWeight: FontWeight.w700,
@@ -155,11 +156,12 @@ class _Gallery extends StatelessWidget {
               child: AppNetworkImage(url: url, fit: BoxFit.contain),
             ),
           ),
-          Positioned(
+          PositionedDirectional(
             top: 8,
-            right: 8,
+            end: 8,
             child: SafeArea(
               child: IconButton(
+                tooltip: l10n.artisanClose,
                 onPressed: Get.back,
                 icon: const Icon(Icons.close_rounded, color: Colors.white),
               ),
@@ -234,9 +236,17 @@ class _StatusChip extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final value = (status == null || status!.isEmpty) ? 'completed' : status!;
-    final label = value.replaceAll('_', ' ');
-    final color = value == 'completed' ? AppColors.success : AppColors.warning;
+    final value = (status == null || status!.isEmpty)
+        ? 'completed'
+        : status!.toLowerCase();
+    final label = switch (value) {
+      'completed' => l10n.artisanStatusCompleted,
+      'paid_out' => l10n.artisanStatusPaidOut,
+      _ => value.replaceAll('_', ' '),
+    };
+    final color = value == 'completed' || value == 'paid_out'
+        ? AppColors.success
+        : AppColors.warning;
     return Container(
       padding: EdgeInsets.symmetric(horizontal: 10.w, vertical: 4.h),
       decoration: BoxDecoration(
@@ -244,7 +254,7 @@ class _StatusChip extends StatelessWidget {
         borderRadius: BorderRadius.circular(20.r),
       ),
       child: Text(
-        label[0].toUpperCase() + label.substring(1),
+        label.isEmpty ? label : label[0].toUpperCase() + label.substring(1),
         style: TextStyle(
           fontSize: 12.sp,
           fontWeight: FontWeight.w600,

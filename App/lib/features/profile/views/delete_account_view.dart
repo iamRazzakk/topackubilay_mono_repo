@@ -3,6 +3,7 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 
 import '../../../core/constants/app_colors.dart';
+import '../../../core/l10n/l10n.dart';
 import '../../../core/widgets/app_button.dart';
 import '../../../core/widgets/app_text_field.dart';
 import '../controllers/delete_account_controller.dart';
@@ -11,17 +12,17 @@ import 'widgets/profile_widgets.dart';
 class DeleteAccountView extends GetView<DeleteAccountController> {
   const DeleteAccountView({super.key});
 
-  static const _warnings = [
-    'Your profile, photos and personal details will be permanently removed.',
-    'Your job history, quotations and messages will no longer be accessible.',
-    'Any active subscription will be cancelled.',
-    'Pending payouts or open jobs may prevent deletion until they are settled.',
-    'This action cannot be undone.',
+  List<String> get _warnings => [
+    l10n.profileDeleteWarningProfile,
+    l10n.profileDeleteWarningHistory,
+    l10n.profileDeleteWarningSubscription,
+    l10n.profileDeleteWarningPending,
+    l10n.profileDeleteWarningUndone,
   ];
 
   @override
   Widget build(BuildContext context) => Scaffold(
-    appBar: AppBar(title: const Text('Delete account')),
+    appBar: AppBar(title: Text(l10n.profileMenuDeleteAccount)),
     body: SafeArea(
       child: SingleChildScrollView(
         padding: EdgeInsets.all(16.w),
@@ -43,7 +44,7 @@ class DeleteAccountView extends GetView<DeleteAccountController> {
                       ),
                       SizedBox(width: 8.w),
                       Text(
-                        'Before you continue',
+                        l10n.profileDeleteBeforeContinue,
                         style: TextStyle(
                           fontSize: 16.sp,
                           fontWeight: FontWeight.w700,
@@ -83,7 +84,9 @@ class DeleteAccountView extends GetView<DeleteAccountController> {
             SizedBox(height: 24.h),
             AppTextField(
               controller: controller.confirmController,
-              label: 'Type ${DeleteAccountController.confirmWord} to confirm',
+              label: l10n.profileDeleteTypeToConfirm(
+                DeleteAccountController.confirmWord,
+              ),
               hint: DeleteAccountController.confirmWord,
               textCapitalization: TextCapitalization.characters,
               onChanged: controller.onConfirmChanged,
@@ -91,7 +94,7 @@ class DeleteAccountView extends GetView<DeleteAccountController> {
             SizedBox(height: 24.h),
             Obx(
               () => AppButton(
-                label: 'Delete my account',
+                label: l10n.profileDeleteMyAccount,
                 variant: AppButtonVariant.danger,
                 isLoading: controller.isDeleting.value,
                 onPressed: controller.isConfirmed.value

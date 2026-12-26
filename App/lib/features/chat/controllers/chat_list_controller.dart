@@ -9,6 +9,7 @@ import '../../../core/services/socket_service.dart';
 import '../../../core/utils/paged_list.dart';
 import '../../../data/models/chat_models.dart';
 import '../../../data/repositories/chat_repository.dart';
+import '../../../core/l10n/l10n.dart';
 
 /// Messages tab (every role). No route arguments.
 class ChatListController extends GetxController {
@@ -84,10 +85,12 @@ class ChatListController extends GetxController {
     final text = message.text?.trim() ?? '';
     if (text.isNotEmpty) return text;
     if (message.quotation != null) {
-      return 'Quotation: ${message.quotation!.title}';
+      return l10n.chatPreviewQuotation(message.quotation!.title);
     }
     if (message.attachments.isNotEmpty) {
-      return message.attachments.first.isImage ? 'Photo' : 'Attachment';
+      return message.attachments.first.isImage
+          ? l10n.chatPhoto
+          : l10n.chatAttachment;
     }
     return '';
   }

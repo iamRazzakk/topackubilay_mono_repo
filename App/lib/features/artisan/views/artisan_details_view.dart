@@ -3,6 +3,7 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 
 import '../../../core/constants/app_colors.dart';
+import '../../../core/l10n/l10n.dart';
 import '../../../core/utils/formatters.dart';
 import '../../../core/widgets/app_button.dart';
 import '../../../core/widgets/app_network_image.dart';
@@ -25,13 +26,15 @@ class ArtisanDetailsView extends GetView<ArtisanDetailsController> {
       title: Obx(
         () => Text(
           controller.detail.value?.name ??
-              (controller.isCompany ? 'Company' : 'Technician'),
+              (controller.isCompany
+                  ? l10n.artisanCompany
+                  : l10n.artisanTechnician),
         ),
       ),
       actions: [
         Obx(
           () => IconButton(
-            tooltip: 'Chat',
+            tooltip: l10n.artisanChat,
             onPressed:
                 controller.detail.value == null ||
                     controller.isStartingChat.value
@@ -66,7 +69,7 @@ class ArtisanDetailsView extends GetView<ArtisanDetailsController> {
                 _ServicesTab(detail: detail),
                 PagedListView<ArtisanProject>(
                   list: controller.projects,
-                  empty: const EmptyState(title: 'No projects yet'),
+                  empty: EmptyState(title: l10n.artisanNoProjects),
                   itemBuilder: (_, project, _) => _ProjectCard(
                     project: project,
                     onTap: () => controller.openProject(project),
@@ -74,7 +77,7 @@ class ArtisanDetailsView extends GetView<ArtisanDetailsController> {
                 ),
                 PagedListView<ReviewModel>(
                   list: controller.reviews,
-                  empty: const EmptyState(title: 'No reviews yet'),
+                  empty: EmptyState(title: l10n.artisanNoReviews),
                   itemBuilder: (_, review, _) => _ReviewCard(review: review),
                 ),
               ],
@@ -90,7 +93,7 @@ class ArtisanDetailsView extends GetView<ArtisanDetailsController> {
               child: Padding(
                 padding: EdgeInsets.fromLTRB(16.w, 8.h, 16.w, 12.h),
                 child: AppButton(
-                  label: 'Chat & request quote',
+                  label: l10n.artisanChatRequestQuote,
                   icon: Icons.chat_rounded,
                   isLoading: controller.isStartingChat.value,
                   onPressed: controller.startChat,
@@ -113,12 +116,13 @@ class _ProfileHeader extends StatelessWidget {
         (detail.categories.isEmpty
             ? null
             : detail.categories.map((c) => c.name).join(', '));
-    return category ?? (isCompany ? 'Company' : 'Technician');
+    return category ??
+        (isCompany ? l10n.artisanCompany : l10n.artisanTechnician);
   }
 
   String get _hours {
     if (detail.openHour == null && detail.closeHour == null) {
-      return isCompany ? 'Always' : '—';
+      return isCompany ? l10n.artisanHoursAlways : '—';
     }
     return '${Formatters.hourMinute(detail.openHour)} – ${Formatters.hourMinute(detail.closeHour)}';
   }
@@ -168,14 +172,14 @@ class _ProfileHeader extends StatelessWidget {
           decoration: artisanCardDecoration(),
           child: Row(
             children: [
-              _Stat(value: '${detail.inQueue}', label: 'In queue'),
+              _Stat(value: '${detail.inQueue}', label: l10n.artisanInQueue),
               const _StatDivider(),
               _Stat(
                 value: '${detail.projectsCompleted}',
-                label: 'Projects done',
+                label: l10n.artisanProjectsDone,
               ),
               const _StatDivider(),
-              _Stat(value: _hours, label: 'Open hours'),
+              _Stat(value: _hours, label: l10n.artisanOpenHours),
             ],
           ),
         ),
@@ -187,7 +191,7 @@ class _ProfileHeader extends StatelessWidget {
             children: [
               _InfoRow(
                 icon: Icons.euro_rounded,
-                label: 'Price from',
+                label: l10n.artisanPriceFromLabel,
                 value: detail.priceFrom == null
                     ? '—'
                     : Formatters.hourly(detail.priceFrom),
@@ -196,25 +200,25 @@ class _ProfileHeader extends StatelessWidget {
               if (detail.dispatchZoneKm != null)
                 _InfoRow(
                   icon: Icons.radar_rounded,
-                  label: 'Dispatch zone',
+                  label: l10n.artisanDispatchZone,
                   value: Formatters.distance(detail.dispatchZoneKm),
                 ),
               if (detail.distanceKm != null)
                 _InfoRow(
                   icon: Icons.near_me_outlined,
-                  label: 'Distance',
+                  label: l10n.artisanDistance,
                   value: Formatters.distance(detail.distanceKm),
                 ),
               if (detail.phone != null)
                 _InfoRow(
                   icon: Icons.phone_outlined,
-                  label: 'Phone',
+                  label: l10n.artisanPhone,
                   value: detail.phone!,
                 ),
               if (detail.email != null)
                 _InfoRow(
                   icon: Icons.mail_outline_rounded,
-                  label: 'Email',
+                  label: l10n.artisanEmail,
                   value: detail.email!,
                 ),
             ],
@@ -223,7 +227,7 @@ class _ProfileHeader extends StatelessWidget {
         if (detail.bio != null && detail.bio!.trim().isNotEmpty) ...[
           SizedBox(height: 12.h),
           Align(
-            alignment: Alignment.centerLeft,
+            alignment: AlignmentDirectional.centerStart,
             child: Text(
               detail.bio!,
               style: TextStyle(
@@ -334,14 +338,14 @@ class _TabBarDelegate extends SliverPersistentHeaderDelegate {
     bool overlapsContent,
   ) => Container(
     color: AppColors.background,
-    child: const TabBar(
+    child: TabBar(
       labelColor: AppColors.primary,
       unselectedLabelColor: AppColors.textSecondary,
       indicatorColor: AppColors.primary,
       tabs: [
-        Tab(text: 'Services'),
-        Tab(text: 'Old projects'),
-        Tab(text: 'Reviews'),
+        Tab(text: l10n.artisanTabServices),
+        Tab(text: l10n.artisanTabOldProjects),
+        Tab(text: l10n.artisanTabReviews),
       ],
     ),
   );
@@ -359,7 +363,7 @@ class _ServicesTab extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     if (detail.services.isEmpty) {
-      return const EmptyState(title: 'No services listed');
+      return EmptyState(title: l10n.artisanNoServices);
     }
     return ListView.separated(
       padding: EdgeInsets.all(16.w),
@@ -414,7 +418,9 @@ class _ServicesTab extends StatelessWidget {
                         borderRadius: BorderRadius.circular(20.r),
                       ),
                       child: Text(
-                        service.isEmergency ? 'Emergency' : 'Regular',
+                        service.isEmergency
+                            ? l10n.artisanEmergency
+                            : l10n.artisanRegular,
                         style: TextStyle(
                           fontSize: 11.sp,
                           fontWeight: FontWeight.w600,
@@ -429,7 +435,7 @@ class _ServicesTab extends StatelessWidget {
                 crossAxisAlignment: CrossAxisAlignment.end,
                 children: [
                   Text(
-                    'from',
+                    l10n.artisanFromLower,
                     style: TextStyle(
                       fontSize: 11.sp,
                       color: AppColors.textMuted,
@@ -493,7 +499,9 @@ class _ProjectCard extends StatelessWidget {
                   ),
                   SizedBox(height: 4.h),
                   Text(
-                    'Completed ${Formatters.date(project.completedAt)}',
+                    l10n.artisanCompletedOn(
+                      Formatters.date(project.completedAt),
+                    ),
                     style: TextStyle(
                       fontSize: 12.sp,
                       color: AppColors.textSecondary,
@@ -506,7 +514,7 @@ class _ProjectCard extends StatelessWidget {
                         RatingLabel(average: project.rating!, size: 12),
                       const Spacer(),
                       Text(
-                        'View details',
+                        l10n.artisanViewDetails,
                         style: TextStyle(
                           fontSize: 12.sp,
                           fontWeight: FontWeight.w600,

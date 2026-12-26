@@ -1,0 +1,11 @@
+{
+  "@@locale": "pl",
+  "errorNoInternetTitle": "Brak połączenia z internetem",
+  "errorNoInternetMessage": "Brak połączenia z internetem. Sprawdź sieć i spróbuj ponownie.",
+  "errorRetry": "Spróbuj ponownie",
+  "errorGoHome": "Przejdź do strony głównej",
+  "errorNoDataTitle": "Ups!",
+  "errorNoDataMessage": "Nie ma tu jeszcze żadnych danych.",
+  "errorNotFoundTitle": "Nie możemy znaleźć tej strony",
+  "errorNotFoundMessage": "Szukana strona została przeniesiona lub już nie istnieje."
+}

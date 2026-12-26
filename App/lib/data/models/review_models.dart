@@ -1,3 +1,4 @@
+import '../../core/l10n/l10n.dart';
 import '../../core/network/api_response.dart';
 import 'common_models.dart';
 
@@ -96,9 +97,9 @@ class AppealModel {
   final DateTime? createdAt;
 
   String get statusLabel => switch (status) {
-        'open' => 'Under review',
-        'review_removed' => 'Review removed',
-        'dismissed' => 'Dismissed',
+        'open' => l10n.modelsAppealUnderReview,
+        'review_removed' => l10n.modelsAppealReviewRemoved,
+        'dismissed' => l10n.modelsAppealDismissed,
         _ => status,
       };
 }

@@ -4,6 +4,7 @@ import 'package:get/get.dart';
 
 import '../../../app/routes/app_routes.dart';
 import '../../../core/constants/app_colors.dart';
+import '../../../core/l10n/l10n.dart';
 import '../../../core/utils/formatters.dart';
 import '../../../core/widgets/app_network_image.dart';
 import '../controllers/profile_controller.dart';
@@ -15,7 +16,7 @@ class ProfileView extends GetView<ProfileController> {
   @override
   Widget build(BuildContext context) => Scaffold(
     appBar: AppBar(
-      title: const Text('Profile'),
+      title: Text(l10n.profileTitle),
       automaticallyImplyLeading: false,
     ),
     body: RefreshIndicator(
@@ -105,47 +106,55 @@ class ProfileView extends GetView<ProfileController> {
                 children: [
                   _MenuTile(
                     icon: Icons.person_outline_rounded,
-                    label: 'Edit profile',
+                    label: l10n.profileMenuEditProfile,
                     route: Routes.EDIT_PROFILE,
                   ),
                   _MenuTile(
                     icon: Icons.lock_outline_rounded,
-                    label: 'Password',
+                    label: l10n.profileMenuPassword,
                     route: Routes.PASSWORD_MANAGE,
                   ),
                   if (isCustomer || isTechnician)
                     _MenuTile(
                       icon: Icons.star_outline_rounded,
-                      label: 'My rating',
+                      label: l10n.profileMenuMyRating,
                       route: Routes.MY_RATING,
                     ),
                   if (isCustomer || isTechnician)
                     _MenuTile(
                       icon: Icons.workspace_premium_outlined,
-                      label: 'Subscription',
+                      label: l10n.profileMenuSubscription,
                       route: Routes.SUBSCRIPTION,
                     ),
                   if (isTechnician)
                     _MenuTile(
                       icon: Icons.account_balance_wallet_outlined,
-                      label: 'Payout history',
+                      label: l10n.profileMenuPayoutHistory,
                       route: Routes.EARNINGS,
                     ),
                   if (isCustomer)
                     _MenuTile(
                       icon: Icons.savings_outlined,
-                      label: 'Regional subsidy',
+                      label: l10n.profileMenuRegionalSubsidy,
                       route: Routes.REGIONAL_SUBSIDY,
                     ),
                   _MenuTile(
+                    icon: Icons.language_rounded,
+                    label: l10n.languageMenu,
+                    route: Routes.LANGUAGE,
+                    arguments: const {'fromProfile': true},
+                    trailingText:
+                        AppLanguage.names[AppLanguage.current.languageCode],
+                  ),
+                  _MenuTile(
                     icon: Icons.privacy_tip_outlined,
-                    label: 'Privacy & policies',
+                    label: l10n.profileMenuPrivacy,
                     route: Routes.PRIVACY_POLICIES,
                   ),
                   if (!session.isEmployee)
                     _MenuTile(
                       icon: Icons.delete_outline_rounded,
-                      label: 'Delete account',
+                      label: l10n.profileMenuDeleteAccount,
                       route: Routes.DELETE_ACCOUNT,
                       color: AppColors.danger,
                     ),
@@ -163,7 +172,7 @@ class ProfileView extends GetView<ProfileController> {
                   size: 22.sp,
                 ),
                 title: Text(
-                  'Log out',
+                  l10n.profileLogOut,
                   style: TextStyle(
                     fontSize: 14.sp,
                     fontWeight: FontWeight.w600,
@@ -191,17 +200,23 @@ class _MenuTile extends StatelessWidget {
     required this.icon,
     required this.label,
     required this.route,
+    this.arguments,
+    this.trailingText,
     this.color,
   });
 
   final IconData icon;
   final String label;
   final String route;
+  final Object? arguments;
+
+  /// Small grey value shown before the chevron (e.g. the current language).
+  final String? trailingText;
   final Color? color;
 
   @override
   Widget build(BuildContext context) => ListTile(
-    onTap: () => Get.toNamed(route),
+    onTap: () => Get.toNamed(route, arguments: arguments),
     leading: Container(
       padding: EdgeInsets.all(8.r),
       decoration: BoxDecoration(
@@ -218,10 +233,20 @@ class _MenuTile extends StatelessWidget {
         color: color ?? AppColors.textPrimary,
       ),
     ),
-    trailing: Icon(
-      Icons.chevron_right_rounded,
-      color: AppColors.textMuted,
-      size: 22.sp,
+    trailing: Row(
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        if (trailingText != null)
+          Text(
+            trailingText!,
+            style: TextStyle(fontSize: 13.sp, color: AppColors.textSecondary),
+          ),
+        Icon(
+          Icons.chevron_right_rounded,
+          color: AppColors.textMuted,
+          size: 22.sp,
+        ),
+      ],
     ),
   );
 }

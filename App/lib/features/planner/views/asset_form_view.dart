@@ -5,6 +5,7 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 
 import '../../../core/constants/app_colors.dart';
+import '../../../core/l10n/l10n.dart';
 import '../../../core/utils/formatters.dart';
 import '../../../core/utils/view_state.dart';
 import '../../../core/widgets/app_button.dart';
@@ -24,7 +25,9 @@ class AssetFormView extends GetView<AssetFormController> {
   Widget build(BuildContext context) => Scaffold(
     backgroundColor: AppColors.background,
     appBar: AppBar(
-      title: Text(controller.isEditing ? 'Edit asset' : 'Add asset'),
+      title: Text(
+        controller.isEditing ? l10n.plannerEditAsset : l10n.plannerAddAsset,
+      ),
     ),
     body: SafeArea(
       child: Form(
@@ -36,8 +39,8 @@ class AssetFormView extends GetView<AssetFormController> {
             Obx(
               () => AppTextField(
                 controller: controller.nameController,
-                label: 'Asset name',
-                hint: 'e.g. Gas boiler, Roof, Heat pump',
+                label: l10n.plannerAssetName,
+                hint: l10n.plannerAssetNameHint,
                 textCapitalization: TextCapitalization.sentences,
                 textInputAction: TextInputAction.next,
                 validator: controller.validateName,
@@ -48,21 +51,21 @@ class AssetFormView extends GetView<AssetFormController> {
             SizedBox(height: 16.h),
             _CategoryField(),
             SizedBox(height: 16.h),
-            const _Label('Type'),
+            _Label(l10n.plannerType),
             Obx(
               () => SizedBox(
                 width: double.infinity,
                 child: SegmentedButton<String>(
-                  segments: const [
+                  segments: [
                     ButtonSegment(
                       value: AssetFormController.kindAnnual,
-                      label: Text('Annual'),
-                      icon: Icon(Icons.event_repeat_rounded),
+                      label: Text(l10n.plannerKindAnnual),
+                      icon: const Icon(Icons.event_repeat_rounded),
                     ),
                     ButtonSegment(
                       value: AssetFormController.kindDispatch,
-                      label: Text('Dispatch'),
-                      icon: Icon(Icons.flash_on_rounded),
+                      label: Text(l10n.plannerKindDispatch),
+                      icon: const Icon(Icons.flash_on_rounded),
                     ),
                   ],
                   selected: {controller.kind.value},
@@ -80,8 +83,8 @@ class AssetFormView extends GetView<AssetFormController> {
             Obx(
               () => Text(
                 controller.isAnnual
-                    ? 'Yearly inspection: we remind you and providers before the date.'
-                    : 'One-off request: providers near you are notified now.',
+                    ? l10n.plannerAnnualHelp
+                    : l10n.plannerDispatchHelp,
                 style: TextStyle(
                   fontSize: 12.sp,
                   color: AppColors.textSecondary,
@@ -91,7 +94,7 @@ class AssetFormView extends GetView<AssetFormController> {
             Obx(
               () => controller.isAnnual
                   ? Padding(
-                      padding: EdgeInsets.only(top: 16.h),
+                      padding: EdgeInsetsDirectional.only(top: 16.h),
                       child: Row(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
@@ -99,8 +102,8 @@ class AssetFormView extends GetView<AssetFormController> {
                             flex: 3,
                             child: AppDropdown<int>(
                               key: ValueKey('month-${controller.month.value}'),
-                              label: 'Month',
-                              hint: 'Month',
+                              label: l10n.plannerMonth,
+                              hint: l10n.plannerMonth,
                               items: List.generate(12, (index) => index + 1),
                               value: controller.month.value,
                               itemLabel: Formatters.monthName,
@@ -115,8 +118,8 @@ class AssetFormView extends GetView<AssetFormController> {
                               key: ValueKey(
                                 'day-${controller.month.value}-${controller.day.value}',
                               ),
-                              label: 'Day',
-                              hint: 'Day',
+                              label: l10n.plannerDay,
+                              hint: l10n.plannerDay,
                               items: List.generate(
                                 controller.daysInMonth,
                                 (index) => index + 1,
@@ -134,7 +137,7 @@ class AssetFormView extends GetView<AssetFormController> {
                   : const SizedBox.shrink(),
             ),
             SizedBox(height: 16.h),
-            const _Label('Urgency'),
+            _Label(l10n.plannerUrgency),
             Obx(
               () => Wrap(
                 spacing: 8.w,
@@ -170,8 +173,8 @@ class AssetFormView extends GetView<AssetFormController> {
             Obx(
               () => AppTextField(
                 controller: controller.descriptionController,
-                label: 'Description',
-                hint: 'Brand, model, age, what needs to be done...',
+                label: l10n.plannerDescription,
+                hint: l10n.plannerDescriptionHint,
                 maxLines: 4,
                 maxLength: 2000,
                 textCapitalization: TextCapitalization.sentences,
@@ -182,8 +185,8 @@ class AssetFormView extends GetView<AssetFormController> {
             Obx(
               () => AppTextField(
                 controller: controller.addressController,
-                label: 'Address',
-                hint: 'Street, number, postcode, city',
+                label: l10n.plannerAddress,
+                hint: l10n.plannerAddressHint,
                 prefixIcon: Icons.location_on_outlined,
                 keyboardType: TextInputType.streetAddress,
                 maxLength: 300,
@@ -191,12 +194,14 @@ class AssetFormView extends GetView<AssetFormController> {
               ),
             ),
             SizedBox(height: 8.h),
-            const _Label('Photos'),
+            _Label(l10n.plannerPhotos),
             const _Photos(),
             SizedBox(height: 24.h),
             Obx(
               () => AppButton(
-                label: controller.isEditing ? 'Save changes' : 'Add asset',
+                label: controller.isEditing
+                    ? l10n.plannerSaveChanges
+                    : l10n.plannerAddAsset,
                 isLoading: controller.isSaving.value,
                 onPressed: controller.save,
               ),
@@ -228,13 +233,13 @@ class _CategoryField extends GetView<AssetFormController> {
           children: [
             Expanded(
               child: Text(
-                'Could not load categories.',
+                l10n.plannerCategoriesError,
                 style: TextStyle(fontSize: 13.sp, color: AppColors.danger),
               ),
             ),
             TextButton(
               onPressed: controller.loadCategories,
-              child: const Text('Retry'),
+              child: Text(l10n.plannerRetry),
             ),
           ],
         );
@@ -244,8 +249,8 @@ class _CategoryField extends GetView<AssetFormController> {
           (c) => c.id == controller.categoryId.value,
         );
         return AppDropdown<ServiceCategoryModel>(
-          label: 'Category',
-          hint: 'Choose a category',
+          label: l10n.plannerCategory,
+          hint: l10n.plannerChooseCategory,
           items: controller.categories,
           value: selected,
           itemLabel: (category) => category.name,
@@ -305,7 +310,7 @@ class _Photos extends GetView<AssetFormController> {
                 ),
                 SizedBox(height: 4.h),
                 Text(
-                  'Add',
+                  l10n.plannerAddPhoto,
                   style: TextStyle(
                     fontSize: 12.sp,
                     color: AppColors.primary,
@@ -332,9 +337,9 @@ class _PhotoTile extends StatelessWidget {
     clipBehavior: Clip.none,
     children: [
       ClipRRect(borderRadius: BorderRadius.circular(12.r), child: image),
-      Positioned(
+      PositionedDirectional(
         top: -6.r,
-        right: -6.r,
+        end: -6.r,
         child: GestureDetector(
           onTap: onRemove,
           child: Container(

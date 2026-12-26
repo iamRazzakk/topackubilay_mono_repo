@@ -1,0 +1,11 @@
+{
+  "@@locale": "it",
+  "errorNoInternetTitle": "Nessuna connessione a Internet",
+  "errorNoInternetMessage": "Nessuna connessione a Internet. Controlla la rete e riprova.",
+  "errorRetry": "Riprova",
+  "errorGoHome": "Vai alla home",
+  "errorNoDataTitle": "Ops!",
+  "errorNoDataMessage": "Non ci sono ancora dati qui.",
+  "errorNotFoundTitle": "Impossibile trovare questa pagina",
+  "errorNotFoundMessage": "La pagina che stai cercando è stata spostata o non esiste più."
+}

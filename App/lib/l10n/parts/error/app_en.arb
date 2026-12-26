@@ -1,0 +1,11 @@
+{
+  "@@locale": "en",
+  "errorNoInternetTitle": "No Internet Connection",
+  "errorNoInternetMessage": "No internet connection. Check your network and try again.",
+  "errorRetry": "Retry",
+  "errorGoHome": "Go To Home",
+  "errorNoDataTitle": "Oops!",
+  "errorNoDataMessage": "No data found here yet.",
+  "errorNotFoundTitle": "We're Unable to Find This Page",
+  "errorNotFoundMessage": "The page you are looking for was moved or no longer exists."
+}

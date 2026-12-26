@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 
+import '../../../core/l10n/l10n.dart';
 import '../../../core/constants/app_colors.dart';
 import '../../../core/widgets/empty_state.dart';
 import '../../../core/widgets/paged_list_view.dart';
@@ -11,10 +12,11 @@ import 'widgets/opportunity_card.dart';
 class OpportunitiesView extends GetView<OpportunitiesController> {
   const OpportunitiesView({super.key});
 
-  static const _filters = {
-    'all': 'All',
-    'annual_recurring': 'Annual recurring',
-    'dispatch': 'Dispatch',
+  /// Filter keys sent to the API, with their labels.
+  static Map<String, String> get _filters => {
+    'all': l10n.opportunitiesFilterAll,
+    'annual_recurring': l10n.opportunitiesAnnualRecurring,
+    'dispatch': l10n.opportunitiesDispatch,
   };
 
   @override
@@ -25,7 +27,7 @@ class OpportunitiesView extends GetView<OpportunitiesController> {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Padding(
-            padding: EdgeInsets.fromLTRB(16.w, 12.h, 8.w, 4.h),
+            padding: EdgeInsetsDirectional.fromSTEB(16.w, 12.h, 8.w, 4.h),
             child: Row(
               children: [
                 Expanded(
@@ -35,7 +37,9 @@ class OpportunitiesView extends GetView<OpportunitiesController> {
                       Obx(() {
                         final name = controller.firstName;
                         return Text(
-                          name.isEmpty ? 'Hello' : 'Hello, $name',
+                          name.isEmpty
+                              ? l10n.opportunitiesHello
+                              : l10n.opportunitiesHelloName(name),
                           style: TextStyle(
                             fontSize: 20.sp,
                             fontWeight: FontWeight.w700,
@@ -44,7 +48,7 @@ class OpportunitiesView extends GetView<OpportunitiesController> {
                       }),
                       SizedBox(height: 2.h),
                       Text(
-                        'Opportunities along my route',
+                        l10n.opportunitiesSubtitle,
                         style: TextStyle(
                           fontSize: 13.sp,
                           color: AppColors.textSecondary,
@@ -56,7 +60,7 @@ class OpportunitiesView extends GetView<OpportunitiesController> {
                 IconButton(
                   onPressed: controller.openNotifications,
                   icon: const Icon(Icons.notifications_none_rounded),
-                  tooltip: 'Notifications',
+                  tooltip: l10n.opportunitiesNotifications,
                 ),
               ],
             ),
@@ -71,7 +75,7 @@ class OpportunitiesView extends GetView<OpportunitiesController> {
                 children: [
                   for (final entry in _filters.entries)
                     Padding(
-                      padding: EdgeInsets.only(right: 8.w),
+                      padding: EdgeInsetsDirectional.only(end: 8.w),
                       child: ChoiceChip(
                         label: Text(entry.value),
                         selected: selected == entry.key,
@@ -100,9 +104,9 @@ class OpportunitiesView extends GetView<OpportunitiesController> {
           Expanded(
             child: PagedListView(
               list: controller.list,
-              empty: const EmptyState(
-                title: 'No opportunities right now',
-                message: 'New requests near your route will appear here.',
+              empty: EmptyState(
+                title: l10n.opportunitiesEmptyTitle,
+                message: l10n.opportunitiesEmptyMessage,
               ),
               itemBuilder: (_, item, _) => OpportunityCard(
                 opportunity: item,
