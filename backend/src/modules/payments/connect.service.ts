@@ -31,13 +31,16 @@ export async function createOnboardingLink(user: AuthUser): Promise<{ url: strin
         country: 'BE',
         email,
         business_profile: { name },
+        // Stripe carries negative-balance risk (`losses: stripe`): Stripe refuses new v1 accounts with the
+        // platform as the losses collector. Belgian accounts need `card_payments` next to `transfers`
+        // (the `recipient` agreement is not available from a US platform to BE).
         controller: {
           fees: { payer: 'application' },
-          losses: { payments: 'application' },
+          losses: { payments: 'stripe' },
           stripe_dashboard: { type: 'express' },
           requirement_collection: 'stripe',
         },
-        capabilities: { transfers: { requested: true } },
+        capabilities: { transfers: { requested: true }, card_payments: { requested: true } },
         metadata: { recipientType: recipient.type, recipientId: recipient.id },
       },
       { idempotencyKey: `connect:${recipient.type}:${recipient.id}` },
