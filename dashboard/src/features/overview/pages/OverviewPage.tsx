@@ -14,7 +14,6 @@ export default function OverviewPage() {
   return (
     <div className="space-y-6">
       <HeroBanner
-        className="mb-0"
         title={firstName ? t('hero.welcome', { name: firstName }) : t('hero.welcomeNoName')}
         subtitle={t('hero.subtitle')}
       />

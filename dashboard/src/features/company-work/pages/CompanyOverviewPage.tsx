@@ -68,7 +68,6 @@ export default function CompanyOverviewPage() {
   return (
     <div className="space-y-6">
       <HeroBanner
-        className="mb-0"
         title={userName ? t('page.welcome', { name: userName.split(' ')[0] }) : t('page.title')}
         subtitle={t('page.subtitle')}
       />

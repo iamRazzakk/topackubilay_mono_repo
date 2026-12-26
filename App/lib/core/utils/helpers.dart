@@ -63,7 +63,7 @@ class Helpers {
       margin: EdgeInsets.fromLTRB(16, 0, 16, bottom),
       padding: const EdgeInsets.fromLTRB(14, 12, 8, 12),
       boxShadows: [
-        BoxShadow(color: Colors.black.withValues(alpha: 0.18), blurRadius: 18, offset: const Offset(0, 6)),
+        BoxShadow(color: Colors.black.withValues(alpha: 0.12), blurRadius: 16, offset: const Offset(0, 4)),
       ],
       duration: Duration(milliseconds: tone == _Tone.error ? 4000 : 3000),
       animationDuration: const Duration(milliseconds: 280),
@@ -103,7 +103,9 @@ class Helpers {
               style: TextButton.styleFrom(
                 foregroundColor: AppColors.snackbarAction,
                 padding: const EdgeInsets.symmetric(horizontal: 12),
-                textStyle: TextStyle(fontSize: 13.5, fontWeight: FontWeight.w700),
+                // Builds on the theme's button style, so the app font is kept.
+                textStyle: (Get.theme.textTheme.labelLarge ?? const TextStyle())
+                    .copyWith(fontSize: 13.5, fontWeight: FontWeight.w700),
               ),
               child: Text(actionLabel),
             ),

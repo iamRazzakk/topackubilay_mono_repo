@@ -28,7 +28,6 @@ export default function VerificationPage() {
   return (
     <div className="space-y-6">
       <HeroBanner
-        className="mb-0"
         title={t('page.title')}
         subtitle={t('page.subtitle')}
       />
