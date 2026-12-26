@@ -24,7 +24,8 @@ class QuotationSheet extends GetView<ChatController> {
       color: AppColors.surface,
       borderRadius: BorderRadius.vertical(top: Radius.circular(20.r)),
     ),
-    padding: EdgeInsets.only(bottom: MediaQuery.viewInsetsOf(context).bottom),
+    // No keyboard padding here: Get.bottomSheet already lifts the sheet
+    // above the keyboard (adding it again left a blank gap).
     child: SafeArea(
       top: false,
       child: SingleChildScrollView(

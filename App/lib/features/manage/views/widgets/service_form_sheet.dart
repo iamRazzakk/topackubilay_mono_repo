@@ -75,99 +75,98 @@ class _ServiceFormSheetState extends State<ServiceFormSheet> {
   }
 
   @override
-  Widget build(BuildContext context) => Padding(
-    padding: EdgeInsets.only(bottom: MediaQuery.viewInsetsOf(context).bottom),
-    child: SafeArea(
-      child: SingleChildScrollView(
-        padding: EdgeInsets.fromLTRB(16.w, 12.h, 16.w, 16.h),
-        child: Form(
-          key: _formKey,
-          child: Column(
-            mainAxisSize: MainAxisSize.min,
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Center(
-                child: Container(
-                  width: 40.w,
-                  height: 4.h,
-                  decoration: BoxDecoration(
-                    color: AppColors.border,
-                    borderRadius: BorderRadius.circular(2.r),
+  // No keyboard padding here: Get.bottomSheet already lifts the sheet above
+  // the keyboard (adding it again left a blank gap).
+  Widget build(BuildContext context) => SafeArea(
+    child: SingleChildScrollView(
+      padding: EdgeInsets.fromLTRB(16.w, 12.h, 16.w, 16.h),
+      child: Form(
+        key: _formKey,
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Center(
+              child: Container(
+                width: 40.w,
+                height: 4.h,
+                decoration: BoxDecoration(
+                  color: AppColors.border,
+                  borderRadius: BorderRadius.circular(2.r),
+                ),
+              ),
+            ),
+            SizedBox(height: 16.h),
+            Text(
+              widget.service == null
+                  ? l10n.manageAddService
+                  : l10n.manageEditService,
+              style: TextStyle(
+                fontSize: 17.sp,
+                fontWeight: FontWeight.w600,
+                color: AppColors.textPrimary,
+              ),
+            ),
+            SizedBox(height: 16.h),
+            AppTextField(
+              controller: _name,
+              label: l10n.manageServiceName,
+              hint: l10n.manageServiceNameHint,
+              textCapitalization: TextCapitalization.sentences,
+              textInputAction: TextInputAction.next,
+              validator: (value) =>
+                  Validators.required(value, l10n.manageServiceName),
+            ),
+            SizedBox(height: 14.h),
+            AppTextField(
+              controller: _price,
+              label: l10n.managePriceLabel,
+              hint: '0.00',
+              keyboardType: const TextInputType.numberWithOptions(
+                decimal: true,
+              ),
+              validator: (value) =>
+                  Validators.number(value, label: l10n.managePrice, min: 0),
+            ),
+            SizedBox(height: 14.h),
+            Text(
+              l10n.manageLevel,
+              style: TextStyle(
+                fontSize: 13.sp,
+                fontWeight: FontWeight.w500,
+                color: AppColors.textSecondary,
+              ),
+            ),
+            SizedBox(height: 6.h),
+            SizedBox(
+              width: double.infinity,
+              child: SegmentedButton<String>(
+                segments: [
+                  ButtonSegment(
+                    value: 'regular',
+                    label: Text(l10n.manageLevelRegular),
+                    icon: const Icon(Icons.schedule_rounded),
                   ),
-                ),
+                  ButtonSegment(
+                    value: 'emergency',
+                    label: Text(l10n.manageLevelEmergency),
+                    icon: const Icon(Icons.bolt_rounded),
+                  ),
+                ],
+                selected: {_level},
+                onSelectionChanged: (value) =>
+                    setState(() => _level = value.first),
               ),
-              SizedBox(height: 16.h),
-              Text(
-                widget.service == null
-                    ? l10n.manageAddService
-                    : l10n.manageEditService,
-                style: TextStyle(
-                  fontSize: 17.sp,
-                  fontWeight: FontWeight.w600,
-                  color: AppColors.textPrimary,
-                ),
-              ),
-              SizedBox(height: 16.h),
-              AppTextField(
-                controller: _name,
-                label: l10n.manageServiceName,
-                hint: l10n.manageServiceNameHint,
-                textCapitalization: TextCapitalization.sentences,
-                textInputAction: TextInputAction.next,
-                validator: (value) =>
-                    Validators.required(value, l10n.manageServiceName),
-              ),
-              SizedBox(height: 14.h),
-              AppTextField(
-                controller: _price,
-                label: l10n.managePriceLabel,
-                hint: '0.00',
-                keyboardType: const TextInputType.numberWithOptions(
-                  decimal: true,
-                ),
-                validator: (value) =>
-                    Validators.number(value, label: l10n.managePrice, min: 0),
-              ),
-              SizedBox(height: 14.h),
-              Text(
-                l10n.manageLevel,
-                style: TextStyle(
-                  fontSize: 13.sp,
-                  fontWeight: FontWeight.w500,
-                  color: AppColors.textSecondary,
-                ),
-              ),
-              SizedBox(height: 6.h),
-              SizedBox(
-                width: double.infinity,
-                child: SegmentedButton<String>(
-                  segments: [
-                    ButtonSegment(
-                      value: 'regular',
-                      label: Text(l10n.manageLevelRegular),
-                      icon: const Icon(Icons.schedule_rounded),
-                    ),
-                    ButtonSegment(
-                      value: 'emergency',
-                      label: Text(l10n.manageLevelEmergency),
-                      icon: const Icon(Icons.bolt_rounded),
-                    ),
-                  ],
-                  selected: {_level},
-                  onSelectionChanged: (value) =>
-                      setState(() => _level = value.first),
-                ),
-              ),
-              SizedBox(height: 20.h),
-              AppButton(
-                label: widget.service == null
-                    ? l10n.manageAddService
-                    : l10n.manageSaveChanges,
-                isLoading: _saving,
-                onPressed: _submit,
-              ),
-            ],
-          ),
+            ),
+            SizedBox(height: 20.h),
+            AppButton(
+              label: widget.service == null
+                  ? l10n.manageAddService
+                  : l10n.manageSaveChanges,
+              isLoading: _saving,
+              onPressed: _submit,
+            ),
+          ],
         ),
       ),
     ),
