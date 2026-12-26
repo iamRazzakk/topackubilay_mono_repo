@@ -6,5 +6,7 @@ import '../controllers/splash_controller.dart';
 /// controller would never be created, leaving the app stuck on the splash screen.
 class SplashBinding extends Bindings {
   @override
-  void dependencies() => Get.put(SplashController(Get.find(), Get.find(), Get.find()));
+  void dependencies() {
+    Get.put(SplashController(Get.find(), Get.find(), Get.find()));
+  }
 }
