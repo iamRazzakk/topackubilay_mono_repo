@@ -67,16 +67,28 @@ class EditProfileView extends GetView<EditProfileController> {
               children: [
                 Center(
                   child: GestureDetector(
-                    onTap: controller.isUploadingAvatar.value
+                    onTap: controller.isSaving.value
                         ? null
                         : () => _pickSource(context),
                     child: Stack(
                       children: [
-                        AppAvatar(
-                          url: controller.user?.avatar,
-                          name: controller.user?.name ?? '',
-                          size: 96.r,
-                        ),
+                        // Picked photo is only a preview until Save.
+                        if (controller.pendingAvatar.value case final bytes?)
+                          ClipOval(
+                            child: Image.memory(
+                              bytes,
+                              key: const ValueKey('pendingAvatar'),
+                              width: 96.r,
+                              height: 96.r,
+                              fit: BoxFit.cover,
+                            ),
+                          )
+                        else
+                          AppAvatar(
+                            url: controller.user?.avatar,
+                            name: controller.user?.name ?? '',
+                            size: 96.r,
+                          ),
                         if (controller.isUploadingAvatar.value)
                           Positioned.fill(
                             child: Container(

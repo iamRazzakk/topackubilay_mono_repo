@@ -65,63 +65,100 @@ void main() {
   });
 
   group('avatar', () {
-    testWidgets('picker cancelled → nothing uploaded', (tester) async {
+    List<Widget> formFields(EditProfileController c) => [
+          TextFormField(controller: c.nameController, validator: c.validateFullName),
+        ];
+
+    void stubUpload() => when(() => uploads.upload(
+          purpose: any(named: 'purpose'),
+          bytes: any(named: 'bytes'),
+          fileName: any(named: 'fileName'),
+        )).thenAnswer((_) async => const UploadedFile(key: 'avatars/me.jpg', name: 'me.jpg', contentType: 'image/jpeg'));
+
+    test('picker cancelled → no preview, nothing uploaded', () async {
       when(() => picker.pick(fromCamera: any(named: 'fromCamera'))).thenAnswer((_) async => null);
-      await pumpRouterHarness(tester, initialRoute: Routes.EDIT_PROFILE);
       final c = EditProfileController();
       await c.changeAvatar(fromCamera: true);
       verify(() => picker.pick(fromCamera: true)).called(1);
+      expect(c.pendingAvatar.value, isNull);
       verifyZeroInteractions(uploads);
-      expect(c.isUploadingAvatar.value, isFalse);
     });
 
-    testWidgets('upload → profile update with avatarKey → session updated', (tester) async {
-      final updated = UserModel.fromJson({...loadFixtureMap('profile_user'), 'avatar': 'https://cdn/avatar.jpg'});
+    test('picking only previews the photo: nothing uploaded or saved yet', () async {
       when(() => picker.pick(fromCamera: any(named: 'fromCamera'))).thenAnswer((_) async => photo);
-      when(() => uploads.upload(
-            purpose: any(named: 'purpose'),
-            bytes: any(named: 'bytes'),
-            fileName: any(named: 'fileName'),
-          )).thenAnswer((_) async => const UploadedFile(key: 'avatars/me.jpg', name: 'me.jpg', contentType: 'image/jpeg'));
-      when(() => profile.update(avatarKey: any(named: 'avatarKey'))).thenAnswer((_) async => updated);
-      await pumpRouterHarness(tester, initialRoute: Routes.EDIT_PROFILE);
       final c = EditProfileController();
       await c.changeAvatar(fromCamera: false);
+      expect(c.pendingAvatar.value, [1, 2, 3]);
+      verifyZeroInteractions(uploads);
+      verifyZeroInteractions(profile);
+      verifyNever(() => session.updateUser(any()));
+    });
+
+    testWidgets('Save uploads the picked photo and saves it with the profile', (tester) async {
+      final updated = UserModel.fromJson({...loadFixtureMap('profile_user'), 'avatar': 'https://cdn/avatar.jpg'});
+      when(() => picker.pick(fromCamera: any(named: 'fromCamera'))).thenAnswer((_) async => photo);
+      stubUpload();
+      when(() => profile.update(
+            name: any(named: 'name'),
+            phone: any(named: 'phone'),
+            address: any(named: 'address'),
+            bio: any(named: 'bio'),
+            avatarKey: any(named: 'avatarKey'),
+          )).thenAnswer((_) async => updated);
+      await pumpRouterHarness(tester, initialRoute: Routes.MAIN);
+      final c = Get.put(EditProfileController());
+      await pushFormHost(tester, c.formKey, fields: formFields(c), routeName: Routes.EDIT_PROFILE);
+      await c.changeAvatar(fromCamera: false);
+      await c.save();
       await pumpTransitions(tester);
 
-      verify(() => picker.pick(fromCamera: false)).called(1);
       verify(() => uploads.upload(purpose: UploadPurpose.avatar, bytes: [1, 2, 3], fileName: 'me.jpg')).called(1);
-      verify(() => profile.update(avatarKey: 'avatars/me.jpg')).called(1);
+      verify(() => profile.update(
+            name: 'Claire Customer',
+            phone: '+32 470 11 22 33',
+            address: 'Grand-Place 1, Brussels',
+            bio: user.bio ?? '',
+            avatarKey: 'avatars/me.jpg',
+          )).called(1);
       verify(() => session.updateUser(updated)).called(1);
-      expect(c.user?.avatar, updated.avatar);
-      expect(find.text('Profile photo updated'), findsOneWidget);
+      expect(c.pendingAvatar.value, isNull);
+      expect(Get.currentRoute, Routes.MAIN);
+      expect(find.text('Profile updated'), findsOneWidget);
       expect(c.isUploadingAvatar.value, isFalse);
       await settleSnackbars(tester);
     });
 
-    testWidgets('upload ApiException → server message', (tester) async {
+    testWidgets('upload ApiException on Save → message, profile not saved, preview kept', (tester) async {
       when(() => picker.pick(fromCamera: any(named: 'fromCamera'))).thenAnswer((_) async => photo);
       when(() => uploads.upload(purpose: any(named: 'purpose'), bytes: any(named: 'bytes'), fileName: any(named: 'fileName')))
           .thenThrow(const ApiException('File too large', statusCode: 413));
-      await pumpRouterHarness(tester, initialRoute: Routes.EDIT_PROFILE);
-      final c = EditProfileController();
+      await pumpRouterHarness(tester, initialRoute: Routes.MAIN);
+      final c = Get.put(EditProfileController());
+      await pushFormHost(tester, c.formKey, fields: formFields(c), routeName: Routes.EDIT_PROFILE);
       await c.changeAvatar(fromCamera: false);
+      await c.save();
       await pumpTransitions(tester);
       expect(find.text('File too large'), findsOneWidget);
-      verifyNever(() => profile.update(avatarKey: any(named: 'avatarKey')));
+      verifyZeroInteractions(profile);
+      expect(c.pendingAvatar.value, isNotNull);
+      expect(Get.currentRoute, Routes.EDIT_PROFILE);
       expect(c.isUploadingAvatar.value, isFalse);
+      expect(c.isSaving.value, isFalse);
       await settleSnackbars(tester);
     });
 
-    testWidgets('other failure → generic upload message', (tester) async {
+    testWidgets('other upload failure on Save → generic upload message', (tester) async {
       when(() => picker.pick(fromCamera: any(named: 'fromCamera'))).thenAnswer((_) async => photo);
       when(() => uploads.upload(purpose: any(named: 'purpose'), bytes: any(named: 'bytes'), fileName: any(named: 'fileName')))
           .thenThrow(StateError('S3 PUT failed'));
-      await pumpRouterHarness(tester, initialRoute: Routes.EDIT_PROFILE);
-      final c = EditProfileController();
+      await pumpRouterHarness(tester, initialRoute: Routes.MAIN);
+      final c = Get.put(EditProfileController());
+      await pushFormHost(tester, c.formKey, fields: formFields(c), routeName: Routes.EDIT_PROFILE);
       await c.changeAvatar(fromCamera: false);
+      await c.save();
       await pumpTransitions(tester);
       expect(find.text('Could not upload the photo. Please try again.'), findsOneWidget);
+      verifyZeroInteractions(profile);
       await settleSnackbars(tester);
     });
   });

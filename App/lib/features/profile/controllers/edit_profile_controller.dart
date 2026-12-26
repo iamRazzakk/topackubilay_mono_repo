@@ -1,3 +1,4 @@
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
@@ -26,6 +27,10 @@ class EditProfileController extends GetxController {
 
   final RxBool isSaving = false.obs;
   final RxBool isUploadingAvatar = false.obs;
+
+  /// The photo picked but not saved yet: shown as a preview, uploaded on Save.
+  final Rxn<Uint8List> pendingAvatar = Rxn<Uint8List>();
+  String _pendingAvatarName = 'avatar.jpg';
   final RxMap<String, String> fieldErrors = <String, String>{}.obs;
 
   UserModel? get user => _session.currentUser.value;
@@ -46,18 +51,28 @@ class EditProfileController extends GetxController {
   String? validateBio(String? value) =>
       (value ?? '').length > 500 ? l10n.profileMaxChars(500) : null;
 
+  /// Picks a photo and only previews it; nothing is uploaded until [save].
   Future<void> changeAvatar({required bool fromCamera}) async {
     final file = await _picker.pick(fromCamera: fromCamera);
     if (file == null) return;
+    try {
+      pendingAvatar.value = await file.readAsBytes();
+      _pendingAvatarName = file.name;
+    } catch (_) {
+      Helpers.showError(l10n.profilePhotoUploadFailed);
+    }
+  }
+
+  /// Uploads the pending photo; returns its key, or null after showing why it failed.
+  Future<String?> _uploadPendingAvatar(Uint8List bytes) async {
     isUploadingAvatar.value = true;
     try {
       final uploaded = await _uploads.upload(
         purpose: UploadPurpose.avatar,
-        bytes: await file.readAsBytes(),
-        fileName: file.name,
+        bytes: bytes,
+        fileName: _pendingAvatarName,
       );
-      await _session.updateUser(await _profile.update(avatarKey: uploaded.key));
-      Helpers.showSuccess(l10n.profilePhotoUpdated);
+      return uploaded.key;
     } on ApiException catch (error) {
       Helpers.showApiError(error);
     } catch (_) {
@@ -65,6 +80,7 @@ class EditProfileController extends GetxController {
     } finally {
       isUploadingAvatar.value = false;
     }
+    return null;
   }
 
   Future<void> save() async {
@@ -73,12 +89,20 @@ class EditProfileController extends GetxController {
     if (!formKey.currentState!.validate()) return;
     isSaving.value = true;
     try {
+      String? avatarKey;
+      final photo = pendingAvatar.value;
+      if (photo != null) {
+        avatarKey = await _uploadPendingAvatar(photo);
+        if (avatarKey == null) return; // upload failed: keep the preview, stay
+      }
       final updated = await _profile.update(
         name: nameController.text.trim(),
         phone: phoneController.text.trim(),
         address: addressController.text.trim(),
         bio: bioController.text.trim(),
+        avatarKey: avatarKey,
       );
+      pendingAvatar.value = null;
       await _session.updateUser(updated);
       Get.back();
       Helpers.showSuccess(l10n.profileUpdated);
