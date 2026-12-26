@@ -43,7 +43,10 @@ const List<String> allRoutes = [
   Routes.NOT_FOUND,
 ];
 
-Future<void> pumpRouterHarness(WidgetTester tester, {String initialRoute = Routes.SPLASH}) async {
+Future<void> pumpRouterHarness(
+  WidgetTester tester, {
+  String initialRoute = Routes.SPLASH,
+}) async {
   Get.testMode = true;
   await tester.pumpWidget(
     ScreenUtilInit(
@@ -51,7 +54,11 @@ Future<void> pumpRouterHarness(WidgetTester tester, {String initialRoute = Route
       builder: (_, _) => GetMaterialApp(
         initialRoute: initialRoute,
         getPages: [
-          for (final route in allRoutes) GetPage(name: route, page: () => Scaffold(body: Center(child: Text('page:$route')))),
+          for (final route in allRoutes)
+            GetPage(
+              name: route,
+              page: () => Scaffold(body: Center(child: Text('page:$route'))),
+            ),
         ],
       ),
     ),

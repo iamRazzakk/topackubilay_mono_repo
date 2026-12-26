@@ -60,7 +60,7 @@ void main() {
       wrapInScaffold: true,
     );
     expectNoOverflow(tester);
-  });
+  }, withKeyboard: true);
 
   for (final status in ['rejected', 'pending']) {
     overflowMatrix('ManageView with long categories and services ($status)', (

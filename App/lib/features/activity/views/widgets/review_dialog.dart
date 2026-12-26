@@ -47,6 +47,8 @@ class _ReviewDialogState extends State<ReviewDialog> {
 
   @override
   Widget build(BuildContext context) => AlertDialog(
+    // Scrolls when the keyboard leaves too little room on small phones.
+    scrollable: true,
     shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16.r)),
     title: Text(
       l10n.activityRateTitle,

@@ -139,7 +139,7 @@ void main() {
     );
     expectNoOverflow(tester);
     await scrollAndCheck(tester);
-  });
+  }, withKeyboard: true);
 
   overflowMatrix('PasswordManageView', (tester, size, locale) async {
     Get.put<SessionService>(
@@ -156,7 +156,7 @@ void main() {
     );
     expectNoOverflow(tester);
     await scrollAndCheck(tester);
-  });
+  }, withKeyboard: true);
 
   overflowMatrix('DeleteAccountView', (tester, size, locale) async {
     Get.put<SessionService>(
@@ -172,7 +172,7 @@ void main() {
     );
     expectNoOverflow(tester);
     await scrollAndCheck(tester);
-  });
+  }, withKeyboard: true);
 
   overflowMatrix('PrivacyPoliciesView', (tester, size, locale) async {
     final catalog = MockCatalogRepository();

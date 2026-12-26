@@ -77,7 +77,7 @@ void main() {
     );
     await check(tester, const LoginView(), size, locale);
     expect(find.byType(Checkbox), findsOneWidget);
-  });
+  }, withKeyboard: true);
 
   overflowMatrix('ChooseRoleView', (tester, size, locale) async {
     Get.put(register());
@@ -87,7 +87,7 @@ void main() {
   overflowMatrix('RegisterView (customer)', (tester, size, locale) async {
     Get.put(register());
     await check(tester, const RegisterView(), size, locale);
-  });
+  }, withKeyboard: true);
 
   overflowMatrix('RegisterView (technician, long CBE file, missing error)', (
     tester,
@@ -100,12 +100,12 @@ void main() {
       ..cbeMissing.value = true;
     expect(controller.isTechnician, isTrue);
     await check(tester, const RegisterView(), size, locale);
-  });
+  }, withKeyboard: true);
 
   overflowMatrix('ForgotPasswordView', (tester, size, locale) async {
     Get.put(ForgotPasswordController(MockAuthRepository()));
     await check(tester, const ForgotPasswordView(), size, locale);
-  });
+  }, withKeyboard: true);
 
   overflowMatrix('OtpView (long email, resend countdown)', (
     tester,
@@ -116,7 +116,7 @@ void main() {
       ..emailController.text = '$longWord@$longWord.example.com'
       ..resendIn.value = 59;
     await check(tester, const OtpView(), size, locale);
-  });
+  }, withKeyboard: true);
 
   for (final rejectedCase in [false, true]) {
     overflowMatrix(

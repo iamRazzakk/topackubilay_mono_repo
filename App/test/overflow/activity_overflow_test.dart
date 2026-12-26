@@ -176,7 +176,7 @@ void main() {
       await tester.enterText(find.byType(TextFormField), '$longWord $longText');
       await tester.pump();
       expectNoOverflow(tester);
-    });
+    }, withKeyboard: true);
   });
 
   group('screens', () {

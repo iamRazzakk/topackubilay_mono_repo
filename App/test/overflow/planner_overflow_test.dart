@@ -218,7 +218,7 @@ void main() {
         );
         await tester.pump();
         expectNoOverflow(tester);
-      });
+      }, withKeyboard: true);
     }
 
     overflowMatrix('AssetSheet with long details and offers', (

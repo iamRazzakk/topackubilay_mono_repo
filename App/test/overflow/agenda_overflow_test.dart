@@ -172,7 +172,7 @@ void main() {
         if (status == JobStatus.inProgress) {
           expect(find.byType(AppButton), findsOneWidget);
         }
-      });
+      }, withKeyboard: true);
     }
   });
 }

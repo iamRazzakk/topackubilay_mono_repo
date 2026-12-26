@@ -279,6 +279,7 @@ void main() {
           Get.delete<ChatController>(force: true);
           await tester.pump();
         },
+        withKeyboard: true,
       );
     }
 
@@ -303,6 +304,6 @@ void main() {
       expectNoOverflow(tester);
       Get.delete<ChatController>(force: true);
       await tester.pump();
-    });
+    }, withKeyboard: true);
   });
 }

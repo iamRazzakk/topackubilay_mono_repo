@@ -50,9 +50,11 @@ class MockJobRepository extends Mock implements JobRepository {}
 
 class MockReviewRepository extends Mock implements ReviewRepository {}
 
-class MockNotificationRepository extends Mock implements NotificationRepository {}
+class MockNotificationRepository extends Mock
+    implements NotificationRepository {}
 
-class MockSubscriptionRepository extends Mock implements SubscriptionRepository {}
+class MockSubscriptionRepository extends Mock
+    implements SubscriptionRepository {}
 
 class MockEarningsRepository extends Mock implements EarningsRepository {}
 
@@ -63,15 +65,24 @@ class MockLinkService extends Mock implements LinkService {}
 class MockJobCheckout extends Mock implements JobCheckout {}
 
 /// The user of an auth fixture (`auth_session_customer`, `..._employee`, ...).
-UserModel userFromSession(String fixture) => AuthSession.fromJson(loadFixtureMap(fixture)).user;
+UserModel userFromSession(String fixture) =>
+    AuthSession.fromJson(loadFixtureMap(fixture)).user;
 
 /// Parses a paginated fixture (`{ items, meta }`).
-Paginated<T> pageFixture<T>(String name, T Function(Map<String, dynamic> json) fromJson) =>
-    Paginated.fromJson(loadFixtureMap(name), fromJson);
+Paginated<T> pageFixture<T>(
+  String name,
+  T Function(Map<String, dynamic> json) fromJson,
+) => Paginated.fromJson(loadFixtureMap(name), fromJson);
 
 /// One page holding [items].
 Paginated<T> pageOf<T>(List<T> items, {int page = 1, int totalPages = 1}) =>
-    Paginated(items: items, page: page, limit: 10, total: items.length, totalPages: totalPages);
+    Paginated(
+      items: items,
+      page: page,
+      limit: 10,
+      total: items.length,
+      totalPages: totalPages,
+    );
 
 bool _fallbacksRegistered = false;
 
@@ -79,13 +90,20 @@ bool _fallbacksRegistered = false;
 void registerFallbacks() {
   if (_fallbacksRegistered) return;
   _fallbacksRegistered = true;
-  registerFallbackValue(AuthSession.fromJson(loadFixtureMap('auth_session_customer')));
+  registerFallbackValue(
+    AuthSession.fromJson(loadFixtureMap('auth_session_customer')),
+  );
   registerFallbackValue(UserModel.fromJson(loadFixtureMap('profile_user')));
 }
 
 /// A [MockStorageService] that keeps tokens and prefs in memory like the
 /// real one.
-MockStorageService inMemoryStorage({String? accessToken, String? refreshToken, Map<String, dynamic>? user, bool languageSelected = true}) {
+MockStorageService inMemoryStorage({
+  String? accessToken,
+  String? refreshToken,
+  Map<String, dynamic>? user,
+  bool languageSelected = true,
+}) {
   final storage = MockStorageService();
   var access = accessToken;
   var refresh = refreshToken;
@@ -98,12 +116,23 @@ MockStorageService inMemoryStorage({String? accessToken, String? refreshToken, M
   when(() => storage.languageSelected).thenReturn(languageSelected);
   when(() => storage.languageCode).thenReturn('en');
   when(() => storage.rememberedEmail).thenAnswer((_) => remembered);
-  when(() => storage.saveRememberedEmail(any())).thenAnswer((invocation) async => remembered = invocation.positionalArguments.first as String?);
-  when(() => storage.saveTokens(accessToken: any(named: 'accessToken'), refreshToken: any(named: 'refreshToken'))).thenAnswer((invocation) async {
+  when(() => storage.saveRememberedEmail(any())).thenAnswer(
+    (invocation) async =>
+        remembered = invocation.positionalArguments.first as String?,
+  );
+  when(
+    () => storage.saveTokens(
+      accessToken: any(named: 'accessToken'),
+      refreshToken: any(named: 'refreshToken'),
+    ),
+  ).thenAnswer((invocation) async {
     access = invocation.namedArguments[#accessToken] as String;
     refresh = invocation.namedArguments[#refreshToken] as String;
   });
-  when(() => storage.saveUser(any())).thenAnswer((invocation) async => cachedUser = invocation.positionalArguments.first as Map<String, dynamic>);
+  when(() => storage.saveUser(any())).thenAnswer(
+    (invocation) async => cachedUser =
+        invocation.positionalArguments.first as Map<String, dynamic>,
+  );
   when(() => storage.clearSession()).thenAnswer((_) async {
     access = null;
     refresh = null;
@@ -120,13 +149,28 @@ MockSessionService fakeSession({UserModel? user}) {
   when(() => session.currentUser).thenReturn(current);
   when(() => session.role).thenAnswer((_) => current.value?.role);
   when(() => session.isLoggedIn).thenAnswer((_) => current.value != null);
-  when(() => session.isTechnician).thenAnswer((_) => current.value?.isTechnician ?? false);
-  when(() => session.isCustomer).thenAnswer((_) => current.value?.isCustomer ?? false);
-  when(() => session.isEmployee).thenAnswer((_) => current.value?.isEmployee ?? false);
-  when(() => session.isPendingTechnician)
-      .thenAnswer((_) => (current.value?.isTechnician ?? false) && current.value?.status != UserStatus.active);
-  when(() => session.start(any())).thenAnswer((invocation) async => current.value = (invocation.positionalArguments.first as AuthSession).user);
-  when(() => session.updateUser(any())).thenAnswer((invocation) async => current.value = invocation.positionalArguments.first as UserModel);
+  when(
+    () => session.isTechnician,
+  ).thenAnswer((_) => current.value?.isTechnician ?? false);
+  when(
+    () => session.isCustomer,
+  ).thenAnswer((_) => current.value?.isCustomer ?? false);
+  when(
+    () => session.isEmployee,
+  ).thenAnswer((_) => current.value?.isEmployee ?? false);
+  when(() => session.isPendingTechnician).thenAnswer(
+    (_) =>
+        (current.value?.isTechnician ?? false) &&
+        current.value?.status != UserStatus.active,
+  );
+  when(() => session.start(any())).thenAnswer(
+    (invocation) async => current.value =
+        (invocation.positionalArguments.first as AuthSession).user,
+  );
+  when(() => session.updateUser(any())).thenAnswer(
+    (invocation) async =>
+        current.value = invocation.positionalArguments.first as UserModel,
+  );
   when(() => session.clear()).thenAnswer((_) async => current.value = null);
   when(() => session.resume()).thenReturn(null);
   return session;

@@ -41,11 +41,15 @@ Future<void> pumpForOverflow(
   String locale = 'de',
   bool wrapInScaffold = false,
   Duration settle = const Duration(milliseconds: 600),
+  double keyboard = 0,
 }) async {
   GoogleFonts.config.allowRuntimeFetching = false;
   tester.view.devicePixelRatio = 1;
   tester.view.physicalSize = size;
   addTearDown(tester.view.reset);
+  // An open on-screen keyboard (bottom view inset), for screens with inputs.
+  final inset = keyboard > 0 ? keyboard : overflowKeyboard;
+  if (inset > 0) tester.view.viewInsets = FakeViewPadding(bottom: inset);
   Get.testMode = true;
   Intl.defaultLocale = AppLanguage.intlLocale(locale);
   Get.locale = Locale(locale);
@@ -115,13 +119,27 @@ void overflowMatrix(
   Future<void> Function(WidgetTester tester, Size size, String locale) body, {
   List<Size> sizes = overflowSizes,
   List<String> locales = overflowLocales,
+  bool withKeyboard = false,
 }) {
   for (final size in sizes) {
     for (final locale in locales) {
-      testWidgets(
-        '$description [${size.width.toInt()}x${size.height.toInt()} $locale]',
-        (tester) => body(tester, size, locale),
-      );
+      final name =
+          '$description [${size.width.toInt()}x${size.height.toInt()} $locale]';
+      testWidgets(name, (tester) => body(tester, size, locale));
+      // Screens with inputs: run again with the on-screen keyboard open.
+      if (withKeyboard) {
+        testWidgets('$name + keyboard', (tester) async {
+          overflowKeyboard = keyboardHeight;
+          addTearDown(() => overflowKeyboard = 0);
+          await body(tester, size, locale);
+        });
+      }
     }
   }
 }
+
+/// A typical phone keyboard height (logical px).
+const keyboardHeight = 300.0;
+
+/// Set by [overflowMatrix] for its keyboard variant; read by [pumpForOverflow].
+double overflowKeyboard = 0;
