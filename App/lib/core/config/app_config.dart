@@ -1,11 +1,7 @@
-import 'dart:io' show Platform;
-
-import 'package:flutter/foundation.dart';
-
 /// Build-time configuration (`--dart-define`). No secrets live in the repo.
 ///
-///   flutter run --dart-define=API_BASE_URL=http://46.202.190.171:5000/api/v1 \
-///               --dart-define=STRIPE_PUBLISHABLE_KEY=pk_test_...
+/// `flutter run` talks to the production API. For a local backend:
+///   `flutter run --dart-define=API_BASE_URL=http://YOUR_MAC_IP:5000/api/v1`
 class AppConfig {
   AppConfig._();
 
@@ -16,12 +12,13 @@ class AppConfig {
 
   static const String merchantDisplayName = 'Belwork';
 
-  /// `--dart-define=API_BASE_URL=...`, else the local backend
-  /// (10.0.2.2 is the host machine from the Android emulator).
+  /// The production API (VPS). Switch to an https domain once it has a domain + SSL.
+  static const String productionApiUrl = 'http://46.202.190.171:5000/api/v1';
+
+  /// `--dart-define=API_BASE_URL=...`, else the production API.
   static String get apiBaseUrl {
     if (_apiBaseUrl.isNotEmpty) return _apiBaseUrl.replaceAll(RegExp(r'/+$'), '');
-    if (!kIsWeb && Platform.isAndroid) return 'http://10.0.2.2:5000/api/v1';
-    return 'http://localhost:5000/api/v1';
+    return productionApiUrl;
   }
 
   /// Socket.IO lives on the API origin.

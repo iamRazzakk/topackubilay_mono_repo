@@ -58,7 +58,7 @@ flutter run
 
 The real API lives in `../backend` (Express). Full endpoint list: `../backend/docs/API.md`.
 
-- Base URL: `AppConfig.apiBaseUrl` (`--dart-define=API_BASE_URL=...`; defaults to `http://10.0.2.2:5000/api/v1` on the Android emulator, `http://localhost:5000/api/v1` elsewhere).
+- Base URL: `AppConfig.apiBaseUrl` (`--dart-define=API_BASE_URL=...`; defaults to the production API `AppConfig.productionApiUrl` = `http://46.202.190.171:5000/api/v1`).
 - Envelope: `{ success, message, data }`; errors add `errors: [{ field, message }]` → `ApiException.fieldErrors`.
 - Lists: `data: { items, meta: { page, limit, total, totalPages } }` (`Paginated<T>`); chat messages use `data: { items, nextCursor }` (`CursorPage<T>`).
 - Auth: `data: { token, refreshToken, user }`. `ApiInterceptor` adds `Authorization: Bearer <token>`, refreshes once on 401 (single-flight) and retries; if the refresh fails, `SessionService` clears the session and opens `/login`.
