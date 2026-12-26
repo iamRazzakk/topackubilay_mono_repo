@@ -1,0 +1,13 @@
+{
+  "@@locale": "pt",
+  "commonContinue": "Continuar",
+  "commonCancel": "Cancelar",
+  "commonSave": "Guardar",
+  "commonRetry": "Tentar novamente",
+  "commonOk": "OK",
+  "commonDismiss": "Fechar",
+  "languageTitle": "Escolha o seu idioma",
+  "languageSubtitle": "Pode alterá-lo mais tarde no seu perfil.",
+  "languageMenu": "Idioma",
+  "languageSaved": "Idioma atualizado"
+}

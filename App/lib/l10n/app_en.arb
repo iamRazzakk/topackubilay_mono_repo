@@ -1,0 +1,19 @@
+{
+  "@@locale": "en",
+  "commonContinue": "Continue",
+  "commonCancel": "Cancel",
+  "commonSave": "Save",
+  "commonRetry": "Try again",
+  "commonOk": "OK",
+  "commonDismiss": "Dismiss",
+  "languageTitle": "Choose your language",
+  "@languageTitle": {
+    "description": "Title of the language picker screen"
+  },
+  "languageSubtitle": "You can change it later in your profile.",
+  "languageMenu": "Language",
+  "@languageMenu": {
+    "description": "Profile menu item that opens the language picker"
+  },
+  "languageSaved": "Language updated"
+}

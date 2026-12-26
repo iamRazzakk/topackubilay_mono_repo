@@ -185,7 +185,7 @@ void main() {
       await tapText(tester, 'Reset password');
 
       expect(find.text('Invalid or expired code'), findsOneWidget);
-      expect(find.text('Error'), findsOneWidget);
+      expect(find.text('Error'), findsNothing); // no generic title: the message says it
       expect(Get.currentRoute, isNot(Routes.LOGIN));
       await settleSnackbars(tester);
     });

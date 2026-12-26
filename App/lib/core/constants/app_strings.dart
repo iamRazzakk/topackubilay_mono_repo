@@ -16,21 +16,6 @@ class AppStrings {
   static const String seeAll = 'See all';
 
   /// Languages offered on first launch (code → label).
-  static const Map<String, String> languages = {
-    'en': 'English',
-    'fr': 'Français',
-    'nl': 'Nederlands',
-    'de': 'Deutsch',
-    'pl': 'Polski',
-    'uk': 'Українська',
-    'bg': 'Български',
-    'ar': 'العربية',
-    'tr': 'Türkçe',
-    'ro': 'Română',
-    'es': 'Español',
-    'it': 'Italiano',
-    'pt': 'Português',
-  };
 
   /// Review appeal reasons (value sent to the API → label).
   static const Map<String, String> appealReasons = {

@@ -26,6 +26,11 @@ class AppColors {
   static const Color darkSurface = Color(0xFF111827);
   static const Color darkBorder = Color(0xFF1F2937);
 
+  /// Snackbar (Instagram-style dark pill) on light / dark themes.
+  static const Color snackbar = Color(0xFF262626);
+  static const Color snackbarDark = Color(0xFF3A3A3C);
+  static const Color snackbarAction = Color(0xFFFF6B8E);
+
   static const Color star = Color(0xFFFBBF24);
   static const Color shimmerBase = Color(0xFFE2E8F0);
   static const Color shimmerHighlight = Color(0xFFF8FAFC);

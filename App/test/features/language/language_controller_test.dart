@@ -10,24 +10,28 @@ import '../../helpers/router_harness.dart';
 
 void main() {
   late MockStorageService storage;
+  late List<String> applied;
+  LanguageController create() => LanguageController(storage, applyLanguage: (code) async => applied.add(code));
 
   setUp(() {
+    applied = [];
     storage = inMemoryStorage(languageSelected: false);
     when(() => storage.saveLanguage(any())).thenAnswer((_) async {});
   });
   tearDown(Get.reset);
 
   test('starts with the stored language', () {
-    final controller = LanguageController(storage);
+    final controller = create();
     expect(controller.selected.value, 'en');
   });
 
   testWidgets('select + next saves the language and goes to login', (tester) async {
     await pumpRouterHarness(tester, initialRoute: Routes.LANGUAGE);
-    final controller = LanguageController(storage);
+    final controller = create();
 
     controller.select('fr');
     expect(controller.selected.value, 'fr');
+    expect(applied, ['fr']); // the app switches at once
     await controller.next();
     await pumpTransitions(tester);
 
@@ -37,7 +41,7 @@ void main() {
 
   testWidgets('the view: tap a language, then Next', (tester) async {
     await pumpRouterHarness(tester, initialRoute: Routes.SPLASH);
-    Get.put(LanguageController(storage));
+    Get.put(create());
     Get.to(() => const LanguageView());
     await pumpTransitions(tester);
 
@@ -46,10 +50,18 @@ void main() {
     await tester.pump();
     expect(Get.find<LanguageController>().selected.value, 'nl');
 
-    await tester.tap(find.text('Next'));
+    await tester.tap(find.text('Continue'));
     await pumpTransitions(tester);
 
     verify(() => storage.saveLanguage('nl')).called(1);
     expect(Get.currentRoute, Routes.LOGIN);
+  });
+
+  testWidgets('leaving without saving restores the saved language', (tester) async {
+    await pumpRouterHarness(tester, initialRoute: Routes.SPLASH);
+    final controller = Get.put(create());
+    controller.select('de');
+    Get.delete<LanguageController>();
+    expect(applied, ['de', 'en']);
   });
 }

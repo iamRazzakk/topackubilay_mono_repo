@@ -1,0 +1,13 @@
+{
+  "@@locale": "nl",
+  "commonContinue": "Doorgaan",
+  "commonCancel": "Annuleren",
+  "commonSave": "Opslaan",
+  "commonRetry": "Opnieuw proberen",
+  "commonOk": "OK",
+  "commonDismiss": "Sluiten",
+  "languageTitle": "Kies uw taal",
+  "languageSubtitle": "U kunt dit later wijzigen in uw profiel.",
+  "languageMenu": "Taal",
+  "languageSaved": "Taal bijgewerkt"
+}

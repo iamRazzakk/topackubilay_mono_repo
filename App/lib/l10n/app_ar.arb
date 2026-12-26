@@ -1,0 +1,13 @@
+{
+  "@@locale": "ar",
+  "commonContinue": "متابعة",
+  "commonCancel": "إلغاء",
+  "commonSave": "حفظ",
+  "commonRetry": "حاول مرة أخرى",
+  "commonOk": "حسنًا",
+  "commonDismiss": "إغلاق",
+  "languageTitle": "اختر لغتك",
+  "languageSubtitle": "يمكنك تغييرها لاحقًا من ملفك الشخصي.",
+  "languageMenu": "اللغة",
+  "languageSaved": "تم تحديث اللغة"
+}

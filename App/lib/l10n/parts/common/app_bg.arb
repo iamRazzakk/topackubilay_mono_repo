@@ -1,0 +1,13 @@
+{
+  "@@locale": "bg",
+  "commonContinue": "Продължи",
+  "commonCancel": "Отказ",
+  "commonSave": "Запази",
+  "commonRetry": "Опитай отново",
+  "commonOk": "OK",
+  "commonDismiss": "Затвори",
+  "languageTitle": "Изберете език",
+  "languageSubtitle": "Можете да го промените по-късно в профила си.",
+  "languageMenu": "Език",
+  "languageSaved": "Езикът е обновен"
+}

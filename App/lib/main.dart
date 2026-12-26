@@ -1,15 +1,18 @@
 // ignore: deprecated_member_use
 import 'package:flutter/material.dart';
+import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 import 'package:get_storage/get_storage.dart';
 import 'package:google_fonts/google_fonts.dart';
+import 'package:intl/date_symbol_data_local.dart';
 
 import 'app/bindings/initial_binding.dart';
 import 'app/routes/app_pages.dart';
 import 'app/routes/app_routes.dart';
 import 'core/constants/app_strings.dart';
 import 'core/constants/storage_keys.dart';
+import 'core/l10n/l10n.dart';
 import 'core/services/storage_service.dart';
 import 'core/theme/app_theme.dart';
 
@@ -22,6 +25,7 @@ Future<void> main() async {
   // (a late font swap re-lays out every visible Text and causes jank).
   GoogleFonts.config.allowRuntimeFetching = false;
   await GetStorage.init();
+  await initializeDateFormatting(); // month/weekday names for all 13 languages
   await Get.putAsync<StorageService>(() => StorageService().init(), permanent: true);
   runApp(const App());
 }
@@ -44,6 +48,16 @@ class App extends StatelessWidget {
           theme: AppTheme.light,
           darkTheme: AppTheme.dark,
           themeMode: _savedThemeMode(),
+          // 13 languages; Arabic switches the layout to right-to-left.
+          locale: AppLanguage.initial(Get.find<StorageService>().languageCode),
+          fallbackLocale: const Locale(AppLanguage.fallbackCode),
+          supportedLocales: AppLanguage.supportedLocales,
+          localizationsDelegates: const [
+            AppLocalizations.delegate,
+            GlobalMaterialLocalizations.delegate,
+            GlobalWidgetsLocalizations.delegate,
+            GlobalCupertinoLocalizations.delegate,
+          ],
           initialBinding: InitialBinding(),
           initialRoute: Routes.SPLASH,
           getPages: AppPages.pages,

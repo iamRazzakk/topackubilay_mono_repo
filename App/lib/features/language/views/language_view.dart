@@ -3,7 +3,7 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 
 import '../../../core/constants/app_colors.dart';
-import '../../../core/constants/app_strings.dart';
+import '../../../core/l10n/l10n.dart';
 import '../../../core/widgets/app_button.dart';
 import '../controllers/language_controller.dart';
 
@@ -12,8 +12,9 @@ class LanguageView extends GetView<LanguageController> {
 
   @override
   Widget build(BuildContext context) {
-    final entries = AppStrings.languages.entries.toList();
+    final entries = AppLanguage.names.entries.toList();
     return Scaffold(
+      appBar: controller.fromProfile ? AppBar() : null,
       body: SafeArea(
         child: Padding(
           padding: EdgeInsets.symmetric(horizontal: 20.w),
@@ -22,12 +23,12 @@ class LanguageView extends GetView<LanguageController> {
             children: [
               SizedBox(height: 24.h),
               Text(
-                'Choose your language',
+                l10n.languageTitle,
                 style: TextStyle(fontSize: 22.sp, fontWeight: FontWeight.w700),
               ),
               SizedBox(height: 6.h),
               Text(
-                'You can change it later in your profile.',
+                l10n.languageSubtitle,
                 style: TextStyle(
                   fontSize: 13.sp,
                   color: AppColors.textSecondary,
@@ -92,7 +93,13 @@ class LanguageView extends GetView<LanguageController> {
                 }),
               ),
               SizedBox(height: 12.h),
-              AppButton(label: 'Next', onPressed: controller.next),
+              Obx(
+                () => AppButton(
+                  label: controller.fromProfile ? l10n.commonSave : l10n.commonContinue,
+                  isLoading: controller.isSaving.value,
+                  onPressed: controller.next,
+                ),
+              ),
               SizedBox(height: 16.h),
             ],
           ),

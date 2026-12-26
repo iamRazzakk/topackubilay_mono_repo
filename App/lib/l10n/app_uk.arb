@@ -1,0 +1,13 @@
+{
+  "@@locale": "uk",
+  "commonContinue": "Продовжити",
+  "commonCancel": "Скасувати",
+  "commonSave": "Зберегти",
+  "commonRetry": "Спробувати ще раз",
+  "commonOk": "OK",
+  "commonDismiss": "Закрити",
+  "languageTitle": "Оберіть мову",
+  "languageSubtitle": "Ви зможете змінити її пізніше у профілі.",
+  "languageMenu": "Мова",
+  "languageSaved": "Мову оновлено"
+}

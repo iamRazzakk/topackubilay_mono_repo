@@ -1,0 +1,13 @@
+{
+  "@@locale": "ro",
+  "commonContinue": "Continuă",
+  "commonCancel": "Anulează",
+  "commonSave": "Salvează",
+  "commonRetry": "Încearcă din nou",
+  "commonOk": "OK",
+  "commonDismiss": "Închide",
+  "languageTitle": "Alegeți limba",
+  "languageSubtitle": "O puteți schimba mai târziu din profil.",
+  "languageMenu": "Limbă",
+  "languageSaved": "Limba a fost actualizată"
+}

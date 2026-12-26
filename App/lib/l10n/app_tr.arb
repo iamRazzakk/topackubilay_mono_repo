@@ -1,0 +1,13 @@
+{
+  "@@locale": "tr",
+  "commonContinue": "Devam",
+  "commonCancel": "İptal",
+  "commonSave": "Kaydet",
+  "commonRetry": "Tekrar dene",
+  "commonOk": "Tamam",
+  "commonDismiss": "Kapat",
+  "languageTitle": "Dilinizi seçin",
+  "languageSubtitle": "Daha sonra profilinizden değiştirebilirsiniz.",
+  "languageMenu": "Dil",
+  "languageSaved": "Dil güncellendi"
+}

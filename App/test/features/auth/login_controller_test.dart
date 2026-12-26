@@ -179,7 +179,7 @@ void main() {
     await tapSignIn(tester);
 
     expect(find.text('Invalid email or password'), findsOneWidget);
-    expect(find.text('Error'), findsOneWidget);
+    expect(find.text('Error'), findsNothing); // no generic title: the message says it
     expect(controller.isLoading.value, isFalse);
     verifyNever(() => session.start(any()));
     verifyNever(() => storage.saveRememberedEmail(any()));
