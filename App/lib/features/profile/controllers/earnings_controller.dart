@@ -1,3 +1,4 @@
+import 'package:flutter/widgets.dart';
 import 'package:get/get.dart';
 
 import '../../../core/network/api_exception.dart';
@@ -11,7 +12,10 @@ import '../../../data/models/earnings_models.dart';
 import '../../../data/repositories/earnings_repository.dart';
 
 /// Technician earnings, Stripe Connect payouts and payout history. No route arguments.
-class EarningsController extends GetxController {
+///
+/// Onboarding opens Stripe in the browser; when the technician comes back
+/// (`belwork://connect` or the app switcher) the status is reloaded.
+class EarningsController extends GetxController with WidgetsBindingObserver {
   final EarningsRepository _earnings = Get.find<EarningsRepository>();
   final LinkService _links = Get.find<LinkService>();
 
@@ -29,11 +33,29 @@ class EarningsController extends GetxController {
       connect.value.payoutsEnabled || summary.value.payoutsEnabled;
   bool get canWithdraw => payoutsEnabled && summary.value.pending > 0;
 
+  /// Set while the technician is away in Stripe's onboarding page.
+  bool _awaitingOnboarding = false;
+
   @override
   void onInit() {
     super.onInit();
+    WidgetsBinding.instance.addObserver(this);
     loadSummary();
     payouts.refresh();
+  }
+
+  @override
+  void onClose() {
+    WidgetsBinding.instance.removeObserver(this);
+    super.onClose();
+  }
+
+  @override
+  void didChangeAppLifecycleState(AppLifecycleState state) {
+    if (state == AppLifecycleState.resumed && _awaitingOnboarding) {
+      _awaitingOnboarding = false;
+      refreshAll();
+    }
   }
 
   Future<void> loadSummary({bool refresh = false}) =>
@@ -58,7 +80,7 @@ class EarningsController extends GetxController {
         Helpers.showError('Could not start payout setup. Please try again.');
         return;
       }
-      await _links.openUrl(url);
+      _awaitingOnboarding = await _links.openUrl(url);
     } on ApiException catch (error) {
       Helpers.showApiError(error);
     } finally {

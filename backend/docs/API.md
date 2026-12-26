@@ -3,7 +3,7 @@
 > Generated from the route files by `node scripts/generate-api-doc.mjs`. Do not edit by hand.
 > Conventions (envelope, pagination, auth, errors, idempotency): see [HLD.md §4](HLD.md#4-api-conventions-the-contract-with-both-clients).
 
-Base URL: `http://localhost:5000/api/v1` · Auth: `Authorization: Bearer <token>` · Money in euros · 141 endpoints
+Base URL: `http://localhost:5000/api/v1` · Auth: `Authorization: Bearer <token>` · Money in euros · 142 endpoints
 
 "Access" is the router-level guard; services add ownership / tenant checks on top (a customer only sees their own jobs, a company admin only their company).
 
@@ -221,6 +221,7 @@ Base URL: `http://localhost:5000/api/v1` · Auth: `Authorization: Bearer <token>
 
 | Method | Path | Access | Source |
 |---|---|---|---|
+| GET | `/api/v1/connect/return` | public | payments/connectReturn.routes.ts |
 | POST | `/api/v1/connect/onboarding-link` | technician, company_admin | payments/connect.routes.ts |
 | GET | `/api/v1/connect/status` | technician, company_admin | payments/connect.routes.ts |
 | POST | `/api/v1/connect/dashboard-link` | technician, company_admin | payments/connect.routes.ts |

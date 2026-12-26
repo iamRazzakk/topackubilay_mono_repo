@@ -1,3 +1,4 @@
+import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:get/get.dart';
 import 'package:mocktail/mocktail.dart';
@@ -80,6 +81,26 @@ void main() {
       await c.setUpPayouts();
       verify(() => links.openUrl('https://connect.stripe.com/setup/abc')).called(1);
       expect(c.isOpeningOnboarding.value, isFalse);
+    });
+
+    testWidgets('back from Stripe onboarding (app resumed) → status reloaded once', (tester) async {
+      when(() => earnings.onboardingLink()).thenAnswer((_) async => 'https://connect.stripe.com/setup/abc');
+      await pumpRouterHarness(tester, initialRoute: Routes.EARNINGS);
+      final c = Get.put(EarningsController());
+      await tester.pump();
+      clearInteractions(earnings);
+
+      c.didChangeAppLifecycleState(AppLifecycleState.resumed); // not away yet → nothing
+      verifyNever(() => earnings.connectStatus());
+
+      await c.setUpPayouts();
+      c.didChangeAppLifecycleState(AppLifecycleState.resumed);
+      await tester.pump();
+      verify(() => earnings.connectStatus()).called(1);
+
+      c.didChangeAppLifecycleState(AppLifecycleState.resumed); // only once per onboarding
+      await tester.pump();
+      verifyNever(() => earnings.connectStatus());
     });
 
     testWidgets('setUpPayouts empty url → error, nothing opened', (tester) async {

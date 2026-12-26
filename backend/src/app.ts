@@ -28,6 +28,7 @@ import { quotationDecisionRouter } from './modules/jobs/quotationDecision.routes
 import { devicesRouter } from './modules/notifications/devices.routes.js';
 import { notificationsRouter } from './modules/notifications/notifications.routes.js';
 import { connectRouter } from './modules/payments/connect.routes.js';
+import { connectReturnRouter } from './modules/payments/connectReturn.routes.js';
 import { earningsRouter } from './modules/payments/earnings.routes.js';
 import { payoutsRouter } from './modules/payments/payouts.routes.js';
 import { stripeWebhookRouter } from './modules/payments/webhook.routes.js';
@@ -109,6 +110,7 @@ export function createApp() {
   api.use('/jobs', jobsRouter);
 
   // Money
+  api.use('/connect/return', connectReturnRouter); // public: before the authenticated /connect router
   api.use('/connect', connectRouter);
   api.use('/earnings', earningsRouter);
   api.use('/payouts', payoutsRouter);

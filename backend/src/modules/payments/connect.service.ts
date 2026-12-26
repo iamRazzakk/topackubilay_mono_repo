@@ -16,8 +16,16 @@ function returnUrls(user: AuthUser): { refresh: string; return: string } {
     const base = joinUrl(env.DASHBOARD_URL, 'company/payments');
     return { refresh: `${base}?onboarding=refresh`, return: `${base}?onboarding=done` };
   }
-  const base = joinUrl(env.APP_DEEP_LINK_URL, 'connect');
+  // Stripe only accepts http(s) URLs here, so the app's deep link goes through a small page
+  // on this API (connectReturn.routes.ts) that sends the browser back into the app.
+  const base = joinUrl(env.PUBLIC_URL, `${env.API_PREFIX.replace(/^\/+/, '')}/connect/return`);
   return { refresh: `${base}?onboarding=refresh`, return: `${base}?onboarding=done` };
+}
+
+/** `belwork://connect?onboarding=done|refresh`: where the return page sends the technician. */
+export function appReturnLink(onboarding: string): string {
+  const state = onboarding === 'refresh' ? 'refresh' : 'done';
+  return `${joinUrl(env.APP_DEEP_LINK_URL, 'connect')}?onboarding=${state}`;
 }
 
 /** Creates the Connect account when missing and returns a Stripe-hosted onboarding link. */
