@@ -62,8 +62,10 @@ void main() {
     expectRequest(h.last, method: 'GET', path: '/conversations/c1/messages', query: {'limit': 30});
     final items = fixture['items'] as List;
     expect(page.items.length, items.length);
-    expect(page.items.first.id, items.first['id']);
-    expect(page.items.first.text, items.first['text']);
+    // API pages are oldest → newest; the repository hands them over newest first.
+    expect(page.items.first.id, items.last['id']);
+    expect(page.items.first.text, items.last['text']);
+    expect(page.items.last.id, items.first['id']);
     expect(page.nextCursor, fixture['nextCursor']);
   });
 

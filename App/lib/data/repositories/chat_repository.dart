@@ -27,11 +27,17 @@ class ChatRepository {
       );
 
   /// Newest first; pass [before] (a message id) for older ones.
-  Future<CursorPage<MessageModel>> messages(String conversationId, {String? before, int limit = 30}) => _api.get(
-        ApiEndpoints.conversationMessages(conversationId),
-        query: {'before': before, 'limit': limit},
-        map: Mappers.cursor(MessageModel.fromJson),
-      );
+  ///
+  /// The API sends each page oldest → newest; it is reversed here because the
+  /// chat renders a reversed list (index 0 = newest, at the bottom).
+  Future<CursorPage<MessageModel>> messages(String conversationId, {String? before, int limit = 30}) async {
+    final page = await _api.get(
+      ApiEndpoints.conversationMessages(conversationId),
+      query: {'before': before, 'limit': limit},
+      map: Mappers.cursor(MessageModel.fromJson),
+    );
+    return CursorPage(items: page.items.reversed.toList(), nextCursor: page.nextCursor);
+  }
 
   Future<MessageModel> send(String conversationId, {String? text, List<UploadedFile> attachments = const []}) => _api.post(
         ApiEndpoints.conversationMessages(conversationId),
