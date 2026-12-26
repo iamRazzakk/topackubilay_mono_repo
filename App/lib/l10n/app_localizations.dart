@@ -3531,6 +3531,18 @@ abstract class AppLocalizations {
   /// **'Privacy & policies'**
   String get profileMenuPrivacy;
 
+  /// No description provided for @profileMenuSupport.
+  ///
+  /// In en, this message translates to:
+  /// **'Contact support'**
+  String get profileMenuSupport;
+
+  /// No description provided for @profileSupportEmailSubject.
+  ///
+  /// In en, this message translates to:
+  /// **'Belwork support'**
+  String get profileSupportEmailSubject;
+
   /// No description provided for @profileMenuDeleteAccount.
   ///
   /// In en, this message translates to:

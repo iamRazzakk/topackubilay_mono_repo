@@ -1,8 +1,10 @@
 import 'package:get/get.dart';
 
 import '../../../app/routes/auth_flow.dart';
+import '../../../core/constants/app_strings.dart';
 import '../../../core/l10n/l10n.dart';
 import '../../../core/network/api_exception.dart';
+import '../../../core/services/link_service.dart';
 import '../../../core/services/session_service.dart';
 import '../../../core/utils/helpers.dart';
 import '../../../core/widgets/confirm_dialog.dart';
@@ -25,6 +27,10 @@ class ProfileController extends GetxController {
       Helpers.showApiError(error);
     }
   }
+
+  /// Opens the mail app with a new message to Belwork support.
+  Future<void> contactSupport() =>
+      Get.find<LinkService>().email(AppStrings.supportEmail, subject: l10n.profileSupportEmailSubject);
 
   Future<void> logout() async {
     final confirmed = await showConfirmDialog(

@@ -4,6 +4,7 @@ import 'package:get/get.dart';
 
 import '../../../app/routes/app_routes.dart';
 import '../../../core/constants/app_colors.dart';
+import '../../../core/constants/app_strings.dart';
 import '../../../core/l10n/l10n.dart';
 import '../../../core/utils/formatters.dart';
 import '../../../core/widgets/app_network_image.dart';
@@ -147,6 +148,12 @@ class ProfileView extends GetView<ProfileController> {
                         AppLanguage.names[AppLanguage.current.languageCode],
                   ),
                   _MenuTile(
+                    icon: Icons.support_agent_rounded,
+                    label: l10n.profileMenuSupport,
+                    onTap: controller.contactSupport,
+                    subtitle: AppStrings.supportEmail,
+                  ),
+                  _MenuTile(
                     icon: Icons.privacy_tip_outlined,
                     label: l10n.profileMenuPrivacy,
                     route: Routes.PRIVACY_POLICIES,
@@ -199,24 +206,32 @@ class _MenuTile extends StatelessWidget {
   const _MenuTile({
     required this.icon,
     required this.label,
-    required this.route,
+    this.route,
+    this.onTap,
     this.arguments,
     this.trailingText,
+    this.subtitle,
     this.color,
   });
 
   final IconData icon;
   final String label;
-  final String route;
+  final String? route;
+
+  /// Used instead of [route] for actions that don't open a screen.
+  final VoidCallback? onTap;
   final Object? arguments;
 
   /// Small grey value shown before the chevron (e.g. the current language).
   final String? trailingText;
+
+  /// Small grey line under the label (e.g. the support e-mail).
+  final String? subtitle;
   final Color? color;
 
   @override
   Widget build(BuildContext context) => ListTile(
-    onTap: () => Get.toNamed(route, arguments: arguments),
+    onTap: onTap ?? () => Get.toNamed(route!, arguments: arguments),
     leading: Container(
       padding: EdgeInsets.all(8.r),
       decoration: BoxDecoration(
@@ -233,6 +248,14 @@ class _MenuTile extends StatelessWidget {
         color: color ?? AppColors.textPrimary,
       ),
     ),
+    subtitle: subtitle == null
+        ? null
+        : Text(
+            subtitle!,
+            maxLines: 1,
+            overflow: TextOverflow.ellipsis,
+            style: TextStyle(fontSize: 12.sp, color: AppColors.textSecondary),
+          ),
     trailing: Row(
       mainAxisSize: MainAxisSize.min,
       children: [

@@ -892,6 +892,8 @@
   "profileMenuPayoutHistory": "Payout history",
   "profileMenuRegionalSubsidy": "Regional subsidy",
   "profileMenuPrivacy": "Privacy & policies",
+  "profileMenuSupport": "Contact support",
+  "profileSupportEmailSubject": "Belwork support",
   "profileMenuDeleteAccount": "Delete account",
   "profileLogOut": "Log out",
   "profileLogOutConfirm": "Are you sure you want to log out?",

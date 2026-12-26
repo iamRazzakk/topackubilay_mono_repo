@@ -1920,6 +1920,12 @@ class AppLocalizationsUk extends AppLocalizations {
   String get profileMenuPrivacy => 'Конфіденційність і правила';
 
   @override
+  String get profileMenuSupport => 'Звернутися в підтримку';
+
+  @override
+  String get profileSupportEmailSubject => 'Підтримка Belwork';
+
+  @override
   String get profileMenuDeleteAccount => 'Видалити акаунт';
 
   @override

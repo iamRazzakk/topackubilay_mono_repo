@@ -569,6 +569,8 @@
   "profileMenuPayoutHistory": "Historial de pagos",
   "profileMenuRegionalSubsidy": "Subvenciones regionales",
   "profileMenuPrivacy": "Privacidad y políticas",
+  "profileMenuSupport": "Contactar con soporte",
+  "profileSupportEmailSubject": "Soporte de Belwork",
   "profileMenuDeleteAccount": "Eliminar cuenta",
   "profileLogOut": "Cerrar sesión",
   "profileLogOutConfirm": "¿Seguro que desea cerrar sesión?",

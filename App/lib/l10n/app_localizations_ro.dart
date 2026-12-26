@@ -1930,6 +1930,12 @@ class AppLocalizationsRo extends AppLocalizations {
   String get profileMenuPrivacy => 'Confidențialitate și politici';
 
   @override
+  String get profileMenuSupport => 'Contactează asistența';
+
+  @override
+  String get profileSupportEmailSubject => 'Asistență Belwork';
+
+  @override
   String get profileMenuDeleteAccount => 'Șterge contul';
 
   @override

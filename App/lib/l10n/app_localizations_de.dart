@@ -1925,6 +1925,12 @@ class AppLocalizationsDe extends AppLocalizations {
   String get profileMenuPrivacy => 'Datenschutz & Richtlinien';
 
   @override
+  String get profileMenuSupport => 'Support kontaktieren';
+
+  @override
+  String get profileSupportEmailSubject => 'Belwork-Support';
+
+  @override
   String get profileMenuDeleteAccount => 'Konto löschen';
 
   @override

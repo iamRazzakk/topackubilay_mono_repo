@@ -1910,6 +1910,12 @@ class AppLocalizationsBg extends AppLocalizations {
   String get profileMenuPrivacy => 'Поверителност и правила';
 
   @override
+  String get profileMenuSupport => 'Свържете се с поддръжката';
+
+  @override
+  String get profileSupportEmailSubject => 'Поддръжка на Belwork';
+
+  @override
   String get profileMenuDeleteAccount => 'Изтриване на акаунта';
 
   @override

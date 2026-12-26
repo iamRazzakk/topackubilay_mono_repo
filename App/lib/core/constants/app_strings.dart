@@ -6,6 +6,9 @@ class AppStrings {
   AppStrings._();
 
   static const String appName = 'Belwork';
+
+  /// Where "Contact support" e-mails go.
+  static const String supportEmail = 'support@belwork.be';
   static String get tagline => l10n.coreAppTagline;
 
   static String get genericError => l10n.coreGenericError;

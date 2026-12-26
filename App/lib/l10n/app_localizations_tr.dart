@@ -1902,6 +1902,12 @@ class AppLocalizationsTr extends AppLocalizations {
   String get profileMenuPrivacy => 'Gizlilik ve politikalar';
 
   @override
+  String get profileMenuSupport => 'Destekle iletişime geç';
+
+  @override
+  String get profileSupportEmailSubject => 'Belwork desteği';
+
+  @override
   String get profileMenuDeleteAccount => 'Hesabı sil';
 
   @override

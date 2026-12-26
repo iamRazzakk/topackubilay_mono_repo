@@ -3,6 +3,7 @@ import 'package:get/get.dart';
 import 'package:mocktail/mocktail.dart';
 import 'package:topackubilay/app/routes/app_routes.dart';
 import 'package:topackubilay/core/network/api_exception.dart';
+import 'package:topackubilay/core/services/link_service.dart';
 import 'package:topackubilay/core/services/session_service.dart';
 import 'package:topackubilay/data/models/user_model.dart';
 import 'package:topackubilay/data/repositories/auth_repository.dart';
@@ -31,6 +32,14 @@ void main() {
   });
 
   tearDown(Get.reset);
+
+  test('contactSupport opens a mail to support@belwork.be', () async {
+    final links = withLifecycle(MockLinkService());
+    when(() => links.email(any(), subject: any(named: 'subject'))).thenAnswer((_) async => true);
+    Get.put<LinkService>(links);
+    await ProfileController().contactSupport();
+    verify(() => links.email('support@belwork.be', subject: 'Belwork support')).called(1);
+  });
 
   test('user comes from the session', () {
     final c = ProfileController();

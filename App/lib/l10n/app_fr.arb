@@ -569,6 +569,8 @@
   "profileMenuPayoutHistory": "Historique des versements",
   "profileMenuRegionalSubsidy": "Primes régionales",
   "profileMenuPrivacy": "Confidentialité et politiques",
+  "profileMenuSupport": "Contacter le support",
+  "profileSupportEmailSubject": "Support Belwork",
   "profileMenuDeleteAccount": "Supprimer le compte",
   "profileLogOut": "Se déconnecter",
   "profileLogOutConfirm": "Voulez-vous vraiment vous déconnecter ?",
