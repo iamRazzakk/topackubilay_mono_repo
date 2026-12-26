@@ -43,7 +43,8 @@ export async function createOnboardingLink(user: AuthUser): Promise<{ url: strin
         capabilities: { transfers: { requested: true }, card_payments: { requested: true } },
         metadata: { recipientType: recipient.type, recipientId: recipient.id },
       },
-      { idempotencyKey: `connect:${recipient.type}:${recipient.id}` },
+      // Bump the version whenever the account parameters change: Stripe replays (or rejects) a reused key for 24 h.
+      { idempotencyKey: `connect:v2:${recipient.type}:${recipient.id}` },
     );
     doc.stripeAccountId = account.id;
     doc.payoutsEnabled = Boolean(account.payouts_enabled);
