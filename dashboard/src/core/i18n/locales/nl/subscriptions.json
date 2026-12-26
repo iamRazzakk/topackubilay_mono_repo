@@ -114,6 +114,37 @@
       "past_due": "Betaling achterstallig",
       "canceled": "Opgezegd",
       "incomplete": "Onvolledig"
-    }
+    },
+    "viewDetails": "Abonnement van {{name}} bekijken"
+  },
+  "tabs": {
+    "packages": "Pakketten",
+    "subscribers": "Abonnees"
+  },
+  "detail": {
+    "loading": "Abonnee laden",
+    "fallbackTitle": "Abonnee",
+    "fallbackSubtitle": "Abonnementsgegevens",
+    "subtitle": "Geabonneerd op {{plan}}",
+    "back": "Terug naar abonnees",
+    "subscriber": "Abonnee",
+    "openProfile": "Volledig profiel openen",
+    "joined": "Lid sinds",
+    "rating": "Beoordeling",
+    "completedJobs": "Voltooide opdrachten",
+    "categories": "Dienstcategorieën",
+    "noCategories": "Nog geen categorieën gekozen.",
+    "services": "Aangeboden diensten",
+    "noServices": "Nog geen diensten toegevoegd.",
+    "level": {
+      "regular": "Normaal",
+      "emergency": "Spoed"
+    },
+    "plan": "Pakket",
+    "cancelsOn": "Opgezegd. Toegang eindigt op {{date}}.",
+    "included": "Inbegrepen",
+    "packageRemoved": "Dit pakket bestaat niet meer.",
+    "history": "Eerdere abonnementen",
+    "userMissing": "Deze gebruiker bestaat niet meer."
   }
 }

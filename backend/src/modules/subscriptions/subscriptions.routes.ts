@@ -1,7 +1,7 @@
 import { Router } from 'express';
 import { authenticate, authorize, currentUser } from '../../shared/middlewares/auth.js';
 import { query, validate } from '../../shared/middlewares/validate.js';
-import { created, ok } from '../../shared/http.js';
+import { created, idParams, ok } from '../../shared/http.js';
 import { Role } from '../auth/auth.types.js';
 import {
   checkoutBody,
@@ -26,6 +26,7 @@ import {
   deactivatePackage,
   listPackages,
   listSubscribers,
+  getSubscriber,
   mySubscription,
   startCheckout,
   startCheckoutSession,
@@ -59,6 +60,10 @@ subscriptionsRouter.delete('/packages/:id', authorize(Role.Admin), async (reques
 /** Admin: who is subscribed to what (customers, technicians, companies). */
 subscriptionsRouter.get('/subscribers', authorize(Role.Admin), validate({ query: listSubscribersQuery }), async (request, response) => {
   ok(response, await listSubscribers(query<ListSubscribersQuery>(request)));
+});
+
+subscriptionsRouter.get('/subscribers/:id', authorize(Role.Admin), validate({ params: idParams }), async (request, response) => {
+  ok(response, await getSubscriber(String(request.params.id)));
 });
 
 subscriptionsRouter.get('/settings', async (_request, response) => {

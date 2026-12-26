@@ -55,6 +55,7 @@ export const router = createBrowserRouter([
                   page(ROUTES.COMPANIES, 'nav:titles.companies', () => import('@/features/companies/pages/CompaniesPage')),
                   page(ROUTES.REVIEWS, 'nav:titles.reviews', () => import('@/features/reviews/pages/ReviewsPage')),
                   page(ROUTES.SUBSCRIPTIONS, 'nav:titles.subscriptions', () => import('@/features/subscriptions/pages/SubscriptionsPage')),
+                  page(ROUTES.SUBSCRIBER_DETAIL, 'nav:titles.subscriber', () => import('@/features/subscriptions/pages/SubscriberDetailPage')),
                   page(ROUTES.GRANTS, 'nav:titles.grants', () => import('@/features/grants/pages/GrantsPage')),
                   page(ROUTES.SETTINGS, 'nav:titles.settings', () => import('@/features/settings/pages/SettingsPage')),
                   page(ROUTES.COSTS, 'nav:titles.costs', () => import('@/features/costs/pages/CostMonitoringPage')),

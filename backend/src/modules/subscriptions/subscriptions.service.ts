@@ -11,6 +11,9 @@ import {
   type SubscriptionPackageDocument,
 } from '../../models/subscription.model.js';
 import { UserModel } from '../../models/user.model.js';
+import { TechnicianProfileModel } from '../../models/technicianProfile.model.js';
+import { CompanyModel } from '../../models/company.model.js';
+import { ServiceCategoryModel } from '../../models/catalog.model.js';
 import { badRequest, conflict, forbidden, notFound } from '../../shared/errors.js';
 import { toCents, toEuros } from '../../shared/utils/money.js';
 import { Role, type AuthUser } from '../auth/auth.types.js';
@@ -449,4 +452,73 @@ export async function listSubscribers(input: ListSubscribersQuery) {
     };
   });
   return toPage(items, input.page, input.limit, total);
+}
+
+/**
+ * Admin: one subscription in full: the subscriber (with the services a technician
+ * or company offers) and the package they bought, plus their earlier subscriptions.
+ */
+export async function getSubscriber(id: string) {
+  const subscription = await SubscriptionModel.findById(id);
+  if (!subscription) throw notFound('Subscription not found');
+  const [user, pkg, history] = await Promise.all([
+    UserModel.findById(subscription.userId).lean(),
+    SubscriptionPackageModel.findById(subscription.packageId),
+    SubscriptionModel.find({ userId: subscription.userId, _id: { $ne: subscription._id } }).sort({ createdAt: -1 }).limit(10),
+  ]);
+
+  let services: { name: string; category?: string; price: number; level: string }[] = [];
+  let categoryIds: Types.ObjectId[] = [];
+  let company: { id: string; name: string } | undefined;
+  let rating: { average: number; count: number } | undefined;
+  let completedJobs: number | undefined;
+  if (user?.role === Role.Technician) {
+    const profile = await TechnicianProfileModel.findOne({ userId: user._id }).lean();
+    if (profile) {
+      categoryIds = [...(profile.categories ?? []), ...(profile.services ?? []).flatMap((service) => (service.categoryId ? [service.categoryId] : []))];
+      rating = { average: profile.rating?.average ?? 0, count: profile.rating?.count ?? 0 };
+      completedJobs = profile.completedJobs ?? 0;
+      services = (profile.services ?? []).map((service) => ({
+        name: service.name,
+        category: service.categoryId ? String(service.categoryId) : undefined,
+        price: toEuros(service.priceCents),
+        level: service.level ?? 'regular',
+      }));
+    }
+  } else if (user?.role === Role.CompanyAdmin && user.companyId) {
+    const found = await CompanyModel.findById(user.companyId).lean();
+    if (found) {
+      company = { id: String(found._id), name: found.name };
+      categoryIds = found.categories ?? [];
+    }
+  }
+  const categories = categoryIds.length
+    ? await ServiceCategoryModel.find({ _id: { $in: categoryIds } }).select('name').lean()
+    : [];
+  const categoryName = new Map(categories.map((category) => [String(category._id), category.name]));
+  const ownCategoryIds = new Set(categoryIds.map(String));
+
+  return {
+    ...toPublicSubscription(subscription),
+    user: user
+      ? {
+          id: String(user._id),
+          name: user.name,
+          email: user.email,
+          phone: user.phone ?? undefined,
+          address: user.address ?? undefined,
+          role: user.role,
+          avatar: getPublicUrl(user.avatarKey),
+          deleted: Boolean(user.deletedAt),
+          joinedAt: user.createdAt,
+          company,
+          rating,
+          completedJobs,
+          categories: [...ownCategoryIds].map((key) => categoryName.get(key)).filter((name): name is string => Boolean(name)),
+          services: services.map((service) => ({ ...service, category: service.category ? categoryName.get(service.category) : undefined })),
+        }
+      : null,
+    package: pkg ? toPublicPackage(pkg) : null,
+    history: history.map(toPublicSubscription),
+  };
 }

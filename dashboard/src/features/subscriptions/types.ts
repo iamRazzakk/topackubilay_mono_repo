@@ -52,3 +52,33 @@ export interface SubscriberListParams {
   audience?: PackageAudience
   status?: SubscriberStatusFilter
 }
+
+export interface SubscriptionRecord {
+  id: string
+  status: string
+  currentPeriodEnd?: string
+  cancelAtPeriodEnd: boolean
+  createdAt: string
+}
+
+/** GET /subscriptions/subscribers/:id (admin). */
+export interface SubscriberDetail extends SubscriptionRecord {
+  user: {
+    id: string
+    name: string
+    email: string
+    phone?: string
+    address?: string
+    role: string
+    avatar?: string | null
+    deleted: boolean
+    joinedAt: string
+    company?: { id: string; name: string }
+    rating?: { average: number; count: number }
+    completedJobs?: number
+    categories: string[]
+    services: { name: string; category?: string; price: number; level: 'regular' | 'emergency' }[]
+  } | null
+  package: SubscriptionPackage | null
+  history: SubscriptionRecord[]
+}

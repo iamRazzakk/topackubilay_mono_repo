@@ -1,6 +1,7 @@
-import { Plus } from 'lucide-react'
+import { Package, Plus, Users } from 'lucide-react'
 import { useState } from 'react'
 import { Trans, useTranslation } from 'react-i18next'
+import { useSearchParams } from 'react-router'
 
 import { getErrorMessage } from '@/core/api/apiError'
 import Alert from '@/core/components/Alert'
@@ -11,6 +12,7 @@ import SectionCard from '@/core/components/SectionCard'
 import Button from '@/core/components/ui/Button'
 import { LoadingRegion, Skeleton } from '@/core/components/ui/Skeleton'
 import Switch from '@/core/components/ui/Switch'
+import { cn } from '@/core/utils/cn'
 
 import PackageCard from '../components/PackageCard'
 import PackageCardSkeleton from '../components/PackageCardSkeleton'
@@ -21,8 +23,14 @@ import { usePackages } from '../hooks/usePackages'
 import { useSubscriptionSettings, useUpdateSubscriptionSettings } from '../hooks/useSubscriptionSettings'
 import type { SubscriptionPackage } from '../types'
 
+type Tab = 'packages' | 'subscribers'
+
 export default function SubscriptionsPage() {
   const { t } = useTranslation('subscriptions')
+  const [searchParams, setSearchParams] = useSearchParams()
+  const tab: Tab = searchParams.get('tab') === 'subscribers' ? 'subscribers' : 'packages'
+  const changeTab = (next: Tab) =>
+    setSearchParams(next === 'packages' ? {} : { tab: next }, { replace: true })
   const packages = usePackages()
   const settings = useSubscriptionSettings()
   const updateSettings = useUpdateSubscriptionSettings()
@@ -46,13 +54,47 @@ export default function SubscriptionsPage() {
         title={t('page.title')}
         subtitle={t('page.subtitle')}
         actions={
-          <Button variant="secondary" onClick={openCreate}>
-            <Plus className="size-4" aria-hidden /> {t('page.addPackage')}
-          </Button>
+          tab === 'packages' ? (
+            <Button variant="secondary" onClick={openCreate}>
+              <Plus className="size-4" aria-hidden /> {t('page.addPackage')}
+            </Button>
+          ) : undefined
         }
       />
 
-      <div className="space-y-6">
+      <div role="tablist" aria-label={t('page.title')} className="mb-6 flex gap-1 border-b border-slate-200 dark:border-slate-800">
+        {(
+          [
+            { value: 'packages', label: t('tabs.packages'), icon: Package },
+            { value: 'subscribers', label: t('tabs.subscribers'), icon: Users },
+          ] as const
+        ).map(({ value, label, icon: Icon }) => (
+          <button
+            key={value}
+            type="button"
+            role="tab"
+            id={`subscriptions-tab-${value}`}
+            aria-selected={tab === value}
+            aria-controls={`subscriptions-panel-${value}`}
+            onClick={() => changeTab(value)}
+            className={cn(
+              '-mb-px inline-flex items-center gap-2 border-b-2 px-4 py-2.5 text-sm font-semibold transition-colors',
+              tab === value
+                ? 'border-primary text-primary'
+                : 'border-transparent text-slate-500 hover:text-slate-800 dark:text-slate-400 dark:hover:text-slate-200',
+            )}
+          >
+            <Icon className="size-4" aria-hidden /> {label}
+          </button>
+        ))}
+      </div>
+
+      {tab === 'subscribers' ? (
+        <div role="tabpanel" id="subscriptions-panel-subscribers" aria-labelledby="subscriptions-tab-subscribers">
+          <SubscribersSection />
+        </div>
+      ) : (
+      <div role="tabpanel" id="subscriptions-panel-packages" aria-labelledby="subscriptions-tab-packages" className="space-y-6">
         <SectionCard>
           {settings.isError ? (
             <Alert tone="danger">{getErrorMessage(settings.error)}</Alert>
@@ -126,9 +168,8 @@ export default function SubscriptionsPage() {
             </Alert>
           )}
         </SectionCard>
-
-        <SubscribersSection />
       </div>
+      )}
 
       <PackageFormModal
         open={formState.open}

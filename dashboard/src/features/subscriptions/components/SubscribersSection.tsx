@@ -1,5 +1,9 @@
+import { Eye } from 'lucide-react'
 import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
+import { useNavigate } from 'react-router'
+
+import { subscriberDetailPath } from '@/app/router/routes'
 
 import { getErrorMessage } from '@/core/api/apiError'
 import Alert from '@/core/components/Alert'
@@ -7,13 +11,15 @@ import DataTable, { type Column } from '@/core/components/DataTable'
 import SectionCard from '@/core/components/SectionCard'
 import TableSearch from '@/core/components/TableSearch'
 import Avatar from '@/core/components/ui/Avatar'
-import Badge, { type BadgeTone } from '@/core/components/ui/Badge'
+import Button from '@/core/components/ui/Button'
 import Select from '@/core/components/ui/Select'
 import ToggleGroup from '@/core/components/ui/ToggleGroup'
 import { usePagination } from '@/core/hooks/usePagination'
 import { formatCurrency, formatDate } from '@/core/utils/format'
 
 import { useSubscribers } from '../hooks/useSubscribers'
+import { subscriptionStatusGroup } from '../utils/subscriptionStatus'
+import SubscriptionStatusBadge from './SubscriptionStatusBadge'
 import type { PackageAudience, Subscriber, SubscriberStatusFilter } from '../types'
 
 type AudienceFilter = PackageAudience | 'all'
@@ -21,17 +27,10 @@ type AudienceFilter = PackageAudience | 'all'
 const AUDIENCES: AudienceFilter[] = ['all', 'customer', 'technician', 'company']
 const STATUSES: SubscriberStatusFilter[] = ['active', 'past_due', 'canceled', 'incomplete']
 
-/** Stripe status → badge tone + label key (subscribers.status.*). */
-function statusOf(status: string): { tone: BadgeTone; key: string } {
-  if (status === 'active' || status === 'trialing') return { tone: 'success', key: 'active' }
-  if (status === 'past_due' || status === 'unpaid') return { tone: 'warning', key: 'past_due' }
-  if (status === 'canceled' || status === 'incomplete_expired') return { tone: 'neutral', key: 'canceled' }
-  return { tone: 'primary', key: 'incomplete' }
-}
-
 /** Admin: who is subscribed to which package (customers, technicians, companies). */
 export default function SubscribersSection() {
   const { t } = useTranslation('subscriptions')
+  const navigate = useNavigate()
   const { search, setSearch, setPage, params } = usePagination()
   const [audience, setAudience] = useState<AudienceFilter>('all')
   const [status, setStatus] = useState<SubscriberStatusFilter | ''>('')
@@ -84,22 +83,36 @@ export default function SubscribersSection() {
     {
       key: 'status',
       header: t('common:labels.status'),
-      cell: (row) => {
-        const { tone, key } = statusOf(row.status)
-        return (
-          <div className="flex flex-col items-start gap-1">
-            <Badge tone={tone} variant="outline">
-              {t(`subscribers.status.${key}`)}
-            </Badge>
-            {row.cancelAtPeriodEnd && key === 'active' && (
-              <span className="text-xs text-amber-600 dark:text-amber-400">{t('subscribers.cancelsAtEnd')}</span>
-            )}
-          </div>
-        )
-      },
+      cell: (row) => (
+        <div className="flex flex-col items-start gap-1">
+          <SubscriptionStatusBadge status={row.status} />
+          {row.cancelAtPeriodEnd && subscriptionStatusGroup(row.status) === 'active' && (
+            <span className="text-xs text-amber-600 dark:text-amber-400">{t('subscribers.cancelsAtEnd')}</span>
+          )}
+        </div>
+      ),
     },
     { key: 'started', header: t('subscribers.table.started'), cell: (row) => formatDate(row.createdAt) },
     { key: 'renews', header: t('subscribers.table.renews'), cell: (row) => formatDate(row.currentPeriodEnd) },
+    {
+      key: 'actions',
+      header: <span className="sr-only">{t('common:actions.actions')}</span>,
+      className: 'w-12 text-right',
+      cell: (row) => (
+        <Button
+          variant="ghost"
+          size="icon"
+          aria-label={t('subscribers.viewDetails', { name: row.user?.name ?? '' })}
+          title={t('common:actions.viewDetails')}
+          onClick={(event) => {
+            event.stopPropagation()
+            navigate(subscriberDetailPath(row.id))
+          }}
+        >
+          <Eye className="size-4" aria-hidden />
+        </Button>
+      ),
+    },
   ]
 
   return (
@@ -140,6 +153,7 @@ export default function SubscribersSection() {
         isFetching={isFetching}
         meta={data?.meta}
         onPageChange={setPage}
+        onRowClick={(row) => navigate(subscriberDetailPath(row.id))}
         emptyTitle={search || status || audience !== 'all' ? t('subscribers.emptyFiltered') : t('subscribers.empty')}
       />
     </SectionCard>

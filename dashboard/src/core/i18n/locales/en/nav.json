@@ -37,7 +37,8 @@
     "messages": "Messages",
     "verification": "Verification",
     "companyPolicies": "Policies",
-    "payments": "Payments"
+    "payments": "Payments",
+    "subscriber": "Subscriber"
   },
   "sidebar": {
     "mainNavigation": "Main navigation",

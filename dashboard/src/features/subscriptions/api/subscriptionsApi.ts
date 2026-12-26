@@ -2,7 +2,7 @@ import { api } from '@/core/api/axiosClient'
 import type { ApiResponse, Paginated } from '@/core/api/types'
 import { API_ENDPOINTS } from '@/core/constants/apiEndpoints'
 
-import type { PackageBody, Subscriber, SubscriberListParams, SubscriptionPackage, SubscriptionSettings } from '../types'
+import type { PackageBody, Subscriber, SubscriberDetail, SubscriberListParams, SubscriptionPackage, SubscriptionSettings } from '../types'
 
 export const subscriptionsApi = {
   async listPackages(): Promise<SubscriptionPackage[]> {
@@ -24,6 +24,10 @@ export const subscriptionsApi = {
   },
   async listSubscribers(params: SubscriberListParams): Promise<Paginated<Subscriber>> {
     const response = await api.get<ApiResponse<Paginated<Subscriber>>>(API_ENDPOINTS.subscriptions.subscribers, { params })
+    return response.data.data
+  },
+  async getSubscriber(id: string): Promise<SubscriberDetail> {
+    const response = await api.get<ApiResponse<SubscriberDetail>>(API_ENDPOINTS.subscriptions.subscriber(id))
     return response.data.data
   },
   async getSettings(): Promise<SubscriptionSettings> {

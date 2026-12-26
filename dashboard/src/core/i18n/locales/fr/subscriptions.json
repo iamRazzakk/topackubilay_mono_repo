@@ -114,6 +114,37 @@
       "past_due": "Paiement en retard",
       "canceled": "Résilié",
       "incomplete": "Incomplet"
-    }
+    },
+    "viewDetails": "Voir l'abonnement de {{name}}"
+  },
+  "tabs": {
+    "packages": "Formules",
+    "subscribers": "Abonnés"
+  },
+  "detail": {
+    "loading": "Chargement de l'abonné",
+    "fallbackTitle": "Abonné",
+    "fallbackSubtitle": "Détails de l'abonnement",
+    "subtitle": "Abonné à {{plan}}",
+    "back": "Retour aux abonnés",
+    "subscriber": "Abonné",
+    "openProfile": "Voir le profil complet",
+    "joined": "Inscrit le",
+    "rating": "Note",
+    "completedJobs": "Missions terminées",
+    "categories": "Catégories de services",
+    "noCategories": "Aucune catégorie sélectionnée.",
+    "services": "Services proposés",
+    "noServices": "Aucun service ajouté.",
+    "level": {
+      "regular": "Standard",
+      "emergency": "Urgence"
+    },
+    "plan": "Formule",
+    "cancelsOn": "Résilié. L'accès prend fin le {{date}}.",
+    "included": "Inclus",
+    "packageRemoved": "Cette formule n'existe plus.",
+    "history": "Abonnements précédents",
+    "userMissing": "Cet utilisateur n'existe plus."
   }
 }

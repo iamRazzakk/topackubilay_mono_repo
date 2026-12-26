@@ -114,6 +114,37 @@
       "past_due": "Payment overdue",
       "canceled": "Cancelled",
       "incomplete": "Incomplete"
-    }
+    },
+    "viewDetails": "View {{name}}'s subscription"
+  },
+  "tabs": {
+    "packages": "Packages",
+    "subscribers": "Subscribers"
+  },
+  "detail": {
+    "loading": "Loading subscriber",
+    "fallbackTitle": "Subscriber",
+    "fallbackSubtitle": "Subscription details",
+    "subtitle": "Subscribed to {{plan}}",
+    "back": "Back to subscribers",
+    "subscriber": "Subscriber",
+    "openProfile": "Open full profile",
+    "joined": "Joined",
+    "rating": "Rating",
+    "completedJobs": "Completed jobs",
+    "categories": "Service categories",
+    "noCategories": "No categories selected yet.",
+    "services": "Services offered",
+    "noServices": "No services added yet.",
+    "level": {
+      "regular": "Regular",
+      "emergency": "Emergency"
+    },
+    "plan": "Package",
+    "cancelsOn": "Cancelled. Access ends on {{date}}.",
+    "included": "What's included",
+    "packageRemoved": "This package no longer exists.",
+    "history": "Earlier subscriptions",
+    "userMissing": "This user no longer exists."
   }
 }

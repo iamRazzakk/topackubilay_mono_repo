@@ -9,6 +9,7 @@ export const ROUTES = {
   COMPANIES: '/companies',
   REVIEWS: '/reviews',
   SUBSCRIPTIONS: '/subscriptions',
+  SUBSCRIBER_DETAIL: '/subscriptions/subscribers/:id',
   GRANTS: '/grants',
   SETTINGS: '/settings',
   COSTS: '/costs',
@@ -26,6 +27,7 @@ export const ROUTES = {
   COMPANY_PAYMENTS: '/company/payments',
 } as const
 
+export const subscriberDetailPath = (id: string) => `/subscriptions/subscribers/${id}`
 export const userDetailPath = (id: string) => `/users/${id}`
 export const companyMessagesPath = (conversationId?: string) =>
   conversationId ? `${ROUTES.COMPANY_MESSAGES}?conversation=${encodeURIComponent(conversationId)}` : ROUTES.COMPANY_MESSAGES
