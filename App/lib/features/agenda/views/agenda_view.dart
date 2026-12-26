@@ -75,6 +75,8 @@ class AgendaView extends GetView<AgendaController> {
               children: [
                 Text(
                   name,
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
                   style: TextStyle(
                     fontSize: 15.sp,
                     fontWeight: FontWeight.w600,
@@ -84,6 +86,8 @@ class AgendaView extends GetView<AgendaController> {
                 if (skill != null && skill.isNotEmpty)
                   Text(
                     skill,
+                    maxLines: 2,
+                    overflow: TextOverflow.ellipsis,
                     style: TextStyle(
                       fontSize: 13.sp,
                       color: AppColors.textSecondary,

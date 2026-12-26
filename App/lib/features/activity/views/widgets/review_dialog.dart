@@ -58,26 +58,30 @@ class _ReviewDialogState extends State<ReviewDialog> {
       child: Column(
         mainAxisSize: MainAxisSize.min,
         children: [
-          Row(
-            mainAxisAlignment: MainAxisAlignment.center,
-            children: [
-              for (var star = 1; star <= 5; star++)
-                IconButton(
-                  onPressed: _saving
-                      ? null
-                      : () => setState(() {
-                          _rating = star;
-                          _showRatingError = false;
-                        }),
-                  icon: Icon(
-                    star <= _rating
-                        ? Icons.star_rounded
-                        : Icons.star_outline_rounded,
-                    color: AppColors.star,
-                    size: 32.sp,
+          // Five 48px star buttons don't fit a narrow dialog: scale them down.
+          FittedBox(
+            fit: BoxFit.scaleDown,
+            child: Row(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                for (var star = 1; star <= 5; star++)
+                  IconButton(
+                    onPressed: _saving
+                        ? null
+                        : () => setState(() {
+                            _rating = star;
+                            _showRatingError = false;
+                          }),
+                    icon: Icon(
+                      star <= _rating
+                          ? Icons.star_rounded
+                          : Icons.star_outline_rounded,
+                      color: AppColors.star,
+                      size: 32.sp,
+                    ),
                   ),
-                ),
-            ],
+              ],
+            ),
           ),
           if (_showRatingError)
             Text(

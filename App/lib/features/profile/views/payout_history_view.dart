@@ -176,9 +176,16 @@ class _StatCard extends StatelessWidget {
           children: [
             Icon(icon, size: 18.sp, color: color),
             SizedBox(width: 6.w),
-            Text(
-              label,
-              style: TextStyle(fontSize: 12.sp, color: AppColors.textSecondary),
+            Expanded(
+              child: Text(
+                label,
+                maxLines: 1,
+                overflow: TextOverflow.ellipsis,
+                style: TextStyle(
+                  fontSize: 12.sp,
+                  color: AppColors.textSecondary,
+                ),
+              ),
             ),
           ],
         ),
@@ -247,9 +254,11 @@ class _PayoutTile extends StatelessWidget {
             ],
           ),
         ),
-        StatusChip(
-          label: statusLabel(payout.status),
-          color: StatusChip.colorFor(payout.status),
+        Flexible(
+          child: StatusChip(
+            label: statusLabel(payout.status),
+            color: StatusChip.colorFor(payout.status),
+          ),
         ),
       ],
     ),

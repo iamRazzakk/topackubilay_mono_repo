@@ -45,7 +45,10 @@ class OldProjectDetailsView extends GetView<OldProjectDetailsController> {
                       ),
                     ),
                     SizedBox(width: 8.w),
-                    _StatusChip(status: project.status),
+                    ConstrainedBox(
+                      constraints: BoxConstraints(maxWidth: 140.w),
+                      child: _StatusChip(status: project.status),
+                    ),
                   ],
                 ),
                 if (project.description != null &&
@@ -255,6 +258,8 @@ class _StatusChip extends StatelessWidget {
       ),
       child: Text(
         label.isEmpty ? label : label[0].toUpperCase() + label.substring(1),
+        maxLines: 1,
+        overflow: TextOverflow.ellipsis,
         style: TextStyle(
           fontSize: 12.sp,
           fontWeight: FontWeight.w600,

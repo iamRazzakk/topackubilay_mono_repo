@@ -66,7 +66,11 @@ class OpportunityCard extends StatelessWidget {
                               child: Column(
                                 crossAxisAlignment: CrossAxisAlignment.start,
                                 children: [
-                                  Row(
+                                  // Wrap: long translated tags go to a
+                                  // second line instead of overflowing.
+                                  Wrap(
+                                    spacing: 6.w,
+                                    runSpacing: 4.h,
                                     children: [
                                       _Tag(
                                         label: o.isDispatch
@@ -74,7 +78,6 @@ class OpportunityCard extends StatelessWidget {
                                             : l10n.opportunitiesAnnualRecurring,
                                         color: AppColors.primary,
                                       ),
-                                      SizedBox(width: 6.w),
                                       _Tag(
                                         label: _urgencyLabel(o.urgency),
                                         color: urgency,
@@ -199,6 +202,8 @@ class _Tag extends StatelessWidget {
     ),
     child: Text(
       label,
+      maxLines: 1,
+      overflow: TextOverflow.ellipsis,
       style: TextStyle(
         fontSize: 11.sp,
         fontWeight: FontWeight.w600,
@@ -220,9 +225,13 @@ class _Info extends StatelessWidget {
     children: [
       Icon(icon, size: 15.sp, color: AppColors.textSecondary),
       SizedBox(width: 4.w),
-      Text(
-        text,
-        style: TextStyle(fontSize: 12.sp, color: AppColors.textSecondary),
+      Flexible(
+        child: Text(
+          text,
+          maxLines: 1,
+          overflow: TextOverflow.ellipsis,
+          style: TextStyle(fontSize: 12.sp, color: AppColors.textSecondary),
+        ),
       ),
     ],
   );

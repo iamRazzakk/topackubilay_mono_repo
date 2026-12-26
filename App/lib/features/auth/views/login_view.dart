@@ -46,7 +46,8 @@ class LoginView extends GetView<LoginController> {
                   isPassword: true,
                   textInputAction: TextInputAction.done,
                   autofillHints: const [AutofillHints.password],
-                  validator: (value) => Validators.required(value, l10n.authPassword),
+                  validator: (value) =>
+                      Validators.required(value, l10n.authPassword),
                   errorText: controller.fieldErrors['password'],
                   onSubmitted: (_) => controller.login(),
                 ),
@@ -56,18 +57,31 @@ class LoginView extends GetView<LoginController> {
         ),
       ),
       SizedBox(height: 6.h),
-      Row(
+      // Wrap: "Forgot password?" moves to its own line when the translated
+      // labels don't fit next to each other.
+      Wrap(
+        alignment: WrapAlignment.spaceBetween,
+        crossAxisAlignment: WrapCrossAlignment.center,
         children: [
-          Obx(
-            () => Checkbox(
-              value: controller.rememberMe.value,
-              activeColor: AppColors.primary,
-              onChanged: (value) =>
-                  controller.rememberMe.value = value ?? false,
-            ),
+          Row(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              Obx(
+                () => Checkbox(
+                  value: controller.rememberMe.value,
+                  activeColor: AppColors.primary,
+                  onChanged: (value) =>
+                      controller.rememberMe.value = value ?? false,
+                ),
+              ),
+              Flexible(
+                child: Text(
+                  l10n.authRememberMe,
+                  style: TextStyle(fontSize: 13.sp),
+                ),
+              ),
+            ],
           ),
-          Text(l10n.authRememberMe, style: TextStyle(fontSize: 13.sp)),
-          const Spacer(),
           TextButton(
             onPressed: () => Get.toNamed(Routes.FORGOT_PASSWORD),
             child: Text(l10n.authForgotPasswordTitle),

@@ -83,16 +83,20 @@ class TaskEvidenceSubmitView extends GetView<TaskEvidenceSubmitController> {
       children: [
         Row(
           children: [
-            Text(
-              job.code,
-              style: TextStyle(
-                fontSize: 12.sp,
-                fontWeight: FontWeight.w600,
-                color: AppColors.textMuted,
+            Expanded(
+              child: Text(
+                job.code,
+                maxLines: 1,
+                overflow: TextOverflow.ellipsis,
+                style: TextStyle(
+                  fontSize: 12.sp,
+                  fontWeight: FontWeight.w600,
+                  color: AppColors.textMuted,
+                ),
               ),
             ),
-            const Spacer(),
-            JobStatusChip(status: job.status),
+            SizedBox(width: 8.w),
+            Flexible(child: JobStatusChip(status: job.status)),
           ],
         ),
         SizedBox(height: 6.h),
@@ -129,12 +133,14 @@ class TaskEvidenceSubmitView extends GetView<TaskEvidenceSubmitController> {
           children: [
             Icon(Icons.replay_rounded, size: 18.sp, color: AppColors.warning),
             SizedBox(width: 8.w),
-            Text(
-              l10n.agendaRevisionRequests,
-              style: TextStyle(
-                fontSize: 14.sp,
-                fontWeight: FontWeight.w600,
-                color: AppColors.textPrimary,
+            Expanded(
+              child: Text(
+                l10n.agendaRevisionRequests,
+                style: TextStyle(
+                  fontSize: 14.sp,
+                  fontWeight: FontWeight.w600,
+                  color: AppColors.textPrimary,
+                ),
               ),
             ),
           ],
@@ -161,15 +167,17 @@ class TaskEvidenceSubmitView extends GetView<TaskEvidenceSubmitController> {
       children: [
         Row(
           children: [
-            Text(
-              l10n.agendaSubmittedReport,
-              style: TextStyle(
-                fontSize: 14.sp,
-                fontWeight: FontWeight.w600,
-                color: AppColors.textPrimary,
+            Expanded(
+              child: Text(
+                l10n.agendaSubmittedReport,
+                style: TextStyle(
+                  fontSize: 14.sp,
+                  fontWeight: FontWeight.w600,
+                  color: AppColors.textPrimary,
+                ),
               ),
             ),
-            const Spacer(),
+            SizedBox(width: 8.w),
             Text(
               Formatters.dateTime(evidence.submittedAt),
               style: TextStyle(fontSize: 11.sp, color: AppColors.textMuted),
@@ -260,15 +268,17 @@ class TaskEvidenceSubmitView extends GetView<TaskEvidenceSubmitController> {
             SizedBox(height: 10.h),
             Row(
               children: [
-                Text(
-                  l10n.agendaPhotos,
-                  style: TextStyle(
-                    fontSize: 13.sp,
-                    fontWeight: FontWeight.w500,
-                    color: AppColors.textSecondary,
+                Expanded(
+                  child: Text(
+                    l10n.agendaPhotos,
+                    style: TextStyle(
+                      fontSize: 13.sp,
+                      fontWeight: FontWeight.w500,
+                      color: AppColors.textSecondary,
+                    ),
                   ),
                 ),
-                const Spacer(),
+                SizedBox(width: 8.w),
                 Text(
                   uploading > 0
                       ? l10n.agendaUploadingProgress(uploading, photos.length)
@@ -376,12 +386,19 @@ class TaskEvidenceSubmitView extends GetView<TaskEvidenceSubmitController> {
             size: 22.sp,
           ),
           SizedBox(height: 2.h),
-          Text(
-            l10n.agendaAddPhoto,
-            style: TextStyle(
-              fontSize: 11.sp,
-              color: AppColors.primary,
-              fontWeight: FontWeight.w600,
+          // One line: the square tile can't grow for a wrapped label.
+          Padding(
+            padding: EdgeInsets.symmetric(horizontal: 4.w),
+            child: Text(
+              l10n.agendaAddPhoto,
+              maxLines: 1,
+              overflow: TextOverflow.ellipsis,
+              textAlign: TextAlign.center,
+              style: TextStyle(
+                fontSize: 11.sp,
+                color: AppColors.primary,
+                fontWeight: FontWeight.w600,
+              ),
             ),
           ),
         ],

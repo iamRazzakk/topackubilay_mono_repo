@@ -70,12 +70,16 @@ class TagChip extends StatelessWidget {
           Icon(icon, size: 10.sp, color: color),
           SizedBox(width: 5.w),
         ],
-        Text(
-          label,
-          style: TextStyle(
-            fontSize: 11.sp,
-            fontWeight: FontWeight.w600,
-            color: color,
+        Flexible(
+          child: Text(
+            label,
+            maxLines: 1,
+            overflow: TextOverflow.ellipsis,
+            style: TextStyle(
+              fontSize: 11.sp,
+              fontWeight: FontWeight.w600,
+              color: color,
+            ),
           ),
         ),
       ],

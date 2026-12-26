@@ -230,18 +230,32 @@ class _ReviewCard extends StatelessWidget {
           Row(
             children: [
               if (appeal != null)
-                StatusChip(
-                  label: l10n.profileAppealStatusChip(
-                    appealStatusLabel(appeal.status),
+                Flexible(
+                  child: StatusChip(
+                    label: l10n.profileAppealStatusChip(
+                      appealStatusLabel(appeal.status),
+                    ),
+                    color: StatusChip.colorFor(appeal.status),
                   ),
-                  color: StatusChip.colorFor(appeal.status),
                 ),
               const Spacer(),
               if (review.canAppeal)
-                TextButton.icon(
-                  onPressed: onAppeal,
-                  icon: const Icon(Icons.flag_outlined, size: 18),
-                  label: Text(l10n.profileAppealAction),
+                // Takes the row's free space (end-aligned) so a long
+                // translated label ellipsizes instead of overflowing.
+                Expanded(
+                  flex: 8,
+                  child: Align(
+                    alignment: AlignmentDirectional.centerEnd,
+                    child: TextButton.icon(
+                      onPressed: onAppeal,
+                      icon: const Icon(Icons.flag_outlined, size: 18),
+                      label: Text(
+                        l10n.profileAppealAction,
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                      ),
+                    ),
+                  ),
                 ),
             ],
           ),

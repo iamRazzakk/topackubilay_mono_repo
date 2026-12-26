@@ -145,9 +145,11 @@ class _CurrentPlanCard extends StatelessWidget {
                 ),
               ),
               if (mine.status != null)
-                StatusChip(
-                  label: statusLabel(mine.status!),
-                  color: StatusChip.colorFor(mine.status!),
+                Flexible(
+                  child: StatusChip(
+                    label: statusLabel(mine.status!),
+                    color: StatusChip.colorFor(mine.status!),
+                  ),
                 ),
             ],
           ),
@@ -228,9 +230,11 @@ class _PackageCard extends StatelessWidget {
                 ),
               ),
               if (isCurrent)
-                StatusChip(
-                  label: l10n.profileStatusCurrent,
-                  color: AppColors.primary,
+                Flexible(
+                  child: StatusChip(
+                    label: l10n.profileStatusCurrent,
+                    color: AppColors.primary,
+                  ),
                 ),
             ],
           ),

@@ -290,22 +290,28 @@ class ManageView extends GetView<ManageController> {
                 SizedBox(height: 4.h),
                 Row(
                   children: [
-                    Text(
-                      Formatters.euro(service.price),
-                      style: TextStyle(
-                        fontSize: 13.sp,
-                        color: AppColors.primary,
-                        fontWeight: FontWeight.w600,
+                    Flexible(
+                      child: Text(
+                        Formatters.euro(service.price),
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                        style: TextStyle(
+                          fontSize: 13.sp,
+                          color: AppColors.primary,
+                          fontWeight: FontWeight.w600,
+                        ),
                       ),
                     ),
                     SizedBox(width: 8.w),
-                    _Pill(
-                      label: service.isEmergency
-                          ? l10n.manageLevelEmergency
-                          : l10n.manageLevelRegular,
-                      color: service.isEmergency
-                          ? AppColors.danger
-                          : AppColors.info,
+                    Flexible(
+                      child: _Pill(
+                        label: service.isEmergency
+                            ? l10n.manageLevelEmergency
+                            : l10n.manageLevelRegular,
+                        color: service.isEmergency
+                            ? AppColors.danger
+                            : AppColors.info,
+                      ),
                     ),
                   ],
                 ),
@@ -488,6 +494,8 @@ class _Pill extends StatelessWidget {
     ),
     child: Text(
       label,
+      maxLines: 1,
+      overflow: TextOverflow.ellipsis,
       style: TextStyle(
         fontSize: 11.sp,
         fontWeight: FontWeight.w600,

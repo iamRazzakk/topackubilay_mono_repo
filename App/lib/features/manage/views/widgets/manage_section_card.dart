@@ -70,7 +70,9 @@ class ManageSectionCard extends StatelessWidget {
           ],
         ),
         SizedBox(height: 14.h),
-        child,
+        // ListTiles inside paint their ink on the nearest Material; without
+        // this the white box hides it (and Flutter reports an error in debug).
+        Material(type: MaterialType.transparency, child: child),
       ],
     ),
   );

@@ -83,18 +83,24 @@ class QuotationCard extends GetView<ChatController> {
                 ),
               ),
               SizedBox(width: 6.w),
-              Container(
-                padding: EdgeInsets.symmetric(horizontal: 8.w, vertical: 3.h),
-                decoration: BoxDecoration(
-                  color: color.withValues(alpha: 0.12),
-                  borderRadius: BorderRadius.circular(20.r),
-                ),
-                child: Text(
-                  statusLabel(quotation.status),
-                  style: TextStyle(
-                    fontSize: 11.sp,
-                    color: color,
-                    fontWeight: FontWeight.w600,
+              // Capped so an unexpected long status can't push the title out.
+              ConstrainedBox(
+                constraints: BoxConstraints(maxWidth: 110.w),
+                child: Container(
+                  padding: EdgeInsets.symmetric(horizontal: 8.w, vertical: 3.h),
+                  decoration: BoxDecoration(
+                    color: color.withValues(alpha: 0.12),
+                    borderRadius: BorderRadius.circular(20.r),
+                  ),
+                  child: Text(
+                    statusLabel(quotation.status),
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                    style: TextStyle(
+                      fontSize: 11.sp,
+                      color: color,
+                      fontWeight: FontWeight.w600,
+                    ),
                   ),
                 ),
               ),

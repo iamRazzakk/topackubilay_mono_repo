@@ -26,11 +26,18 @@ class CustomerProfileView extends GetView<CustomerProfileController> {
           padding: EdgeInsets.fromLTRB(16.w, 16.h, 16.w, 0),
           child: Row(
             children: [
-              Text(
-                l10n.customerProfileReviewsHeading,
-                style: TextStyle(fontSize: 15.sp, fontWeight: FontWeight.w600),
+              Expanded(
+                child: Text(
+                  l10n.customerProfileReviewsHeading,
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                  style: TextStyle(
+                    fontSize: 15.sp,
+                    fontWeight: FontWeight.w600,
+                  ),
+                ),
               ),
-              const Spacer(),
+              SizedBox(width: 8.w),
               Obx(
                 () => Text(
                   '${controller.reviews.total.value}',
@@ -106,13 +113,17 @@ class _Header extends StatelessWidget {
                   children: [
                     StarRow(rating: average, size: 16),
                     SizedBox(width: 6.w),
-                    Text(
-                      count == 0
-                          ? l10n.customerProfileNoRatings
-                          : '${Formatters.rating(average)} ($count)',
-                      style: TextStyle(
-                        fontSize: 13.sp,
-                        color: AppColors.textSecondary,
+                    Flexible(
+                      child: Text(
+                        count == 0
+                            ? l10n.customerProfileNoRatings
+                            : '${Formatters.rating(average)} ($count)',
+                        maxLines: 2,
+                        overflow: TextOverflow.ellipsis,
+                        style: TextStyle(
+                          fontSize: 13.sp,
+                          color: AppColors.textSecondary,
+                        ),
                       ),
                     ),
                   ],

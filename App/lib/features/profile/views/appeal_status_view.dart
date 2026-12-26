@@ -46,9 +46,11 @@ class _AppealCard extends StatelessWidget {
                 style: TextStyle(fontSize: 15.sp, fontWeight: FontWeight.w600),
               ),
             ),
-            StatusChip(
-              label: appealStatusLabel(appeal.status),
-              color: StatusChip.colorFor(appeal.status),
+            Flexible(
+              child: StatusChip(
+                label: appealStatusLabel(appeal.status),
+                color: StatusChip.colorFor(appeal.status),
+              ),
             ),
           ],
         ),

@@ -42,16 +42,20 @@ class AgendaJobCard extends StatelessWidget {
         children: [
           Row(
             children: [
-              Text(
-                job.code,
-                style: TextStyle(
-                  fontSize: 12.sp,
-                  fontWeight: FontWeight.w600,
-                  color: AppColors.textMuted,
+              Expanded(
+                child: Text(
+                  job.code,
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                  style: TextStyle(
+                    fontSize: 12.sp,
+                    fontWeight: FontWeight.w600,
+                    color: AppColors.textMuted,
+                  ),
                 ),
               ),
-              const Spacer(),
-              JobStatusChip(status: job.status),
+              SizedBox(width: 8.w),
+              Flexible(child: JobStatusChip(status: job.status)),
             ],
           ),
           SizedBox(height: 6.h),
@@ -107,15 +111,21 @@ class AgendaJobCard extends StatelessWidget {
           SizedBox(height: 10.h),
           Row(
             children: [
-              Text(
-                Formatters.euro(amount),
-                style: TextStyle(
-                  fontSize: 17.sp,
-                  fontWeight: FontWeight.w700,
-                  color: AppColors.primary,
+              // Big amounts shrink to fit rather than hide digits.
+              Expanded(
+                child: FittedBox(
+                  fit: BoxFit.scaleDown,
+                  alignment: AlignmentDirectional.centerStart,
+                  child: Text(
+                    Formatters.euro(amount),
+                    style: TextStyle(
+                      fontSize: 17.sp,
+                      fontWeight: FontWeight.w700,
+                      color: AppColors.primary,
+                    ),
+                  ),
                 ),
               ),
-              const Spacer(),
               if (job.conversationId != null)
                 IconButton(
                   tooltip: l10n.agendaChat,
@@ -181,6 +191,8 @@ class JobStatusChip extends StatelessWidget {
       ),
       child: Text(
         JobStatus.label(status),
+        maxLines: 1,
+        overflow: TextOverflow.ellipsis,
         style: TextStyle(
           fontSize: 11.sp,
           fontWeight: FontWeight.w600,

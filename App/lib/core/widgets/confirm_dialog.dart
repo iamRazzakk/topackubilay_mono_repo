@@ -15,6 +15,8 @@ Future<bool> showConfirmDialog({
 }) async {
   final result = await Get.dialog<bool>(
     AlertDialog(
+      // Long (translated) messages scroll instead of overflowing small screens.
+      scrollable: true,
       shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16.r)),
       title: Text(title, style: TextStyle(fontSize: 17.sp, fontWeight: FontWeight.w600)),
       content: Text(message, style: TextStyle(fontSize: 14.sp, color: AppColors.textSecondary)),
@@ -69,6 +71,7 @@ class _InputDialogState extends State<_InputDialog> {
 
   @override
   Widget build(BuildContext context) => AlertDialog(
+        scrollable: true,
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16.r)),
         title: Text(widget.title, style: TextStyle(fontSize: 17.sp, fontWeight: FontWeight.w600)),
         content: Form(

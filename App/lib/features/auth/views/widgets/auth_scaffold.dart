@@ -79,17 +79,22 @@ class AuthSwitchLine extends StatelessWidget {
   final VoidCallback onTap;
 
   @override
-  Widget build(BuildContext context) => Row(
-    mainAxisAlignment: MainAxisAlignment.center,
+  // Wrap: the action moves under the question when both don't fit (long
+  // translations) instead of overflowing.
+  Widget build(BuildContext context) => Wrap(
+    alignment: WrapAlignment.center,
+    crossAxisAlignment: WrapCrossAlignment.center,
     children: [
       Text(
         question,
+        textAlign: TextAlign.center,
         style: TextStyle(fontSize: 13.sp, color: AppColors.textSecondary),
       ),
       TextButton(
         onPressed: onTap,
         child: Text(
           action,
+          textAlign: TextAlign.center,
           style: TextStyle(fontSize: 13.sp, fontWeight: FontWeight.w600),
         ),
       ),

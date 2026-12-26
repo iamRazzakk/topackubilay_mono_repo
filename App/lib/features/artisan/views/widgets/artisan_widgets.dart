@@ -43,9 +43,13 @@ class RatingLabel extends StatelessWidget {
         ),
       ),
       if (count != null)
-        Text(
-          ' ($count)',
-          style: TextStyle(fontSize: size.sp, color: AppColors.textSecondary),
+        Flexible(
+          child: Text(
+            ' ($count)',
+            maxLines: 1,
+            overflow: TextOverflow.ellipsis,
+            style: TextStyle(fontSize: size.sp, color: AppColors.textSecondary),
+          ),
         ),
     ],
   );
@@ -158,32 +162,37 @@ class ArtisanCard extends StatelessWidget {
                       ),
                     ),
                     SizedBox(height: 6.h),
-                    Row(
+                    // Wrap: on narrow screens the price moves under the rating.
+                    Wrap(
+                      spacing: 10.w,
+                      crossAxisAlignment: WrapCrossAlignment.center,
                       children: [
                         RatingLabel(
                           average: artisan.rating.average,
                           count: artisan.rating.count,
                           size: 12,
                         ),
-                        if (artisan.priceFrom != null) ...[
-                          SizedBox(width: 10.w),
+                        if (artisan.priceFrom != null)
                           Text(
                             l10n.artisanPriceFrom(
                               Formatters.hourly(artisan.priceFrom),
                             ),
+                            maxLines: 1,
+                            overflow: TextOverflow.ellipsis,
                             style: TextStyle(
                               fontSize: 12.sp,
                               fontWeight: FontWeight.w600,
                               color: AppColors.primary,
                             ),
                           ),
-                        ],
                       ],
                     ),
                     if (meta.isNotEmpty) ...[
                       SizedBox(height: 4.h),
                       Text(
                         meta.join(' · '),
+                        maxLines: 2,
+                        overflow: TextOverflow.ellipsis,
                         style: TextStyle(
                           fontSize: 11.sp,
                           color: AppColors.textMuted,
@@ -195,14 +204,21 @@ class ArtisanCard extends StatelessWidget {
               ),
               if (onChat != null) ...[
                 SizedBox(width: 8.w),
-                SizedBox(
-                  height: 34.h,
+                // Long translated labels ("Angebot anfragen") wrap to a
+                // second line instead of squeezing the name column.
+                ConstrainedBox(
+                  constraints: BoxConstraints(maxWidth: 112.w),
                   child: FilledButton(
                     onPressed: isChatLoading ? null : onChat,
                     style: FilledButton.styleFrom(
                       backgroundColor: AppColors.primarySoft,
                       foregroundColor: AppColors.primary,
-                      padding: EdgeInsets.symmetric(horizontal: 12.w),
+                      minimumSize: Size(0, 34.h),
+                      tapTargetSize: MaterialTapTargetSize.shrinkWrap,
+                      padding: EdgeInsets.symmetric(
+                        horizontal: 12.w,
+                        vertical: 4.h,
+                      ),
                       shape: RoundedRectangleBorder(
                         borderRadius: BorderRadius.circular(10.r),
                       ),
@@ -218,6 +234,9 @@ class ArtisanCard extends StatelessWidget {
                           )
                         : Text(
                             chatLabel ?? l10n.artisanChat,
+                            maxLines: 2,
+                            overflow: TextOverflow.ellipsis,
+                            textAlign: TextAlign.center,
                             style: TextStyle(
                               fontSize: 12.sp,
                               fontWeight: FontWeight.w600,

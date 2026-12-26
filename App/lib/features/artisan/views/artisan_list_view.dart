@@ -24,20 +24,21 @@ class ArtisanListView extends GetView<ArtisanListController> {
           padding: EdgeInsets.fromLTRB(16.w, 4.h, 16.w, 4.h),
           child: Obx(() {
             final selected = controller.type.value;
-            return Row(
+            // Wrap: long translated labels move to a second line instead
+            // of overflowing narrow screens.
+            return Wrap(
+              spacing: 8.w,
               children: [
                 _FilterChip(
                   label: l10n.artisanFilterAll,
                   selected: selected == null,
                   onTap: () => controller.setType(null),
                 ),
-                SizedBox(width: 8.w),
                 _FilterChip(
                   label: l10n.artisanFilterTechnicians,
                   selected: selected == 'technician',
                   onTap: () => controller.setType('technician'),
                 ),
-                SizedBox(width: 8.w),
                 _FilterChip(
                   label: l10n.artisanFilterCompanies,
                   selected: selected == 'company',

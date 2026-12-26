@@ -28,7 +28,9 @@ class ProfileCard extends StatelessWidget {
       borderRadius: BorderRadius.circular(14.r),
       border: Border.all(color: borderColor ?? AppColors.border),
     ),
-    child: child,
+    // ListTiles inside paint their ink on the nearest Material; without this
+    // the coloured box hides it (and Flutter reports an error in debug).
+    child: Material(type: MaterialType.transparency, child: child),
   );
 }
 
@@ -73,6 +75,8 @@ class StatusChip extends StatelessWidget {
     ),
     child: Text(
       label,
+      maxLines: 1,
+      overflow: TextOverflow.ellipsis,
       style: TextStyle(
         fontSize: 11.sp,
         fontWeight: FontWeight.w600,
