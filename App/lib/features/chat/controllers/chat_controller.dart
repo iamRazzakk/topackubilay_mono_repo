@@ -335,7 +335,9 @@ class ChatController extends GetxController {
     try {
       final result = await Get.find<JobCheckout>().acceptAndPay(quotation.id);
       final payment = result.payment;
-      if (payment.isCompleted) {
+      if (payment.isCompleted && !result.isConfirmed) {
+        Helpers.showInfo('Payment received. Stripe is confirming it; your job will update in a moment.');
+      } else if (payment.isCompleted) {
         Helpers.showSuccess('Payment received. Your job is booked.');
       } else if (payment.isCancelled) {
         Helpers.showInfo(

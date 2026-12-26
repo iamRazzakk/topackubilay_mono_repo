@@ -137,7 +137,7 @@ void main() {
     testWidgets('paid → success snackbar, job reloaded', (tester) async {
       final controller = await open(tester);
       when(() => checkout.payJob(any()))
-          .thenAnswer((_) async => CheckoutResult(job: awaiting, payment: const PaymentResult(PaymentOutcome.completed)));
+          .thenAnswer((_) async => CheckoutResult(job: escrow, payment: const PaymentResult(PaymentOutcome.completed)));
       when(() => jobs.get(any())).thenAnswer((_) async => escrow);
 
       final future = controller.pay();

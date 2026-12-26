@@ -179,7 +179,7 @@ void main() {
     testWidgets('paid → sheet closed, success snackbar, list refreshed', (tester) async {
       final controller = await openHarness(tester);
       when(() => checkout.acceptAndPay(any()))
-          .thenAnswer((_) async => CheckoutResult(job: job, payment: const PaymentResult(PaymentOutcome.completed)));
+          .thenAnswer((_) async => CheckoutResult(job: JobModel.fromJson(loadFixtureMap('job_escrow_funded')), payment: const PaymentResult(PaymentOutcome.completed)));
       await showSheet(tester);
       clearInteractions(assets);
 

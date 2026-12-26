@@ -175,7 +175,7 @@ void main() {
     testWidgets('paid → success snackbar and the list refreshes', (tester) async {
       await pumpRouterHarness(tester, initialRoute: Routes.MAIN);
       when(() => checkout.payJob(any()))
-          .thenAnswer((_) async => CheckoutResult(job: awaiting, payment: const PaymentResult(PaymentOutcome.completed)));
+          .thenAnswer((_) async => CheckoutResult(job: JobModel.fromJson(escrowJson), payment: const PaymentResult(PaymentOutcome.completed)));
       final controller = create();
       await tester.pump();
       clearInteractions(jobs);

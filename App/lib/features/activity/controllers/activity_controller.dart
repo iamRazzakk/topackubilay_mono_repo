@@ -83,7 +83,7 @@ class ActivityController extends GetxController {
     payingJobId.value = job.id;
     try {
       final result = await Get.find<JobCheckout>().payJob(job);
-      showPaymentOutcome(result.payment);
+      showPaymentOutcome(result);
       if (result.isPaid) await jobs.refresh(silent: true);
     } finally {
       payingJobId.value = null;

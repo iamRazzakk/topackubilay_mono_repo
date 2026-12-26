@@ -6,7 +6,6 @@ import '../../../app/flows/job_checkout.dart';
 import '../../../app/routes/app_routes.dart';
 import '../../../core/network/api_exception.dart';
 import '../../../core/network/api_response.dart';
-import '../../../core/services/payment_service.dart';
 import '../../../core/services/socket_service.dart';
 import '../../../core/utils/helpers.dart';
 import '../../../core/utils/paged_list.dart';
@@ -78,7 +77,7 @@ class PlannerController extends GetxController {
         offer.quotation.id,
       );
       if (Get.isBottomSheetOpen ?? false) Get.back();
-      _showPayment(result.payment);
+      _showPayment(result);
       await assets.refresh(silent: true);
     } on ApiException catch (error) {
       Helpers.showApiError(error);
@@ -87,8 +86,11 @@ class PlannerController extends GetxController {
     }
   }
 
-  void _showPayment(PaymentResult payment) {
-    if (payment.isCompleted) {
+  void _showPayment(CheckoutResult result) {
+    final payment = result.payment;
+    if (payment.isCompleted && !result.isConfirmed) {
+      Helpers.showInfo('Payment received. Stripe is confirming it; your job will update in a moment.');
+    } else if (payment.isCompleted) {
       Helpers.showSuccess(
         'Offer accepted and paid. The money is held in escrow until you validate the work.',
         title: 'Paid',

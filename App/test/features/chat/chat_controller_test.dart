@@ -1,4 +1,5 @@
 import 'dart:async';
+import 'package:topackubilay/data/models/job_model.dart';
 import 'dart:typed_data';
 
 import 'package:flutter/material.dart';
@@ -463,8 +464,9 @@ void main() {
   group('accept and pay', () {
     QuotationModel quotation() => QuotationModel.fromJson(_quotationJson('sent'));
 
-    Future<void> runAccept(WidgetTester tester, PaymentResult payment, String expectedText) async {
-      when(() => checkout.acceptAndPay(_quotationId)).thenAnswer((_) async => CheckoutResult(payment: payment));
+    Future<void> runAccept(WidgetTester tester, PaymentResult payment, String expectedText, {JobModel? job}) async {
+      final serverJob = job ?? (payment.isCompleted ? JobModel.fromJson(loadFixtureMap('job_escrow_funded')) : null);
+      when(() => checkout.acceptAndPay(_quotationId)).thenAnswer((_) async => CheckoutResult(job: serverJob, payment: payment));
       final controller = await openChat(tester);
       clearInteractions(chat);
 
@@ -482,6 +484,15 @@ void main() {
 
     testWidgets('payment completed → success', (tester) async {
       await runAccept(tester, const PaymentResult(PaymentOutcome.completed), 'Payment received. Your job is booked.');
+    });
+
+    testWidgets('paid but the webhook has not landed yet → processing info', (tester) async {
+      await runAccept(
+        tester,
+        const PaymentResult(PaymentOutcome.completed),
+        'Payment received. Stripe is confirming it; your job will update in a moment.',
+        job: JobModel.fromJson(loadFixtureMap('job_awaiting_payment')),
+      );
     });
 
     testWidgets('payment cancelled → info', (tester) async {

@@ -68,7 +68,7 @@ class WorkDetailsController extends GetxController {
     isPaying.value = true;
     try {
       final result = await Get.find<JobCheckout>().payJob(current);
-      showPaymentOutcome(result.payment);
+      showPaymentOutcome(result);
       if (result.isPaid) await load(refresh: true);
     } finally {
       isPaying.value = false;
