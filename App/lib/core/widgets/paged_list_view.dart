@@ -42,6 +42,7 @@ class PagedListView<T> extends StatelessWidget {
             },
             child: Obx(() {
               final items = list.items;
+              final loadingMore = list.isLoadingMore.value;
               final offset = header == null ? 0 : 1;
               return ListView.separated(
                 physics: const AlwaysScrollableScrollPhysics(),
@@ -52,7 +53,7 @@ class PagedListView<T> extends StatelessWidget {
                   if (header != null && index == 0) return header!;
                   final itemIndex = index - offset;
                   if (itemIndex == items.length) {
-                    return list.isLoadingMore.value
+                    return loadingMore
                         ? Padding(padding: EdgeInsets.all(12.h), child: const AppLoader(size: 22))
                         : const SizedBox.shrink();
                   }

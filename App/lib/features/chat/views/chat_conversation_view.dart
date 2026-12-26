@@ -84,6 +84,7 @@ class ChatConversationView extends GetView<ChatController> {
             skeleton: const _MessagesSkeleton(),
             builder: (_) => Obx(() {
               final messages = controller.messages;
+              final loadingOlder = controller.isLoadingOlder.value;
               if (messages.isEmpty) return const _EmptyConversation();
               return ListView.builder(
                 controller: controller.scrollController,
@@ -92,7 +93,7 @@ class ChatConversationView extends GetView<ChatController> {
                 itemCount: messages.length + 1,
                 itemBuilder: (_, index) {
                   if (index == messages.length) {
-                    return controller.isLoadingOlder.value
+                    return loadingOlder
                         ? Padding(
                             padding: EdgeInsets.all(12.h),
                             child: const AppLoader(size: 22),

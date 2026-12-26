@@ -1,6 +1,8 @@
 import 'dart:async';
+import 'dart:io' show Platform;
 
 import 'package:dio/dio.dart';
+import 'package:flutter/foundation.dart' show debugPrint, kDebugMode;
 import 'package:get/get.dart' hide FormData, MultipartFile, Response;
 import 'package:uuid/uuid.dart';
 
@@ -9,6 +11,7 @@ import '../config/app_config.dart';
 import '../services/storage_service.dart';
 import 'api_exception.dart';
 import 'api_interceptor.dart';
+import 'api_log_interceptor.dart';
 import 'api_response.dart';
 
 /// Turns the envelope's `data` into a typed value.
@@ -33,13 +36,17 @@ class Mappers {
 /// Dio wrapper: base URL, auth header + silent refresh ([ApiInterceptor]),
 /// unwraps `{ success, message, data }`, and turns every failure into [ApiException].
 class ApiClient extends GetxService {
-  ApiClient(this.storage, {String? baseUrl, HttpClientAdapter? httpAdapter})
+  ApiClient(this.storage, {String? baseUrl, HttpClientAdapter? httpAdapter, bool? logRequests})
       : baseUrl = baseUrl ?? AppConfig.apiBaseUrl,
-        _httpAdapter = httpAdapter; // ignore: prefer_initializing_formals
+        _httpAdapter = httpAdapter, // ignore: prefer_initializing_formals
+        logRequests = logRequests ?? (kDebugMode && !Platform.environment.containsKey('FLUTTER_TEST'));
 
   final StorageService storage;
   final String baseUrl;
   final HttpClientAdapter? _httpAdapter;
+
+  /// Print every call to the console (debug builds, not under `flutter test`).
+  final bool logRequests;
   late final Dio dio;
 
   /// Called after a silent refresh (SessionService saves the user and reconnects the socket).
@@ -65,6 +72,11 @@ class ApiClient extends GetxService {
     ));
     final adapter = _httpAdapter;
     if (adapter != null) dio.httpClientAdapter = adapter;
+    // Logger first, so a 401 is printed before the silent refresh retries it.
+    if (logRequests) {
+      debugPrint('🌐 API server: $baseUrl');
+      dio.interceptors.add(ApiLogInterceptor());
+    }
     dio.interceptors.add(ApiInterceptor(this));
   }
 

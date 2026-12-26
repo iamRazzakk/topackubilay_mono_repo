@@ -29,14 +29,16 @@ class ActivityView extends GetView<ActivityController> {
       children: [
         SizedBox(
           height: 48.h,
-          child: Obx(
-            () => ListView.separated(
+          child: Obx(() {
+            // Read the Rx here: itemBuilder runs lazily, outside Obx's tracking.
+            final current = controller.filterIndex.value;
+            return ListView.separated(
               scrollDirection: Axis.horizontal,
               padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 6.h),
               itemCount: ActivityController.filters.length,
               separatorBuilder: (_, _) => SizedBox(width: 8.w),
               itemBuilder: (_, index) {
-                final selected = controller.filterIndex.value == index;
+                final selected = current == index;
                 return ChoiceChip(
                   label: Text(ActivityController.filters[index].label),
                   selected: selected,
@@ -57,8 +59,8 @@ class ActivityView extends GetView<ActivityController> {
                   ),
                 );
               },
-            ),
-          ),
+            );
+          }),
         ),
         Expanded(
           child: PagedListView<JobModel>(
