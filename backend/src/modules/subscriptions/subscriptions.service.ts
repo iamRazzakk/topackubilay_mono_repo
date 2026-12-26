@@ -64,8 +64,17 @@ export function toPublicPackage(pkg: SubscriptionPackageDocument, stats?: { acti
   };
 }
 
+/**
+ * Admin: every package. Everyone else: only the active packages of their own audience
+ * (customer / technician / company), the same rule checkout enforces; other roles get none.
+ */
 export async function listPackages(user: AuthUser) {
-  const filter = user.role === Role.Admin ? {} : { isActive: true };
+  let filter: Record<string, unknown> = {};
+  if (user.role !== Role.Admin) {
+    const audience = audienceOf(user.role);
+    if (!audience) return [];
+    filter = { isActive: true, audience };
+  }
   const packages = await SubscriptionPackageModel.find(filter).sort({ audience: 1, priceCents: 1, createdAt: 1 });
   const stats = await packageStats(packages.map((pkg) => pkg._id));
   return packages.map((pkg) => toPublicPackage(pkg, stats.get(pkg.id as string)));
