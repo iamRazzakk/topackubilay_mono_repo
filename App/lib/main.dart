@@ -15,6 +15,7 @@ import 'core/constants/storage_keys.dart';
 import 'core/l10n/l10n.dart';
 import 'core/services/storage_service.dart';
 import 'core/theme/app_theme.dart';
+import 'core/widgets/system_bar_inset.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
@@ -63,6 +64,8 @@ class App extends StatelessWidget {
           getPages: AppPages.pages,
           unknownRoute: AppPages.notFoundPage,
           defaultTransition: Transition.cupertino,
+          // Never draw under the phone's navigation bar / home indicator.
+          builder: SystemBarInset.builder,
         ),
       ),
     );
